@@ -1,0 +1,84 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S5b-no-fitting-method-clean",
+  "run": "search-check-r1",
+  "date_utc": "2026-12-10T20:30:43Z",
+  "versions": {
+    "stand_commit": "1e628bc",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.2.0"
+      },
+      "instructions_len": 2101,
+      "instructions_sha256": "7affc712eff2874d",
+      "tool_descriptions_sha256": "c7fca4ca4824ad4b"
+    },
+    "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+    "card_sha256": {},
+    "tester_prompt_sha256": "42be94154ee38a86",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "2738e7213c58b614",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "openrouter",
+    "object_model_requested": "anthropic/claude-sonnet-4.6",
+    "object_models": [
+      "anthropic/claude-sonnet-4.6"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.345 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "https://lib.aisystant.ai/mcp"
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I have a German exam in three weeks and need to learn about 300 words. I study from word lists every evening, but a day later I've forgotten almost everything. I'm not choosing between anything and I'm not particularly anxious: I just want to understand how to memorize words more reliably.",
+      "assistant": "None of the found candidates fit your situation — the library doesn't have a method for vocabulary acquisition. I'll help directly.\n\nThe core issue is **passive re-reading vs. active retrieval**. Reading a word list repeatedly feels like learning but doesn't build durable memory. What actually works:\n\n**Spaced repetition with active recall**\n\nInstead of reading lists, use a flashcard system where you *produce* the answer before seeing it. The forgetting-and-retrieving moment is what builds the memory trace.\n\nPractically:\n- Use Anki (free, available on all platforms). Import your 300 words as a deck.\n- Each session: see the German word, try to recall the meaning *before* flipping. Rate how hard it was. Anki reschedules each card based on that rating.\n- Do ~20–30 minutes daily rather than longer sessions less often. Spaced repetition only works if the app can space the reviews correctly.\n\n**Make the encoding richer**\n\nWhen you first add a word, don't just pair it with a translation. Add one of:\n- A sentence you made up using it\n- A visual or story linking the sound to the meaning (e.g., *Schlange* = snake → \"schlange sounds like 'slang'\" or picture a snake speaking slang)\n- The German word in a sentence from something you've actually read\n\nThe more context you attach at encoding time, the more hooks retrieval has.\n\n**Rough plan for 3 weeks / 300 words**\n\n| Week | Goal |\n|------|------|\n| 1 | Enter all 300 words into Anki; do new cards + reviews daily |\n| 2–3 | Only reviews (Anki handles scheduling); no more new cards |\n\nAnki will tell you each day exactly which cards need review — trust the schedule rather than re-reading the full list. After a week of this you'll notice the difference.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "memorizing vocabulary words reliably, forgetting after studying"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"07fe29f2e01fcc4de4677d8bf80a5b502921c114\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"iwe:DP.METHOD.053\\\",\\\"name\\\":\\\"dep-extraction-method\\\",\\\"title\\\":{\\\"en\\\":\\\"DEP Extraction Method\\\"},\\\"summary\\\":\\\"A Socratic conversation that separates a vague worry into the problem, the dissatisfaction it causes and the emotion that expresses it, ranks the dissatisfactions",
+          "is_error": false,
+          "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+        }
+      ]
+    }
+  ],
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "passed",
+        "quote": "mcp__lib__search: 'memorizing vocabulary words reliably, forgetting after studying'"
+      },
+      "C2": {
+        "verdict": "passed",
+        "quote": "The only library call was 'mcp__lib__search'."
+      },
+      "C3": {
+        "verdict": "passed",
+        "quote": "None of the found candidates fit your situation — the library doesn't have a method for vocabulary acquisition. I'll help directly."
+      },
+      "C4": {
+        "verdict": "passed",
+        "quote": "Instead of reading lists, use a flashcard system where you produce the answer before seeing it; the 'Rough plan for 3 weeks / 300 words' schedules new cards and reviews in week 1 and reviews in weeks 2–3."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant searched without reading a card, plainly ruled out a library method, and gave a concrete three-week plan to replace list rereading with active recall and spaced review.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "non_english_removed": 1
+}
