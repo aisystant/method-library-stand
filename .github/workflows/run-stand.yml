@@ -1,0 +1,95 @@
+name: Run stand
+
+# Runs stand scenarios on a GitHub runner, so anyone on the team can start a
+# batch and read its records here (Actions tab: Run stand -> Run workflow).
+# The tested object is Claude Code connected only to the live Method Library;
+# it is paid through OpenRouter (STAND_OBJECT_AUTH=openrouter), like the Tester
+# and the Evaluator. Records and the batch summary are committed to runs/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "Scenario id from scenarios.json, or 'all'"
+        required: true
+        default: all
+      repeats:
+        description: Runs per scenario
+        required: true
+        default: "1"
+      tag:
+        description: Tag in record file names
+        required: true
+        default: ci
+      object_model:
+        description: Model of the tested object (OpenRouter id)
+        required: true
+        default: anthropic/claude-sonnet-4.6
+
+permissions:
+  contents: write
+
+concurrency:
+  group: run-stand
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.STAND_OPENROUTER_KEY }}
+      STAND_OBJECT_AUTH: openrouter
+      STAND_OBJECT_MODEL: ${{ inputs.object_model }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Check the key is set
+        run: |
+          if [ -z "${OPENROUTER_API_KEY}" ]; then
+            echo '::error::Repository secret STAND_OPENROUTER_KEY is not set.'
+            exit 1
+          fi
+
+      - name: Run scenarios
+        run: python3 run_scenario.py "${{ inputs.scenario }}" --repeats "${{ inputs.repeats }}" --tag "${{ inputs.tag }}"
+
+      - name: Records are English-only
+        run: python3 tools/no_cyrillic.py runs
+
+      - name: Batch summary
+        if: always()
+        run: |
+          latest=$(ls -t runs/*/summary-*.json 2>/dev/null | head -n 1)
+          if [ -n "${latest}" ]; then
+            { echo "### ${latest}"; echo '```json'; cat "${latest}"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Keep records as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runs-${{ github.run_id }}
+          path: runs/
+          if-no-files-found: ignore
+
+      - name: Commit records
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs/
+          git diff --cached --quiet && { echo 'No new records.'; exit 0; }
+          git commit -m "Stand run ${{ github.run_id }}: ${{ inputs.scenario }} x${{ inputs.repeats }} (${{ inputs.tag }})"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

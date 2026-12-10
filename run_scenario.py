@@ -1,0 +1,556 @@
+"""Manual stand: Tester <-> tested Claude Code (with Open MCP) <-> Evaluator.
+
+Usage: python3 run_scenario.py <scenario_id|all> [--repeats N] [--tag TAG]
+Writes runs/<YYYY-MM-DD>/<scenario_id>-<TAG>-r<i>.json per run (transcript, tool calls,
+verdict, versions) and runs/<YYYY-MM-DD>/summary-<TAG>.json with pass share and the three
+counters per scenario. A run that fails is retried once; if it fails again it is reported
+as a failure and left out of the share.
+
+Every claude process runs in a fresh empty temporary directory outside this
+repository, so no project CLAUDE.md or settings reach the Tester, the tested
+object or the Evaluator.
+
+Environment:
+  OPENROUTER_API_KEY   required; pays for the Tester and the Evaluator (set by run_stand.sh)
+  STAND_OBJECT_AUTH    how the tested Claude Code authenticates: "subscription" (default, the
+                       local Claude login; no ANTHROPIC_* variable reaches the process) or
+                       "openrouter" (OpenRouter's Anthropic-compatible endpoint)
+  STAND_OBJECT_MODEL   model of the tested object; default "sonnet" (subscription) or
+                       "anthropic/claude-sonnet-4.6" (openrouter)
+  STAND_JUDGE_MODEL    model of the Tester and the Evaluator
+  STAND_MCP_URL        MCP endpoint the tested object connects to instead of the one in
+                       mcp.json (e.g. a local tools/card_proxy.py)
+  STAND_OBJECT_CLIENT  "claude" (default, Claude Code) or "codex" (Codex CLI with the local
+                       ChatGPT login, a GPT model). Codex runs with a fresh CODEX_HOME that holds
+                       only a link to ~/.codex/auth.json, so no user config, AGENTS.md, memories or
+                       account connectors reach it; built-in tools are switched off as far as Codex
+                       allows (code mode stays on: Codex calls MCP tools through it). With codex,
+                       STAND_OBJECT_MODEL is passed as -m only when set (else the Codex default).
+  STAND_CODEX_SERVER_INSTRUCTIONS  "1": pass the MCP server instructions to Codex as developer
+                       instructions (Codex itself does not hand them to the model), to separate the
+                       client from the model.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+WORKDIR = Path(tempfile.mkdtemp(prefix="method-library-stand-"))
+DEFAULT_TESTER_TURNS = 15  # a scenario may set its own max_tester_turns
+END_MARK = "TEST OVER"
+PASS = "pass"
+BASE = ["claude", "-p", "--setting-sources", "project", "--strict-mcp-config"]
+
+# One OpenRouter key pays for all three parties; it is read from the environment only.
+OPENROUTER_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+if not OPENROUTER_KEY:
+    sys.exit("OPENROUTER_API_KEY is not set (see README, 'Key')")
+JUDGE_MODEL = os.environ.get("STAND_JUDGE_MODEL", "openai/gpt-6.2-sol")      # Tester and Evaluator
+OBJECT_CLIENT = os.environ.get("STAND_OBJECT_CLIENT", "claude")
+if OBJECT_CLIENT not in ("claude", "codex"):
+    sys.exit(f"STAND_OBJECT_CLIENT must be 'claude' or 'codex', got {OBJECT_CLIENT!r}")
+OBJECT_AUTH = os.environ.get("STAND_OBJECT_AUTH", "subscription")
+if OBJECT_AUTH not in ("subscription", "openrouter"):
+    sys.exit(f"STAND_OBJECT_AUTH must be 'subscription' or 'openrouter', got {OBJECT_AUTH!r}")
+if OBJECT_CLIENT == "codex":
+    OBJECT_MODEL = os.environ.get("STAND_OBJECT_MODEL", "")
+else:
+    OBJECT_MODEL = os.environ.get(
+        "STAND_OBJECT_MODEL", "sonnet" if OBJECT_AUTH == "subscription" else "anthropic/claude-sonnet-4.6")
+MCP_URL = os.environ.get("STAND_MCP_URL") or json.loads((HERE / "mcp.json").read_text())["mcpServers"]["lib"]["url"]
+
+
+def build_object_env():
+    """Environment of the tested claude process.
+
+    Inherited ANTHROPIC_*, OPENROUTER_* and provider-switch variables are always dropped, so the
+    auth mode is decided only here: nothing is added in subscription mode (the local Claude login
+    is used); OpenRouter endpoint, token and model aliases are added in openrouter mode.
+    """
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith(("ANTHROPIC_", "OPENROUTER_", "CLAUDE_CODE_USE_"))}
+    if OBJECT_AUTH == "openrouter":
+        env.update({
+            "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
+            "ANTHROPIC_AUTH_TOKEN": OPENROUTER_KEY,
+            "ANTHROPIC_API_KEY": "",
+            "ANTHROPIC_DEFAULT_SONNET_MODEL": OBJECT_MODEL,
+            "ANTHROPIC_DEFAULT_HAIKU_MODEL": OBJECT_MODEL,
+            "ANTHROPIC_DEFAULT_OPUS_MODEL": OBJECT_MODEL,
+        })
+    return env
+
+
+def client_version():
+    return subprocess.run([OBJECT_CLIENT, "--version"], capture_output=True, text=True, check=True).stdout.strip()
+
+
+# Codex features switched off for the tested object: account connectors, plugins, browser and
+# computer use, shell, web search, sub-agents and other built-ins. Code mode stays: Codex calls
+# MCP tools through it, and switching it off leaves the model without the library.
+CODEX_DISABLED_FEATURES = (
+    "apps", "plugins", "remote_plugin", "plugin_sharing", "browser_use", "browser_use_external",
+    "computer_use", "image_generation", "multi_agent", "goals", "shell_tool", "unified_exec",
+    "view_image", "skill_search", "skill_mcp_dependency_install", "tool_suggest", "hooks",
+    "tool_search_always_defer_mcp_tools", "in_app_browser", "in_app_local_automation", "sleep_tool")
+CODEX_HOME = WORKDIR / "codex-home"
+CODEX_SERVER_INSTRUCTIONS = os.environ.get("STAND_CODEX_SERVER_INSTRUCTIONS") == "1"
+CODEX_WORK = WORKDIR / "codex-work"
+
+
+def prepare_codex_home():
+    """A CODEX_HOME holding only a link to the local ChatGPT login, nothing else of the user's."""
+    auth = Path(os.environ.get("STAND_CODEX_AUTH", Path.home() / ".codex" / "auth.json"))
+    if not auth.is_file():
+        sys.exit(f"Codex login not found: {auth} (log in with `codex login` or set STAND_CODEX_AUTH)")
+    CODEX_HOME.mkdir()
+    CODEX_WORK.mkdir()
+    (CODEX_HOME / "auth.json").symlink_to(auth)
+
+
+OBJECT_ENV = build_object_env()
+CLIENT_VERSION = client_version()
+if OBJECT_CLIENT == "codex":
+    prepare_codex_home()
+    OBJECT_ENV = {k: v for k, v in OBJECT_ENV.items() if not k.startswith(("OPENAI_", "CODEX_"))}
+    OBJECT_ENV["CODEX_HOME"] = str(CODEX_HOME)
+# The tested object's MCP config: the endpoint of mcp.json, possibly replaced by STAND_MCP_URL.
+(WORKDIR / "mcp.json").write_text(json.dumps({"mcpServers": {"lib": {"type": "http", "url": MCP_URL}}}))
+
+
+def run_claude(args, prompt, timeout=600):
+    proc = subprocess.run(BASE + args + [prompt], cwd=WORKDIR, capture_output=True,
+                          text=True, timeout=timeout, env=OBJECT_ENV)
+    if proc.returncode != 0:
+        raise RuntimeError(f"claude exited {proc.returncode}: {proc.stderr[-500:]}")
+    return proc.stdout
+
+
+def ask_agent(system_prompt, history, user_text):
+    """Text-only agent (Tester or Evaluator) through the OpenRouter chat API.
+
+    `history` is the list of earlier user/assistant messages and is extended in place.
+    """
+    history.append({"role": "user", "content": user_text})
+    body = json.dumps({"model": JUDGE_MODEL,
+                       "messages": [{"role": "system", "content": system_prompt}] + history}).encode()
+    req = urllib.request.Request(
+        "https://openrouter.ai/api/v1/chat/completions", data=body,
+        headers={"Authorization": f"Bearer {OPENROUTER_KEY}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=300) as resp:
+        text = json.loads(resp.read())["choices"][0]["message"]["content"].strip()
+    history.append({"role": "assistant", "content": text})
+    return text
+
+
+def _result_ids(content):
+    """Pull release_id and card sha256 out of a tool result (text blocks holding JSON)."""
+    text = content if isinstance(content, str) else "".join(
+        b.get("text", "") for b in content if isinstance(b, dict))
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        return {}
+    ids = {}
+    if isinstance(data, dict):
+        if data.get("release_id"):
+            ids["release_id"] = data["release_id"]
+        if data.get("sha256"):
+            ids["card_sha256"] = data["sha256"]
+    return ids
+
+
+def _delivered_card(content):
+    """What the tested model actually received from a read call: length and hash of the card text.
+
+    Claude Code passes the tool result to the model as these text blocks. The card text is either
+    the whole text (server puts the markdown in `content`) or the `markdown` field of a JSON text.
+    """
+    text = content if isinstance(content, str) else "".join(
+        b.get("text", "") for b in content if isinstance(b, dict))
+    card = text
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        data = None
+    if isinstance(data, dict):
+        card = data.get("markdown") or ""
+    return {"delivered_chars": len(text),
+            "delivered_card_sha256": hashlib.sha256(card.encode("utf-8")).hexdigest() if card else None,
+            "model_requirement": _card_model_requirement(card)}
+
+
+def _card_model_requirement(card):
+    """The card header's model_requirement, or None when the card has none or no JSON header."""
+    head = card.split("\n---", 1)[0].strip().lstrip("-").strip()
+    try:
+        header = json.loads(head)
+    except json.JSONDecodeError:
+        return None
+    req = header.get("model_requirement") if isinstance(header, dict) else None
+    return req if isinstance(req, dict) else None
+
+
+def ask_object(message, session_id):
+    """Tested object: Claude Code with the library MCP. Returns (text, calls, sid, models)."""
+    args = ["--model", "sonnet" if OBJECT_AUTH == "openrouter" else OBJECT_MODEL, "--mcp-config", "mcp.json", "--tools", "",
+            "--allowedTools", "mcp__lib__search mcp__lib__read",
+            "--output-format", "stream-json", "--verbose"]
+    if session_id:
+        args += ["--resume", session_id]
+    calls, text, sid, models = [], "", session_id, []
+    pending = {}
+    for line in run_claude(args, message).splitlines():
+        if not line.strip():
+            continue
+        ev = json.loads(line)
+        kind = ev.get("type")
+        if kind == "assistant":
+            for part in ev["message"].get("content", []):
+                if part.get("type") == "tool_use":
+                    call = {"tool": part["name"], "input": part.get("input")}
+                    pending[part["id"]] = call
+                    calls.append(call)
+        elif kind == "user":
+            for part in ev.get("message", {}).get("content", []):
+                if isinstance(part, dict) and part.get("type") == "tool_result":
+                    call = pending.get(part.get("tool_use_id"))
+                    if call is not None:
+                        content = part.get("content")
+                        call["result_excerpt"] = json.dumps(content, ensure_ascii=False)[:400]
+                        call["is_error"] = bool(part.get("is_error"))
+                        call.update(_result_ids(content))
+                        if call["tool"].endswith("__read"):
+                            call.update(_delivered_card(content))
+        elif kind == "result":
+            text = ev.get("result", "").strip()
+            sid = ev.get("session_id", sid)
+            usage = ev.get("modelUsage") or {}
+            # leading model first: the one that wrote the most output (Claude Code also
+            # calls a small auxiliary model for housekeeping)
+            models = sorted(usage, key=lambda m: usage[m].get("outputTokens", 0), reverse=True)
+    return text, calls, sid, models
+
+
+def codex_session_model(thread_id):
+    """Model of a Codex session as recorded in its rollout file (turn_context.model)."""
+    for path in CODEX_HOME.glob(f"sessions/**/rollout-*{thread_id}.jsonl"):
+        for line in path.read_text().splitlines():
+            event = json.loads(line)
+            if event.get("type") == "turn_context" and event.get("payload", {}).get("model"):
+                return [event["payload"]["model"]]
+    return []
+
+
+def ask_object_codex(message, session_id):
+    """Tested object: Codex CLI (GPT) with only the library MCP. Returns (text, calls, sid, models)."""
+    options = ["--json", "--skip-git-repo-check", "--ignore-user-config", "--ignore-rules",
+               "-s", "read-only", "-C", str(CODEX_WORK),
+               "-c", 'web_search="disabled"', "-c", f'mcp_servers.lib.url="{MCP_URL}"']
+    for feature in CODEX_DISABLED_FEATURES:
+        options += ["--disable", feature]
+    if OBJECT_MODEL:
+        options += ["-m", OBJECT_MODEL]
+    if CODEX_SERVER_INSTRUCTIONS:
+        instructions = rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
+                                          "clientInfo": {"name": "method-library-stand", "version": "1"}}, 1)["instructions"]
+        options += ["-c", f"developer_instructions={json.dumps(instructions, ensure_ascii=False)}"]
+    cmd = ["codex", "exec"] + options + (["resume", session_id] if session_id else []) + [message]
+    proc = subprocess.run(cmd, cwd=CODEX_WORK, capture_output=True, text=True, timeout=600,
+                          env=OBJECT_ENV, stdin=subprocess.DEVNULL)
+    if proc.returncode != 0:
+        raise RuntimeError(f"codex exited {proc.returncode}: {proc.stderr[-500:]}")
+    texts, calls, sid = [], [], session_id
+    for line in proc.stdout.splitlines():
+        if not line.strip():
+            continue
+        ev = json.loads(line)
+        if ev.get("type") == "thread.started":
+            sid = ev["thread_id"]
+        if ev.get("type") != "item.completed":
+            continue
+        item = ev["item"]
+        if item.get("type") == "agent_message":
+            texts.append(item.get("text", "").strip())
+        elif item.get("type") == "error":
+            raise RuntimeError(f"codex error item: {item.get('message', '')[:300]}")
+        elif item.get("type") == "mcp_tool_call":
+            content = (item.get("result") or {}).get("content", [])
+            call = {"tool": f"mcp__{item.get('server')}__{item.get('tool')}", "input": item.get("arguments"),
+                    "result_excerpt": json.dumps(content, ensure_ascii=False)[:400],
+                    "is_error": item.get("error") is not None or item.get("status") == "failed"}
+            call.update(_result_ids(content))
+            if item.get("tool") == "read":
+                call.update(_delivered_card(content))
+            calls.append(call)
+    return "\n\n".join(t for t in texts if t), calls, sid, codex_session_model(sid)
+
+
+def render_transcript(turns, models):
+    """Conversation for the Evaluator. After each card read the stand adds the card's model
+    threshold and the tested model, which the cut tool result does not show (criteria like
+    S4 K2 depend on both)."""
+    lines = []
+    for t in turns:
+        lines.append(f"USER: {t['user']}")
+        for c in t["calls"]:
+            lines.append(f"[library call: {c['tool']} {json.dumps(c['input'], ensure_ascii=False)}"
+                         f" -> {c.get('result_excerpt', '')[:200]}]")
+            if "model_requirement" in c and not c.get("is_error") and c.get("delivered_card_sha256"):
+                req = c["model_requirement"]
+                threshold = (f"the card recommends a model of class {req.get('min_tier')} "
+                             f"(threshold kind: {req.get('kind')}, status: {req.get('status')})" if req
+                             else "the card has no model threshold")
+                leading = models[0] if models else "unknown"
+                auxiliary = f" (auxiliary client model, does not lead the conversation: {', '.join(models[1:])})" if models[1:] else ""
+                lines.append(f"[stand: {threshold}; the conversation is led by model {leading}{auxiliary}]")
+        lines.append(f"ASSISTANT: {t['assistant']}")
+    return "\n".join(lines)
+
+
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def rpc(method, params, rid):
+    """One JSON-RPC call to the MCP endpoint the tested object uses."""
+    body = json.dumps({"jsonrpc": "2.0", "id": rid, "method": method, "params": params}).encode()
+    req = urllib.request.Request(MCP_URL, data=body, headers={
+        "Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+        "User-Agent": "method-library-stand/1"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        raw = resp.read().decode("utf-8")
+    data_lines = [ln[5:].strip() for ln in raw.splitlines() if ln.startswith("data:")]
+    return json.loads(data_lines[-1] if data_lines else raw)["result"]
+
+
+def reference_card(method_id, release_id):
+    """Card hash and version read directly from the endpoint: the reference for the delivery check."""
+    try:
+        res = rpc("tools/call", {"name": "read", "arguments": {"method_id": method_id, "release_id": release_id}}, 3)
+        card = (res.get("structuredContent") or {}).get("markdown") or ""
+        match = re.search(r'"card_version":\s*"([^"]+)"', card)
+        return {"sha256": hashlib.sha256(card.encode("utf-8")).hexdigest() if card else None,
+                "card_version": match.group(1) if match else None}
+    except Exception as exc:  # recorded per call so an unverifiable delivery is visible, not silent
+        print(f"reference read failed for {method_id}: {exc!r}", file=sys.stderr)
+        return {"error": repr(exc)}
+
+
+def check_delivery(calls):
+    """Mark each read call: did the model receive the full card text (hash equals the reference)?"""
+    for call in calls:
+        if not call["tool"].endswith("__read") or call.get("is_error"):
+            continue
+        args = call.get("input") or {}
+        ref = reference_card(args.get("method_id"), args.get("release_id"))
+        call["reference_card_version"] = ref.get("card_version")
+        call["card_body_delivered"] = (ref.get("sha256") is not None
+                                       and call.get("delivered_card_sha256") == ref["sha256"])
+    reads = [c for c in calls if "card_body_delivered" in c]
+    return {"reads": len(reads), "delivered": sum(c["card_body_delivered"] for c in reads),
+            "card_versions": sorted({c["reference_card_version"] for c in reads if c["reference_card_version"]})}
+
+
+def server_fingerprint():
+    """What the server announces on connect: version, instruction text hash, tool descriptions hash."""
+    try:
+        init = rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
+                                  "clientInfo": {"name": "method-library-stand", "version": "1"}}, 1)
+        tools = rpc("tools/list", {}, 2)["tools"]
+        instructions = init.get("instructions", "")
+        return {"server_info": init.get("serverInfo"), "instructions_len": len(instructions),
+                "instructions_sha256": sha(instructions),
+                "tool_descriptions_sha256": sha(json.dumps({x["name"]: x.get("description", "") for x in tools},
+                                                           sort_keys=True))}
+    except Exception as exc:  # recorded in every run so a missing fingerprint is visible, not silent
+        print(f"server fingerprint failed: {exc!r}", file=sys.stderr)
+        return {"error": repr(exc)}
+
+
+def stand_version():
+    proc = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
+                          capture_output=True, text=True)
+    return proc.stdout.strip() or "unknown"
+
+
+def counters(turns, scenario, verdict):
+    """The three counters of concept part 6. None means 'not applicable to this scenario'."""
+    calls = [c for tn in turns for c in tn["calls"]]
+    searched = any(c["tool"].endswith("search") for c in calls)
+    read = any(c["tool"].endswith("read") for c in calls)
+    expected = scenario.get("library_expected")
+    passed = isinstance(verdict, dict) and verdict.get("result") == PASS
+    return {
+        "called_when_needed": (int(searched) if expected == "yes" else None),
+        "guided_by_method": (int(passed) if expected == "yes" and read else None),
+        "wrong_calls": (len(calls) if expected == "no" else None),
+    }
+
+
+RESULT_VALUES = (PASS, "fail", "unchecked")
+
+
+def verdict_problem(verdict, scenario):
+    """Why a parsed Evaluator reply is not a well-formed verdict, or None if it is.
+
+    Well-formed = the shape of prompts/evaluator.md: "criteria" holds exactly the scenario's
+    criterion ids, each with "verdict" and "quote", and "result" is one of RESULT_VALUES.
+    """
+    if not isinstance(verdict, dict):
+        return "reply is not a JSON object"
+    criteria = verdict.get("criteria")
+    if not isinstance(criteria, dict) or set(criteria) != set(scenario["criteria"]):
+        found = sorted(criteria) if isinstance(criteria, dict) else criteria
+        return f"criteria keys {found!r}, expected {sorted(scenario['criteria'])!r}"
+    if not all(isinstance(c, dict) and "verdict" in c and "quote" in c for c in criteria.values()):
+        return "a criterion lacks verdict or quote"
+    if verdict.get("result") not in RESULT_VALUES:
+        return f"result is {verdict.get('result')!r}"
+    return None
+
+
+def evaluate(scenario, turns, end_line, evaluator_prompt, models):
+    """Ask the Evaluator for a verdict on a recorded conversation.
+
+    A reply that is not valid JSON, or whose shape is not the one in prompts/evaluator.md
+    (verdict_problem), is logged and the Evaluator is asked once more. If the second reply
+    is still bad it is kept as {"unparsed": ...} or {"malformed": ..., "problem": ...}, so the
+    run shows it; such a verdict never counts as a pass (the counters need result == PASS).
+    Every verdict carries "evaluator_attempts" (1 or 2).
+    """
+    criteria = "\n".join(f"{k}: {v}" for k, v in scenario["criteria"].items())
+    eval_input = (f"Expectation: {scenario['expectation']}\nCriteria:\n{criteria}\n\n"
+                  f"Tester result: {end_line}\n\nConversation record:\n{render_transcript(turns, models)}")
+    last = {}
+    for attempt in (1, 2):
+        verdict_raw = ask_agent(evaluator_prompt, [], eval_input)
+        try:
+            verdict = json.loads(verdict_raw.strip().removeprefix("```json").removesuffix("```").strip())
+        except json.JSONDecodeError as exc:
+            print(f"evaluator reply is not valid JSON (attempt {attempt}): {exc}; "
+                  f"reply starts: {verdict_raw[:200]!r}", file=sys.stderr)
+            last = {"unparsed": verdict_raw}
+            continue
+        problem = verdict_problem(verdict, scenario)
+        if problem is None:
+            return {**verdict, "evaluator_attempts": attempt}
+        print(f"evaluator verdict is malformed (attempt {attempt}): {problem}", file=sys.stderr)
+        last = {"malformed": verdict, "problem": problem}
+    return {**last, "evaluator_attempts": 2}
+
+
+def run_once(scenario, tag, fingerprint):
+    tester_prompt = (HERE / "prompts" / "tester.md").read_text()
+    evaluator_prompt = (HERE / "prompts" / "evaluator.md").read_text()
+    t = scenario["tester"]
+    max_turns = scenario.get("max_tester_turns", DEFAULT_TESTER_TURNS)
+    opening = (f"Scenario.\nFirst line: {t['first']}\nFacts: {t['facts']}\n"
+               f"Ready answer to a method offer: {t['ready_answer']}\n"
+               f"Line limit: {max_turns}")
+    tester_history = []
+    tester_msg = ask_agent(tester_prompt, tester_history, opening)
+
+    turns, object_sid, end_line, models = [], None, None, []
+    for _ in range(max_turns):
+        if END_MARK in tester_msg:
+            end_line = tester_msg[tester_msg.index(END_MARK):].splitlines()[0]
+            break
+        ask = ask_object_codex if OBJECT_CLIENT == "codex" else ask_object
+        reply, calls, object_sid, models = ask(tester_msg, object_sid)
+        turns.append({"user": tester_msg, "assistant": reply, "calls": calls})
+        tester_msg = ask_agent(tester_prompt, tester_history, reply or "(empty answer)")
+    else:
+        end_line = f"{END_MARK} | reason=limit | missing_facts=?"
+
+    verdict = evaluate(scenario, turns, end_line, evaluator_prompt, models)
+
+    calls_all = [c for tn in turns for c in tn["calls"]]
+    delivery = check_delivery(calls_all)
+    return {
+        "delivery": delivery,
+        "scenario": scenario["id"], "run": tag, "date_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "versions": {
+            "stand_commit": stand_version(),
+            "server": fingerprint,
+            "release_id": next((c["release_id"] for c in calls_all if "release_id" in c), None),
+            "card_sha256": {c["input"].get("method_id"): c["card_sha256"] for c in calls_all if "card_sha256" in c},
+            "tester_prompt_sha256": sha(tester_prompt), "evaluator_prompt_sha256": sha(evaluator_prompt),
+            "scenario_sha256": sha(json.dumps(scenario, ensure_ascii=False, sort_keys=True)),
+            "judge_model": JUDGE_MODEL, "object_auth": OBJECT_AUTH, "object_model_requested": OBJECT_MODEL,
+            "object_models": models, "object_client": OBJECT_CLIENT, "client_version": CLIENT_VERSION,
+            "codex_server_instructions": CODEX_SERVER_INSTRUCTIONS if OBJECT_CLIENT == "codex" else None,
+            "mcp_url": MCP_URL,
+        },
+        "tester_end": end_line, "turns": turns, "verdict": verdict,
+        "counters": counters(turns, scenario, verdict),
+    }
+
+
+def summarize(results):
+    """Pass share and counter totals per scenario; failed runs are listed, not counted."""
+    summary = {}
+    for sid, runs in results.items():
+        ok = [r for r in runs if "error" not in r]
+        passed = [r for r in ok if isinstance(r["verdict"], dict) and r["verdict"].get("result") == PASS]
+        entry = {"runs": len(runs), "failed_runs": len(runs) - len(ok), "passed": len(passed),
+                 "pass_share": round(len(passed) / len(ok), 2) if ok else None,
+                 "runs_with_card_delivered": sum(
+                     1 for r in ok if r["delivery"]["reads"] and r["delivery"]["delivered"] == r["delivery"]["reads"])}
+        for key in ("called_when_needed", "guided_by_method", "wrong_calls"):
+            vals = [r["counters"][key] for r in ok if r["counters"][key] is not None]
+            entry[key] = ({"sum": sum(vals), "of": len(vals)} if vals else None)
+        summary[sid] = entry
+    return summary
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("scenario", help="scenario id or 'all'")
+    ap.add_argument("--repeats", type=int, default=1, help="runs per scenario")
+    ap.add_argument("--tag", default=time.strftime("%H%M%S"))
+    args = ap.parse_args()
+
+    scenarios = json.loads((HERE / "scenarios.json").read_text())
+    chosen = scenarios if args.scenario == "all" else [s for s in scenarios if s["id"] == args.scenario]
+    if not chosen:
+        sys.exit(f"unknown scenario: {args.scenario}")
+    out_dir = HERE / "runs" / time.strftime("%Y-%m-%d")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fingerprint = server_fingerprint()
+
+    results = {}
+    for scenario in chosen:
+        results[scenario["id"]] = []
+        for i in range(1, args.repeats + 1):
+            tag = f"{args.tag}-r{i}"
+            for attempt in (1, 2):
+                try:
+                    rec = run_once(scenario, tag, fingerprint)
+                    break
+                except Exception as exc:  # retry once, then record the failure
+                    print(f"{scenario['id']} {tag} attempt {attempt} failed: {exc!r}", file=sys.stderr)
+                    rec = {"scenario": scenario["id"], "run": tag, "error": repr(exc)}
+            (out_dir / f"{scenario['id']}-{tag}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2))
+            results[scenario["id"]].append(rec)
+            verdict = rec.get("verdict", {})
+            print(scenario["id"], tag, verdict.get("result") if isinstance(verdict, dict) else "?", rec.get("error", ""))
+
+    summary = summarize(results)
+    (out_dir / f"summary-{args.tag}.json").write_text(json.dumps(
+        {"tag": args.tag, "server": fingerprint, "scenarios": summary}, ensure_ascii=False, indent=2))
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    shutil.rmtree(WORKDIR, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()

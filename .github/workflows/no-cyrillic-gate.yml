@@ -1,0 +1,29 @@
+name: No-Cyrillic Gate
+
+# The stand is English-only, from the first commit: every file, file name,
+# commit message and author identity. The whole tree is checked, not a diff,
+# because the repository has no legacy Cyrillic to exempt.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  no-cyrillic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Files and file names
+        run: python3 tools/no_cyrillic.py .
+
+      - name: Commit messages and author identities
+        # The character range is a hex escape, so this file never trips its own check.
+        run: |
+          if git log --format='%B%n%an%n%ae%n%cn%n%ce' | grep -qP '[\x{0400}-\x{052F}]'; then
+            echo '::error::A commit message or identity contains Cyrillic.'
+            exit 1
+          fi
+          echo 'No Cyrillic in commit messages or identities.'
