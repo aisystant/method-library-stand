@@ -24,8 +24,8 @@ def files(root):
 
 def findings(root):
     for path in files(root):
-        if CYRILLIC.search(path.name):
-            yield f"{path}: Cyrillic in the file name"
+        if CYRILLIC.search(str(path.relative_to(root) if root.is_dir() else path.name)):
+            yield f"{path}: Cyrillic in the file or folder name"
         try:
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:

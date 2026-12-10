@@ -48,6 +48,39 @@ WORKDIR = Path(tempfile.mkdtemp(prefix="method-library-stand-"))
 DEFAULT_TESTER_TURNS = 15  # a scenario may set its own max_tester_turns
 END_MARK = "TEST OVER"
 PASS = "pass"
+
+# Records are published in an English-only repository. The library sends some fields in
+# Russian too (for example the "ru" title of a card in search results), so before a record
+# is written, "ru" fields are dropped and any other non-English run is replaced by a marker.
+# The Evaluator still sees the unchanged conversation; only the stored copy is cleaned.
+RU_FIELD = re.compile(r',?\s*\\?"ru\\?"\s*:\s*\\?"(?:[^"\\]|\\.)*?\\?"')
+NON_ENGLISH = re.compile("[" + chr(0x0400) + "-" + chr(0x052F) + "]+(?:[\\s,.;:!?()'-]+[" + chr(0x0400) + "-" + chr(0x052F) + "]+)*")
+NON_ENGLISH_MARK = "[non-English text removed]"
+
+
+def english_only(value, removed):
+    """Copy of a record with "ru" fields dropped and other non-English runs marked.
+
+    removed is a one-item list that counts the changes, so a record shows how much was cut.
+    """
+    if isinstance(value, dict):
+        return {english_only(k, removed): english_only(v, removed) for k, v in value.items() if k != "ru"}
+    if isinstance(value, list):
+        return [english_only(v, removed) for v in value]
+    if isinstance(value, str):
+        text, n_fields = RU_FIELD.subn(lambda m: m.group(0) if not NON_ENGLISH.search(m.group(0)) else "", value)
+        text, n_runs = NON_ENGLISH.subn(NON_ENGLISH_MARK, text)
+        removed[0] += n_fields + n_runs
+        return text
+    return value
+
+
+def write_record(path, rec):
+    removed = [0]
+    clean = english_only(rec, removed)
+    if removed[0]:
+        clean["non_english_removed"] = removed[0]
+    path.write_text(json.dumps(clean, ensure_ascii=False, indent=2))
 BASE = ["claude", "-p", "--setting-sources", "project", "--strict-mcp-config"]
 
 # One OpenRouter key pays for all three parties; it is read from the environment only.
@@ -540,14 +573,14 @@ def main():
                 except Exception as exc:  # retry once, then record the failure
                     print(f"{scenario['id']} {tag} attempt {attempt} failed: {exc!r}", file=sys.stderr)
                     rec = {"scenario": scenario["id"], "run": tag, "error": repr(exc)}
-            (out_dir / f"{scenario['id']}-{tag}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2))
+            write_record(out_dir / f"{scenario['id']}-{tag}.json", rec)
             results[scenario["id"]].append(rec)
             verdict = rec.get("verdict", {})
             print(scenario["id"], tag, verdict.get("result") if isinstance(verdict, dict) else "?", rec.get("error", ""))
 
     summary = summarize(results)
-    (out_dir / f"summary-{args.tag}.json").write_text(json.dumps(
-        {"tag": args.tag, "server": fingerprint, "scenarios": summary}, ensure_ascii=False, indent=2))
+    write_record(out_dir / f"summary-{args.tag}.json",
+                 {"tag": args.tag, "server": fingerprint, "scenarios": summary})
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     shutil.rmtree(WORKDIR, ignore_errors=True)
 
