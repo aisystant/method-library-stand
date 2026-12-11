@@ -34,8 +34,12 @@ TOOL_DEFINITION = {
         "you received with the card, the person's own answers to the two end questions (no_answer if they "
         "did not answer or the answer was unclear), what hindered from the fixed list (nothing if nothing), "
         "your own check of the five work-product conditions (true/false each), and the number of your "
-        "messages. Never pass conversation text, names or free text: there is no field for them and any "
-        "extra field is rejected. Conditions: " + "; ".join(
+        "messages. work_product and clear_and_convenient take only the option the person explicitly named: "
+        "a reply such as 'kind of', 'I guess' or 'sort of' names no option, so before calling, ask once more "
+        "listing the options; if the person still names none, pass no_answer. Never turn a vague reply into "
+        "partly. Never pass conversation text, names or free text: there is no field for them and any "
+        "extra field is rejected. If the reply of this tool gives a verification link, give it to the person "
+        "in your next message. Conditions: " + "; ".join(
             f"{k}: {v}" for k, v in SCHEMA["criteria"]["conditions"].items())),
     "inputSchema": {
         "type": "object",
@@ -100,6 +104,7 @@ class Registry:
     verify_every: int = 5
     label_ttl_seconds: int = 24 * 3600
     _issued: dict = field(default_factory=dict)       # label hash -> (expiry, issuance record)
+    _sample_codes: dict = field(default_factory=dict)  # label hash -> page code, in memory until the outcome
     _outcomes: set = field(default_factory=set)       # label hashes with an outcome
     _page_codes: dict = field(default_factory=dict)   # code hash -> label hash, until redeemed
     _page_tokens: dict = field(default_factory=dict)  # token hash -> label hash, until answered
@@ -130,29 +135,33 @@ class Registry:
             if in_sample:
                 code = secrets.token_urlsafe(18)
                 self._page_codes[label_hash(code)] = record["label_hash"]
+                self._sample_codes[record["label_hash"]] = code
             self._write(record)
         return {"label": label, "verification_code": code,
                 "questionnaire_version": record["questionnaire_version"],
                 "criteria_version": record["criteria_version"]}
 
-    def record_outcome(self, args) -> tuple[bool, str]:
+    def record_outcome(self, args) -> tuple[bool, str, str | None]:
+        """(accepted, message, page code for a sampled issuance or None). The code is handed back so the
+        server can give the AI the page link right before its closing message; it is never stored."""
         problem = outcome_problem(args)
         if problem is not None:
-            return False, f"{REJECTED} ({problem})"
+            return False, f"{REJECTED} ({problem})", None
         key = label_hash(args["label"])
         with self._lock:
             issued = self._issued.get(key)
             if issued is None or issued[0] < time.time():
-                return False, UNKNOWN_LABEL
+                return False, UNKNOWN_LABEL, None
             if key in self._outcomes:
-                return False, DUPLICATE
+                return False, DUPLICATE, None
             self._outcomes.add(key)
             self._write({"type": "outcome", "label_hash": key, "schema_version": args["schema_version"],
                          "work_product": args["work_product"],
                          "clear_and_convenient": args["clear_and_convenient"],
                          "hindered": sorted(args["hindered"]), "conditions": dict(args["conditions"]),
                          "assistant_messages": args["assistant_messages"], "received_day": day()})
-        return True, "outcome recorded"
+            code = self._sample_codes.pop(key, None)
+        return True, "outcome recorded", code
 
     def redeem_page_code(self, code: str) -> str | None:
         """Open the verification page: the one-time code is spent, a form token is returned."""

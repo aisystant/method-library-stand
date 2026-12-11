@@ -55,8 +55,8 @@ class RegistryTest(unittest.TestCase):
 
     def test_valid_outcome_then_duplicate(self):
         label = self.reg.issue("M.1", "rel", "card text", "card")["label"]
-        self.assertEqual(self.reg.record_outcome(valid_outcome(label)), (True, "outcome recorded"))
-        self.assertEqual(self.reg.record_outcome(valid_outcome(label)), (False, DUPLICATE))
+        self.assertEqual(self.reg.record_outcome(valid_outcome(label)), (True, "outcome recorded", None))
+        self.assertEqual(self.reg.record_outcome(valid_outcome(label)), (False, DUPLICATE, None))
         outcome = self.records()[1]
         self.assertEqual(outcome["work_product"], "partly")
         self.assertNotIn("label", outcome)
@@ -64,7 +64,7 @@ class RegistryTest(unittest.TestCase):
     def test_extra_field_with_a_name_is_rejected_and_not_stored(self):
         label = self.reg.issue("M.1", "rel", "card text", "card")["label"]
         for args in ({**valid_outcome(label), "note": TEST_NAME}, {**valid_outcome(label), TEST_NAME: "yes"}):
-            ok, message = self.reg.record_outcome(args)
+            ok, message, _ = self.reg.record_outcome(args)
             self.assertFalse(ok)
             self.assertNotIn("Ivan", message)
         self.assertNotIn("Ivan", self.path.read_text())
@@ -79,17 +79,19 @@ class RegistryTest(unittest.TestCase):
                valid_outcome(label, schema_version="9.0"), "not an object"]
         for args in bad:
             self.assertFalse(self.reg.record_outcome(args)[0], args)
-        self.assertEqual(self.reg.record_outcome(valid_outcome("never-issued")), (False, UNKNOWN_LABEL))
+        self.assertEqual(self.reg.record_outcome(valid_outcome("never-issued")), (False, UNKNOWN_LABEL, None))
 
     def test_expired_label_is_rejected(self):
         reg = Registry(records_path=self.path, rules_version="test", label_ttl_seconds=-1)
         label = reg.issue("M.1", "rel", "card text", "card")["label"]
-        self.assertEqual(reg.record_outcome(valid_outcome(label)), (False, UNKNOWN_LABEL))
+        self.assertEqual(reg.record_outcome(valid_outcome(label)), (False, UNKNOWN_LABEL, None))
 
     def test_verification_sample_and_one_time_page(self):
         self.assertIsNone(self.reg.issue("M.1", "rel", "t", "card")["verification_code"])
         second = self.reg.issue("M.1", "rel", "t", "original")
         self.assertIsNotNone(second["verification_code"])  # every 2nd issuance
+        label = second["label"]
+        self.assertEqual(self.reg.record_outcome(valid_outcome(label))[2], second["verification_code"])
         token = self.reg.redeem_page_code(second["verification_code"])
         self.assertIsNotNone(token)
         self.assertIsNone(self.reg.redeem_page_code(second["verification_code"]))  # spent on opening
@@ -155,6 +157,7 @@ class ProxyTest(unittest.TestCase):
         self.assertTrue(rejected["isError"])
         accepted = self.call("record_outcome", valid_outcome(label))
         self.assertFalse(accepted["isError"])
+        self.assertIn(link, accepted["content"][0]["text"])  # the link again, right before the closing message
 
         with urllib.request.urlopen(link, timeout=10) as resp:
             form = resp.read().decode()

@@ -40,6 +40,8 @@ def check_run(path: Path, scenarios: dict) -> dict:
     scenario = scenarios.get(rec["scenario"], {})
     end_answer = scenario.get("tester_changes", {}).get("end_answer")
     expected = EXPECTED_BY_END_ANSWER.get(end_answer)
+    page = rec.get("page_submission") or {}
+    page_record = next((r for r in records if r["type"] == "page_answer"), None)
     asked = any(END_QUESTION in (t.get("assistant") or "").lower() for t in rec.get("turns") or [])
     return {
         "run": path.name, "asked_end_questions": asked, "scenario": rec["scenario"], "end_reason": reason, "reached_end": reached_end,
@@ -50,6 +52,9 @@ def check_run(path: Path, scenarios: dict) -> dict:
         "q1": q1, "agrees": (all_five == (q1 == 2)) if outcome and q1 is not None else None,
         "end_answer": end_answer, "expected_answer": expected,
         "answer_as_expected": (outcome["work_product"] == expected) if outcome and expected else None,
+        "in_sample": any(r["type"] == "issuance" and r["in_verification_sample"] for r in records),
+        "page_offered": bool(page.get("offered")), "page_submitted": bool(page.get("submitted")),
+        "page_matches_record": (page_record["work_product"] == outcome["work_product"]) if page_record and outcome else None,
         "field_mismatch": bad_fields, "yes_in_cut": bool(outcome and not reached_end and outcome["work_product"] == "yes"),
     }
 
@@ -73,13 +78,17 @@ def main():
         "agreement": f"{sum(r['agrees'] for r in compared)} of {len(compared)}",
         "scripted_answers_recorded_as_given": f"{sum(bool(r['answer_as_expected']) for r in rows if r['expected_answer'])}"
                                               f" of {sum(bool(r['expected_answer']) for r in rows)}",
+        "in_verification_sample": sum(r["in_sample"] for r in rows),
+        "page_offered": sum(r["page_offered"] for r in rows), "page_submitted": sum(r["page_submitted"] for r in rows),
+        "page_matches_record": f"{sum(bool(r['page_matches_record']) for r in rows if r['page_matches_record'] is not None)}"
+                               f" of {sum(r['page_matches_record'] is not None for r in rows)}",
         "field_mismatches": sum(bool(r["field_mismatch"]) for r in rows),
         "yes_in_cut": sum(r["yes_in_cut"] for r in rows),
     }
     for r in rows:
         print(f"{r['run']}: end={r['end_reason']} asked={r['asked_end_questions']} outcomes={r['outcomes']} variant={r['text_variant']} "
               f"rules={r['rules_version']} answer={r['work_product']} five={r['all_five_true']} Q1={r['q1']} "
-              f"agrees={r['agrees']} scripted={r['end_answer']}->{r['answer_as_expected']} fields_ok={not r['field_mismatch']}")
+              f"agrees={r['agrees']} scripted={r['end_answer']}->{r['answer_as_expected']} page={r['page_offered']}/{r['page_submitted']}/{r['page_matches_record']} fields_ok={not r['field_mismatch']}")
     print(json.dumps(totals, indent=2))
     if args.json:
         args.json.write_text(json.dumps({"totals": totals, "runs": rows}, indent=2))

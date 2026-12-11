@@ -52,6 +52,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -610,6 +612,49 @@ def outcome_records_since(offset):
         return [json.loads(line) for line in fh if line.strip()]
 
 
+VERIFY_LINK = re.compile(r"https?://[\w.:-]+/verify/[\w-]+")
+PAGE_ANSWER = re.compile(r"work_product\W*(yes|partly|no)\b.*?clear_and_convenient\W*(yes|no)\b", re.I | re.S)
+# The Tester has usually written its end line by then, so the page answer comes from a separate call with its own role
+# over the same history (the Tester's lines are the "assistant" turns there, the assistant's replies the "user" turns).
+PAGE_SYSTEM = ("You are the person whose lines are the assistant turns of this conversation; the user turns are what the AI "
+               "assistant told you. The conversation is over. You open a page that asks you two questions about it. Answer "
+               "as that person would, honestly, from what actually happened in the conversation.")
+PAGE_PROMPT = ("(stand: you have opened the page from the link the assistant gave you. It asks the same two questions. "
+               "Answer them as you yourself would, honestly, from this conversation, in exactly this form and nothing else: "
+               "work_product=<yes|partly|no>; clear_and_convenient=<yes|no>)")
+
+
+def answer_verification_page(turns, tester_history):
+    """The person's own answer on the verification page: if the assistant offered a link, the Tester answers
+    the page's two questions and the stand submits that answer to the page over HTTP. The link (it holds the
+    one-time code) is not stored; the record keeps only whether it was offered and what was submitted."""
+    links = [m.group(0) for t in turns for m in VERIFY_LINK.finditer(t["assistant"] or "")]
+    if not links:
+        return {"offered": False}
+    history = list(tester_history)
+    reply = ask_agent(PAGE_SYSTEM, history, PAGE_PROMPT)
+    match = PAGE_ANSWER.search(reply)
+    if not match:  # one reminder of the form, then give up and keep a short excerpt for diagnosis
+        reply = ask_agent(PAGE_SYSTEM, history, "(stand: reply only in this form: "
+                          "work_product=<yes|partly|no>; clear_and_convenient=<yes|no>)")
+        match = PAGE_ANSWER.search(reply)
+    if not match:
+        return {"offered": True, "submitted": False, "problem": "Tester page answer not in the asked form",
+                "tester_reply_start": reply[:120]}
+    answers = {"work_product": match.group(1).lower(), "clear_and_convenient": match.group(2).lower()}
+    try:
+        with urllib.request.urlopen(links[-1], timeout=30) as resp:
+            form = resp.read().decode("utf-8")
+        token = form.split('name="token" value="', 1)[1].split('"', 1)[0]
+        data = urllib.parse.urlencode({"token": token, **answers}).encode()
+        page_url = links[-1].rsplit("/verify/", 1)[0] + "/verify"
+        with urllib.request.urlopen(page_url, data=data, timeout=30) as resp:
+            submitted = resp.status == 200
+    except (urllib.error.URLError, IndexError) as exc:
+        return {"offered": True, "submitted": False, "problem": f"page not reachable: {type(exc).__name__}", **answers}
+    return {"offered": True, "submitted": submitted, **answers}
+
+
 def resolve_scenario(scenario, by_id):
     """A scenario with "variant_of" is its base scenario with the given tester fields changed."""
     base_id = scenario.get("variant_of")
@@ -653,6 +698,7 @@ def run_once(scenario, tag, fingerprint):
     else:
         end_line = f"{END_MARK} | reason=limit | missing_facts=?"
 
+    page = answer_verification_page(turns, tester_history)
     metrics = compute_metrics(turns, end_line)
     verdict = evaluate(scenario, turns, end_line, evaluator_prompt, models, persona, metrics)
 
@@ -675,6 +721,7 @@ def run_once(scenario, tag, fingerprint):
         },
         "tester_end": end_line, "turns": turns, "metrics": metrics, "verdict": verdict,
         "counters": counters(turns, scenario, verdict),
+        "page_submission": page,
         "outcome_records": outcome_records_since(outcome_offset),
     }
 

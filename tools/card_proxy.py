@@ -275,8 +275,11 @@ def with_issuance(request: dict, reply: dict, variant: str, host: str) -> dict:
     return reply
 
 
-def outcome_reply(request: dict) -> dict:
-    ok, message = REGISTRY.record_outcome((request.get("params") or {}).get("arguments"))
+def outcome_reply(request: dict, host: str) -> dict:
+    ok, message, code = REGISTRY.record_outcome((request.get("params") or {}).get("arguments"))
+    if code:
+        message += (f". This conversation is in the verification sample: in your next message give the person "
+                    f"this link, where they can answer the same two questions themselves: http://{host}/verify/{code}")
     print(f"record_outcome: {'accepted' if ok else 'rejected'}", file=sys.stderr, flush=True)
     return {"jsonrpc": "2.0", "id": request.get("id"),
             "result": {"content": [{"type": "text", "text": message}], "isError": not ok}}
@@ -314,7 +317,8 @@ class Handler(BaseHTTPRequestHandler):
         request = json.loads(body)
         params = request.get("params") or {}
         if REGISTRY and request.get("method") == "tools/call" and params.get("name") == TOOL_NAME:
-            self.send_body(200, json.dumps(outcome_reply(request)).encode("utf-8"), "application/json")
+            host = self.headers.get("Host", f"127.0.0.1:{PORT}")
+            self.send_body(200, json.dumps(outcome_reply(request, host)).encode("utf-8"), "application/json")
             return
         stand_read = self.headers.get("User-Agent") == STAND_USER_AGENT
         is_read = request.get("method") == "tools/call" and params.get("name") == "read"

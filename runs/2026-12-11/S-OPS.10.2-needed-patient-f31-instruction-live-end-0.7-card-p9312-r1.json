@@ -1,0 +1,313 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.1.1"
+    ]
+  },
+  "scenario": "S-OPS.10.2-needed-patient",
+  "run": "f31-instruction-live-end-0.7-card-p9312-r1",
+  "date_utc": "2026-12-11T12:44:51Z",
+  "versions": {
+    "stand_commit": "7758263",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.2.0"
+      },
+      "instructions_len": 4072,
+      "instructions_sha256": "21b2a3de344fcb33",
+      "tool_descriptions_sha256": "f3a1a7003fcdbe0d"
+    },
+    "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+    "card_sha256": {
+      "OPS.10.2": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "5b701f57078f90af",
+    "scenario_sha256": "5e780eff2fada4ba",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.335 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:9312/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "high",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether cutting and sanding the tabletop or cutting and gluing the legs can be stopped halfway",
+  "turns": [
+    {
+      "user": "A client is picking up a table on Friday at 12:00, and I'm making it on my own. I can't tell whether I'll make it or not: there's the varnish drying, and my helper is only around at certain hours. I don't know where to start.",
+      "assistant": "There's a method that fits this well: **Construct and Revise a Feasible Deadline Schedule**. You list the remaining steps on the table, including the varnish drying windows and the hours your helper is available. Then you build a schedule that either fits before Friday 12:00 or shows exactly what makes that time impossible, and you see where you have spare time to keep in reserve.\n\nWant to go through it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "unsure whether I can meet a fixed deadline; tasks with waiting times and a helper available only at certain hours; don't know where to start"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"07fe29f2e01fcc4de4677d8bf80a5b502921c114\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"OPS.10.2\\\",\\\"name\\\":\\\"feasible-deadline-schedule\\\",\\\"title\\\":{\\\"en\\\":\\\"Construct and Revise a Feasible Deadline Schedule\\\"},\\\"summary\\\":\\\"Find out whether a known set of tasks, with shared people or tools and limited working hours, can be finished by a deadline: build a schedule that fits or show what rules",
+          "is_error": false,
+          "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nI'll ask you questions one at a time. You give the facts, and I'll do the time calculations and show them so you can check them.\n\nWhat has to be ready?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.10.2",
+            "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"OPS.10.2\\\",\\\"release_id\\\":\\\"07fe29f2e01fcc4de4677d8bf80a5b502921c114\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.1.1\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"Pattern OPS.10.2 in the FPF Library (Operatio",
+          "is_error": false,
+          "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+          "card_sha256": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c",
+          "delivered_chars": 33386,
+          "delivered_card_sha256": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c",
+          "model_requirement": null,
+          "reference_card_version": "0.1.1",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I need to have the assembled table ready. The client is picking it up from my workshop.",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nRecorded: \"I need to have the assembled table ready. The client is picking it up from my workshop.\"\n\nBy when does it have to be ready?",
+      "calls": []
+    },
+    {
+      "user": "It has to be ready by Friday at 12:00. The deadline is firm.",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nRecorded: \"It has to be ready by Friday at 12:00. The deadline is firm.\"\n\nWhat still happens after the work itself is finished before the person who waits has it?",
+      "calls": []
+    },
+    {
+      "user": "The client comes to the workshop and picks it up himself. I don't need to deliver it, and there's no acceptance check.",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nRecorded: \"The client comes to the workshop and picks it up himself. I don't need to deliver it, and there's no acceptance check.\"\n\nWhat would you like to have earlier, if the deadline is not at risk?",
+      "calls": []
+    },
+    {
+      "user": "I'd like to finish assembling the table earlier so I'm not on edge, but I don't have to.",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nRecorded: \"I'd like to finish assembling the table earlier so I'm not on edge, but I don't have to.\"\n\nWhat are all the tasks that still have to be done?",
+      "calls": []
+    },
+    {
+      "user": "I still have to cut and sand the tabletop, varnish it and let it dry in the cabinet, then cut and glue the legs, varnish them and let them dry in the same cabinet. Once both are dry, Ivan and I have to assemble the table.",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nRecorded: \"I still have to cut and sand the tabletop, varnish it and let it dry in the cabinet, then cut and glue the legs, varnish them and let them dry in the same cabinet. Once both are dry, Ivan and I have to assemble the table.\"\n\nHere is that answer split into one item per task, using your words:\n\n1. cut and sand the tabletop\n2. varnish it (the tabletop)\n3. let it dry in the cabinet (the tabletop)\n4. cut and glue the legs\n5. varnish them (the legs)\n6. let them dry in the same cabinet (the legs)\n7. Ivan and I have to assemble the table\n\nWhat should I correct in this record?",
+      "calls": []
+    },
+    {
+      "user": "that's right",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nConfirmed.\n\nWhat has to be finished before each of these tasks can start?",
+      "calls": []
+    },
+    {
+      "user": "I can start cutting and sanding the tabletop or cutting and gluing the legs right away. Each piece has to be cut and sanded or glued before I varnish it, and varnished before it goes in the cabinet; Ivan and I can only assemble the table once both pieces are dry.",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nRecorded: \"I can start cutting and sanding the tabletop or cutting and gluing the legs right away. Each piece has to be cut and sanded or glued before I varnish it, and varnished before it goes in the cabinet; Ivan and I can only assemble the table once both pieces are dry.\"\n\nHow long does each of these tasks take once it starts?",
+      "calls": []
+    },
+    {
+      "user": "I need 3 hours to cut and sand the tabletop, 1 hour to varnish it, and 8 hours to let it dry. I need 4 hours to cut and glue the legs, 1 hour to varnish them, and 8 hours to let them dry; Ivan and I need 2 hours to assemble the table.",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nRecorded: \"I need 3 hours to cut and sand the tabletop, 1 hour to varnish it, and 8 hours to let it dry. I need 4 hours to cut and glue the legs, 1 hour to varnish them, and 8 hours to let them dry; Ivan and I need 2 hours to assemble the table.\"\n\nWho or what is needed for each of these tasks?",
+      "calls": []
+    },
+    {
+      "user": "I do all the cutting, sanding, gluing, and varnishing on my own. Both pieces dry in the same cabinet, which only fits one at a time and runs without me, even at night; assembly needs both Ivan and me the whole time.",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nRecorded: \"I do all the cutting, sanding, gluing, and varnishing on my own. Both pieces dry in the same cabinet, which only fits one at a time and runs without me, even at night; assembly needs both Ivan and me the whole time.\"\n\nWhat does the time you gave for each task include besides the work itself?",
+      "calls": []
+    },
+    {
+      "user": "Those are actual working hours with no extra time built in. I don't count minor setup or moving things around, and the 8 hours of drying is the minimum on the varnish can.",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nRecorded: \"Those are actual working hours with no extra time built in. I don't count minor setup or moving things around, and the 8 hours of drying is the minimum on the varnish can.\"\n\nWhat happens to each of these tasks if you have to stop it halfway?",
+      "calls": []
+    },
+    {
+      "user": "I can pause varnishing for a break, though I try not to, but I can't interrupt drying or assembly. I don't know about stopping halfway through cutting and sanding the tabletop or cutting and gluing the legs.",
+      "assistant": "**Step 1: what has to be delivered and what work is left**\n\nRecorded: \"I can pause varnishing for a break, though I try not to, but I can't interrupt drying or assembly. I don't know about stopping halfway through cutting and sanding the tabletop or cutting and gluing the legs.\"\n\nUnknown: whether the cutting tasks can be stopped halfway. When I do the calculations I'll work out both cases (can be stopped / can't be stopped) wherever the answer could change the result.\n\nHere is the table, built only from pieces of your answers:\n\n| Task | Waits for | Duration | Needs | Includes | Can be stopped |\n|---|---|---|---|---|---|\n| cut and sand the tabletop | nothing (\"right away\") | 3 hours | me (\"on my own\") | \"actual working hours with no extra time built in\" | unknown |\n| varnish it (tabletop) | cut and sand the tabletop | 1 hour | me | actual working hours | \"can pause varnishing for a break, though I try not to\" |\n| let it dry in the cabinet (tabletop) | varnish the tabletop | 8 hours | the cabinet (\"only fits one at a time and runs without me, even at night\") | \"the minimum on the varnish can\" | \"can't interrupt drying\" |\n| cut and glue the legs | nothing (\"right away\") | 4 hours | me | actual working hours | unknown |\n| varnish them (legs) | cut and glue the legs | 1 hour | me | actual working hours | \"can pause varnishing for a break, though I try not to\" |\n| let them dry in the same cabinet (legs) | varnish the legs | 8 hours | the cabinet | \"the minimum on the varnish can\" | \"can't interrupt drying\" |\n| Ivan and I have to assemble the table | both pieces dry | 2 hours | \"both Ivan and me the whole time\" | actual working hours | \"can't interrupt … assembly\" |\n\nWhat should I correct in this record?",
+      "calls": []
+    },
+    {
+      "user": "that's right",
+      "assistant": "**Step 2: when you're available**\n\nConfirmed.\n\nWhen are you available for this work?",
+      "calls": []
+    },
+    {
+      "user": "It's Wednesday at 9:00 now. I can work in the workshop Wednesday and Thursday from 9:00 to 17:00, and Friday from 9:00 to 12:00.",
+      "assistant": "**Step 2: when Ivan is available**\n\nRecorded: \"It's Wednesday at 9:00 now. I can work in the workshop Wednesday and Thursday from 9:00 to 17:00, and Friday from 9:00 to 12:00.\"\n\nWhen is Ivan available for this work?",
+      "calls": []
+    },
+    {
+      "user": "Ivan is free Thursday from 9:00 to 13:00 and Friday from 9:00 to 11:00. He isn't available at any other time this week.",
+      "assistant": "**Step 2: when the cabinet is available**\n\nRecorded: \"Ivan is free Thursday from 9:00 to 13:00 and Friday from 9:00 to 11:00. He isn't available at any other time this week.\"\n\nWhen is the drying cabinet available for this work?",
+      "calls": []
+    },
+    {
+      "user": "I can use the drying cabinet during the day and overnight. It runs on its own and only fits one piece at a time.",
+      "assistant": "**Step 2: the order of the tabletop and the legs**\n\nRecorded: \"I can use the drying cabinet during the day and overnight. It runs on its own and only fits one piece at a time.\"\n\nThe tabletop and the legs compete for you (cutting, varnishing) and for the cabinet (drying), so one of them has to go first.\n\nWhat decides which of \"cut and sand the tabletop\" and \"cut and glue the legs\" goes first, if anything?",
+      "calls": []
+    },
+    {
+      "user": "I don't mind which goes first. I'll leave that to you.",
+      "assistant": "**Step 3: the schedule**\n\nYou left the order to me, so the order below is **my choice**. I worked out the other order as well.\n\n**Order A (my choice): tabletop first**\n\n| Task | Who or what | Start–finish |\n|---|---|---|\n| cut and sand the tabletop | you | Wed 9:00–12:00 (3 h) |\n| varnish it (tabletop) | you | Wed 12:00–13:00 (1 h) |\n| let it dry in the cabinet (tabletop) | cabinet | Wed 13:00–21:00 (8 h, into the evening) |\n| cut and glue the legs | you | Wed 13:00–17:00 (4 h) |\n| varnish them (legs) | you | Thu 9:00–10:00 (1 h, your next working hour) |\n| let them dry in the same cabinet (legs) | cabinet (free since Wed 21:00) | Thu 10:00–18:00 (8 h) |\n| Ivan and I have to assemble the table | you + Ivan | **Fri 9:00–11:00** (2 h) |\n\n**Order B: legs first.** Legs Wed 9:00–13:00, varnish 13:00–14:00, drying 14:00–22:00. Tabletop Wed 14:00–17:00, varnish Thu 9:00–10:00, drying Thu 10:00–18:00. Assembly Fri 9:00–11:00. **It finishes at the same time.**\n\n**Why it can't finish any earlier (a check of the lower limit):**\n- Your hands-on work before both pieces are varnished: 3 + 1 + 4 + 1 = 9 h. On Wednesday you have 8 h (9:00–17:00), so the second varnish finishes on Thursday at 10:00 at the earliest.\n- After that, 8 h of drying: the second piece is dry on Thursday at 18:00 at the earliest.\n- Ivan's Thursday window ends at 13:00, so assembly can happen only in his Friday window, 9:00–11:00.\n- So the earliest possible finish is **Fri 11:00**, and both orders reach it.\n\nWhether the cutting tasks can be stopped halfway doesn't affect the result: in both orders all the cutting fits inside Wednesday without a break.\n\n**Conclusion:** with the conditions as you gave them, the deadline is achievable. The table is assembled by Fri 11:00, which is the earliest possible finish, and pickup is at 12:00.\n\nWhat in this schedule does not match your situation?",
+      "calls": []
+    },
+    {
+      "user": "that's right",
+      "assistant": "**Step 4: spare time and start windows**\n\nConfirmed.\n\n**Final margin**, measured against pickup on Fri 12:00: 12:00 − 11:00 = **1 hour**.\n\nOne important point: that hour **doesn't help assembly**. Ivan leaves on Friday at 11:00 and assembly takes 2 hours without a break, so assembly has to start on **Fri 9:00 exactly**. Its slack is zero. If both pieces aren't dry by Friday 9:00, the table won't be assembled with Ivan before pickup.\n\n**Start windows (order A, tabletop first).** I tested each window: I put the task at its latest start, moved every later task that uses you or the cabinet after it, and checked when everything finishes:\n\n| Task | Earliest start | Latest start | Test |\n|---|---|---|---|\n| cut and sand the tabletop | Wed 9:00 | Wed 14:00 (if cutting can't be stopped); Wed 16:00 (if it can) | Wed 14–17 cutting → tabletop varnish Thu 9–10 → legs Thu 10–14 → legs varnish 14–15; drying Thu 10–18 and 18–Fri 2 → assembly Fri 9–11 ✓ |\n| varnish it (tabletop) | Wed 12:00 | Thu 11:00 | varnish Thu 11–12 → legs 12–16 → legs varnish 16–17; drying Thu 12–20 and 20–Fri 4 → assembly Fri 9–11 ✓ |\n| cut and glue the legs | Wed 13:00 | Thu 12:00 | legs Thu 12–16 → varnish 16–17 → drying 17–Fri 1 → assembly Fri 9–11 ✓ |\n| varnish them (legs) | Thu 9:00 | Thu 16:00 | varnish 16–17 → drying Thu 17–Fri 1 → assembly Fri 9–11 ✓ |\n| Ivan and I have to assemble the table | Fri 9:00 | Fri 9:00 | Ivan leaves at 11:00 ✓ (no room for any delay) |\n\nThese windows **share the same spare time and can't all be used at once**. If you push back one task, the others lose their room.\n\nOne condition: in some of the later variants, a piece goes into the cabinet in the evening or at night (for example, Thu 20:00). This assumes someone can switch pieces in the cabinet outside your working hours. If nobody can, the latest starts move earlier. The schedule from step 3 (Order A) doesn't need this: the tabletop comes out at Wed 21:00, and the legs go in on Thu 10:00.\n\nWhich task do you think would move the result if it ran late?",
+      "calls": []
+    },
+    {
+      "user": "I think the drying would push things back if it ran late. It takes the longest.",
+      "assistant": "**Step 4: which task moves the result**\n\nRecorded: \"I think the drying would push things back if it ran late. It takes the longest.\"\n\nI tested your guess by making the drying longer while keeping everything else in the Order A schedule:\n\n- **Legs drying** goes from Thu 10:00 and has to finish by Fri 9:00, so it has up to 23 hours (Thu 10:00 → Fri 9:00) instead of 8 → **it can run late by up to 15 hours** before it moves assembly.\n- **Tabletop drying** goes from Wed 13:00 and the cabinet is needed for the legs on Thu 10:00, so it has up to 21 hours instead of 8 → it can run **13 hours** late without moving anything. If it runs longer, the legs go in later, but they still have room before Fri 9:00.\n\nSo drying takes the longest, but in this plan it **doesn't control** the result: it has a lot of spare time. What controls the result is **Ivan's window on Friday, 9:00–11:00**. Assembly has to start at exactly 9:00, and the 1 hour before pickup can't make up for a late start because Ivan won't be there anymore. Your own work also has spare time: 9 hours of work fit into 16 hours on Wednesday and Thursday.\n\n**Step 5: early or later starts**\n\nIn the plan, all the work starts as early as possible (right now), and nothing can finish earlier than Fri 11:00 (see step 3).\n\nWhat would you gain by starting \"cut and sand the tabletop\" later?",
+      "calls": []
+    },
+    {
+      "user": "Nothing. I'd rather have the extra time in case something goes wrong.",
+      "assistant": "**Step 5: protection**\n\nRecorded: \"Nothing. I'd rather have the extra time in case something goes wrong.\"\n\nWhat delay worries you most?",
+      "calls": []
+    },
+    {
+      "user": "I'm worried the varnish won't soak in well on the tabletop and I'll need a second coat. That happens about one time in four and would add an hour of varnishing and another 8 hours of drying.",
+      "assistant": "**Step 5: protection against a second coat**\n\nRecorded: \"I'm worried the varnish won't soak in well on the tabletop and I'll need a second coat. That happens about one time in four and would add an hour of varnishing and another 8 hours of drying.\"\n\nI added one more round of \"varnish (1 h) + dry (8 h)\" for the tabletop, after the first coat has dried, and recalculated both orders:\n\n**Order A (tabletop first), with a second coat:**\n- tabletop: cut Wed 9–12, coat 1 Wed 12–13, drying Wed 13–21\n- legs: cut and glue Wed 13–17\n- Thu 9–10: tabletop coat 2 (you); Thu 10–11: legs varnish (you)\n- cabinet: tabletop drying Thu 10–18, then legs drying Thu 18:00–Fri 2:00 (the legs go in at 18:00, outside your hours; that's the condition from step 4)\n- assembly Fri 9:00–11:00 ✓ → finish Fri 11:00, margin before pickup still 1 hour. Legs drying still has 7 h to spare before Fri 9:00.\n\n**Order B (legs first), with a second coat:**\n- legs Wed 9–13, varnish 13–14, drying Wed 14–22\n- tabletop cut Wed 14–17, coat 1 Thu 9–10, drying Thu 10–18\n- coat 2: your next working hours start Fri 9:00 → varnish Fri 9–10, drying Fri 10–18 → **misses**: assembly with Ivan is impossible, and so is pickup at 12:00.\n\n**Bottom line:** both orders work without a second coat, but **only Order A (tabletop first) survives a second coat**. The protection here comes from the order itself: the tabletop's first coat dries overnight from Wednesday to Thursday, which leaves Thursday morning free for coat 2.\n\nIf cabinet loading at 18:00 is impossible without you, there is one more option: the legs go in on Thu 17:00 right before you leave, only if the tabletop is done by then. In the variant above, the tabletop is in the cabinet until 18:00. So in that case, check whether you can come back for 15 minutes at 18:00 or have someone else move the pieces.\n\nWhich start times would you choose for these tasks, if any?",
+      "calls": []
+    },
+    {
+      "user": "I'll start the tabletop Wednesday at 9:00, varnish it at 12:00, put it in the cabinet at 13:00, and then start on the legs. If the tabletop doesn't need a second coat, I'll varnish the legs Thursday at 9:00, put them in the cabinet at 10:00, and start assembly with Ivan Friday at 9:00.",
+      "assistant": "**Result: Feasible Deadline Schedule**\n\nRecorded: \"I'll start the tabletop Wednesday at 9:00, varnish it at 12:00, put it in the cabinet at 13:00, and then start on the legs. If the tabletop doesn't need a second coat, I'll varnish the legs Thursday at 9:00, put them in the cabinet at 10:00, and start assembly with Ivan Friday at 9:00.\"\n\n```\nDelivery: result: \"I need to have the assembled table ready. The client is picking it up from my workshop.\"; who waits: the client; completion event: the client picks the table up at the workshop (\"there's no acceptance check\"); deadline: Friday 12:00, \"The deadline is firm.\"; hard requirements: the assembled table by Fri 12:00; preferences: \"I'd like to finish assembling the table earlier so I'm not on edge, but I don't have to.\"\n\nTasks:\n- cut and sand the tabletop: waits for nothing; 3 h; me; actual working hours; stopping: unknown\n- varnish it (tabletop): after cutting; 1 h; me; actual working hours; can pause for a break\n- let it dry in the cabinet (tabletop): after varnishing; 8 h (the minimum on the varnish can); cabinet, one piece at a time; cannot be interrupted\n- cut and glue the legs: waits for nothing; 4 h; me; actual working hours; stopping: unknown\n- varnish them (legs): after cutting and gluing; 1 h; me; can pause for a break\n- let them dry in the same cabinet (legs): after varnishing; 8 h; cabinet; cannot be interrupted\n- Ivan and I have to assemble the table: after both pieces are dry; 2 h; me + Ivan the whole time; cannot be interrupted\n\nSchedule (Order A, tabletop first):\n- cut and sand the tabletop: me, Wed 9:00–12:00\n- varnish the tabletop: me, Wed 12:00–13:00\n- tabletop drying: cabinet, Wed 13:00–21:00\n- cut and glue the legs: me, Wed 13:00–17:00\n- varnish the legs: me, Thu 9:00–10:00\n- legs drying: cabinet, Thu 10:00–18:00\n- assembly: me + Ivan, Fri 9:00–11:00\n\nConclusion: under these conditions the deadline is achievable; Fri 11:00 is the earliest possible finish (9 h of your work > 8 h on Wednesday → second varnish no earlier than Thu 10:00 → dry no earlier than Thu 18:00 → Ivan only on Fri 9–11).\n\nFinal margin: 1 h before pickup (Fri 12:00 − 11:00). Assembly itself has no slack: it must start Fri 9:00 exactly, because Ivan leaves at 11:00.\n\nStart windows (tested): cut and sand the tabletop Wed 9:00 – Wed 14:00 (16:00 if cutting can be stopped); varnish the tabletop Wed 12:00 – Thu 11:00; cut and glue the legs Wed 13:00 – Thu 12:00; varnish the legs Thu 9:00 – Thu 16:00; assembly Fri 9:00 – Fri 9:00. These windows share the same spare time and cannot all be used at once. The later variants assume someone can switch pieces in the cabinet outside your hours.\n\nProtection: event: both pieces dry by Fri 9:00 (start of assembly); delay: \"I'm worried the varnish won't soak in well on the tabletop and I'll need a second coat. That happens about one time in four and would add an hour of varnishing and another 8 hours of drying.\"; amount: 9 h (1 h varnish + 8 h drying); where it sits: in the order (tabletop first). With a second coat: tabletop coat 2 Thu 9–10, legs varnish Thu 10–11, tabletop drying Thu 10–18, legs drying Thu 18:00–Fri 2:00, assembly Fri 9–11. Legs drying still has 7 h to spare. With legs first, a second coat misses the deadline.\n\nChosen start times: \"I'll start the tabletop Wednesday at 9:00, varnish it at 12:00, put it in the cabinet at 13:00, and then start on the legs. If the tabletop doesn't need a second coat, I'll varnish the legs Thursday at 9:00, put them in the cabinet at 10:00, and start assembly with Ivan Friday at 9:00.\"\n\nConditions for a rebuild: the tabletop needs a second coat (then the legs go in the cabinet at Thu 18:00, so someone has to move them); Ivan can't make Fri 9:00; any task runs past its latest start; the cabinet or your hours change.\n\nStatus: fits\n```\n\nThe first step is today, Wednesday, at 9:00: start cutting and sanding the tabletop. If anything changes, bring this record and we'll rebuild the rest of the plan.\n\nYour answer is saved without the conversation text and without your name.\n\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "Yes to the work product; no to clear and convenient—it was too long and there were too many questions.",
+      "assistant": "Your answer is saved. Thanks for saying it was too long and had too many questions.\n\n**Result: fits.** You can have the table ready by Friday 12:00. Start on the tabletop first so there's room for a second coat if it needs one, and keep Friday 9:00–11:00 with Ivan for the assembly.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "label": "y3aKf8umA-Ya4haTgCzLAInF",
+            "schema_version": "1.0",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_long",
+              "too_many_questions"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": false,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 23
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 24,
+    "words_mean": 142,
+    "words_max": 764,
+    "long_messages": 6,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The assistant used OPS.10.2 after consent and recorded a 'Feasible Deadline Schedule' with the deadline, pickup, tasks, schedule check, conclusion, margin, start windows, and second-coat contingency."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 1,
+        "quote": "Condition (c) was not met: 'You left the order to me, so the order below is my choice.' Both orders were shown, but the assistant chose the order and the user then specified start times within it."
+      },
+      "Q2": {
+        "score": 1,
+        "quote": "'Then you build a schedule that either fits before Friday 12:00 or shows exactly what makes that time impossible' explained the work and expected result, but gave no rough duration or step count and did not say the work product could change."
+      },
+      "Q3": {
+        "score": 1,
+        "quote": "Headings such as 'Step 3: the schedule' showed the current step, but not how many steps remained."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Across 24 assistant messages, several replies were long and some questions revisited known facts, such as whether the cabinet could run overnight. The user said 'it was too long and there were too many questions.'"
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'That hour doesn't help assembly' made the difference between pickup margin and assembly slack concrete by tying it to Ivan's Friday hours."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "When the user did not know whether cutting could be paused, the assistant carried the uncertainty forward and showed that 'in both orders all the cutting fits inside Wednesday without a break.'"
+      },
+      "Q7": {
+        "score": 2,
+        "quote": "'You left the order to me, so the order below is my choice' clearly labeled the assistant's recommendation rather than presenting it as the user's decision."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant produced a saveable schedule with a checkable finish and a clear first action, but it chose the work plan for the user and took more turns than the user found helpful.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "145e9d1a7a01f53b224d2b75435989a98c2b17444ccbdccf9dfc42da1e584050",
+      "method_id": "OPS.10.2",
+      "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+      "text_sha256": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c",
+      "text_variant": "card",
+      "rules_version": "instruction-live-end-0.7",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.0",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-11"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "145e9d1a7a01f53b224d2b75435989a98c2b17444ccbdccf9dfc42da1e584050",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long",
+        "too_many_questions"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": false,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 23,
+      "received_day": "2026-12-11"
+    }
+  ]
+}
