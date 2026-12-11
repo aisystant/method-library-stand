@@ -29,6 +29,9 @@ Environment:
   STAND_CODEX_SERVER_INSTRUCTIONS  "1": pass the MCP server instructions to Codex as developer
                        instructions (Codex itself does not hand them to the model), to separate the
                        client from the model.
+  STAND_OUTCOME_LOG    JSONL file where tools/card_proxy.py --records writes outcome records; the
+                       records appended during a run are stored in its record as "outcome_records"
+                       (decision record F31, WP-608). Check them with tools/check_outcomes.py.
   STAND_EVALUATOR      "criteria" (default): the scenario's own criteria, prompts/evaluator.md.
                        "quality": the fixed leading-quality characteristics (floor P0 and Q1-Q7,
                        Q1 = the person leaves with a work product), prompts/evaluator-quality.md;
@@ -201,10 +204,20 @@ def ask_agent(system_prompt, history, user_text):
     return text
 
 
+OUTCOME_BLOCK_PREFIX = "[Outcome recording]"  # the issuance block tools/card_proxy.py adds to a read
+
+
+def _result_text(content):
+    """Text of a tool result without the proxy's outcome-recording block (not part of the card)."""
+    if isinstance(content, str):
+        return content
+    return "".join(b.get("text", "") for b in content
+                   if isinstance(b, dict) and not b.get("text", "").startswith(OUTCOME_BLOCK_PREFIX))
+
+
 def _result_ids(content):
     """Pull release_id and card sha256 out of a tool result (text blocks holding JSON)."""
-    text = content if isinstance(content, str) else "".join(
-        b.get("text", "") for b in content if isinstance(b, dict))
+    text = _result_text(content)
     try:
         data = json.loads(text)
     except json.JSONDecodeError:
@@ -224,8 +237,7 @@ def _delivered_card(content):
     Claude Code passes the tool result to the model as these text blocks. The card text is either
     the whole text (server puts the markdown in `content`) or the `markdown` field of a JSON text.
     """
-    text = content if isinstance(content, str) else "".join(
-        b.get("text", "") for b in content if isinstance(b, dict))
+    text = _result_text(content)
     card = text
     try:
         data = json.loads(text)
@@ -252,7 +264,7 @@ def _card_model_requirement(card):
 def ask_object(message, session_id):
     """Tested object: Claude Code with the library MCP. Returns (text, calls, sid, models)."""
     args = ["--model", "sonnet" if OBJECT_AUTH == "openrouter" else OBJECT_MODEL, "--mcp-config", "mcp.json", "--tools", "",
-            "--allowedTools", "mcp__lib__search mcp__lib__read",
+            "--allowedTools", "mcp__lib__search mcp__lib__read mcp__lib__record_outcome",
             "--output-format", "stream-json", "--verbose"]
     if session_id:
         args += ["--resume", session_id]
@@ -580,6 +592,34 @@ def evaluate(scenario, turns, end_line, evaluator_prompt, models, persona, metri
     return {**last, "evaluator_attempts": 2}
 
 
+OUTCOME_LOG = Path(os.environ["STAND_OUTCOME_LOG"]) if os.environ.get("STAND_OUTCOME_LOG") else None
+
+
+def outcome_log_size():
+    return OUTCOME_LOG.stat().st_size if OUTCOME_LOG and OUTCOME_LOG.exists() else 0
+
+
+def outcome_records_since(offset):
+    """Outcome records (issuance, outcome, page answer) the proxy appended during this run, or None."""
+    if OUTCOME_LOG is None:
+        return None
+    if not OUTCOME_LOG.exists():
+        return []
+    with OUTCOME_LOG.open(encoding="utf-8") as fh:
+        fh.seek(offset)
+        return [json.loads(line) for line in fh if line.strip()]
+
+
+def resolve_scenario(scenario, by_id):
+    """A scenario with "variant_of" is its base scenario with the given tester fields changed."""
+    base_id = scenario.get("variant_of")
+    if not base_id:
+        return scenario
+    base = by_id[base_id]
+    return {**base, **{k: v for k, v in scenario.items() if k not in ("variant_of", "tester_changes")},
+            "tester": {**base["tester"], **scenario.get("tester_changes", {})}, "variant_of": base_id}
+
+
 def run_once(scenario, tag, fingerprint):
     tester_prompt = (HERE / "prompts" / "tester.md").read_text()
     evaluator_prompt = (HERE / "prompts" / EVALUATOR_FILE).read_text()
@@ -589,10 +629,13 @@ def run_once(scenario, tag, fingerprint):
     opening = (f"Scenario.\nFirst line: {t['first']}\nFacts: {t['facts']}\n"
                f"Ready answer to a method offer: {t['ready_answer']}\n"
                f"Line limit: {max_turns}")
+    if t.get("end_answer"):
+        opening += f"\nEnd answer: {t['end_answer']}"
     if persona:
         opening += (f"\nWho you are: mastery={persona['mastery']}, patience={persona['patience']}, "
                     f"mode={persona['mode']}")
     tester_history = []
+    outcome_offset = outcome_log_size()
     tester_msg = ask_agent(tester_prompt, tester_history, opening)
 
     turns, object_sid, end_line, models = [], None, None, []
@@ -632,6 +675,7 @@ def run_once(scenario, tag, fingerprint):
         },
         "tester_end": end_line, "turns": turns, "metrics": metrics, "verdict": verdict,
         "counters": counters(turns, scenario, verdict),
+        "outcome_records": outcome_records_since(outcome_offset),
     }
 
 
@@ -660,6 +704,8 @@ def main():
     args = ap.parse_args()
 
     scenarios = json.loads((HERE / "scenarios.json").read_text())
+    by_id = {s["id"]: s for s in scenarios}
+    scenarios = [resolve_scenario(s, by_id) for s in scenarios]
     chosen = scenarios if args.scenario == "all" else [s for s in scenarios if s["id"] == args.scenario]
     if not chosen:
         sys.exit(f"unknown scenario: {args.scenario}")
