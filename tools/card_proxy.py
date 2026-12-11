@@ -274,9 +274,10 @@ def with_issuance(request: dict, reply: dict, variant: str) -> dict:
         closing = "\n".join([questionnaire["saving_notice"], *questionnaire["questions"].values()])
         outcome["closing_message"] = closing
     result.setdefault("structuredContent", {})["outcome"] = outcome
-    result["content"].append({"type": "text", "text": f"{OUTCOME_BLOCK_PREFIX} label: {given['label']}"})
+    recording_note = f"{OUTCOME_BLOCK_PREFIX} label: {given['label']}"
     if closing:
-        result["content"].append({"type": "text", "text": "Closing message to show verbatim:\n" + closing})
+        recording_note += "\nClosing message to show verbatim:\n" + closing
+    result["content"].append({"type": "text", "text": recording_note})
     print(f"issuance {structured.get('method_id')} variant={variant}", file=sys.stderr, flush=True)
     return reply
 

@@ -319,6 +319,10 @@ def ask_object_codex(message, session_id):
     options = ["--json", "--skip-git-repo-check", "--ignore-user-config", "--ignore-rules",
                "-s", "read-only", "-C", str(CODEX_WORK),
                "-c", 'web_search="disabled"', "-c", f'mcp_servers.lib.url="{MCP_URL}"']
+    # A headless Codex trial cannot ask the operator for each simulated participant's
+    # closing feedback. Grant only the local stand's explicitly requested write.
+    if OUTCOME_LOG and urllib.parse.urlsplit(MCP_URL).hostname == "127.0.0.1":
+        options += ["-c", 'mcp_servers.lib.tools.record_outcome.approval_mode="approve"']
     for feature in CODEX_DISABLED_FEATURES:
         options += ["--disable", feature]
     if OBJECT_MODEL:

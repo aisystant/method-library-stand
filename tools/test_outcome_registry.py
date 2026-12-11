@@ -154,7 +154,8 @@ class ProxyTest(unittest.TestCase):
         self.proc = subprocess.Popen(
             [sys.executable, str(TOOLS / "card_proxy.py"), str(self.port), "TEST.1", str(d / "card.md"), "--inject",
              "--records", str(self.records), "--original", str(d / "original.md"), "--variant", "original",
-             "--verify-every", "1", "--rules-version", "test-rules"],
+             "--verify-every", "1", "--rules-version", "test-rules",
+             "--instruction-patch", str(TOOLS / "instruction-leading-0.10.json")],
             stderr=self.log_fh, stdout=self.log_fh)
         for _ in range(50):
             try:
@@ -182,6 +183,9 @@ class ProxyTest(unittest.TestCase):
         outcome = read["structuredContent"]["outcome"]
         self.assertIn("the author's way", read["structuredContent"]["markdown"])  # assigned variant served
         self.assertTrue(read["content"][-1]["text"].startswith("[Outcome recording]"))
+        card, recording = read["content"]
+        self.assertEqual(card["text"], read["structuredContent"]["markdown"])
+        self.assertIn(outcome["closing_message"], recording["text"])
         self.assertNotIn("verify", json.dumps(read))  # no link at read time: the sample is not told
         label = outcome["label"]
 
