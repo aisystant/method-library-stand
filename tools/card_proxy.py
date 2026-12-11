@@ -349,8 +349,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"proxy on 127.0.0.1:{PORT}, {METHOD_ID} -> {CARD_ARG} ({CARD_SHA and CARD_SHA[:12]}), "
           f"markdown_in_structured={MARKDOWN_IN_STRUCTURED}, search_order={SEARCH_ORDER}, "
           f"fit_fields={FIT_FIELDS}, instruction_patch={PATCH_ARG}",
           file=sys.stderr, flush=True)
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    server.serve_forever()

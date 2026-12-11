@@ -3,6 +3,7 @@
 Run: python3 -m unittest tools/test_outcome_registry.py   (no network: the card read is injected)
 """
 import json
+import os
 import re
 import socket
 import subprocess
@@ -177,6 +178,25 @@ class ProxyTest(unittest.TestCase):
                                      headers={"Content-Type": "application/json", "User-Agent": user_agent})
         with urllib.request.urlopen(req, timeout=10) as resp:
             return json.loads(resp.read())["result"]
+
+    def test_trial_rejects_another_listening_proxy(self):
+        root = Path(self.dir.name)
+        card_dir = root / "TEST.1"
+        card_dir.mkdir()
+        for filename in ("METHOD.md", "ORIGINAL.md"):
+            (card_dir / filename).write_text(CARD)
+        plan = root / "trial.plan"
+        plan.write_text(f"A {self.port} instruction-leading-0.10.json TEST.1 card scenario 2\n")
+        out = root / "trial"
+        result = subprocess.run(
+            ["bash", TOOLS / "run_outcome_trial.sh", plan, out],
+            env={**os.environ, "CARDS_DIR": str(root), "SHARED_PROXY": "1",
+                 "STAND_KEY_FILE": str(root / "absent-key")},
+            capture_output=True, text=True, timeout=15)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("own proxy failed to bind", result.stderr)
+        self.assertEqual(list(out.glob("run-*.log")), [])
+        self.assertIsNone(self.proc.poll())
 
     def test_end_to_end_without_leaks(self):
         read = self.call("read", {"method_id": "TEST.1", "release_id": TEST_NAME})

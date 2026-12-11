@@ -19,11 +19,24 @@ fi
 mkdir -p "${OUT}"
 
 start_proxy() {  # <stream> <port> <patch> <card> <variant> <verify>
+  local log="${OUT}/proxy-$1-$2.log" pid tick
+  : > "${log}"
   python3 "${STAND}/tools/card_proxy.py" "$2" "$4" "${CARDS_DIR}/$4/METHOD.md" --inject \
     --original "${CARDS_DIR}/$4/ORIGINAL.md" --variant "$5" --seed "$2" --verify-every "$6" \
     --instruction-patch "${STAND}/tools/$3" --records "${OUT}/outcomes-$1.jsonl" \
-    < /dev/null > "${OUT}/proxy-$1-$2.log" 2>&1 &
-  echo $!
+    < /dev/null >> "${log}" 2>&1 &
+  pid=$!
+  for ((tick=0; tick<100; tick++)); do
+    if grep -q '^proxy on ' "${log}"; then
+      echo "${pid}"
+      return 0
+    fi
+    kill -0 "${pid}" 2>/dev/null || break
+    sleep 0.1
+  done
+  kill "${pid}" 2>/dev/null || true
+  echo "stream $1: own proxy failed to bind on port $2; see ${log}" >&2
+  return 1
 }
 
 run_stream() {
@@ -32,7 +45,6 @@ run_stream() {
     local tag="f31-${patch%.json}-${variant}-p${port}"
     local proxy
     proxy="$(start_proxy "${stream}" "${port}" "${patch}" "${card}" "${variant}" "${verify:-2}")"
-    sleep 2
     STAND_EVALUATOR=quality STAND_MCP_URL="http://127.0.0.1:${port}/" \
       STAND_OUTCOME_LOG="${OUT}/outcomes-${stream}.jsonl" \
       "${STAND}/run_stand.sh" "${scenario}" --repeats 1 --tag "${tag}" < /dev/null > "${OUT}/run-${stream}-${port}.log" 2>&1 || true
@@ -52,7 +64,6 @@ run_stream_shared() {
   local port patch card variant verify proxy n=0
   read -r _ port patch card variant _ verify <<< "$(printf '%s\n' "${lines}" | head -1)"
   proxy="$(start_proxy "${stream}" "${port}" "${patch}" "${card}" "${variant}" "${verify:-2}")"
-  sleep 2
   while read -r _ _ _ _ _ scenario _; do
     n=$((n + 1))
     local tag="f31-${patch%.json}-${variant}-p${port}-n${n}"
@@ -64,11 +75,17 @@ run_stream_shared() {
   kill "${proxy}"
 }
 
+workers=()
 for stream in $(grep -v '^#' "${PLAN}" | awk '{print $1}' | sort -u); do
   if [ "${SHARED_PROXY:-0}" = 1 ]; then
     run_stream_shared "${stream}" &
   else
     run_stream "${stream}" &
   fi
+  workers+=("$!")
 done
-wait
+status=0
+for worker in "${workers[@]}"; do
+  wait "${worker}" || status=1
+done
+exit "${status}"

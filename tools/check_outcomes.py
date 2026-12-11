@@ -71,6 +71,7 @@ def check_run(path: Path, scenarios: dict) -> dict:
     return {
         "run": path.name, "asked_end_questions": asked, "scenario": rec["scenario"], "end_reason": reason, "reached_end": reached_end,
         "saving_sentence_with_questions": (SAVING_SENTENCE in message) if asked else None,
+        "stand_error": "error" in rec or reason in ("error", "unknown"),
         "issuances": sum(r.get("type") == "issuance" for r in records), "outcomes": len(outcomes),
         "text_variant": next((r["text_variant"] for r in records if r.get("type") == "issuance"), None),
         "rules_version": next((r["rules_version"] for r in records if r.get("type") == "issuance"), None),
@@ -125,6 +126,7 @@ def main():
     controls = [r for r in rows if r["expected_incomplete_condition"]]
     incomplete = [r for r in ended if r["q1"] is not None and r["q1"] < 2]
     totals = {
+        "stand_errors": sum(r["stand_error"] for r in rows),
         "runs": len(rows), "reached_end": len(ended), "cut": len(rows) - len(ended),
         "ended_with_outcome": sum(r["outcomes"] == 1 for r in ended),
         "asked_end_questions": sum(r["asked_end_questions"] for r in rows),
@@ -162,7 +164,7 @@ def main():
     missing_verdict = any(r["q1"] is None for r in ended)
     below_agreement = not compared or 5 * sum(r["agrees"] for r in compared) < 4 * len(compared)
     failed = (totals["field_mismatches"] or totals["yes_in_cut"] or totals["ended_with_outcome"] < len(ended)
-              or missing_sentence or (args.plan and (missing_verdict or below_agreement)))
+              or missing_sentence or (args.plan and (totals["stand_errors"] or missing_verdict or below_agreement)))
     sys.exit(1 if failed else 0)
 
 
