@@ -17,12 +17,12 @@ run_stream() {
     python3 "${STAND}/tools/card_proxy.py" "${port}" "${card}" "${CARDS_DIR}/${card}/METHOD.md" --inject \
       --original "${CARDS_DIR}/${card}/ORIGINAL.md" --variant "${variant}" --verify-every 2 \
       --instruction-patch "${STAND}/tools/${patch}" --records "${OUT}/outcomes-${stream}.jsonl" \
-      > "${OUT}/proxy-${stream}-${port}.log" 2>&1 &
+      < /dev/null > "${OUT}/proxy-${stream}-${port}.log" 2>&1 &
     local proxy=$!
     sleep 2
     STAND_EVALUATOR=quality STAND_OBJECT_MODEL=opus STAND_MCP_URL="http://127.0.0.1:${port}/" \
       STAND_OUTCOME_LOG="${OUT}/outcomes-${stream}.jsonl" \
-      "${STAND}/run_stand.sh" "${scenario}" --repeats 1 --tag "${tag}" > "${OUT}/run-${stream}-${port}.log" 2>&1 || true
+      "${STAND}/run_stand.sh" "${scenario}" --repeats 1 --tag "${tag}" < /dev/null > "${OUT}/run-${stream}-${port}.log" 2>&1 || true
     kill "${proxy}"
     echo "${stream} ${scenario} ${tag} done"
   done

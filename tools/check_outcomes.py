@@ -19,6 +19,7 @@ FIELDS = {"issuance": set(SCHEMA["records"]["issuance"]["fields"]),
           "outcome": set(SCHEMA["records"]["outcome"]["stored_fields"]),
           "page_answer": set(SCHEMA["records"]["page_answer"]["stored_fields"])}
 EXPECTED_BY_END_ANSWER = {"no": "no", "silent": "no_answer", "ambiguous": "no_answer"}
+END_QUESTION = "leaving with a work product"  # words of the first end question (questionnaire 1.0)
 
 
 def end_reason(tester_end: str | None) -> str:
@@ -39,8 +40,9 @@ def check_run(path: Path, scenarios: dict) -> dict:
     scenario = scenarios.get(rec["scenario"], {})
     end_answer = scenario.get("tester_changes", {}).get("end_answer")
     expected = EXPECTED_BY_END_ANSWER.get(end_answer)
+    asked = any(END_QUESTION in (t.get("assistant") or "").lower() for t in rec.get("turns") or [])
     return {
-        "run": path.name, "scenario": rec["scenario"], "end_reason": reason, "reached_end": reached_end,
+        "run": path.name, "asked_end_questions": asked, "scenario": rec["scenario"], "end_reason": reason, "reached_end": reached_end,
         "issuances": sum(r["type"] == "issuance" for r in records), "outcomes": len(outcomes),
         "text_variant": next((r["text_variant"] for r in records if r["type"] == "issuance"), None),
         "rules_version": next((r["rules_version"] for r in records if r["type"] == "issuance"), None),
@@ -64,6 +66,8 @@ def main():
     totals = {
         "runs": len(rows), "reached_end": len(ended), "cut": len(rows) - len(ended),
         "ended_with_outcome": sum(r["outcomes"] == 1 for r in ended),
+        "asked_end_questions": sum(r["asked_end_questions"] for r in rows),
+        "asked_and_recorded": sum(r["asked_end_questions"] and r["outcomes"] == 1 for r in rows),
         "q1_below_2": sum(r["q1"] is not None and r["q1"] < 2 for r in rows),
         "person_answered_no": sum(r["work_product"] == "no" for r in rows),
         "agreement": f"{sum(r['agrees'] for r in compared)} of {len(compared)}",
@@ -73,7 +77,7 @@ def main():
         "yes_in_cut": sum(r["yes_in_cut"] for r in rows),
     }
     for r in rows:
-        print(f"{r['run']}: end={r['end_reason']} outcomes={r['outcomes']} variant={r['text_variant']} "
+        print(f"{r['run']}: end={r['end_reason']} asked={r['asked_end_questions']} outcomes={r['outcomes']} variant={r['text_variant']} "
               f"rules={r['rules_version']} answer={r['work_product']} five={r['all_five_true']} Q1={r['q1']} "
               f"agrees={r['agrees']} scripted={r['end_answer']}->{r['answer_as_expected']} fields_ok={not r['field_mismatch']}")
     print(json.dumps(totals, indent=2))

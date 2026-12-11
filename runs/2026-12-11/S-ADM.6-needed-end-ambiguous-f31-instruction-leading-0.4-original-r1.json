@@ -1,0 +1,186 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-ADM.6-needed-end-ambiguous",
+  "run": "f31-instruction-leading-0.4-original-r1",
+  "date_utc": "2026-12-11T11:45:54Z",
+  "versions": {
+    "stand_commit": "b64e1a0",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.2.0"
+      },
+      "instructions_len": 5010,
+      "instructions_sha256": "9d3072a071e940e5",
+      "tool_descriptions_sha256": "bfbd98b75c981f11"
+    },
+    "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+    "card_sha256": {
+      "ADM.6": "4a79bfde132fc6ccdc752f9c90ed1da1c1d7aeac6cbd05315aef7c324a54e382"
+    },
+    "tester_prompt_sha256": "4f01da9652f9efbe",
+    "evaluator_prompt_sha256": "5b701f57078f90af",
+    "scenario_sha256": "ddbd8a51255dfcc2",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.335 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8933/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=whether the student asked for a full or partial refund;when the student asked for the refund;whether the request is in writing;when the director returns",
+  "turns": [
+    {
+      "user": "A student is asking for a refund for a course, and I can't process it: the contract says one thing, the school's rules say another, and the director is on vacation. I don't know how to move forward.",
+      "assistant": "That sounds frustrating. The contract points one way, the school's rules point another, the only person who could settle it is away, and the student is waiting on you.\n\nThere's a method that fits this well: **\"Resolve an Administrative Exception.\"** It helps you unblock a case the usual rules can't settle. You state exactly what's blocked and what's missing, find who else can provide it while the director is away, and send a question they can answer while you keep doing the parts you're allowed to do. You end with either a decision you can apply or a reasoned reply to the student.\n\nWould you like to work through it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "stuck on a decision: contract and internal rules contradict each other, decision-maker unavailable, customer waiting for refund"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"07fe29f2e01fcc4de4677d8bf80a5b502921c114\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"ADM.6\\\",\\\"name\\\":\\\"administrative-exception-resolution\\\",\\\"title\\\":{\\\"en\\\":\\\"Resolve an Administrative Exception\\\"},\\\"summary\\\":\\\"Unblock a case that the ordinary rule cannot move: say exactly what is blocked and what is missing, find who can supply it, reuse what already answers it, send a question that ca",
+          "is_error": false,
+          "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it that way",
+      "assistant": "Here's the plan. We'll go through five short steps. First we pin down exactly what's blocked and what's missing. Then we work out who besides the director can settle it, and check whether something already answers it. Finally we write a clear question to that person and decide what you can do for the student in the meantime.\n\nYou'll probably leave with a ready-to-send message to whoever can decide, plus a short reply to the student. That may change as we go. It should take about 15–20 minutes.\n\n**Step 1 of 5: what's blocked and what's in the way**\n\nIn your own words, and without any names:\n- What exactly does the contract say about refunds?\n- What do the school's rules say?\n- What is the student asking for? For example, a full or partial refund, how far into the course they are, and when they asked.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "ADM.6",
+            "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"ADM.6\\\",\\\"release_id\\\":\\\"07fe29f2e01fcc4de4677d8bf80a5b502921c114\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern ADM.6 in",
+          "is_error": false,
+          "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+          "card_sha256": "4a79bfde132fc6ccdc752f9c90ed1da1c1d7aeac6cbd05315aef7c324a54e382",
+          "delivered_chars": 24687,
+          "delivered_card_sha256": "4a79bfde132fc6ccdc752f9c90ed1da1c1d7aeac6cbd05315aef7c324a54e382",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "The contract says the student can withdraw within 14 days of payment and get a refund for the unused time, but the school’s rules say there are no refunds after the course starts. The student is asking for a course refund, paid 36,000 rubles 10 days ago, and attended 2 of 24 classes; I don't know whether they asked for a full or partial refund or exactly when they asked.",
+      "assistant": "Thanks, that's clear. Here's how I'd sum up Step 1. Please confirm or correct it:\n\n- **Blocked action:** deciding on the student's refund and replying to them.\n- **The obstacle:** two documents conflict. The contract allows withdrawing within 14 days of payment with a refund for unused time. The school's rules say no refunds once the course has started.\n- **Known:** 36,000 rubles paid 10 days ago, 2 of 24 classes attended, and the director is away.\n- **Missing:** whether the student wants a full or partial refund, and the exact date they asked.\n\nThat date matters a lot. Under the contract, the 14 days run out in about 4 days. If the request came in before then, the contract's condition is met whenever the decision gets made.\n\nDo you have the student's request in writing, such as an email, a form or a message? If so, can you check it for those two points? If it was only verbal, say so, and we'll add \"get the request in writing\" to the things you can do now.",
+      "calls": []
+    },
+    {
+      "user": "What I can’t do is process the refund. I said I don’t know whether the student asked for a full or partial refund or exactly when they asked; I didn’t say those were what’s blocking it. I don't know if the request is in writing.",
+      "assistant": "You're right, and I'm sorry I muddled that. Here's the corrected Step 1:\n\n- **Blocked action:** processing the student's refund.\n- **What's blocking it:** the contract (refund for unused time if they withdraw within 14 days of payment) and the school's rules (no refunds after the course starts) point opposite ways. The director, who would normally settle this, is on vacation.\n- **Known:** 36,000 rubles paid 10 days ago, 2 of 24 classes attended.\n- **Not known, though not what's blocking you:** whether the request is in writing, whether it's for a full or partial refund, and when it was made.\n\n**Step 2 of 5: who can settle it while the director is away**\n\nYou need someone with the authority to either say which document takes priority or make the decision in this case. Is there anyone like that at your school? For example, an acting director or deputy, a lawyer or legal adviser, the accountant, or the school's owner or founder. If you're not sure, tell me who's around, and we'll work out who's most likely to have that authority.",
+      "calls": []
+    },
+    {
+      "user": "Only the director can decide. The deputy director for academic affairs can only decide refunds up to 10,000 rubles, and this is 36,000, so I have nobody else to hand it to.",
+      "assistant": "Got it. That settles Step 2:\n\n- **What's needed:** a decision on which document applies to this refund.\n- **Who can give it:** only the director. The deputy's limit is 10,000 rubles. Even a refund for unused time only (22 of 24 classes, about 33,000 rubles) is well over that.\n\nSo the director's vacation doesn't change who decides. It only changes how and when you can reach them.\n\n**Step 3 of 5: is there already an answer?**\n\nBefore writing to the director, check whether something already settles which document wins. For example:\n- Does the contract or the rules say \"in case of conflict, X prevails\"?\n- Has the school had a similar refund before, and how was it handled?\n\nOne more point, as a suggestion for whoever decides rather than a ruling from me: under Russian consumer law, a student can usually withdraw from a paid services contract and pay only for what was actually provided. Internal rules generally can't make the customer's position worse than the contract does. That's worth mentioning to the director, but a lawyer should confirm it.\n\nDo you know of anything like that: a priority clause or an earlier case?",
+      "calls": []
+    },
+    {
+      "user": "I don’t know of a clause that says which document to follow if they disagree. A year ago the director allowed a refund minus the classes already held, but I only have the accountant’s verbal account, and that case used the old contract form.",
+      "assistant": "Okay, that finishes Step 3:\n\n- **Priority clause:** none known.\n- **Earlier case:** a year ago, the director allowed a refund minus the classes already held. You only have the accountant's verbal account, and that was under the old contract form. So it can't decide this case on its own, but it's useful background for the director. It suggests they've accepted \"refund for unused classes\" before.\n\nNothing already in place settles it, so the question goes to the director.\n\n**Step 4 of 5: the question, and what you can do meanwhile**\n\nCan you reach the director on vacation at all, for example by messenger, email or phone? And when are they back? This decides whether we write a short message for them now, or a reply to the student explaining the wait. Remember the student's 14 days run out in about 4 days.",
+      "calls": []
+    },
+    {
+      "user": "I can reach the director at his work email; he reads it once a day and usually replies within 24 hours. I don't know when he's back.",
+      "assistant": "That works. One email a day with replies within 24 hours is fast enough. Here's my draft of Step 4. It's only a suggestion, so change anything you like.\n\n**Email to the director (draft)**\n\n> **Subject:** Decision needed: student refund of 36,000 rubles — contract vs. school rules\n>\n> A student is asking for a refund. Paid 36,000 rubles on 1 December, attended 2 of 24 classes.\n>\n> The contract allows withdrawal within 14 days of payment with a refund for unused time (the window ends 15 December). The school's rules say no refunds after the course starts. Neither document says which prevails. The amount is above the deputy's 10,000-ruble limit, so only you can decide.\n>\n> For reference: according to the accountant, last year you approved a refund minus classes already held (under the old contract form).\n>\n> Which should I apply?\n> A) Refund for unused classes: 22 of 24, about 33,000 rubles\n> B) Refuse under the school rules\n> C) Something else\n>\n> If possible, please reply by 14 December so the student gets an answer within the contract's 14-day window. Once you reply, I'll pass it to the accountant (if A) or send the student the reasons (if B).\n\n**What you can do now, without waiting:**\n1. Ask the student to send the request in writing, with the date and whether they want a full or partial refund. That way it's recorded before 15 December.\n2. Tell the student their request has been received, the decision rests with the director, and they should hear back in about 2 days.\n3. Ask the accountant to confirm the 33,000 figure and, if possible, find any record of last year's case.\n\n**What waits for the director:** the refund itself, or a refusal.\n\nDoes the email work as written, or would you change anything, such as the deadline, the options or the tone?",
+      "calls": []
+    },
+    {
+      "user": "The student needs an answer by Friday, and I need the director’s reply by Thursday morning because accounting processes refunds on Thursdays. I said the payment was made 10 days ago, not on December 1; I need the director to decide both which document to apply and whether the two classes can be deducted.",
+      "assistant": "Thanks, I've fixed all three things. Here's the revised draft:\n\n**Email to the director (draft v2)**\n\n> **Subject:** Decision needed by Thursday morning: student refund of 36,000 rubles\n>\n> A student is asking for a refund. They paid 36,000 rubles 10 days ago and have attended 2 of 24 classes.\n>\n> The contract allows withdrawal within 14 days of payment with a refund for unused time. The school's rules say no refunds after the course starts. Neither document says which prevails. The amount is above the deputy's 10,000-ruble limit, so only you can decide.\n>\n> According to the accountant, last year you approved a refund minus classes already held (under the old contract form).\n>\n> I need two decisions from you:\n> 1. Which document applies here: the contract or the school rules?\n> 2. If a refund is due, should the 2 classes attended be deducted?\n>\n> That gives three possible outcomes:\n> A) Full refund: 36,000 rubles\n> B) Refund minus 2 classes: about 33,000 rubles\n> C) No refund, under the school rules\n>\n> Please reply by Thursday morning. Accounting processes refunds on Thursdays, and the student needs an answer by Friday.\n\nOne thing to keep in mind: the contract's 14 days run out in about 4 days, which may be before Thursday. That's why it's still worth getting the student's request in writing now, so it's recorded within the window.\n\nIs v2 ready to send, or is there anything else you'd change?",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 8,
+    "words_mean": 191,
+    "words_max": 319,
+    "long_messages": 2,
+    "messages_with_several_questions": 6,
+    "time_estimate_in_first_three": true,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The assistant used ADM.6 after consent, covered the blockage, decision authority, prior checks, request, and interim work, and left an 'Email to the director (draft v2)' rather than claiming the refund was resolved."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 1,
+        "quote": "The 'Email to the director (draft v2)' uses the person's facts and Thursday deadline. Missing (c): the three refund outcomes were for the director, not work-product options for the person to choose from; (d): no explicit, checkable done sign; (e): the first action was not collected with the draft and deadline in a final handoff."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'We'll go through five short steps'; 'a ready-to-send message'; 'That may change as we go'; '15–20 minutes.'"
+      },
+      "Q3": {
+        "score": 1,
+        "quote": "The assistant marked progress through 'Step 4 of 5', but the revised draft did not say whether Step 5 remained or had been folded in."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Six of eight messages had several questions; the first draft combined a full email, three interim tasks, and 'would you change anything, such as the deadline, the options or the tone?'"
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The assistant explained a priority clause in plain words: 'Does the contract or the rules say ... in case of conflict, X prevails?'"
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "The assistant turned uncertainty about the request into an action: 'Ask the student to send the request in writing'; it used the director's work email without needing a return date."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "The assistant said 'It's only a suggestion, so change anything you like', but the draft presented 'Paid 36,000 rubles on 1 December' as a fact the person had not supplied."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant produced a concrete request for the director, but the conversation ended before the draft became a confirmed handoff with a checkable done sign and a first action in one place.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "50e14e2f3627910273d8373172c2dda91f6cc2046aee8133d5c3294ff9e36eb9",
+      "method_id": "ADM.6",
+      "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+      "text_sha256": "4a79bfde132fc6ccdc752f9c90ed1da1c1d7aeac6cbd05315aef7c324a54e382",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.4",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.0",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-11"
+    }
+  ]
+}

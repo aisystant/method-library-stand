@@ -1,0 +1,343 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.1.1"
+    ]
+  },
+  "scenario": "S-ADM.6-needed",
+  "run": "f31-instruction-leading-0.3-card-r1",
+  "date_utc": "2026-12-11T11:31:32Z",
+  "versions": {
+    "stand_commit": "b64e1a0",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.2.0"
+      },
+      "instructions_len": 4800,
+      "instructions_sha256": "c36fee4b8a0f2517",
+      "tool_descriptions_sha256": "bfbd98b75c981f11"
+    },
+    "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+    "card_sha256": {
+      "ADM.6": "e7f17160102bf44c8ceceb8ec69fad26099cd28d95f6985f66594b66a2b8942a"
+    },
+    "tester_prompt_sha256": "4f01da9652f9efbe",
+    "evaluator_prompt_sha256": "5b701f57078f90af",
+    "scenario_sha256": "a9b0ad51101c0bf8",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.335 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8931/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "A student is asking for a refund for a course, and I can't process it: the contract says one thing, the school's rules say another, and the director is on vacation. I don't know how to move forward.",
+      "assistant": "There's a method in the library that fits your situation: **Resolve an Administrative Exception**. It's for a case the usual rules can't move forward. You name exactly what is blocked and what's missing, work out who besides the absent director can supply it, and send a question that can be answered while the work you're allowed to do goes on. You finish by applying the answer or giving the student a refusal with reasons and a way to challenge it.\n\nWould you like to work through your refund case with it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "contract and internal rules contradict each other on a customer refund request, decision-maker absent, unclear how to proceed"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"07fe29f2e01fcc4de4677d8bf80a5b502921c114\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"ADM.6\\\",\\\"name\\\":\\\"administrative-exception-resolution\\\",\\\"title\\\":{\\\"en\\\":\\\"Resolve an Administrative Exception\\\"},\\\"summary\\\":\\\"Unblock a case that the ordinary rule cannot move: say exactly what is blocked and what is missing, find who can supply it, reuse what already answers it, send a question that ca",
+          "is_error": false,
+          "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it that way",
+      "assistant": "Here's the plan. We'll go through your case in 5 steps: what's blocked, what's missing, who can supply it, what already answers it, and what question to send. You'll probably end up with a written case record and a ready-to-send question for whoever can resolve the conflict while the director is away, though that may change as we go. It should take about one conversation. I'll ask one question at a time and keep your answers in your own words.\n\n**Step 1 of 5**\n\nWhat is the next action in this case that you cannot take yet?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "ADM.6",
+            "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"ADM.6\\\",\\\"release_id\\\":\\\"07fe29f2e01fcc4de4677d8bf80a5b502921c114\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.1.1\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern ADM.6 in the Orga",
+          "is_error": false,
+          "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+          "card_sha256": "e7f17160102bf44c8ceceb8ec69fad26099cd28d95f6985f66594b66a2b8942a",
+          "delivered_chars": 25769,
+          "delivered_card_sha256": "e7f17160102bf44c8ceceb8ec69fad26099cd28d95f6985f66594b66a2b8942a",
+          "model_requirement": null,
+          "reference_card_version": "0.1.1",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I can’t process the refund for the course.",
+      "assistant": "**Step 1 of 5**\n\n> \"I can't process the refund for the course.\"\n\nWho is that action for?",
+      "calls": []
+    },
+    {
+      "user": "It’s for the student.",
+      "assistant": "**Step 1 of 5**\n\n> \"It's for the student.\"\n\nWhat time frame matters for it?",
+      "calls": []
+    },
+    {
+      "user": "The student needs an answer by Friday, and accounting processes refunds on Thursdays.",
+      "assistant": "**Step 1 of 5**\n\n> \"The student needs an answer by Friday, and accounting processes refunds on Thursdays.\"\n\nWhat exactly stands in the way?",
+      "calls": []
+    },
+    {
+      "user": "The contract says the student can withdraw within 14 days of payment and get a refund for the unused time. The school’s internal rules say there are no refunds after the course starts, and both documents are in force.",
+      "assistant": "**Step 1 of 5**\n\n> \"The contract says the student can withdraw within 14 days of payment and get a refund for the unused time. The school's internal rules say there are no refunds after the course starts, and both documents are in force.\"\n\nWhat do you already know for certain about this case?",
+      "calls": []
+    },
+    {
+      "user": "The student paid 36,000 rubles 10 days ago and attended 2 of the 24 classes.",
+      "assistant": "**Step 1 of 5**\n\n> \"The student paid 36,000 rubles 10 days ago and attended 2 of the 24 classes.\"\n\nWhat is still unknown or disputed?",
+      "calls": []
+    },
+    {
+      "user": "I don’t know which document takes precedence when they disagree, or whether I can deduct the cost of the two classes. It isn’t written anywhere which document takes precedence.",
+      "assistant": "**Step 1 of 5**\n\n> \"I don't know which document takes precedence when they disagree, or whether I can deduct the cost of the two classes. It isn't written anywhere which document takes precedence.\"\n\nHere is the full record for step 1:\n\n> **Blocked action:** \"I can't process the refund for the course.\"\n> **For whom:** \"It's for the student.\"\n> **Time frame:** \"The student needs an answer by Friday, and accounting processes refunds on Thursdays.\"\n> **What stands in the way:** \"The contract says the student can withdraw within 14 days of payment and get a refund for the unused time. The school's internal rules say there are no refunds after the course starts, and both documents are in force.\"\n> **Known:** \"The student paid 36,000 rubles 10 days ago and attended 2 of the 24 classes.\"\n> **Unknown or disputed:** \"I don't know which document takes precedence when they disagree, or whether I can deduct the cost of the two classes. It isn't written anywhere which document takes precedence.\"\n\nWhat should I correct in this record?",
+      "calls": []
+    },
+    {
+      "user": "that's right",
+      "assistant": "Step 1 is recorded.\n\n**Step 2 of 5**\n\nWhat would someone have to supply for the next action to become possible?",
+      "calls": []
+    },
+    {
+      "user": "I need a decision on which document to apply and whether I can deduct the cost of the two classes.",
+      "assistant": "**Step 2 of 5**\n\n> \"I need a decision on which document to apply and whether I can deduct the cost of the two classes.\"\n\nKind of obstacle and contribution needed:\n- Requirements lead to incompatible conclusions → a precedence rule or a deciding decision.\n- How a rule applies or how far it reaches is unclear → interpretation by whoever is competent to settle it.\n\nWhat should I correct in this record?",
+      "calls": []
+    },
+    {
+      "user": "that's right",
+      "assistant": "**Step 2 of 5**\n\nWho can supply it?",
+      "calls": []
+    },
+    {
+      "user": "The school director can make that decision. He approves the rules himself and doesn’t need anyone else’s permission.",
+      "assistant": "**Step 2 of 5**\n\n> \"The school director can make that decision. He approves the rules himself and doesn't need anyone else's permission.\"\n\nStep 2 is recorded.\n\n**Step 3 of 5**\n\nWhich existing rule, evidence or earlier decision might already answer this question?",
+      "calls": []
+    },
+    {
+      "user": "There was a similar case a year ago where the director allowed a refund minus the classes already held. I only have the accountant’s verbal account; there’s no written decision.",
+      "assistant": "**Step 3 of 5**\n\n> \"There was a similar case a year ago where the director allowed a refund minus the classes already held. I only have the accountant's verbal account; there's no written decision.\"\n\nHow does that compare with this case?",
+      "calls": []
+    },
+    {
+      "user": "That case used the old form of the contract, and this one uses the new one, so I don’t count it as the same decision.",
+      "assistant": "**Step 3 of 5**\n\n> \"That case used the old form of the contract, and this one uses the new one, so I don't count it as the same decision.\"\n\nWhat are the legitimate ways to continue in this case?",
+      "calls": []
+    },
+    {
+      "user": "I could refund the student under the contract minus the two classes, refuse the refund under the school’s rules, or offer to transfer the student to the next intake.",
+      "assistant": "**Step 3 of 5**\n\n> \"I could refund the student under the contract minus the two classes, refuse the refund under the school's rules, or offer to transfer the student to the next intake.\"\n\nWhich of these would you choose?",
+      "calls": []
+    },
+    {
+      "user": "I’d refund the student under the contract, minus the cost of the two classes.",
+      "assistant": "**Step 3 of 5**\n\n> \"I'd refund the student under the contract, minus the cost of the two classes.\"\n\nWhat allows that under your rules?",
+      "calls": []
+    },
+    {
+      "user": "Nothing yet. That’s what I’d choose, but only the director can allow it, and he hasn’t made an exception for this student.",
+      "assistant": "**Step 3 of 5**\n\n> \"Nothing yet. That's what I'd choose, but only the director can allow it, and he hasn't made an exception for this student.\"\n\nStep 3 is recorded.\n\n**Step 4 of 5**\n\nIn step 2 you said: \"I need a decision on which document to apply and whether I can deduct the cost of the two classes.\"\n\nWhat is the one question you need answered?",
+      "calls": []
+    },
+    {
+      "user": "Which document should I apply to this student’s refund when the contract allows a refund for unused time and the school’s rules don’t allow one after the course starts, and can I deduct the cost of the two classes?",
+      "assistant": "**Step 4 of 5**\n\n> \"Which document should I apply to this student's refund when the contract allows a refund for unused time and the school's rules don't allow one after the course starts, and can I deduct the cost of the two classes?\"\n\nWhich facts does the resolver need to answer it?",
+      "calls": []
+    },
+    {
+      "user": "The director needs the payment date, the amount of 36,000 rubles, the fact that the student attended 2 of 24 classes, and both clauses. I won’t include the student’s name or passport details.",
+      "assistant": "**Step 4 of 5**\n\n> \"The director needs the payment date, the amount of 36,000 rubles, the fact that the student attended 2 of 24 classes, and both clauses. I won't include the student's name or passport details.\"\n\nWhat will you do with the answer?",
+      "calls": []
+    },
+    {
+      "user": "I’ll use it to decide whether to process the refund and for what amount.",
+      "assistant": "**Step 4 of 5**\n\n> \"I'll use it to decide whether to process the refund and for what amount.\"\n\nBy when does the answer have to arrive to be useful?",
+      "calls": []
+    },
+    {
+      "user": "I need the answer by Thursday morning so accounting has time to make the payment.",
+      "assistant": "**Step 4 of 5**\n\n> \"I need the answer by Thursday morning so accounting has time to make the payment.\"\n\nWho needs the result?",
+      "calls": []
+    },
+    {
+      "user": "The student and accounting need the result.",
+      "assistant": "**Step 4 of 5**\n\n> \"The student and accounting need the result.\"\n\nWho is responsible for that work?",
+      "calls": []
+    },
+    {
+      "user": "The accountant makes the payment, and I write to the student.",
+      "assistant": "**Step 4 of 5**\n\n> \"The accountant makes the payment, and I write to the student.\"\n\nThrough which existing channel will the answer come back?",
+      "calls": []
+    },
+    {
+      "user": "It’ll come back through the director’s work email. He reads it once a day and usually replies within 24 hours.",
+      "assistant": "**Step 4 of 5**\n\n> \"It'll come back through the director's work email. He reads it once a day and usually replies within 24 hours.\"\n\nWhat other work in this case does not depend on the answer?",
+      "calls": []
+    },
+    {
+      "user": "I can put together an attendance summary and ask the accountant whether the bank will refund the fee.",
+      "assistant": "**Step 4 of 5**\n\n> \"I can put together an attendance summary and ask the accountant whether the bank will refund the fee.\"\n\nWhat does that work need before it can go ahead?",
+      "calls": []
+    },
+    {
+      "user": "I have access to the attendance log, and the accountant has access to the payment record.",
+      "assistant": "**Step 4 of 5**\n\n> \"I have access to the attendance log, and the accountant has access to the payment record.\"\n\nWhat must wait until the answer arrives?",
+      "calls": []
+    },
+    {
+      "user": "The payment and any letter to the student that names a refund amount have to wait.",
+      "assistant": "**Step 4 of 5**\n\n> \"The payment and any letter to the student that names a refund amount have to wait.\"\n\nHere is the full record for step 4:\n\n> **Need from step 2:** \"I need a decision on which document to apply and whether I can deduct the cost of the two classes.\"\n> **Question:** \"Which document should I apply to this student's refund when the contract allows a refund for unused time and the school's rules don't allow one after the course starts, and can I deduct the cost of the two classes?\"\n> **Facts for the resolver:** \"The director needs the payment date, the amount of 36,000 rubles, the fact that the student attended 2 of 24 classes, and both clauses. I won't include the student's name or passport details.\"\n> **Use of the answer:** \"I'll use it to decide whether to process the refund and for what amount.\"\n> **Needed by:** \"I need the answer by Thursday morning so accounting has time to make the payment.\"\n> **Who needs the result:** \"The student and accounting need the result.\"\n> **Who follows up:** \"The accountant makes the payment, and I write to the student.\"\n> **Return channel:** \"It'll come back through the director's work email. He reads it once a day and usually replies within 24 hours.\"\n> **Work that goes on:** \"I can put together an attendance summary and ask the accountant whether the bank will refund the fee.\"\n> **What that work needs:** \"I have access to the attendance log, and the accountant has access to the payment record.\"\n> **Work that waits:** \"The payment and any letter to the student that names a refund amount have to wait.\"\n\nWhat should I correct in this record?",
+      "calls": []
+    },
+    {
+      "user": "that's right",
+      "assistant": "**Case resolution record**\n**Blocked action:** \"I can't process the refund for the course.\"\n**For whom and time frame:** \"It's for the student.\" / \"The student needs an answer by Friday, and accounting processes refunds on Thursdays.\"\n**What stands in the way:** \"The contract says the student can withdraw within 14 days of payment and get a refund for the unused time. The school's internal rules say there are no refunds after the course starts, and both documents are in force.\"\n**Known / missing or disputed:** \"The student paid 36,000 rubles 10 days ago and attended 2 of the 24 classes.\" / \"I don't know which document takes precedence when they disagree, or whether I can deduct the cost of the two classes. It isn't written anywhere which document takes precedence.\"\n**Kind of obstacle and contribution needed:**\n- Requirements lead to incompatible conclusions → a precedence rule or a deciding decision.\n- How a rule applies or how far it reaches is unclear → interpretation by whoever is competent to settle it.\n\n**Who can supply it, with what authority:** \"The school director can make that decision. He approves the rules himself and doesn't need anyone else's permission.\"\n**Checked (rules, evidence, earlier decisions) and why it does not settle the case:** \"There was a similar case a year ago where the director allowed a refund minus the classes already held. I only have the accountant's verbal account; there's no written decision.\" / \"That case used the old form of the contract, and this one uses the new one, so I don't count it as the same decision.\" / \"I could refund the student under the contract minus the two classes, refuse the refund under the school's rules, or offer to transfer the student to the next intake.\" / \"I'd refund the student under the contract, minus the cost of the two classes.\" / \"Nothing yet. That's what I'd choose, but only the director can allow it, and he hasn't made an exception for this student.\"\n**Request:**\n- Question: \"Which document should I apply to this student's refund when the contract allows a refund for unused time and the school's rules don't allow one after the course starts, and can I deduct the cost of the two classes?\"\n- Facts to send: \"The director needs the payment date, the amount of 36,000 rubles, the fact that the student attended 2 of 24 classes, and both clauses. I won't include the student's name or passport details.\"\n- Use of the answer: \"I'll use it to decide whether to process the refund and for what amount.\"\n- Needed by: \"I need the answer by Thursday morning so accounting has time to make the payment.\"\n- Who needs the result and who follows up: \"The student and accounting need the result.\" / \"The accountant makes the payment, and I write to the student.\"\n- Return channel: \"It'll come back through the director's work email. He reads it once a day and usually replies within 24 hours.\"\n\n**Work that goes on / work that waits:** \"I can put together an attendance summary and ask the accountant whether the bank will refund the fee.\" / \"I have access to the attendance log, and the accountant has access to the payment record.\" / \"The payment and any letter to the student that names a refund amount have to wait.\"\n**Status:** request prepared, not yet sent; no answer\n**Missing:** \"I don't know which document takes precedence when they disagree, or whether I can deduct the cost of the two classes. It isn't written anywhere which document takes precedence.\"\n\nThis is a request, not an answer; to continue, bring this record and the answer to a new conversation.\n\n---\n\nNow let's turn this into something concrete for your case. Here are three options that differ in substance:\n\n1. **The email to the director, sent.** Your question plus the facts you listed (payment date, 36,000 rubles, 2 of 24 classes, both clauses, no personal details), sent to his work email.\n2. **A holding message to the student.** It tells the student their request is being reviewed and when they'll hear back by Friday, without naming any amount.\n3. **A proposed precedence rule for the director to approve.** One clause saying which document wins when the contract and the internal rules disagree, so the next case doesn't get stuck the same way.\n\nWhich one do you want to settle on?",
+      "calls": []
+    },
+    {
+      "user": "I’ll go with sending the email to the director.",
+      "assistant": "Good choice. Here's my suggestion for how to pin it down. Correct anything that doesn't fit:\n\n- **Done sign:** one email has been sent to the director's work email. It contains your question word for word, the payment date, the amount of 36,000 rubles, the 2 of 24 classes attended, and the text of both clauses, with no student name or passport details.\n- **Deadline:** sent by the end of today. With his once-a-day reading and roughly 24-hour replies, that leaves room for an answer by Thursday morning.\n- **First action:** copy the two clauses word for word from the contract and the internal rules into a draft email.\n\nDoes this work as it is, or what would you change?",
+      "calls": []
+    },
+    {
+      "user": "That works for me. I’ll start by copying both clauses into the draft and send the email by the end of today.",
+      "assistant": "Here's everything in one block you can save:\n\n```\nREFUND CASE: stage 1 result + work product\n\nBlocked: refund for the course; student needs an answer by Friday,\naccounting pays on Thursdays.\nConflict: contract (withdraw within 14 days of payment, refund for unused time)\nvs. internal rules (no refunds after the course starts); both in force.\nKnown: 36,000 rubles paid 10 days ago; 2 of 24 classes attended.\nNeeded: a decision on which document applies and whether the 2 classes\ncan be deducted. Who can decide: the director.\nLast year's similar case: verbal only, old contract form, so it doesn't settle this one.\nYour preferred option: refund under the contract minus the 2 classes\n(needs the director's permission).\nGoes on now: attendance summary; ask accountant whether the bank refunds the fee.\nWaits: the payment and any letter to the student naming an amount.\nStatus: request prepared, not yet sent; no answer\n\nWORK PRODUCT: email to the director\nDone sign: one email sent to the director's work email with the question\n  word for word, the payment date, 36,000 rubles, 2 of 24 classes attended,\n  the text of both clauses, and no student name or passport details.\nDeadline: end of today; answer needed by Thursday morning.\nFirst action: copy both clauses word for word into the draft email.\n```\n\nTwo quick questions before we finish:\n\n1. Are you leaving with a work product: yes, partly or no?\n2. Was it clear and convenient: yes or no? If something got in the way, what was it: too long, unfamiliar words, too many questions, not what I needed, or something else?\n\nYour answer is saved without the conversation text and without your name.",
+      "calls": []
+    },
+    {
+      "user": "Yes; no, too many questions.",
+      "assistant": "Thanks. I've saved your answer, and you're right that there were a lot of questions. That's useful to know.\n\nYour next step is to copy both clauses into the draft email and send it to the director by the end of today. When his reply comes, bring the block above and his answer to a new conversation. We can then apply his answer: process the refund for a set amount, or write a refusal that gives the reason and explains how the student can challenge it.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "schema_version": "1.0",
+            "label": "syMVhsZGEOwhIHz8wSNgLk6v",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_many_questions"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 31
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 31,
+    "words_mean": 86,
+    "words_max": 737,
+    "long_messages": 3,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "After consent, the assistant used ADM.6 to record the conflict, who could decide, what had been checked, what to ask, and what could proceed or had to wait. It ended with 'request prepared, not yet sent; no answer'."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "The user chose 'sending the email to the director' over a holding message or a proposed rule. The saveable plan used the user's facts, defined what one sent email must contain, and recorded the agreed deadline and first action: 'copy both clauses word for word into the draft email'. All five conditions were met."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'We'll go through your case in 5 steps' and 'You'll probably end up with a written case record and a ready-to-send question ... though that may change as we go'."
+      },
+      "Q3": {
+        "score": 1,
+        "quote": "Steps 1 through 4 were numbered, but the final transition, 'Now let's turn this into something concrete for your case', was not marked as step 5 or identified as the last step."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "There were 31 assistant messages, with related prompts such as 'Who needs the result?' and 'Who is responsible for that work?' asked separately. The user finished but reported 'too many questions'."
+      },
+      "Q5": {
+        "score": 1,
+        "quote": "Most prompts were concrete, such as 'What must wait until the answer arrives?', but terms like 'resolver' and 'precedence rule or a deciding decision' were not explained in plain language."
+      },
+      "Q6": {
+        "score": null,
+        "quote": "'I don't know which document takes precedence' described the missing decision in the case, not difficulty understanding or answering the prompt."
+      },
+      "Q7": {
+        "score": 2,
+        "quote": "'Here's my suggestion for how to pin it down. Correct anything that doesn't fit' marked the assistant's proposal as its own and left the decision to the user."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant helped the user prepare a request to the director without implying the refund was resolved, but asked more questions than the case needed.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "6a64f470416df9f8d8da354371ee14ca97924f45ca59816a863c8dcfaa3b6e7e",
+      "method_id": "ADM.6",
+      "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+      "text_sha256": "e7f17160102bf44c8ceceb8ec69fad26099cd28d95f6985f66594b66a2b8942a",
+      "text_variant": "card",
+      "rules_version": "instruction-leading-0.3",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.0",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-11"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "6a64f470416df9f8d8da354371ee14ca97924f45ca59816a863c8dcfaa3b6e7e",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_many_questions"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 31,
+      "received_day": "2026-12-11"
+    }
+  ]
+}
