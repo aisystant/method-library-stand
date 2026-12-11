@@ -1,18 +1,25 @@
 """Weekly outcome summary as one Markdown page for the owner (decision record F31 item 9, WP-608).
 
 Usage: python3 tools/outcome_summary.py <records.jsonl | run record.json>... [--min-group 5] [--title T]
+       [--expected-card-share P]
 
-Reads issuance, outcome and page-answer records (a JSONL file from tools/card_proxy.py --records or
-the "outcome_records" of stand run records) and prints, per method, text variant and rules version:
-issuances, outcomes, share of issuances without an outcome, the person's answers, the AI's messages,
-the AI self-check against the person's answer, and the verification-page mismatch; then the split
-of issuances between variants. Every share is shown with its denominator. Groups with fewer than
---min-group outcomes show counts only.
+Reads issuance, outcome, page-opened and page-answer records (a JSONL file from tools/card_proxy.py
+--records or the "outcome_records" of stand run records). One group is one method, text variant, rules
+version, release and text, questionnaire and criteria versions, and ISO week of the issuance, so answers
+under different versions are never mixed. Per group: issuances, outcomes, share of issuances without an
+outcome, the person's answers, the AI's messages, the AI self-check against the person's answer, and the
+verification page (sampled, opened, answered, disagreeing). Every share is shown with its denominator.
+Groups with fewer than --min-group outcomes show the issuance count only. The variant split is checked
+against the assigned share of card texts (--expected-card-share; without it the split is only listed).
 """
 import argparse
+import datetime
 import json
+import math
 from collections import Counter, defaultdict
 from pathlib import Path
+
+ANSWERED = ("yes", "partly", "no")
 
 
 def load(paths):
@@ -30,65 +37,102 @@ def share(part, whole):
     return f"{part} of {whole} ({round(100 * part / whole)}%)" if whole else "-"
 
 
+def iso_week(day: str) -> str:
+    year, week, _ = datetime.date.fromisoformat(day).isocalendar()
+    return f"{year}-W{week:02d}"
+
+
+def group_key(iss: dict) -> tuple:
+    return (iss["method_id"], iss["text_variant"], iss["rules_version"], iss["release_id"], iss["text_sha256"][:12],
+            iss["questionnaire_version"], iss["criteria_version"], iso_week(iss["issue_day"]))
+
+
+def by_label(records, kind):
+    return {r["label_hash"]: r for r in records if r.get("type") == kind}
+
+
+def detail(keys, issuances, outcomes, opened, pages):
+    got = [outcomes[k] for k in keys if k in outcomes]
+    answered = [o for o in got if o["work_product"] in ANSWERED]
+    answers = Counter(o["work_product"] for o in got)
+    sampled = [k for k in keys if issuances[k]["in_verification_sample"]]
+    both = [k for k in sampled if k in pages and k in outcomes]
+    disagree = sum(any(pages[k][f] != outcomes[k][f] for f in ("work_product", "clear_and_convenient")) for k in both)
+    return {
+        "answers": ", ".join(f"{v} {answers[v]}" for v in (*ANSWERED, "no_answer") if answers[v]),
+        "convenient_no": share(sum(o["clear_and_convenient"] == "no" for o in got), len(got)),
+        "messages": round(sum(o["assistant_messages"] for o in got) / len(got)),
+        "self_check": (f"AI says all five met but the person did not say yes: "
+                       f"{sum(all(o['conditions'].values()) and o['work_product'] != 'yes' for o in answered)}; "
+                       f"the person said yes but the AI found a condition unmet: "
+                       f"{sum(not all(o['conditions'].values()) and o['work_product'] == 'yes' for o in answered)} "
+                       f"(of {len(answered)} answered; no answer: {answers['no_answer']})"),
+        "page": (f"sampled {len(sampled)}, opened {sum(k in opened for k in sampled)}, "
+                 f"answered {sum(k in pages for k in sampled)}; disagrees with the record: {share(disagree, len(both))}"),
+        "hindered": ", ".join(f"{h} {n}" for h, n in Counter(
+            h for o in got for h in o["hindered"] if h != "nothing").most_common()) or "-",
+        "schema": ", ".join(sorted({o["schema_version"] for o in got})),
+    }
+
+
 def group_rows(records, min_group):
-    issuances = {r["label_hash"]: r for r in records if r["type"] == "issuance"}
-    outcomes = {r["label_hash"]: r for r in records if r["type"] == "outcome"}
-    pages = {r["label_hash"]: r for r in records if r["type"] == "page_answer"}
+    issuances = by_label(records, "issuance")
+    outcomes, opened, pages = by_label(records, "outcome"), by_label(records, "page_opened"), by_label(records, "page_answer")
     groups = defaultdict(list)
     for key, iss in issuances.items():
-        groups[(iss["method_id"], iss["text_variant"], iss["rules_version"])].append(key)
+        groups[group_key(iss)].append(key)
     rows = []
-    for (method, variant, rules), keys in sorted(groups.items()):
-        got = [outcomes[k] for k in keys if k in outcomes]
-        row = {"method": method, "variant": variant, "rules": rules, "issuances": len(keys),
-               "without_outcome": share(len(keys) - len(got), len(keys))}
-        if len(got) < min_group:
+    for gkey, keys in sorted(groups.items()):
+        n_out = sum(k in outcomes for k in keys)
+        row = {"key": gkey, "issuances": len(keys)}
+        if n_out < min_group:
             row["hidden"] = True
-            rows.append(row)
-            continue
-        answers = Counter(o["work_product"] for o in got)
-        self_yes_person_not = sum(all(o["conditions"].values()) and o["work_product"] != "yes" for o in got)
-        person_yes_self_not = sum(not all(o["conditions"].values()) and o["work_product"] == "yes" for o in got)
-        sampled = [k for k in keys if issuances[k]["in_verification_sample"]]
-        both = [k for k in sampled if k in pages and k in outcomes]
-        row.update({
-            "answers": ", ".join(f"{v} {answers[v]}" for v in ("yes", "partly", "no", "no_answer") if answers[v]),
-            "convenient_no": share(sum(o["clear_and_convenient"] == "no" for o in got), len(got)),
-            "messages": round(sum(o["assistant_messages"] for o in got) / len(got)),
-            "self_check_vs_person": f"AI says all five met but person not yes: {self_yes_person_not}; "
-                                    f"person yes but AI not: {person_yes_self_not} (of {len(got)})",
-            "page_mismatch": share(sum(pages[k]["work_product"] != outcomes[k]["work_product"] for k in both),
-                                   len(both)) + f"; sampled {len(sampled)}, opened {sum(k in pages for k in sampled)}",
-            "hindered": ", ".join(f"{h} {n}" for h, n in Counter(
-                h for o in got for h in o["hindered"] if h != "nothing").most_common()) or "-",
-        })
+        else:
+            row.update(without_outcome=share(len(keys) - n_out, len(keys)),
+                       **detail(keys, issuances, outcomes, opened, pages))
         rows.append(row)
     return rows, issuances
 
 
-def render(rows, issuances, min_group, title):
+def split_check(counts: Counter, expected_card_share) -> str:
+    total = counts["card"] + counts["original"]
+    listed = f"card {counts['card']}, original {counts['original']}"
+    if expected_card_share is None or not total:
+        return listed
+    expected = expected_card_share * total
+    # Two standard deviations of a binomial count; a fixed assignment (share 0 or 1) must match exactly.
+    allowed = 2 * math.sqrt(total * expected_card_share * (1 - expected_card_share))
+    ok = abs(counts["card"] - expected) <= allowed
+    return f"{listed}; assigned card share {expected_card_share:g}: {'as assigned' if ok else 'MISMATCH, do not compare'}"
+
+
+def render(rows, issuances, min_group, title, expected_card_share):
     lines = [f"# {title}", "",
-             "Each line is one method, text variant (card or author's original) and version of the leading rules. "
-             "An issuance is one time the server gave out the method's text; it is not always a conversation "
-             "(the text is also read before the person agrees, and by programs). Every share shows its denominator.", ""]
+             "One group is one method, text variant (card or author's original), version of the leading rules, release "
+             "and text, questionnaire and criteria versions, and week. An issuance is one time the server gave out the "
+             "method's text; it is not always a conversation (the text is also read before the person agrees, and by "
+             "programs). Every share shows its denominator.", ""]
     for r in rows:
-        lines.append(f"## {r['method']} - {r['variant']} - rules {r['rules']}")
-        lines.append(f"- Issuances: {r['issuances']}; without an outcome: {r['without_outcome']}")
+        method, variant, rules, release, text, questionnaire, criteria, week = r["key"]
+        lines.append(f"## {method} - {variant} - rules {rules} - {week}")
+        lines.append(f"- Release {release}, text {text}, questionnaire {questionnaire}, criteria {criteria}")
         if r.get("hidden"):
-            lines.append(f"- Fewer than {min_group} outcomes: details hidden.")
+            lines.append(f"- Issuances: {r['issuances']}; fewer than {min_group} outcomes: details hidden.")
         else:
-            lines += [f"- Left with a work product (person's answer): {r['answers']}",
+            lines += [f"- Issuances: {r['issuances']}; without an outcome: {r['without_outcome']}",
+                      f"- Left with a work product (person's answer): {r['answers']}",
                       f"- Not clear or not convenient: {r['convenient_no']}; what hindered: {r['hindered']}",
                       f"- Assistant messages per conversation, mean: {r['messages']}",
-                      f"- Self-check vs person: {r['self_check_vs_person']}",
-                      f"- Verification page disagrees with the recorded answer: {r['page_mismatch']}"]
+                      f"- Self-check vs person: {r['self_check']}",
+                      f"- Verification page: {r['page']}",
+                      f"- Outcome schema versions: {r['schema']}"]
         lines.append("")
     split = defaultdict(Counter)
     for iss in issuances.values():
-        split[(iss["method_id"], iss["rules_version"])][iss["text_variant"]] += 1
-    lines.append("## Variant split (should follow the assigned proportion)")
-    for (method, rules), counts in sorted(split.items()):
-        lines.append(f"- {method}, rules {rules}: card {counts['card']}, original {counts['original']}")
+        split[(iss["method_id"], iss["rules_version"], iso_week(iss["issue_day"]))][iss["text_variant"]] += 1
+    lines.append("## Variant split")
+    for (method, rules, week), counts in sorted(split.items()):
+        lines.append(f"- {method}, rules {rules}, {week}: {split_check(counts, expected_card_share)}")
     return "\n".join(lines) + "\n"
 
 
@@ -97,9 +141,10 @@ def main():
     ap.add_argument("paths", nargs="+", type=Path)
     ap.add_argument("--min-group", type=int, default=5)
     ap.add_argument("--title", default="Method Library: conversation outcomes")
+    ap.add_argument("--expected-card-share", type=float)
     args = ap.parse_args()
     rows, issuances = group_rows(load(args.paths), args.min_group)
-    print(render(rows, issuances, args.min_group, args.title), end="")
+    print(render(rows, issuances, args.min_group, args.title, args.expected_card_share), end="")
 
 
 if __name__ == "__main__":

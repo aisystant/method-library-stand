@@ -23,7 +23,9 @@ Forwards every JSON-RPC request to the live Method Library MCP unchanged, except
 - with --records <file.jsonl>, conversation outcomes are recorded (decision record F31, WP-608;
   tools/outcome_registry.py): every successful `read` makes an issuance (random label for the AI,
   only its hash kept) and the proxy adds the tool `record_outcome` and a verification page
-  (GET /verify/<one-time code>). --original <file> gives the author's original text of the same
+  (GET /verify/<one-time code>). The page link is given only in the record_outcome reply, so the AI does
+  not know at read time whether the conversation is in the verification sample. No rate limiting here:
+  the stand listens on 127.0.0.1 only; the live server limits in memory without storing addresses (F32). --original <file> gives the author's original text of the same
   method; --variant card|original|random chooses which text an issuance delivers (random uses
   --seed); --verify-every k puts every k-th issuance into the verification sample;
   --label-ttl-hours sets how long a label is valid; --rules-version names the leading rules
@@ -217,12 +219,11 @@ def is_injected_read(request: dict) -> bool:
 
 def injected_read(request: dict, text: str) -> dict:
     """The upstream does not know a card that is not released yet: answer its read from the draft."""
-    args = (request.get("params") or {}).get("arguments") or {}
     text_sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
     print(f"injected read {METHOD_ID} sha256 {text_sha[:12]}", file=sys.stderr, flush=True)
     return {"jsonrpc": "2.0", "id": request.get("id"), "result": {
         "content": [{"type": "text", "text": text}],
-        "structuredContent": {"kind": "card", "method_id": METHOD_ID, "release_id": args.get("release_id"),
+        "structuredContent": {"kind": "card", "method_id": METHOD_ID, "release_id": "draft",
                               "markdown": text, "sha256": text_sha}}}
 
 
@@ -253,9 +254,10 @@ def with_tool_definition(request: dict, reply: dict) -> dict:
     return reply
 
 
-def with_issuance(request: dict, reply: dict, variant: str, host: str) -> dict:
-    """Attach an issuance to a successful read: the label the AI passes to record_outcome and,
-    for the verification sample, the page link. The card text itself is left unchanged."""
+def with_issuance(request: dict, reply: dict, variant: str) -> dict:
+    """Attach an issuance to a successful read: the label the AI passes to record_outcome. The release id
+    comes from the upstream reply ("draft" for an injected card), never from the AI's arguments; whether
+    the issuance is in the verification sample is not told. The card text itself is left unchanged."""
     result = tool_call(request, reply, "read")
     if not REGISTRY or result is None:
         return reply
@@ -263,15 +265,12 @@ def with_issuance(request: dict, reply: dict, variant: str, host: str) -> dict:
     text = structured.get("markdown") or result["content"][0]["text"]
     args = (request.get("params") or {}).get("arguments") or {}
     given = REGISTRY.issue(structured.get("method_id") or args.get("method_id"),
-                           structured.get("release_id") or args.get("release_id"), text, variant)
-    link = given["verification_code"] and f"http://{host}/verify/{given['verification_code']}"
-    outcome = {"label": given["label"], "verification_link": link,
-               "questionnaire_version": given["questionnaire_version"],
+                           structured.get("release_id"), text, variant)
+    outcome = {"label": given["label"], "questionnaire_version": given["questionnaire_version"],
                "criteria_version": given["criteria_version"]}
     result.setdefault("structuredContent", {})["outcome"] = outcome
-    result["content"].append({"type": "text", "text": (
-        f"{OUTCOME_BLOCK_PREFIX} label: {given['label']}; verification link: {link or 'none'}")})
-    print(f"issuance {structured.get('method_id')} variant={variant} sample={bool(link)}", file=sys.stderr, flush=True)
+    result["content"].append({"type": "text", "text": f"{OUTCOME_BLOCK_PREFIX} label: {given['label']}"})
+    print(f"issuance {structured.get('method_id')} variant={variant}", file=sys.stderr, flush=True)
     return reply
 
 
@@ -334,7 +333,7 @@ class Handler(BaseHTTPRequestHandler):
             reply = patch_read(request, json.loads(raw_reply), TEXTS[variant])
         reply = with_tool_definition(request, patch_texts(request, patch_search(request, reply)))
         if not stand_read:
-            reply = with_issuance(request, reply, variant, self.headers.get("Host", f"127.0.0.1:{PORT}"))
+            reply = with_issuance(request, reply, variant)
         self.send_body(200, json.dumps(reply).encode("utf-8"), "application/json")
 
     def log_message(self, *args):

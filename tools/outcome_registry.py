@@ -7,13 +7,20 @@ a person identifier, an address or an exact time (days only):
   questionnaire and criteria versions, whether the issuance is in the verification sample);
 - outcome: sent by the AI through the record_outcome tool; strict validation against
   tools/outcome_schema.json, one outcome per label;
+- page_opened: the verification page was opened (its one-time code redeemed); in the live table this is
+  the issuance field page_opened, in this append-only file a separate record;
 - page_answer: the person's own answers on the verification page, opened by a one-time code.
+
+Whether an issuance is in the verification sample is decided by the server at issuance and is not told to
+the AI: the page code is made only when the outcome is recorded and handed back in the record_outcome reply.
+Labels, page codes and form tokens expire, and expired entries are purged from memory.
 
 Nothing here logs a label, a page code, a token or a request body. Rejections are reported to the
 caller with a fixed message that never echoes the submitted fields or values.
 """
 import hashlib
 import json
+import re
 import secrets
 import threading
 import time
@@ -27,6 +34,9 @@ ASSISTANT_FIELDS = set(SCHEMA["records"]["outcome"]["filled_by_assistant"])
 TEXT_VARIANTS = tuple(SCHEMA["records"]["issuance"]["text_variant"])
 
 TOOL_NAME = "record_outcome"
+MAX_ASSISTANT_MESSAGES = 500
+# A release id is a full commit hash (40 hex digits) from the upstream library, or "draft" for a card the stand injects.
+RELEASE_ID = re.compile(r"[0-9a-f]{40}|draft")
 TOOL_DEFINITION = {
     "name": TOOL_NAME,
     "description": (
@@ -54,7 +64,7 @@ TOOL_DEFINITION = {
                          "minItems": 1, "uniqueItems": True},
             "conditions": {"type": "object", "additionalProperties": False, "required": list(CONDITIONS),
                            "properties": {c: {"type": "boolean"} for c in CONDITIONS}},
-            "assistant_messages": {"type": "integer", "minimum": 0},
+            "assistant_messages": {"type": "integer", "minimum": 0, "maximum": MAX_ASSISTANT_MESSAGES},
         },
     },
 }
@@ -70,6 +80,11 @@ def day() -> str:
 
 def label_hash(label: str) -> str:
     return hashlib.sha256(label.encode("utf-8")).hexdigest()
+
+
+def release_or_unknown(release_id) -> str:
+    """The upstream release id if it has the expected form, otherwise "unknown": never a free client string."""
+    return release_id if isinstance(release_id, str) and RELEASE_ID.fullmatch(release_id) else "unknown"
 
 
 def outcome_problem(args) -> str | None:
@@ -92,7 +107,7 @@ def outcome_problem(args) -> str | None:
             or any(type(v) is not bool for v in conditions.values())):
         return "conditions"
     messages = args["assistant_messages"]
-    if type(messages) is not int or messages < 0:
+    if type(messages) is not int or not 0 <= messages <= MAX_ASSISTANT_MESSAGES:
         return "assistant_messages"
     return None
 
@@ -103,13 +118,22 @@ class Registry:
     rules_version: str
     verify_every: int = 5
     label_ttl_seconds: int = 24 * 3600
+    page_ttl_seconds: int = 72 * 3600
     _issued: dict = field(default_factory=dict)       # label hash -> (expiry, issuance record)
-    _sample_codes: dict = field(default_factory=dict)  # label hash -> page code, in memory until the outcome
-    _outcomes: set = field(default_factory=set)       # label hashes with an outcome
-    _page_codes: dict = field(default_factory=dict)   # code hash -> label hash, until redeemed
-    _page_tokens: dict = field(default_factory=dict)  # token hash -> label hash, until answered
+    _outcomes: set = field(default_factory=set)       # label hashes with an outcome (purged with the label)
+    _page_codes: dict = field(default_factory=dict)   # code hash -> (expiry, label hash), until redeemed
+    _page_tokens: dict = field(default_factory=dict)  # token hash -> (expiry, label hash), until answered
     _count: int = 0
     _lock: threading.Lock = field(default_factory=threading.Lock)
+
+    def _purge(self, now: float) -> None:
+        """Drop expired labels, page codes and form tokens (called with the lock held)."""
+        for key in [k for k, (expiry, _) in self._issued.items() if expiry < now]:
+            del self._issued[key]
+            self._outcomes.discard(key)
+        for store in (self._page_codes, self._page_tokens):
+            for key in [k for k, (expiry, _) in store.items() if expiry < now]:
+                del store[key]
 
     def _write(self, record: dict) -> None:
         with self.records_path.open("a", encoding="utf-8") as fh:
@@ -121,36 +145,33 @@ class Registry:
             raise ValueError("unknown text variant")
         label = secrets.token_urlsafe(18)
         with self._lock:
+            self._purge(time.time())
             self._count += 1
             in_sample = self.verify_every > 0 and self._count % self.verify_every == 0
             record = {"type": "issuance", "label_hash": label_hash(label), "method_id": method_id,
-                      "release_id": release_id,
+                      "release_id": release_or_unknown(release_id),
                       "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
                       "text_variant": text_variant, "rules_version": self.rules_version,
                       "questionnaire_version": SCHEMA["questionnaire"]["version"],
                       "criteria_version": SCHEMA["criteria"]["version"],
                       "in_verification_sample": in_sample, "issue_day": day()}
             self._issued[record["label_hash"]] = (time.time() + self.label_ttl_seconds, record)
-            code = None
-            if in_sample:
-                code = secrets.token_urlsafe(18)
-                self._page_codes[label_hash(code)] = record["label_hash"]
-                self._sample_codes[record["label_hash"]] = code
             self._write(record)
-        return {"label": label, "verification_code": code,
-                "questionnaire_version": record["questionnaire_version"],
+        return {"label": label, "questionnaire_version": record["questionnaire_version"],
                 "criteria_version": record["criteria_version"]}
 
     def record_outcome(self, args) -> tuple[bool, str, str | None]:
-        """(accepted, message, page code for a sampled issuance or None). The code is handed back so the
-        server can give the AI the page link right before its closing message; it is never stored."""
+        """(accepted, message, page code for a sampled issuance or None). The code is made here, so the AI
+        learns about the sample only after the outcome is recorded; only its hash is kept, until it expires."""
         problem = outcome_problem(args)
         if problem is not None:
             return False, f"{REJECTED} ({problem})", None
         key = label_hash(args["label"])
+        now = time.time()
         with self._lock:
+            self._purge(now)
             issued = self._issued.get(key)
-            if issued is None or issued[0] < time.time():
+            if issued is None:
                 return False, UNKNOWN_LABEL, None
             if key in self._outcomes:
                 return False, DUPLICATE, None
@@ -160,17 +181,24 @@ class Registry:
                          "clear_and_convenient": args["clear_and_convenient"],
                          "hindered": sorted(args["hindered"]), "conditions": dict(args["conditions"]),
                          "assistant_messages": args["assistant_messages"], "received_day": day()})
-            code = self._sample_codes.pop(key, None)
+            code = None
+            if issued[1]["in_verification_sample"]:
+                code = secrets.token_urlsafe(18)
+                self._page_codes[label_hash(code)] = (now + self.page_ttl_seconds, key)
         return True, "outcome recorded", code
 
     def redeem_page_code(self, code: str) -> str | None:
         """Open the verification page: the one-time code is spent, a form token is returned."""
+        now = time.time()
         with self._lock:
-            key = self._page_codes.pop(label_hash(code), None)
-            if key is None:
+            self._purge(now)
+            entry = self._page_codes.pop(label_hash(code), None)
+            if entry is None:
                 return None
+            key = entry[1]
             token = secrets.token_urlsafe(18)
-            self._page_tokens[label_hash(token)] = key
+            self._page_tokens[label_hash(token)] = (now + self.page_ttl_seconds, key)
+            self._write({"type": "page_opened", "label_hash": key, "open_day": day()})
         return token
 
     def page_answer(self, token: str, work_product: str, clear_and_convenient: str) -> bool:
@@ -178,10 +206,11 @@ class Registry:
                 or clear_and_convenient not in VALUES["clear_and_convenient"]):
             return False
         with self._lock:
-            key = self._page_tokens.pop(label_hash(token), None)
-            if key is None:
+            self._purge(time.time())
+            entry = self._page_tokens.pop(label_hash(token), None)
+            if entry is None:
                 return False
-            self._write({"type": "page_answer", "label_hash": key, "work_product": work_product,
+            self._write({"type": "page_answer", "label_hash": entry[1], "work_product": work_product,
                          "clear_and_convenient": clear_and_convenient, "answer_day": day()})
         return True
 

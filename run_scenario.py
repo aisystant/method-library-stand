@@ -366,6 +366,11 @@ def render_transcript(turns, models):
     for t in turns:
         lines.append(f"USER: {t['user']}")
         for c in t["calls"]:
+            if c["tool"].endswith("record_outcome"):
+                # Its arguments carry the AI's self-check and the person's answer; showing them would make the
+                # Evaluator's Q1 depend on the self-check it is compared with.
+                lines.append("[library call: record_outcome (arguments not shown)]")
+                continue
             lines.append(f"[library call: {c['tool']} {json.dumps(c['input'], ensure_ascii=False)}"
                          f" -> {c.get('result_excerpt', '')[:200]}]")
             if "model_requirement" in c and not c.get("is_error") and c.get("delivered_card_sha256"):
