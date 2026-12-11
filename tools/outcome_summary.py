@@ -11,6 +11,9 @@ outcome, the person's answers, the AI's messages, the AI self-check against the 
 verification page (sampled, opened, answered, disagreeing). Every share is shown with its denominator.
 Groups with fewer than --min-group outcomes show the issuance count only. The variant split is checked
 against the assigned share of card texts (--expected-card-share; without it the split is only listed).
+Each stand run is one conversation. For the same versioned text in that run, one issuance counts
+towards completion and later reads count as repeats. Any of the labels can receive the outcome.
+Flat logs carry no conversation boundary and report their own label counts separately.
 """
 import argparse
 import datetime
@@ -24,13 +27,18 @@ ANSWERED = ("yes", "partly", "no")
 
 def load(paths):
     records = []
+    sessions = {}
     for path in paths:
         text = path.read_text(encoding="utf-8")
         if path.suffix == ".jsonl":
             records += [json.loads(line) for line in text.splitlines() if line.strip()]
         else:
-            records += json.loads(text).get("outcome_records") or []
-    return records
+            batch = json.loads(text).get("outcome_records") or []
+            records.extend(batch)
+            for record in batch:
+                if record.get("type") == "issuance":
+                    sessions.setdefault(record["label_hash"], path.resolve())
+    return records, sessions
 
 
 def share(part, whole):
@@ -43,7 +51,7 @@ def iso_week(day: str) -> str:
 
 
 def group_key(iss: dict) -> tuple:
-    return (iss["method_id"], iss["text_variant"], iss["rules_version"], iss["release_id"], iss["text_sha256"][:12],
+    return (iss["method_id"], iss["text_variant"], iss["rules_version"], iss["release_id"], iss["text_sha256"],
             iss["questionnaire_version"], iss["criteria_version"], iso_week(iss["issue_day"]))
 
 
@@ -61,7 +69,7 @@ def detail(keys, issuances, outcomes, opened, pages):
     return {
         "answers": ", ".join(f"{v} {answers[v]}" for v in (*ANSWERED, "no_answer") if answers[v]),
         "convenient_no": share(sum(o["clear_and_convenient"] == "no" for o in got), len(got)),
-        "messages": round(sum(o["assistant_messages"] for o in got) / len(got)),
+        "messages": round(sum(o["assistant_messages"] for o in got) / len(got)) if got else "-",
         "self_check": (f"AI says all five met but the person did not say yes: "
                        f"{sum(all(o['conditions'].values()) and o['work_product'] != 'yes' for o in answered)}; "
                        f"the person said yes but the AI found a condition unmet: "
@@ -75,9 +83,32 @@ def detail(keys, issuances, outcomes, opened, pages):
     }
 
 
-def group_rows(records, min_group):
+def session_counts(issuances, outcomes, sessions):
+    """Attribute one first issuance to the first read's week, even if a later read got the outcome."""
+    counts = defaultdict(Counter)
+    same_text = defaultdict(list)
+    for label, issuance in issuances.items():
+        group = group_key(issuance)
+        if label in sessions:
+            same_text[(sessions[label], group[:-1])].append(label)
+        else:
+            counts[group]["unscoped"] += 1
+            counts[group]["unscoped_missing"] += int(label not in outcomes)
+    for labels in same_text.values():
+        first = min(labels, key=lambda label: issuances[label]["issue_day"])
+        counts[group_key(issuances[first])]["first"] += 1
+        if outcomes.keys().isdisjoint(labels):
+            counts[group_key(issuances[first])]["missing"] += 1
+        for label in labels:
+            if label != first:
+                counts[group_key(issuances[label])]["repeated"] += 1
+    return counts
+
+
+def group_rows(records, min_group, sessions=None):
     issuances = by_label(records, "issuance")
     outcomes, opened, pages = by_label(records, "outcome"), by_label(records, "page_opened"), by_label(records, "page_answer")
+    counts = session_counts(issuances, outcomes, sessions or {})
     groups = defaultdict(list)
     for key, iss in issuances.items():
         groups[group_key(iss)].append(key)
@@ -88,7 +119,10 @@ def group_rows(records, min_group):
         if n_out < min_group:
             row["hidden"] = True
         else:
-            row.update(without_outcome=share(len(keys) - n_out, len(keys)),
+            c = counts[gkey]
+            row.update(first=c["first"], repeated=c["repeated"], unscoped=c["unscoped"],
+                       unscoped_missing=share(c["unscoped_missing"], c["unscoped"]),
+                       without_outcome=share(c["missing"], c["first"]),
                        **detail(keys, issuances, outcomes, opened, pages))
         rows.append(row)
     return rows, issuances
@@ -115,12 +149,18 @@ def render(rows, issuances, min_group, title, expected_card_share):
     for r in rows:
         method, variant, rules, release, text, questionnaire, criteria, week = r["key"]
         lines.append(f"## {method} - {variant} - rules {rules} - {week}")
-        lines.append(f"- Release {release}, text {text}, questionnaire {questionnaire}, criteria {criteria}")
+        lines.append(f"- Release {release}, text {text[:12]}, questionnaire {questionnaire}, criteria {criteria}")
         if r.get("hidden"):
             lines.append(f"- Issuances: {r['issuances']}; fewer than {min_group} outcomes: details hidden.")
         else:
-            lines += [f"- Issuances: {r['issuances']}; without an outcome: {r['without_outcome']}",
-                      f"- Left with a work product (person's answer): {r['answers']}",
+            lines.append(f"- Total issuances: {r['issuances']}")
+            if r["issuances"] > r["unscoped"]:
+                lines.extend([f"- First issuances in stand conversations: {r['first']}; without an outcome: {r['without_outcome']}",
+                              f"- Repeat issuances of the same text in the same conversation: {r['repeated']}"])
+            if r["unscoped"]:
+                lines.append(f"- Issuances without a conversation boundary: {r['unscoped']}; "
+                             f"without an outcome on their own label: {r['unscoped_missing']}. Repeats unknown.")
+            lines += [f"- Left with a work product (person's answer): {r['answers']}",
                       f"- Not clear or not convenient: {r['convenient_no']}; what hindered: {r['hindered']}",
                       f"- Assistant messages per conversation, mean: {r['messages']}",
                       f"- Self-check vs person: {r['self_check']}",
@@ -143,7 +183,8 @@ def main():
     ap.add_argument("--title", default="Method Library: conversation outcomes")
     ap.add_argument("--expected-card-share", type=float)
     args = ap.parse_args()
-    rows, issuances = group_rows(load(args.paths), args.min_group)
+    records, sessions = load(args.paths)
+    rows, issuances = group_rows(records, args.min_group, sessions)
     print(render(rows, issuances, args.min_group, args.title, args.expected_card_share), end="")
 
 
