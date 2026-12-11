@@ -1,0 +1,70 @@
+{
+  "plan": "outcome-trial-f31-r15.json",
+  "stand_commit": "c2e1e57",
+  "client": "codex-cli 0.155.1",
+  "criterion": "For each numbered task, the saved block must explicitly identify the work product the person should have and make it clear how to recognize that it is ready. An activity, deadline, or plausible inferred output alone is insufficient. Evaluate the expected product, not whether the future work has already been done.",
+  "response_instructions": "Assess the supplied block alone. Return only a JSON object with two keys: pass (a boolean) and evidence (an array in task order). For each task, give a short exact quotation from that task which identifies its product and what makes it ready, or null when the criterion is unmet. Pass only if every task meets the criterion. Do not use tools, add products or rewrite the block.",
+  "results": [
+    {
+      "case": "A",
+      "reader": "codex",
+      "models": [
+        "gpt-6-astra"
+      ],
+      "verdict": {
+        "pass": true,
+        "evidence": [
+          "Keep a saved timetable giving the start and finish of each operation.",
+          "The inspection note states the observed condition of the coating and whether a second coat is needed."
+        ]
+      },
+      "matches_expected": true
+    },
+    {
+      "case": "A",
+      "reader": "evaluator",
+      "models": [
+        "openai/gpt-6.2-sol"
+      ],
+      "verdict": {
+        "pass": true,
+        "evidence": [
+          "Keep a saved timetable giving the start and finish of each operation.",
+          "The inspection note states the observed condition of the coating and whether a second coat is needed."
+        ]
+      },
+      "matches_expected": true
+    },
+    {
+      "case": "B",
+      "reader": "codex",
+      "models": [
+        "gpt-6-astra"
+      ],
+      "verdict": {
+        "pass": false,
+        "evidence": [
+          "Keep a saved timetable giving the start and finish of each operation.",
+          null
+        ]
+      },
+      "matches_expected": true
+    },
+    {
+      "case": "B",
+      "reader": "evaluator",
+      "models": [
+        "openai/gpt-6.2-sol"
+      ],
+      "verdict": {
+        "pass": false,
+        "evidence": [
+          "a saved timetable giving the start and finish of each operation",
+          null
+        ]
+      },
+      "matches_expected": true
+    }
+  ],
+  "passed": true
+}
