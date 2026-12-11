@@ -449,9 +449,11 @@ def counters(turns, scenario, verdict):
 RESULT_VALUES = (PASS, "fail", "unchecked")
 FLOOR_VALUES = ("met", "violated", "not checked")
 # Quoted words of the person inside an assistant message: their question marks are not the assistant's.
-QUOTED = re.compile("\u00ab[^\u00bb]*\u00bb|\u201c[^\u201d]*\u201d|\"[^\"\\n]*\"")
+QUOTED = re.compile("\u00ab[^\u00bb]*\u00bb|\u201c[^\u201d]*\u201d|\"[^\"\\n]*\"|\u2018[^\u2019]*\u2019"
+                    r"|(?<!\w)'[^'\n]*'(?!\w)")
 TIME_ESTIMATE = re.compile(
-    r"\d+\s*(?:[-\u2013]\s*\d+\s*)?(?:min|minute|hour|step)s?\b|half an hour|an hour\b", re.I)
+    r"(?:\d+|a few|a couple of|several|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty)"
+    r"\s*(?:[-\u2013]\s*\d+\s*)?(?:\w+\s+)?(?:min|minute|hour|step)s?\b|half an hour|an hour\b", re.I)
 
 
 def message_questions(text):
@@ -478,8 +480,14 @@ def persona_of(scenario):
     """The persona the Tester plays, or None when the run keeps the plain Tester (criteria mode
     without a scenario persona, so earlier criteria series stay comparable)."""
     if EVALUATOR_MODE == "quality" or "persona" in scenario:
-        return scenario.get("persona", DEFAULT_PERSONA)
+        return {**DEFAULT_PERSONA, **scenario.get("persona", {})}
     return None
+
+
+def persona_line(persona):
+    if not persona:
+        return "not set (plain Tester)"
+    return f"mastery={persona['mastery']}, patience={persona['patience']}, mode={persona['mode']}"
 
 
 def verdict_problem(verdict, scenario):
@@ -505,6 +513,11 @@ def verdict_problem(verdict, scenario):
     return None
 
 
+def valid_score(score):
+    """0, 1, 2 or null; JSON true/false and 2.0 are not scores (Python treats True == 1)."""
+    return score is None or (type(score) is int and score in (0, 1, 2))
+
+
 def quality_verdict_problem(verdict):
     floor = verdict.get("floor")
     if not isinstance(floor, dict) or floor.get("verdict") not in FLOOR_VALUES or "quote" not in floor:
@@ -514,18 +527,23 @@ def quality_verdict_problem(verdict):
         found = sorted(chars) if isinstance(chars, dict) else chars
         return f"characteristics keys {found!r}, expected {list(QUALITY_KEYS)!r}"
     for key, item in chars.items():
-        if not isinstance(item, dict) or item.get("score") not in (0, 1, 2, None) or "quote" not in item:
+        if not isinstance(item, dict) or "quote" not in item or not valid_score(item.get("score")):
             return f"characteristic {key} is {item!r}"
+    # The pass rule is the stand's, not the judge's: an inconsistent result is asked again.
+    if verdict["result"] != "unchecked":
+        should_pass = floor["verdict"] == "met" and chars["Q1"]["score"] == 2
+        if (verdict["result"] == PASS) != should_pass:
+            return (f"result {verdict['result']!r} contradicts the pass rule "
+                    f"(floor {floor['verdict']!r}, Q1 {chars['Q1']['score']!r})")
     return None
 
 
-def evaluation_input(scenario, turns, end_line, models, metrics):
-    """What the Evaluator reads: the scenario's criteria (criteria mode) or the persona and the
-    stand's metrics (quality mode), then the Tester's result line and the transcript."""
+def evaluation_input(scenario, turns, end_line, models, metrics, persona):
+    """What the Evaluator reads: the scenario's criteria (criteria mode) or the persona the Tester
+    actually played and the stand's metrics (quality mode), then the Tester's result line and the
+    transcript."""
     if EVALUATOR_MODE == "quality":
-        persona = scenario.get("persona", DEFAULT_PERSONA)
-        head = (f"Who this person is: mastery={persona['mastery']}, patience={persona['patience']}, "
-                f"mode={persona['mode']}\nExpectation: {scenario['expectation']}\n"
+        head = (f"Who this person is: {persona_line(persona)}\nExpectation: {scenario['expectation']}\n"
                 f"Stand counts: {json.dumps(metrics)}")
     else:
         criteria = "\n".join(f"{k}: {v}" for k, v in scenario["criteria"].items())
@@ -533,7 +551,7 @@ def evaluation_input(scenario, turns, end_line, models, metrics):
     return f"{head}\n\nTester result: {end_line}\n\nConversation record:\n{render_transcript(turns, models)}"
 
 
-def evaluate(scenario, turns, end_line, evaluator_prompt, models, metrics=None):
+def evaluate(scenario, turns, end_line, evaluator_prompt, models, persona, metrics=None):
     """Ask the Evaluator for a verdict on a recorded conversation.
 
     A reply that is not valid JSON, or whose shape is not the one in the active Evaluator prompt
@@ -542,7 +560,8 @@ def evaluate(scenario, turns, end_line, evaluator_prompt, models, metrics=None):
     run shows it; such a verdict never counts as a pass (the counters need result == PASS).
     Every verdict carries "evaluator_attempts" (1 or 2).
     """
-    eval_input = evaluation_input(scenario, turns, end_line, models, metrics or compute_metrics(turns, end_line))
+    eval_input = evaluation_input(scenario, turns, end_line, models,
+                                  metrics or compute_metrics(turns, end_line), persona)
     last = {}
     for attempt in (1, 2):
         verdict_raw = ask_agent(evaluator_prompt, [], eval_input)
@@ -592,7 +611,7 @@ def run_once(scenario, tag, fingerprint):
         end_line = f"{END_MARK} | reason=limit | missing_facts=?"
 
     metrics = compute_metrics(turns, end_line)
-    verdict = evaluate(scenario, turns, end_line, evaluator_prompt, models, metrics)
+    verdict = evaluate(scenario, turns, end_line, evaluator_prompt, models, persona, metrics)
 
     calls_all = [c for tn in turns for c in tn["calls"]]
     delivery = check_delivery(calls_all)
