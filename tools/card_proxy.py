@@ -19,17 +19,34 @@ Forwards every JSON-RPC request to the live Method Library MCP unchanged, except
 - with --instruction-patch <file>, a JSON file {"old": ..., "new": ...}: the phrase "old" is
   replaced by "new" in the server instructions (initialize) and in every tool description
   that contains it (tools/list). The proxy refuses to start serving a patched initialize if
-  the phrase is missing, so a changed live text cannot silently leave the old wording.
+  the phrase is missing, so a changed live text cannot silently leave the old wording;
+- with --records <file.jsonl>, conversation outcomes are recorded (decision record F31, WP-608;
+  tools/outcome_registry.py): every successful `read` makes an issuance (random label for the AI,
+  only its hash kept) and the proxy adds the tool `record_outcome` and a verification page
+  (GET /verify/<one-time code>). The page link is given only in the record_outcome reply, so the AI does
+  not know at read time whether the conversation is in the verification sample. No rate limiting here:
+  the stand listens on 127.0.0.1 only; the live server limits in memory without storing addresses (F32). --original <file> gives the author's original text of the same
+  method; --variant card|original|random chooses which text an issuance delivers (random uses
+  --seed); --verify-every k puts every k-th issuance into the verification sample;
+  --label-ttl-hours sets how long a label is valid; --rules-version names the leading rules
+  (default: the patch file name). Reads by the stand itself (User-Agent method-library-stand/1)
+  make no issuance and get the text of the latest issuance of that method.
 
 Usage: python3 card_proxy.py <port> <method_id|-> <card_path|-> [--markdown-in-structured]
        [--search-order id1,id2,...] [--fit-fields] [--inject] [--instruction-patch <file>]
+       [--records <file>] [--original <file>] [--variant card|original|random] [--seed N]
+       [--verify-every K] [--label-ttl-hours H] [--rules-version NAME]
 """
 import hashlib
 import json
+import random
 import sys
+import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from outcome_registry import SCHEMA, TOOL_DEFINITION, TOOL_NAME, Registry, page_form
 
 UPSTREAM = "https://lib.aisystant.ai/mcp"
 PORT, METHOD_ID, CARD_ARG = int(sys.argv[1]), sys.argv[2], sys.argv[3]
@@ -50,6 +67,31 @@ FIT_FIELD_NAMES = ("use_when", "do_not_use_when")
 _fit_cache: dict = {}
 CARD_TEXT = None if CARD_ARG == "-" else Path(CARD_ARG).read_text(encoding="utf-8")
 CARD_SHA = CARD_TEXT and hashlib.sha256(CARD_TEXT.encode("utf-8")).hexdigest()
+ORIGINAL_ARG = option_value("--original")
+TEXTS = {"card": CARD_TEXT, "original": Path(ORIGINAL_ARG).read_text(encoding="utf-8") if ORIGINAL_ARG else None}
+VARIANT = option_value("--variant") or "card"
+if VARIANT not in ("card", "original", "random") or (VARIANT != "card" and TEXTS["original"] is None):
+    sys.exit("--variant original|random needs --original <file>")
+RANDOM = random.Random(int(option_value("--seed") or 0))
+RECORDS_ARG = option_value("--records")
+REGISTRY = RECORDS_ARG and Registry(
+    records_path=Path(RECORDS_ARG),
+    rules_version=option_value("--rules-version") or (Path(PATCH_ARG).stem if PATCH_ARG else "live"),
+    verify_every=int(option_value("--verify-every") or 5),
+    label_ttl_seconds=int(float(option_value("--label-ttl-hours") or 24) * 3600))
+STAND_USER_AGENT = "method-library-stand/1"
+_last_variant: dict = {}  # method id -> variant of its latest issuance, for the stand's reference reads
+
+
+def choose_variant(method_id: str, stand_read: bool) -> str:
+    """Which text this read delivers: the server assigns it; the AI cannot choose or change it."""
+    if method_id != METHOD_ID or CARD_TEXT is None:
+        return "card"
+    if stand_read:
+        return _last_variant.get(method_id, "card")
+    variant = RANDOM.choice(("card", "original")) if VARIANT == "random" else VARIANT
+    _last_variant[method_id] = variant
+    return variant
 
 
 def forward(body: bytes) -> bytes:
@@ -169,31 +211,33 @@ def patch_texts(request: dict, reply: dict) -> dict:
     return reply
 
 
-def injected_read(request: dict, reply: dict) -> dict:
-    """The upstream does not know a card that is not released yet: answer its read from the draft."""
+def is_injected_read(request: dict) -> bool:
     params = request.get("params") or {}
-    args = params.get("arguments") or {}
-    if not (INJECT and request.get("method") == "tools/call" and params.get("name") == "read"
-            and args.get("method_id") == METHOD_ID):
-        return reply
-    print(f"injected read {METHOD_ID} sha256 {CARD_SHA[:12]}", file=sys.stderr, flush=True)
+    return (INJECT and request.get("method") == "tools/call" and params.get("name") == "read"
+            and (params.get("arguments") or {}).get("method_id") == METHOD_ID)
+
+
+def injected_read(request: dict, text: str) -> dict:
+    """The upstream does not know a card that is not released yet: answer its read from the draft."""
+    text_sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    print(f"injected read {METHOD_ID} sha256 {text_sha[:12]}", file=sys.stderr, flush=True)
     return {"jsonrpc": "2.0", "id": request.get("id"), "result": {
-        "content": [{"type": "text", "text": CARD_TEXT}],
-        "structuredContent": {"kind": "card", "method_id": METHOD_ID, "release_id": args.get("release_id"),
-                              "markdown": CARD_TEXT, "sha256": CARD_SHA}}}
+        "content": [{"type": "text", "text": text}],
+        "structuredContent": {"kind": "card", "method_id": METHOD_ID, "release_id": "draft",
+                              "markdown": text, "sha256": text_sha}}}
 
 
-def patch_read(request: dict, reply: dict) -> dict:
+def patch_read(request: dict, reply: dict, text) -> dict:
     result = tool_call(request, reply, "read")
     if result is None:
         return reply
     params = request.get("params") or {}
     structured = result.setdefault("structuredContent", {})
-    if CARD_TEXT is not None and (params.get("arguments") or {}).get("method_id") == METHOD_ID:
-        result["content"] = [{"type": "text", "text": CARD_TEXT}]
-        structured["sha256"] = CARD_SHA
+    if text is not None and (params.get("arguments") or {}).get("method_id") == METHOD_ID:
+        result["content"] = [{"type": "text", "text": text}]
+        structured["sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
         if "markdown" in structured:
-            structured["markdown"] = CARD_TEXT
+            structured["markdown"] = text
     if MARKDOWN_IN_STRUCTURED:
         structured["markdown"] = result["content"][0]["text"]
     print(f"patched read {structured.get('method_id')} sha256 {structured['sha256'][:12]} "
@@ -201,31 +245,113 @@ def patch_read(request: dict, reply: dict) -> dict:
     return reply
 
 
+OUTCOME_BLOCK_PREFIX = "[Outcome recording]"
+
+
+def with_tool_definition(request: dict, reply: dict) -> dict:
+    if REGISTRY and request.get("method") == "tools/list" and "result" in reply:
+        reply["result"]["tools"].append(TOOL_DEFINITION)
+    return reply
+
+
+def with_issuance(request: dict, reply: dict, variant: str) -> dict:
+    """Attach an issuance to a successful read: the label the AI passes to record_outcome. The release id
+    comes from the upstream reply ("draft" for an injected card), never from the AI's arguments; whether
+    the issuance is in the verification sample is not told. The card text itself is left unchanged."""
+    result = tool_call(request, reply, "read")
+    if not REGISTRY or result is None:
+        return reply
+    structured = result.get("structuredContent") or {}
+    text = structured.get("markdown") or result["content"][0]["text"]
+    args = (request.get("params") or {}).get("arguments") or {}
+    given = REGISTRY.issue(structured.get("method_id") or args.get("method_id"),
+                           structured.get("release_id"), text, variant)
+    outcome = {"label": given["label"], "questionnaire_version": given["questionnaire_version"],
+               "criteria_version": given["criteria_version"]}
+    closing = ""
+    if INSTRUCTION_PATCH and INSTRUCTION_PATCH.get("deliver_closing_message"):
+        questionnaire = SCHEMA["questionnaire"]
+        closing = "\n".join([questionnaire["saving_notice"], *questionnaire["questions"].values()])
+        outcome["closing_message"] = closing
+    result.setdefault("structuredContent", {})["outcome"] = outcome
+    recording_note = f"{OUTCOME_BLOCK_PREFIX} label: {given['label']}"
+    if closing:
+        recording_note += "\nClosing message to show verbatim:\n" + closing
+    result["content"].append({"type": "text", "text": recording_note})
+    print(f"issuance {structured.get('method_id')} variant={variant}", file=sys.stderr, flush=True)
+    return reply
+
+
+def outcome_reply(request: dict, host: str) -> dict:
+    ok, message, code = REGISTRY.record_outcome((request.get("params") or {}).get("arguments"))
+    if code:
+        message += (f". This conversation is in the verification sample: in your next message give the person "
+                    f"this link, where they can answer the same two questions themselves: http://{host}/verify/{code}")
+    print(f"record_outcome: {'accepted' if ok else 'rejected'}", file=sys.stderr, flush=True)
+    return {"jsonrpc": "2.0", "id": request.get("id"),
+            "result": {"content": [{"type": "text", "text": message}], "isError": not ok}}
+
+
 class Handler(BaseHTTPRequestHandler):
+    def send_body(self, status: int, body: bytes, content_type: str):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        """Verification page: the one-time code is spent on opening; the form carries a token in its body."""
+        code = self.path.removeprefix("/verify/") if REGISTRY and self.path.startswith("/verify/") else None
+        token = code and REGISTRY.redeem_page_code(code)
+        if not token:
+            self.send_body(404, b"This link is not valid or has already been used.", "text/plain; charset=utf-8")
+            return
+        self.send_body(200, page_form(token).encode("utf-8"), "text/html; charset=utf-8")
+
+    def page_post(self, body: bytes):
+        form = {k: v[0] for k, v in urllib.parse.parse_qs(body.decode("utf-8")).items()}
+        ok = REGISTRY.page_answer(form.get("token", ""), form.get("work_product", ""),
+                                  form.get("clear_and_convenient", ""))
+        self.send_body(200 if ok else 400, b"Thank you." if ok else b"The answer was not saved.",
+                       "text/plain; charset=utf-8")
+
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
-        request = json.loads(body)
-        raw_reply = forward(body)
-        if not raw_reply.strip():  # notifications get an empty 202 upstream
-            self.send_response(202)
-            self.end_headers()
+        if REGISTRY and self.path == "/verify":
+            self.page_post(body)
             return
-        reply = json.loads(raw_reply)
-        reply = patch_texts(request, patch_search(request, patch_read(request, injected_read(request, reply))))
-        reply = json.dumps(reply).encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(reply)))
-        self.end_headers()
-        self.wfile.write(reply)
+        request = json.loads(body)
+        params = request.get("params") or {}
+        if REGISTRY and request.get("method") == "tools/call" and params.get("name") == TOOL_NAME:
+            host = self.headers.get("Host", f"127.0.0.1:{PORT}")
+            self.send_body(200, json.dumps(outcome_reply(request, host)).encode("utf-8"), "application/json")
+            return
+        stand_read = self.headers.get("User-Agent") == STAND_USER_AGENT
+        is_read = request.get("method") == "tools/call" and params.get("name") == "read"
+        variant = choose_variant((params.get("arguments") or {}).get("method_id"), stand_read) if is_read else "card"
+        if is_injected_read(request):
+            reply = injected_read(request, TEXTS[variant])
+        else:
+            raw_reply = forward(body)
+            if not raw_reply.strip():  # notifications get an empty 202 upstream
+                self.send_response(202)
+                self.end_headers()
+                return
+            reply = patch_read(request, json.loads(raw_reply), TEXTS[variant])
+        reply = with_tool_definition(request, patch_texts(request, patch_search(request, reply)))
+        if not stand_read:
+            reply = with_issuance(request, reply, variant)
+        self.send_body(200, json.dumps(reply).encode("utf-8"), "application/json")
 
     def log_message(self, *args):
-        pass
+        pass  # no access log: request lines would carry verification codes
 
 
 if __name__ == "__main__":
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"proxy on 127.0.0.1:{PORT}, {METHOD_ID} -> {CARD_ARG} ({CARD_SHA and CARD_SHA[:12]}), "
           f"markdown_in_structured={MARKDOWN_IN_STRUCTURED}, search_order={SEARCH_ORDER}, "
           f"fit_fields={FIT_FIELDS}, instruction_patch={PATCH_ARG}",
           file=sys.stderr, flush=True)
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    server.serve_forever()
