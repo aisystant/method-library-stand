@@ -713,7 +713,7 @@ def run_once(scenario, tag, fingerprint):
 
     calls_all = [c for tn in turns for c in tn["calls"]]
     delivery = check_delivery(calls_all)
-    return {
+    record = {
         "delivery": delivery,
         "scenario": scenario["id"], "run": tag, "date_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "versions": {
@@ -733,6 +733,11 @@ def run_once(scenario, tag, fingerprint):
         "page_submission": page,
         "outcome_records": outcome_records_since(outcome_offset),
     }
+
+    if os.environ.get("STAND_F31_TASK_PRODUCTS") == "1":
+        from tools.check_generated_task_products import measure
+        record["task_products"] = measure(turns, object_sid, ask_object_codex, ask_agent)
+    return record
 
 
 def summarize(results):
