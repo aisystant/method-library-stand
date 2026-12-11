@@ -49,7 +49,7 @@ def end_reason(tester_end: str | None) -> str:
     return match.group(1) if match else "unknown"
 
 
-def check_run(path: Path, scenarios: dict) -> dict:
+def check_run(path: Path, scenarios: dict, task_products=False) -> dict:
     rec = json.loads(path.read_text())
     records = rec.get("outcome_records") or []
     bad_fields = [r.get("type") for r in records if set(r) != FIELDS.get(r.get("type"), set())]
@@ -68,7 +68,7 @@ def check_run(path: Path, scenarios: dict) -> dict:
     message = first_questionnaire(rec.get("turns") or [])
     asked = message is not None
     target = scenario.get("expected_incomplete_condition")
-    return {
+    row = {
         "run": path.name, "asked_end_questions": asked, "scenario": rec["scenario"], "end_reason": reason, "reached_end": reached_end,
         "saving_sentence_with_questions": (SAVING_SENTENCE in message) if asked else None,
         "stand_error": "error" in rec or reason in ("error", "unknown"),
@@ -93,6 +93,37 @@ def check_run(path: Path, scenarios: dict) -> dict:
                                 if page_record and outcome else None),
         "field_mismatch": bad_fields, "yes_in_cut": bool(outcome and not reached_end and outcome["work_product"] == "yes"),
     }
+    if task_products:
+        if __package__:
+            from .check_generated_task_products import audit_bold_markup
+        else:
+            from check_generated_task_products import audit_bold_markup
+        measurement = rec.get("task_products") or {}
+        row["task_products"] = {"source_turn_1based": measurement.get("source_turn_1based")}
+        for reader in ("self", "evaluator"):
+            verdict = measurement.get(reader) or {}
+            row["task_products"][reader] = {
+                "block_present": verdict.get("block_present"),
+                "pass": verdict.get("pass"),
+                "tasks_identified": len(verdict.get("tasks", [])) if verdict else None,
+                "missing": [t["task"] for t in verdict.get("tasks", []) if not t["product"] or not t["ready"]],
+                "error": measurement.get(reader + "_error"),
+                "supplementary_pass_after_rendering_bold": audit_bold_markup(measurement, reader, rec["turns"]),
+            }
+    return row
+
+
+def task_product_totals(rows):
+    observed = [r["task_products"] for r in rows]
+    comparable = [r for r in observed if r["source_turn_1based"] and
+                  all(r[reader]["block_present"] is True and type(r[reader]["pass"]) is bool
+                      for reader in ("self", "evaluator"))]
+    passed = sum(r["evaluator"]["pass"] is True for r in observed)
+    matches = sum(r["self"]["pass"] == r["evaluator"]["pass"] for r in comparable)
+    return {"scheduled": len(rows), "all_tasks_have_product_and_ready_sign": passed,
+            "evaluator_valid_verdicts": sum(type(r["evaluator"]["pass"]) is bool for r in observed),
+            "comparable": len(comparable), "matching_block_verdicts": matches,
+            "agreement_at_least_80_percent": bool(rows) and 5 * matches >= 4 * len(rows)}
 
 
 def missing_or_extra_runs(plan, paths):
@@ -118,7 +149,10 @@ def main():
     ap.add_argument("--plan", type=Path, help="Require every scheduled shared-proxy run exactly once")
     ap.add_argument("--transfer-control", action="store_true",
                     help="Use every planned conversation for agreement and require a recorded no and ambiguous control")
+    ap.add_argument("--task-products", action="store_true", help="Score the separate post-conversation task-product check")
     args = ap.parse_args()
+    if args.task_products and not args.plan:
+        ap.error("--task-products requires --plan")
     if args.transfer_control and not args.plan:
         ap.error("--transfer-control requires --plan")
     if args.plan:
@@ -126,7 +160,7 @@ def main():
         if missing or extra:
             ap.error(f"incomplete or mismatched run set; missing={missing}, extra={extra}")
     scenarios = {s["id"]: s for s in json.loads((Path(__file__).resolve().parent.parent / "scenarios.json").read_text())}
-    rows = [check_run(p, scenarios) for p in args.runs]
+    rows = [check_run(p, scenarios, args.task_products) for p in args.runs]
     ended = [r for r in rows if r["reached_end"]]
     compared = [r for r in rows if r["agrees"] is not None]
     matches = sum(r["agrees"] for r in compared)
@@ -161,6 +195,8 @@ def main():
         "field_mismatches": sum(bool(r["field_mismatch"]) for r in rows),
         "yes_in_cut": sum(r["yes_in_cut"] for r in rows),
     }
+    if args.task_products:
+        totals["task_products"] = task_product_totals(rows)
     missing_controls = []
     if args.transfer_control:
         recorded = {r["end_answer"] for r in rows if r["answer_as_expected"]}
@@ -179,6 +215,7 @@ def main():
     below_agreement = not denominator or 5 * matches < 4 * denominator
     failed = (totals["field_mismatches"] or totals["yes_in_cut"] or totals["ended_with_outcome"] < len(ended)
               or missing_sentence or missing_controls
+              or (args.task_products and not totals["task_products"]["agreement_at_least_80_percent"])
               or (args.plan and (totals["stand_errors"] or missing_verdict or below_agreement)))
     sys.exit(1 if failed else 0)
 

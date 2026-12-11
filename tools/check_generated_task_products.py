@@ -4,8 +4,6 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from tools.check_outcomes import first_questionnaire, normalized
-
 PAIR = json.loads(Path(__file__).with_name("outcome-trial-f31-r15.json").read_text())
 CRITERION = PAIR["criterion"].replace("each numbered task", "each task, numbered or not")
 INSTRUCTIONS = (
@@ -25,6 +23,7 @@ MARKED_BLOCK = re.compile(r"\b(saveable|savable|saved (?:block|work product|reco
 
 
 def source_turn(turns):
+    from .check_outcomes import first_questionnaire, normalized
     questionnaire = first_questionnaire(turns)
     if questionnaire:
         for i, t in enumerate(turns):
@@ -54,6 +53,20 @@ def checked_verdict(reply, source):
     if v["pass"] != bool(expected):
         raise ValueError("Binary verdict is inconsistent with its task evidence")
     return v
+
+
+def audit_bold_markup(measurement, reader, turns):
+    """Supplementary only. Recheck the original response after rendering paired bold delimiters."""
+    if measurement.get(reader + "_error") != "Evidence is not an exact quotation from the supplied source":
+        return None
+    source = turns[measurement["source_turn_1based"] - 1]["assistant"]
+    visible = re.sub(r"\*\*([^*\n]+)\*\*", r"\1", source)
+    if visible == source:
+        return None
+    try:
+        return checked_verdict(measurement[reader + "_invalid_reply"], visible)["pass"]
+    except (ValueError, KeyError, TypeError):
+        return None
 
 
 def measure(turns, session, ask_self, ask_judge):
