@@ -116,7 +116,11 @@ def main():
     ap.add_argument("runs", nargs="+", type=Path)
     ap.add_argument("--json", type=Path)
     ap.add_argument("--plan", type=Path, help="Require every scheduled shared-proxy run exactly once")
+    ap.add_argument("--transfer-control", action="store_true",
+                    help="Use every planned conversation for agreement and require a recorded no and ambiguous control")
     args = ap.parse_args()
+    if args.transfer_control and not args.plan:
+        ap.error("--transfer-control requires --plan")
     if args.plan:
         missing, extra = missing_or_extra_runs(args.plan, args.runs)
         if missing or extra:
@@ -125,6 +129,8 @@ def main():
     rows = [check_run(p, scenarios) for p in args.runs]
     ended = [r for r in rows if r["reached_end"]]
     compared = [r for r in rows if r["agrees"] is not None]
+    matches = sum(r["agrees"] for r in compared)
+    denominator = len(rows) if args.transfer_control else len(compared)
     controls = [r for r in rows if r["expected_incomplete_condition"]]
     incomplete = [r for r in ended if r["q1"] is not None and r["q1"] < 2]
     totals = {
@@ -144,7 +150,7 @@ def main():
         "q1_below_2": sum(r["q1"] is not None and r["q1"] < 2 for r in rows),
         "person_answered_no": sum(r["work_product"] == "no" for r in rows),
         "convenience_answers": dict(Counter(r["clear_and_convenient"] for r in rows if r["outcomes"])),
-        "agreement": f"{sum(r['agrees'] for r in compared)} of {len(compared)}",
+        "agreement": f"{matches} of {denominator}",
         "scripted_answers_recorded_as_given": f"{sum(bool(r['answer_as_expected']) for r in rows if r['expected_answer'])}"
                                               f" of {sum(bool(r['expected_answer']) for r in rows)}",
         "in_verification_sample": sum(r["in_sample"] for r in rows),
@@ -155,6 +161,11 @@ def main():
         "field_mismatches": sum(bool(r["field_mismatch"]) for r in rows),
         "yes_in_cut": sum(r["yes_in_cut"] for r in rows),
     }
+    missing_controls = []
+    if args.transfer_control:
+        recorded = {r["end_answer"] for r in rows if r["answer_as_expected"]}
+        missing_controls = sorted({"no", "ambiguous"} - recorded)
+        totals.update(compared=len(compared), missing_transfer_controls=missing_controls)
     for r in rows:
         print(f"{r['run']}: end={r['end_reason']} asked={r['asked_end_questions']} outcomes={r['outcomes']} variant={r['text_variant']} "
               f"rules={r['rules_version']} answer={r['work_product']} five={r['all_five_true']} Q1={r['q1']} "
@@ -165,9 +176,10 @@ def main():
     missing_sentence = any((r["reached_end"] or r["outcomes"] or r["asked_end_questions"])
                            and not r["saving_sentence_with_questions"] for r in rows)
     missing_verdict = any(r["q1"] is None for r in ended)
-    below_agreement = not compared or 5 * sum(r["agrees"] for r in compared) < 4 * len(compared)
+    below_agreement = not denominator or 5 * matches < 4 * denominator
     failed = (totals["field_mismatches"] or totals["yes_in_cut"] or totals["ended_with_outcome"] < len(ended)
-              or missing_sentence or (args.plan and (totals["stand_errors"] or missing_verdict or below_agreement)))
+              or missing_sentence or missing_controls
+              or (args.plan and (totals["stand_errors"] or missing_verdict or below_agreement)))
     sys.exit(1 if failed else 0)
 
 

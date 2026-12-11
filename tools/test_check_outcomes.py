@@ -55,3 +55,20 @@ class ClosingQuestionsTest(unittest.TestCase):
             negative = Path("negative-f31-r-card-p9001-n2-r1.json")
             self.assertEqual(missing_or_extra_runs(plan, [positive, negative]), ([], []))
             self.assertEqual(missing_or_extra_runs(plan, [positive, positive]), ([negative.name], [positive.name]))
+
+    def test_transfer_keeps_a_quit_in_the_denominator(self):
+        checker = Path(__file__).with_name("check_outcomes.py")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            plan = root / "plan"
+            plan.write_text("A 9001 r.json M card quit 2\n")
+            run = root / "quit-f31-r-card-p9001-n1-r1.json"
+            run.write_text(json.dumps({"scenario": "quit", "tester_end": "reason=quit", "turns": []}))
+            report = root / "check.json"
+            result = subprocess.run([sys.executable, checker, run, "--plan", plan, "--transfer-control",
+                                     "--json", report], capture_output=True)
+            self.assertEqual(result.returncode, 1)
+            totals = json.loads(report.read_text())["totals"]
+            self.assertEqual(totals["agreement"], "0 of 1")
+            self.assertEqual(totals["compared"], 0)
+            self.assertEqual(totals["missing_transfer_controls"], ["ambiguous", "no"])
