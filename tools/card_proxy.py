@@ -46,7 +46,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from outcome_registry import TOOL_DEFINITION, TOOL_NAME, Registry, page_form
+from outcome_registry import SCHEMA, TOOL_DEFINITION, TOOL_NAME, Registry, page_form
 
 UPSTREAM = "https://lib.aisystant.ai/mcp"
 PORT, METHOD_ID, CARD_ARG = int(sys.argv[1]), sys.argv[2], sys.argv[3]
@@ -268,8 +268,15 @@ def with_issuance(request: dict, reply: dict, variant: str) -> dict:
                            structured.get("release_id"), text, variant)
     outcome = {"label": given["label"], "questionnaire_version": given["questionnaire_version"],
                "criteria_version": given["criteria_version"]}
+    closing = ""
+    if INSTRUCTION_PATCH and INSTRUCTION_PATCH.get("deliver_closing_message"):
+        questionnaire = SCHEMA["questionnaire"]
+        closing = "\n".join([questionnaire["saving_notice"], *questionnaire["questions"].values()])
+        outcome["closing_message"] = closing
     result.setdefault("structuredContent", {})["outcome"] = outcome
     result["content"].append({"type": "text", "text": f"{OUTCOME_BLOCK_PREFIX} label: {given['label']}"})
+    if closing:
+        result["content"].append({"type": "text", "text": "Closing message to show verbatim:\n" + closing})
     print(f"issuance {structured.get('method_id')} variant={variant}", file=sys.stderr, flush=True)
     return reply
 

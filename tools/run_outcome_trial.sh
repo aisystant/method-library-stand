@@ -12,6 +12,10 @@ STAND="$(cd "$(dirname "$0")/.." && pwd)"
 PLAN="$1"
 OUT="$2"
 : "${CARDS_DIR:?set CARDS_DIR to the card drafts folder}"
+# Keep the historical Opus default for Claude; Codex selects its own default.
+if [[ -z "${STAND_OBJECT_MODEL:-}" && "${STAND_OBJECT_CLIENT:-claude}" == claude && "${STAND_OBJECT_AUTH:-subscription}" == subscription ]]; then
+  export STAND_OBJECT_MODEL=opus
+fi
 mkdir -p "${OUT}"
 
 start_proxy() {  # <stream> <port> <patch> <card> <variant> <verify>
@@ -29,7 +33,7 @@ run_stream() {
     local proxy
     proxy="$(start_proxy "${stream}" "${port}" "${patch}" "${card}" "${variant}" "${verify:-2}")"
     sleep 2
-    STAND_EVALUATOR=quality STAND_OBJECT_MODEL=opus STAND_MCP_URL="http://127.0.0.1:${port}/" \
+    STAND_EVALUATOR=quality STAND_MCP_URL="http://127.0.0.1:${port}/" \
       STAND_OUTCOME_LOG="${OUT}/outcomes-${stream}.jsonl" \
       "${STAND}/run_stand.sh" "${scenario}" --repeats 1 --tag "${tag}" < /dev/null > "${OUT}/run-${stream}-${port}.log" 2>&1 || true
     kill "${proxy}"
@@ -52,7 +56,7 @@ run_stream_shared() {
   while read -r _ _ _ _ _ scenario _; do
     n=$((n + 1))
     local tag="f31-${patch%.json}-${variant}-p${port}-n${n}"
-    STAND_EVALUATOR=quality STAND_OBJECT_MODEL=opus STAND_MCP_URL="http://127.0.0.1:${port}/" \
+    STAND_EVALUATOR=quality STAND_MCP_URL="http://127.0.0.1:${port}/" \
       STAND_OUTCOME_LOG="${OUT}/outcomes-${stream}.jsonl" \
       "${STAND}/run_stand.sh" "${scenario}" --repeats 1 --tag "${tag}" < /dev/null > "${OUT}/run-${stream}-${port}-n${n}.log" 2>&1 || true
     echo "${stream} ${scenario} ${tag} done"

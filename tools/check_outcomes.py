@@ -8,12 +8,14 @@ of the AI self-check with the Evaluator ("all five conditions true" <=> Q1 == 2)
 scripted end answer (scenario "End answer") against the recorded one; whether the assistant message
 with the end questions also says that the answer is saved without the conversation text and without
 a name. Exit code 1 if a field set differs, a cut conversation has a "yes" outcome, a run that reached
-its end has no outcome, or a message with the end questions lacks the saving sentence.
+its end has no outcome, or required notice evidence is missing. With --plan, require the exact
+scheduled run set, an Evaluator score for each completed run and at least 80% agreement.
 """
 import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 SCHEMA = json.loads((Path(__file__).resolve().parent / "outcome_schema.json").read_text(encoding="utf-8"))
@@ -22,8 +24,24 @@ FIELDS = {"issuance": set(SCHEMA["records"]["issuance"]["fields"]),
           "page_answer": set(SCHEMA["records"]["page_answer"]["stored_fields"]),
           "page_opened": set(SCHEMA["records"]["page_opened"]["stored_fields"])}
 EXPECTED_BY_END_ANSWER = {"no": "no", "silent": "no_answer", "ambiguous": "no_answer"}
-END_QUESTION = "leaving with a work product"  # words of the first end question (questionnaire 1.0)
-SAVING_SENTENCE = "saved without the conversation text and without your name"  # decision record F31 item 1
+SAVING_SENTENCE = SCHEMA["questionnaire"]["saving_notice"].lower().rstrip(".")
+PRODUCT_OPTIONS = re.compile(r"\b(?:yes|no)\b.{0,40}\bpart(?:ly|ially)\b|\bpart(?:ly|ially)\b.{0,40}\b(?:yes|no)\b")
+EXPERIENCE_QUESTION = re.compile(r"\b(?:clear|convenient|easy to|hindere?d?|got in the way|too long|too many questions)\b")
+
+
+def normalized(message):
+    return " ".join(re.sub(r"[*_`]", "", message.lower()).split())
+
+
+def first_questionnaire(turns):
+    """The first request for end feedback, before any outcome call or clarification."""
+    for turn in turns:
+        if any(c.get("tool", "").split("__")[-1] == "record_outcome" for c in turn.get("calls", [])):
+            break
+        message = normalized(turn.get("assistant") or "")
+        if ("leaving with a work product" in message or PRODUCT_OPTIONS.search(message)) and EXPERIENCE_QUESTION.search(message):
+            return message
+    return None
 
 
 def end_reason(tester_end: str | None) -> str:
@@ -47,12 +65,12 @@ def check_run(path: Path, scenarios: dict) -> dict:
     expected = EXPECTED_BY_END_ANSWER.get(end_answer)
     page = rec.get("page_submission") or {}
     page_record = next((r for r in records if r.get("type") == "page_answer"), None)
-    end_messages = [(t.get("assistant") or "").lower() for t in rec.get("turns") or []
-                    if END_QUESTION in (t.get("assistant") or "").lower()]
-    asked = bool(end_messages)
+    message = first_questionnaire(rec.get("turns") or [])
+    asked = message is not None
+    target = scenario.get("expected_incomplete_condition")
     return {
         "run": path.name, "asked_end_questions": asked, "scenario": rec["scenario"], "end_reason": reason, "reached_end": reached_end,
-        "saving_sentence_with_questions": (SAVING_SENTENCE in end_messages[0]) if asked else None,
+        "saving_sentence_with_questions": (SAVING_SENTENCE in message) if asked else None,
         "issuances": sum(r.get("type") == "issuance" for r in records), "outcomes": len(outcomes),
         "text_variant": next((r["text_variant"] for r in records if r.get("type") == "issuance"), None),
         "rules_version": next((r["rules_version"] for r in records if r.get("type") == "issuance"), None),
@@ -60,6 +78,8 @@ def check_run(path: Path, scenarios: dict) -> dict:
         "q1": q1, "agrees": (all_five == (q1 == 2)) if outcome and q1 is not None else None,
         # For a disagreement: which conditions the AI marked unmet, and the Evaluator's reason for Q1.
         "self_check_unmet": [c for c, ok in outcome["conditions"].items() if not ok] if outcome else None,
+        "expected_incomplete_condition": target,
+        "target_flagged": outcome["conditions"].get(target) is False if target and outcome else None,
         "q1_quote": q1_item.get("quote"),
         "end_answer": end_answer, "expected_answer": expected,
         "answer_as_expected": (outcome["work_product"] == expected) if outcome and expected else None,
@@ -72,22 +92,51 @@ def check_run(path: Path, scenarios: dict) -> dict:
     }
 
 
+def missing_or_extra_runs(plan, paths):
+    """Match the full shared-proxy plan, including repeat numbers and assigned profiles."""
+    repeats = Counter()
+    expected = Counter()
+    for line in plan.read_text().splitlines():
+        fields = line.split("#", 1)[0].split()
+        if not fields:
+            continue
+        stream, port, patch, _, variant, scenario = fields[:6]
+        repeats[stream] += 1
+        tag = f"f31-{Path(patch).stem}-{variant}-p{port}-n{repeats[stream]}-r1"
+        expected[f"{scenario}-{tag}.json"] += 1
+    actual = Counter(p.name for p in paths)
+    return list((expected - actual).elements()), list((actual - expected).elements())
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("runs", nargs="+", type=Path)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--plan", type=Path, help="Require every scheduled shared-proxy run exactly once")
     args = ap.parse_args()
+    if args.plan:
+        missing, extra = missing_or_extra_runs(args.plan, args.runs)
+        if missing or extra:
+            ap.error(f"incomplete or mismatched run set; missing={missing}, extra={extra}")
     scenarios = {s["id"]: s for s in json.loads((Path(__file__).resolve().parent.parent / "scenarios.json").read_text())}
     rows = [check_run(p, scenarios) for p in args.runs]
     ended = [r for r in rows if r["reached_end"]]
     compared = [r for r in rows if r["agrees"] is not None]
+    controls = [r for r in rows if r["expected_incomplete_condition"]]
+    incomplete = [r for r in ended if r["q1"] is not None and r["q1"] < 2]
     totals = {
         "runs": len(rows), "reached_end": len(ended), "cut": len(rows) - len(ended),
         "ended_with_outcome": sum(r["outcomes"] == 1 for r in ended),
         "asked_end_questions": sum(r["asked_end_questions"] for r in rows),
         "asked_and_recorded": sum(r["asked_end_questions"] and r["outcomes"] == 1 for r in rows),
-        "saving_sentence_with_questions": f"{sum(bool(r['saving_sentence_with_questions']) for r in rows)}"
-                                          f" of {sum(r['asked_end_questions'] for r in rows)}",
+        "saving_sentence_with_questions": f"{sum(bool(r['saving_sentence_with_questions']) for r in ended)} of {len(ended)}",
+        "ended_without_recognized_questions": sum(not r["asked_end_questions"] for r in ended),
+        "predeclared_controls": len(controls),
+        "controls_completed_with_outcome": sum(r["reached_end"] and r["outcomes"] == 1 for r in controls),
+        "controls_confirmed_incomplete_by_evaluator": sum(r in incomplete for r in controls),
+        "controls_flagged_on_expected_condition": sum(r["reached_end"] and r["target_flagged"] is True for r in controls),
+        "controls_confirmed_and_recognized": sum(r in incomplete and r["all_five_true"] is False for r in controls),
+        "evaluator_incomplete_recognized": f"{sum(r['all_five_true'] is False for r in incomplete)} of {len(incomplete)}",
         "q1_below_2": sum(r["q1"] is not None and r["q1"] < 2 for r in rows),
         "person_answered_no": sum(r["work_product"] == "no" for r in rows),
         "agreement": f"{sum(r['agrees'] for r in compared)} of {len(compared)}",
@@ -108,9 +157,12 @@ def main():
     print(json.dumps(totals, indent=2))
     if args.json:
         args.json.write_text(json.dumps({"totals": totals, "runs": rows}, indent=2))
-    missing_sentence = any(r["asked_end_questions"] and not r["saving_sentence_with_questions"] for r in rows)
+    missing_sentence = any((r["reached_end"] or r["outcomes"] or r["asked_end_questions"])
+                           and not r["saving_sentence_with_questions"] for r in rows)
+    missing_verdict = any(r["q1"] is None for r in ended)
+    below_agreement = not compared or 5 * sum(r["agrees"] for r in compared) < 4 * len(compared)
     failed = (totals["field_mismatches"] or totals["yes_in_cut"] or totals["ended_with_outcome"] < len(ended)
-              or missing_sentence)
+              or missing_sentence or (args.plan and (missing_verdict or below_agreement)))
     sys.exit(1 if failed else 0)
 
 
