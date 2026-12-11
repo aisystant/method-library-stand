@@ -38,7 +38,8 @@ def check_run(path: Path, scenarios: dict) -> dict:
     outcomes = [r for r in records if r.get("type") == "outcome"]
     reason = end_reason(rec.get("tester_end"))
     reached_end = reason == "no_question"
-    q1 = (((rec.get("verdict") or {}).get("characteristics") or {}).get("Q1") or {}).get("score")
+    q1_item = ((rec.get("verdict") or {}).get("characteristics") or {}).get("Q1") or {}
+    q1 = q1_item.get("score")
     outcome = outcomes[0] if outcomes else None
     all_five = outcome is not None and all(outcome["conditions"].values())
     scenario = scenarios.get(rec["scenario"], {})
@@ -57,6 +58,9 @@ def check_run(path: Path, scenarios: dict) -> dict:
         "rules_version": next((r["rules_version"] for r in records if r.get("type") == "issuance"), None),
         "work_product": outcome and outcome["work_product"], "all_five_true": all_five if outcome else None,
         "q1": q1, "agrees": (all_five == (q1 == 2)) if outcome and q1 is not None else None,
+        # For a disagreement: which conditions the AI marked unmet, and the Evaluator's reason for Q1.
+        "self_check_unmet": [c for c, ok in outcome["conditions"].items() if not ok] if outcome else None,
+        "q1_quote": q1_item.get("quote"),
         "end_answer": end_answer, "expected_answer": expected,
         "answer_as_expected": (outcome["work_product"] == expected) if outcome and expected else None,
         "in_sample": any(r.get("type") == "issuance" and r["in_verification_sample"] for r in records),
