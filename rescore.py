@@ -5,7 +5,8 @@ Conversations are not replayed: only the Evaluator is asked again. The source re
 stay untouched; for every record DIR/<name>.rescore.json keeps the old verdict and the
 new ones. --evaluator and --scenarios point at other versions of the prompt and the criteria
 (for example an earlier commit saved to a file), which gives a control: how much verdicts
-move between two askings when nothing was changed. An HTTP 402 from OpenRouter (no credit) stops the whole run.
+move between two askings when nothing was changed. STAND_EVALUATOR=quality switches the default
+prompt and the expected verdict shape to the leading-quality Evaluator. An HTTP 402 from OpenRouter (no credit) stops the whole run.
 """
 import argparse
 import json
@@ -29,7 +30,10 @@ def leading_first(versions):
 def rescore(path, scenarios, evaluator_prompt, passes):
     rec = json.loads(Path(path).read_text())
     scenario = scenarios[rec["scenario"]]
-    new = [rs.evaluate(scenario, rec["turns"], rec["tester_end"], evaluator_prompt, leading_first(rec["versions"]))
+    # The persona the Tester actually played (None for plain-Tester records), not the default.
+    persona = rec["versions"].get("persona")
+    new = [rs.evaluate(scenario, rec["turns"], rec["tester_end"], evaluator_prompt, leading_first(rec["versions"]),
+                       persona)
            for _ in range(passes)]
     return {"source": str(path), "tester_end": rec["tester_end"],
             "old_evaluator_prompt_sha256": rec["versions"]["evaluator_prompt_sha256"],
@@ -43,7 +47,7 @@ def main():
     ap.add_argument("records", nargs="+")
     ap.add_argument("--out", required=True)
     ap.add_argument("--passes", type=int, default=1)
-    ap.add_argument("--evaluator", default=str(rs.HERE / "prompts" / "evaluator.md"))
+    ap.add_argument("--evaluator", default=str(rs.HERE / "prompts" / rs.EVALUATOR_FILE))
     ap.add_argument("--scenarios", default=str(rs.HERE / "scenarios.json"))
     args = ap.parse_args()
     scenarios = {s["id"]: s for s in json.loads(Path(args.scenarios).read_text())}

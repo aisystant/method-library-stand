@@ -25,6 +25,14 @@ on:
         description: Model of the tested object (OpenRouter id)
         required: true
         default: anthropic/claude-sonnet-4.6
+      evaluator:
+        description: "Evaluator: 'criteria' (scenario criteria) or 'quality' (leading quality)"
+        required: true
+        default: criteria
+        type: choice
+        options:
+          - criteria
+          - quality
 
 permissions:
   contents: write
@@ -71,6 +79,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.STAND_OPENROUTER_KEY }}
           STAND_OBJECT_AUTH: openrouter
           STAND_OBJECT_MODEL: ${{ inputs.object_model }}
+          STAND_EVALUATOR: ${{ inputs.evaluator }}
         run: python3 run_scenario.py "${SCENARIO}" --repeats "${REPEATS}" --tag "${TAG}"
 
       - name: Records are English-only
