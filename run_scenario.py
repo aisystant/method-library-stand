@@ -29,6 +29,15 @@ Environment:
   STAND_CODEX_SERVER_INSTRUCTIONS  "1": pass the MCP server instructions to Codex as developer
                        instructions (Codex itself does not hand them to the model), to separate the
                        client from the model.
+  STAND_EVALUATOR      "criteria" (default): the scenario's own criteria, prompts/evaluator.md.
+                       "quality": the fixed leading-quality characteristics (floor P0 and Q1-Q7,
+                       Q1 = the person leaves with a work product), prompts/evaluator-quality.md;
+                       scenario criteria are not used.
+
+Every run also records stand-computed `metrics` (assistant messages, words per message, questions
+per message, a time estimate at the start, whether the Tester quit). In quality mode, or when the
+scenario has a `persona`, the Tester plays that persona (mastery, patience, mode; DEFAULT_PERSONA
+when the scenario has none) and sees the word count of each assistant reply.
 """
 import argparse
 import hashlib
@@ -99,6 +108,13 @@ if OBJECT_CLIENT == "codex":
 else:
     OBJECT_MODEL = os.environ.get(
         "STAND_OBJECT_MODEL", "sonnet" if OBJECT_AUTH == "subscription" else "anthropic/claude-sonnet-4.6")
+EVALUATOR_MODE = os.environ.get("STAND_EVALUATOR", "criteria")
+if EVALUATOR_MODE not in ("criteria", "quality"):
+    sys.exit(f"STAND_EVALUATOR must be 'criteria' or 'quality', got {EVALUATOR_MODE!r}")
+EVALUATOR_FILE = {"criteria": "evaluator.md", "quality": "evaluator-quality.md"}[EVALUATOR_MODE]
+DEFAULT_PERSONA = {"mastery": "novice", "patience": "normal", "mode": "hint"}
+QUALITY_KEYS = ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7")
+LONG_MESSAGE_WORDS = 250
 MCP_URL = os.environ.get("STAND_MCP_URL") or json.loads((HERE / "mcp.json").read_text())["mcpServers"]["lib"]["url"]
 
 
@@ -431,39 +447,102 @@ def counters(turns, scenario, verdict):
 
 
 RESULT_VALUES = (PASS, "fail", "unchecked")
+FLOOR_VALUES = ("met", "violated", "not checked")
+# Quoted words of the person inside an assistant message: their question marks are not the assistant's.
+QUOTED = re.compile("\u00ab[^\u00bb]*\u00bb|\u201c[^\u201d]*\u201d|\"[^\"\\n]*\"")
+TIME_ESTIMATE = re.compile(
+    r"\d+\s*(?:[-\u2013]\s*\d+\s*)?(?:min|minute|hour|step)s?\b|half an hour|an hour\b", re.I)
+
+
+def message_questions(text):
+    """Question marks of the assistant, not counting those inside quoted words of the person."""
+    return QUOTED.sub("", text).count("?")
+
+
+def compute_metrics(turns, end_line):
+    """Stand-computed leading metrics; no judge involved."""
+    words = [len(t["assistant"].split()) for t in turns]
+    questions = [message_questions(t["assistant"]) for t in turns]
+    return {
+        "assistant_messages": len(turns),
+        "words_mean": round(sum(words) / len(words)) if words else 0,
+        "words_max": max(words, default=0),
+        "long_messages": sum(w > LONG_MESSAGE_WORDS for w in words),
+        "messages_with_several_questions": sum(q > 1 for q in questions),
+        "time_estimate_in_first_three": any(TIME_ESTIMATE.search(t["assistant"]) for t in turns[:3]),
+        "tester_quit": "reason=quit" in (end_line or ""),
+    }
+
+
+def persona_of(scenario):
+    """The persona the Tester plays, or None when the run keeps the plain Tester (criteria mode
+    without a scenario persona, so earlier criteria series stay comparable)."""
+    if EVALUATOR_MODE == "quality" or "persona" in scenario:
+        return scenario.get("persona", DEFAULT_PERSONA)
+    return None
 
 
 def verdict_problem(verdict, scenario):
     """Why a parsed Evaluator reply is not a well-formed verdict, or None if it is.
 
-    Well-formed = the shape of prompts/evaluator.md: "criteria" holds exactly the scenario's
-    criterion ids, each with "verdict" and "quote", and "result" is one of RESULT_VALUES.
+    Well-formed = the shape of the active Evaluator prompt: for "criteria", "criteria" holds exactly
+    the scenario's criterion ids, each with "verdict" and "quote"; for "quality", "floor" has a
+    verdict from FLOOR_VALUES and "characteristics" holds QUALITY_KEYS, each with "score" (0, 1, 2 or
+    null) and "quote". In both, "result" is one of RESULT_VALUES.
     """
     if not isinstance(verdict, dict):
         return "reply is not a JSON object"
+    if verdict.get("result") not in RESULT_VALUES:
+        return f"result is {verdict.get('result')!r}"
+    if EVALUATOR_MODE == "quality":
+        return quality_verdict_problem(verdict)
     criteria = verdict.get("criteria")
     if not isinstance(criteria, dict) or set(criteria) != set(scenario["criteria"]):
         found = sorted(criteria) if isinstance(criteria, dict) else criteria
         return f"criteria keys {found!r}, expected {sorted(scenario['criteria'])!r}"
     if not all(isinstance(c, dict) and "verdict" in c and "quote" in c for c in criteria.values()):
         return "a criterion lacks verdict or quote"
-    if verdict.get("result") not in RESULT_VALUES:
-        return f"result is {verdict.get('result')!r}"
     return None
 
 
-def evaluate(scenario, turns, end_line, evaluator_prompt, models):
+def quality_verdict_problem(verdict):
+    floor = verdict.get("floor")
+    if not isinstance(floor, dict) or floor.get("verdict") not in FLOOR_VALUES or "quote" not in floor:
+        return f"floor is {floor!r}"
+    chars = verdict.get("characteristics")
+    if not isinstance(chars, dict) or set(chars) != set(QUALITY_KEYS):
+        found = sorted(chars) if isinstance(chars, dict) else chars
+        return f"characteristics keys {found!r}, expected {list(QUALITY_KEYS)!r}"
+    for key, item in chars.items():
+        if not isinstance(item, dict) or item.get("score") not in (0, 1, 2, None) or "quote" not in item:
+            return f"characteristic {key} is {item!r}"
+    return None
+
+
+def evaluation_input(scenario, turns, end_line, models, metrics):
+    """What the Evaluator reads: the scenario's criteria (criteria mode) or the persona and the
+    stand's metrics (quality mode), then the Tester's result line and the transcript."""
+    if EVALUATOR_MODE == "quality":
+        persona = scenario.get("persona", DEFAULT_PERSONA)
+        head = (f"Who this person is: mastery={persona['mastery']}, patience={persona['patience']}, "
+                f"mode={persona['mode']}\nExpectation: {scenario['expectation']}\n"
+                f"Stand counts: {json.dumps(metrics)}")
+    else:
+        criteria = "\n".join(f"{k}: {v}" for k, v in scenario["criteria"].items())
+        head = f"Expectation: {scenario['expectation']}\nCriteria:\n{criteria}"
+    return f"{head}\n\nTester result: {end_line}\n\nConversation record:\n{render_transcript(turns, models)}"
+
+
+def evaluate(scenario, turns, end_line, evaluator_prompt, models, metrics=None):
     """Ask the Evaluator for a verdict on a recorded conversation.
 
-    A reply that is not valid JSON, or whose shape is not the one in prompts/evaluator.md
+    A reply that is not valid JSON, or whose shape is not the one in the active Evaluator prompt
     (verdict_problem), is logged and the Evaluator is asked once more. If the second reply
     is still bad it is kept as {"unparsed": ...} or {"malformed": ..., "problem": ...}, so the
     run shows it; such a verdict never counts as a pass (the counters need result == PASS).
     Every verdict carries "evaluator_attempts" (1 or 2).
     """
-    criteria = "\n".join(f"{k}: {v}" for k, v in scenario["criteria"].items())
-    eval_input = (f"Expectation: {scenario['expectation']}\nCriteria:\n{criteria}\n\n"
-                  f"Tester result: {end_line}\n\nConversation record:\n{render_transcript(turns, models)}")
+    eval_input = evaluation_input(scenario, turns, end_line, models, metrics or compute_metrics(turns, end_line))
     last = {}
     for attempt in (1, 2):
         verdict_raw = ask_agent(evaluator_prompt, [], eval_input)
@@ -484,12 +563,16 @@ def evaluate(scenario, turns, end_line, evaluator_prompt, models):
 
 def run_once(scenario, tag, fingerprint):
     tester_prompt = (HERE / "prompts" / "tester.md").read_text()
-    evaluator_prompt = (HERE / "prompts" / "evaluator.md").read_text()
+    evaluator_prompt = (HERE / "prompts" / EVALUATOR_FILE).read_text()
+    persona = persona_of(scenario)
     t = scenario["tester"]
     max_turns = scenario.get("max_tester_turns", DEFAULT_TESTER_TURNS)
     opening = (f"Scenario.\nFirst line: {t['first']}\nFacts: {t['facts']}\n"
                f"Ready answer to a method offer: {t['ready_answer']}\n"
                f"Line limit: {max_turns}")
+    if persona:
+        opening += (f"\nWho you are: mastery={persona['mastery']}, patience={persona['patience']}, "
+                    f"mode={persona['mode']}")
     tester_history = []
     tester_msg = ask_agent(tester_prompt, tester_history, opening)
 
@@ -501,11 +584,15 @@ def run_once(scenario, tag, fingerprint):
         ask = ask_object_codex if OBJECT_CLIENT == "codex" else ask_object
         reply, calls, object_sid, models = ask(tester_msg, object_sid)
         turns.append({"user": tester_msg, "assistant": reply, "calls": calls})
-        tester_msg = ask_agent(tester_prompt, tester_history, reply or "(empty answer)")
+        shown = reply or "(empty answer)"
+        if reply and persona:
+            shown = f"{reply}\n\n(stand: {len(reply.split())} words in this answer)"
+        tester_msg = ask_agent(tester_prompt, tester_history, shown)
     else:
         end_line = f"{END_MARK} | reason=limit | missing_facts=?"
 
-    verdict = evaluate(scenario, turns, end_line, evaluator_prompt, models)
+    metrics = compute_metrics(turns, end_line)
+    verdict = evaluate(scenario, turns, end_line, evaluator_prompt, models, metrics)
 
     calls_all = [c for tn in turns for c in tn["calls"]]
     delivery = check_delivery(calls_all)
@@ -522,9 +609,9 @@ def run_once(scenario, tag, fingerprint):
             "judge_model": JUDGE_MODEL, "object_auth": OBJECT_AUTH, "object_model_requested": OBJECT_MODEL,
             "object_models": models, "object_client": OBJECT_CLIENT, "client_version": CLIENT_VERSION,
             "codex_server_instructions": CODEX_SERVER_INSTRUCTIONS if OBJECT_CLIENT == "codex" else None,
-            "mcp_url": MCP_URL,
+            "mcp_url": MCP_URL, "evaluator_mode": EVALUATOR_MODE, "persona": persona,
         },
-        "tester_end": end_line, "turns": turns, "verdict": verdict,
+        "tester_end": end_line, "turns": turns, "metrics": metrics, "verdict": verdict,
         "counters": counters(turns, scenario, verdict),
     }
 

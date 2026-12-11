@@ -14,7 +14,7 @@ The concept, the test method and the run log are kept by the library editor (WP-
 
 ## Run on GitHub (open runs)
 
-Anyone with write access starts a batch in the Actions tab: **Run stand -> Run workflow**, with a scenario id (or `all`), the number of repeats, a tag and the model of the tested object. The runner installs Claude Code, runs the batch against the live library with `STAND_OBJECT_AUTH=openrouter`, checks that the records are English-only, commits them to `runs/` and shows the batch summary on the run page. The OpenRouter key is the repository secret `STAND_OPENROUTER_KEY`.
+Anyone with write access starts a batch in the Actions tab: **Run stand -> Run workflow**, with a scenario id (or `all`), the number of repeats, a tag, the model of the tested object and the Evaluator (`criteria` or `quality`). The runner installs Claude Code, runs the batch against the live library with `STAND_OBJECT_AUTH=openrouter`, checks that the records are English-only, commits them to `runs/` and shows the batch summary on the run page. The OpenRouter key is the repository secret `STAND_OPENROUTER_KEY`.
 
 A draft card cannot be tried on GitHub yet: `tools/card_proxy.py` substitutes a local draft file, so draft trials still run locally.
 
@@ -26,9 +26,26 @@ Requires the `claude` CLI on the machine that runs the stand (logged in to a Cla
 ./run_stand.sh <scenario_id|all> [--repeats N] [--tag TAG]
 ```
 
-Environment switches (details in the docstring of `run_scenario.py`): `STAND_OBJECT_AUTH=subscription|openrouter` (default `subscription`), `STAND_OBJECT_MODEL`, `STAND_JUDGE_MODEL`, `STAND_MCP_URL` (point the tested object at a local `tools/card_proxy.py` to try a draft card before it is published).
+Environment switches (details in the docstring of `run_scenario.py`): `STAND_OBJECT_AUTH=subscription|openrouter` (default `subscription`), `STAND_OBJECT_MODEL`, `STAND_JUDGE_MODEL`, `STAND_MCP_URL` (point the tested object at a local `tools/card_proxy.py` to try a draft card before it is published), `STAND_EVALUATOR=criteria|quality` (default `criteria`; see "Leading-quality mode").
 
 `all` runs every scenario in `scenarios.json`; `--repeats` repeats each one. A run that fails (timeout, API error) is retried once, then reported as a failure and left out of the share.
+
+## Leading-quality mode
+
+`STAND_EVALUATOR=quality` scores how the assistant led the person through a method, not the content of the method (the author wrote it). The Evaluator then uses `prompts/evaluator-quality.md` instead of the scenario criteria: a floor P0 (the method was not substituted: `met` / `violated` / `not checked`) and seven characteristics scored 0, 1, 2 or `null` (no occasion), each with a quote:
+
+- **Q1 Work product** (the main one): the method's result is built on the person's material; a work product (document, changed rule, agreement with a named person, plan) is named explicitly; the person chose among two or three options; the done sign is checkable by an outsider; there is a deadline and a first action, collected in one saveable block.
+- **Q2 Clear start** (what we will do, the expected work product with the caveat that it may change, roughly how long), **Q3 Where we are** (step N of M), **Q4 Attention** (short messages, one question each, no drawn-out chains of small questions), **Q5 Within reach** (fits the person's mastery), **Q6 Support** (when the person is stuck), **Q7 Mode** (hint or teaching).
+
+A run passes when P0 is `met` and Q1 = 2.
+
+In quality mode (and in any mode when a scenario has a `persona` field) the Tester plays a persona: `{"mastery": "novice|experienced", "patience": "low|normal", "mode": "hint|teaching"}`, default `novice / normal / hint`. A novice answers "I don't understand the question" to an unexplained special word; the Tester quits (reason `quit`) after two answers in a row longer than 150 words (low patience) or 250 words (normal), or after the third "I don't understand the question" in a row; in teaching mode it asks not to be given the answers. To make this possible the Tester sees the word count of each assistant answer. Criteria-mode runs of scenarios without a `persona` keep the plain Tester, so earlier criteria series stay comparable.
+
+Every run, in either mode, records stand-computed `metrics`: `assistant_messages`, `words_mean`, `words_max`, `long_messages` (over 250 words), `messages_with_several_questions`, `time_estimate_in_first_three` (a time or step estimate in the first three answers) and `tester_quit`.
+
+`rescore.py` with `STAND_EVALUATOR=quality` re-scores recorded conversations with the quality Evaluator.
+
+**Library-level leading rules.** `tools/instruction-leading-0.1.json` and `0.2.json` are `--instruction-patch` files for `tools/card_proxy.py`: they replace the "Follow the card: ..." passage of the live server instructions (checked against server 1.2.0) with one set of leading rules for all cards - plan, work product and time before the first question; one question at a time, short messages, step N of M; support; hint mode by default and teaching mode on request; after the method's result, a work product with a checkable done sign, deadline and first action. Version 0.2 adds: name the expected work product at the start with a caveat, no chains of small questions, two or three work-product options to choose from. The live server is unchanged; the patch lets the stand try the rules before they are proposed to the library team.
 
 ## What a run records
 
