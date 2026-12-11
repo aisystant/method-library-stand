@@ -76,6 +76,8 @@ def check_run(path: Path, scenarios: dict) -> dict:
         "text_variant": next((r["text_variant"] for r in records if r.get("type") == "issuance"), None),
         "rules_version": next((r["rules_version"] for r in records if r.get("type") == "issuance"), None),
         "work_product": outcome and outcome["work_product"], "all_five_true": all_five if outcome else None,
+        "clear_and_convenient": outcome and outcome["clear_and_convenient"],
+        "hindered": outcome and outcome["hindered"],
         "q1": q1, "agrees": (all_five == (q1 == 2)) if outcome and q1 is not None else None,
         # For a disagreement: which conditions the AI marked unmet, and the Evaluator's reason for Q1.
         "self_check_unmet": [c for c, ok in outcome["conditions"].items() if not ok] if outcome else None,
@@ -141,6 +143,7 @@ def main():
         "evaluator_incomplete_recognized": f"{sum(r['all_five_true'] is False for r in incomplete)} of {len(incomplete)}",
         "q1_below_2": sum(r["q1"] is not None and r["q1"] < 2 for r in rows),
         "person_answered_no": sum(r["work_product"] == "no" for r in rows),
+        "convenience_answers": dict(Counter(r["clear_and_convenient"] for r in rows if r["outcomes"])),
         "agreement": f"{sum(r['agrees'] for r in compared)} of {len(compared)}",
         "scripted_answers_recorded_as_given": f"{sum(bool(r['answer_as_expected']) for r in rows if r['expected_answer'])}"
                                               f" of {sum(bool(r['expected_answer']) for r in rows)}",
