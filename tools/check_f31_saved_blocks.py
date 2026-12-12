@@ -32,6 +32,8 @@ REFERENCE = {
     "10541": ("deadline_first_action_one_block", True, True),
     "10551": ("method_result", True, True),
 }
+CHOICE_TURNS = {"10521": 7, "10531": 16, "10541": 8, "10551": 14}
+PRIOR_REPORT = ROOT / "runs/2026-12-12/outcome-check-f31-r19-calibration.json"
 CRITERIA = json.loads((ROOT / "tools/outcome_schema.json").read_text())["criteria"]
 PROMPT = RUBRIC + "\n\n" + json.dumps(CRITERIA["conditions"], ensure_ascii=False, indent=2)
 
@@ -70,12 +72,31 @@ def assess(stand, reader, source):
     return {"overall": overall, "judgment": json.loads(reply), "models": models}
 
 
+def add_choice(source, turns, turn_number, row):
+    if not 1 <= turn_number < row["source_turn"]:
+        raise ValueError("The participant must choose a product before the saved block")
+    quote = turns[turn_number - 1]["user"]
+    if not isinstance(quote, str) or not quote.strip():
+        raise ValueError("Empty participant choice")
+    row["choice"] = {"user_turn": turn_number, "quote": quote}
+    return f"Participant's choice of work product (verbatim): {quote}\n\n{source}"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--calibration", action="store_true")
+    parser.add_argument("--with-choice", action="store_true",
+                        help="Include the preselected verbatim choice from each reviewed conversation")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("records", nargs="+", type=Path)
     args = parser.parse_args()
+    if args.with_choice and not args.calibration:
+        parser.error("--with-choice requires reviewed choice turns from the calibration records")
+    if args.with_choice:
+        baseline = json.loads(PRIOR_REPORT.read_text())
+        if baseline["prompt"] != PROMPT:
+            parser.error("The assessment rubric differs from round 19")
+        previous = {item["record"]: item["block_sha256"] for item in baseline["rows"]}
     expected_ports = set(REFERENCE) if args.calibration else {f"106{n}1" for n in range(1, 6)}
     ports = [p.stem.split("-p")[-1].split("-")[0] for p in args.records]
     if set(ports) != expected_ports or len(ports) != len(expected_ports):
@@ -101,6 +122,11 @@ def main():
                 if not source:
                     continue
                 row["block_sha256"] = hashlib.sha256(source.encode()).hexdigest()
+                if args.with_choice:
+                    if previous.get(path.name) != row["block_sha256"]:
+                        raise ValueError(f"{path.name}: the saved block differs from round 19")
+                    source = add_choice(source, turns, CHOICE_TURNS[port], row)
+                    row["input_sha256"] = hashlib.sha256(source.encode()).hexdigest()
                 for reader in ("codex", "evaluator"):
                     jobs.append((row, reader, pool.submit(assess, stand, reader, source)))
             for row, reader, future in jobs:
