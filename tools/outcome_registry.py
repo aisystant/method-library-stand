@@ -97,10 +97,13 @@ def split_criteria(version):
     changes = SCHEMA["split_assessment_revisions"].get(version)
     if not changes:
         raise ValueError("Unsupported assessment criteria")
-    criteria = deepcopy(SPLIT)
+    criteria = deepcopy(split_criteria(changes.get("extends", SPLIT["criteria_version"])))
     criteria["criteria_version"] = version
-    for name, text in changes.items():
-        criteria["fields"][name]["criterion"] += " " + text
+    if changes.get("require_prior_sign"):
+        criteria["require_prior_sign"] = True
+    for name in criteria["fields"]:
+        if name in changes:
+            criteria["fields"][name]["criterion"] += " " + changes[name]
     return criteria
 
 

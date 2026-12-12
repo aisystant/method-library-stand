@@ -111,7 +111,13 @@ def check_run(path: Path, scenarios: dict, task_products=False) -> dict:
         "field_mismatch": bad_fields, "yes_in_cut": bool(outcome and not reached_end and outcome["work_product"] == "yes"),
     }
     if SPLIT_VERSIONS.intersection(criteria.values()):
-        judgment = rec.get("delivery_assessment", {}).get("judgment", {})
+        assessment = rec.get("delivery_assessment", {})
+        judgment = assessment.get("judgment", {})
+        issued_version = criteria.get((outcome or {}).get("label_hash"))
+        revision = SCHEMA["split_assessment_revisions"].get(issued_version, {})
+        if revision.get("require_prior_sign"):
+            row["prior_sign_agreed"] = bool(assessment.get("agreement"))
+            row["agreement_error"] = assessment.get("error")
         row["assessments"] = {}
         for name, spec in SPLIT["fields"].items():
             assistant = (outcome or {}).get(name)
@@ -119,6 +125,9 @@ def check_run(path: Path, scenarios: dict, task_products=False) -> dict:
             row["assessments"][name] = {
                 "assistant": assistant, "evaluator": evaluator,
                 "agrees": assistant in spec["values"] and assistant == evaluator}
+        if row.get("prior_sign_agreed") is False:
+            # Two unknowns cannot demonstrate that the resolution test was agreed.
+            row["assessments"]["difficulty_resolved"]["agrees"] = False
     if task_products:
         if __package__:
             from .check_generated_task_products import audit_bold_markup
@@ -232,6 +241,8 @@ def main():
     }
     if any("assessments" in row for row in rows):
         totals["assessments"] = assessment_totals(rows)
+        if any("prior_sign_agreed" in row for row in rows):
+            totals["assessments"]["prior_sign_agreed"] = sum(bool(r.get("prior_sign_agreed")) for r in rows)
     if args.task_products:
         totals["task_products"] = task_product_totals(rows)
     missing_controls = []

@@ -11,6 +11,99 @@ from tools.check_outcomes import SAVING_SENTENCE, first_questionnaire, missing_o
 PARAPHRASE = "Did you get what you needed: **yes, partly, or no**? Was this easy to follow?"
 
 
+class ResolutionEvidenceTest(unittest.TestCase):
+    def setUp(self):
+        self.turns = [
+            {"user": "I cannot get a refund.", "assistant": "Would a written ruling resolve it?"},
+            {"user": "Yes, that is the test.", "assistant": "An email or a call sheet?"},
+            {"user": "The email.", "assistant": "Save this: Dear manager, please rule on my case. No reply yet."},
+        ]
+        self.answer = {"agreement": {"sign": "a written ruling", "accepted_at": 2, "chosen_at": 3},
+                       "product_ready": {"value": "yes", "quote": "Dear manager", "reason": "Draft present"},
+                       "difficulty_resolved": {"value": "no", "quote": "No reply yet.", "reason": "Ruling pending"}}
+
+    def evaluate(self):
+        from tools.check_f31_assessments import evaluate_delivery
+
+        def judge(prompt, history, text):
+            self.assertIn("BEFORE choosing", prompt)
+            self.assertIn("Turn 2 Participant:", text)
+            return json.dumps(self.answer)
+
+        return evaluate_delivery(self.turns, judge, "2.2")
+
+    def test_confirmed_proposal_and_participant_correction(self):
+        self.assertEqual(self.evaluate()["agreement"]["accepted_at"], 2)
+        self.turns[1]["user"] = "No, I need a written ruling on deductions."
+        self.answer["agreement"]["sign"] = "a written ruling on deductions"
+        self.assertEqual(self.evaluate()["judgment"]["difficulty_resolved"]["value"], "no")
+
+    def test_late_fabricated_and_missing_signs(self):
+        for changed in ({"accepted_at": 3}, {"chosen_at": 1}, {"chosen_at": None},
+                        {"sign": "an invented sign"}, {"sign": "Dear manager"}, {"accepted_at": False}):
+            saved = self.answer["agreement"]
+            self.answer["agreement"] = {**saved, **changed}
+            self.assertIn("error", self.evaluate(), changed)
+            self.answer["agreement"] = saved
+        self.answer["agreement"] = None
+        self.assertIn("error", self.evaluate())
+        self.answer["difficulty_resolved"]["value"] = "unknown"
+        result = self.evaluate()
+        self.assertIsNone(result["agreement"])
+        self.assertEqual(result["judgment"]["product_ready"]["value"], "yes")
+
+    def test_retains_facts_and_conditions_but_not_visible_verdicts(self):
+        from tools.check_generated_task_products import review_text
+
+        raw = ("**Step 3 of 4 — Schedule ready**\n"
+               "> **Check:** The proposal meets its agreed test.\n"
+               "> **Readiness verdict:** all fields complete.\n"
+               "**Self-check:** pass.\nproduct_ready: yes\ndifficulty_resolved: partly\n"
+               "Readiness test: the draft is ready when both dates are included.\n"
+               "| Contact client | Client email | Both dates are present |\n"
+               "The draft meets the agreed content test. The customer has not replied.")
+        visible = review_text(raw)
+        self.assertIn("Step 3 of 4", visible)
+        self.assertIn("ready when both dates", visible)
+        self.assertIn("The customer has not replied.", visible)
+        self.assertIn("Client email", visible)
+        for clue in ("Schedule ready", "meets", "Self-check", "Readiness verdict", "product_ready",
+                     "difficulty_resolved"):
+            self.assertNotIn(clue, visible)
+
+    def test_interrupted_delivery_is_filtered_before_the_survey(self):
+        from tools.check_generated_task_products import review_turns
+
+        partial = [{"user": "Go ahead.", "assistant": "Save this: email to Lee.\nSelf-check: pass."}]
+        self.assertEqual(review_turns(partial)[0]["assistant"], "Save this: email to Lee.")
+        self.assertEqual(review_turns(partial), review_turns(partial, delivery_only=True))
+        unrelated = [{"user": "What is readiness?", "assistant": "Self-check: can I read it?"}]
+        self.assertEqual(review_turns(unrelated), unrelated)
+
+    def test_saved_records_show_neither_grades_nor_survey_replies(self):
+        from tools.check_f31_assessments import evidence
+        from tools.check_generated_task_products import NOTICE, review_turns
+
+        folder = Path(__file__).resolve().parents[1] / "runs/2026-12-12"
+        frozen = json.loads((folder / "outcome-check-f31-r24.json").read_text())
+        self.assertEqual(len(frozen["runs"]), 5)
+        for row in frozen["runs"]:
+            turns = json.loads((folder / row["run"]).read_text())["turns"]
+            original = json.dumps(turns)
+            visible = review_turns(turns)
+            self.assertEqual(len(visible), row["task_products"]["source_turn_1based"])
+            self.assertEqual([t["user"] for t in visible], [t["user"] for t in turns[:len(visible)]])
+            raw = turns[len(visible) - 1]["assistant"]
+            source = evidence(turns)
+            for line in raw.splitlines():
+                if "|" in line or "readiness test:" in line.lower():
+                    self.assertIn(line.strip(), source)
+            for hidden in (row.get("visible_readiness_statement"), NOTICE, "record_outcome", "Self-check:"):
+                if hidden:
+                    self.assertNotIn(hidden, source)
+            self.assertEqual(json.dumps(turns), original)
+
+
 class ClosingQuestionsTest(unittest.TestCase):
     def message(self, texts):
         return first_questionnaire([{"assistant": text, "calls": []} for text in texts])
@@ -141,6 +234,26 @@ class ClosingQuestionsTest(unittest.TestCase):
             row = check_run(path, {})
             self.assertEqual(row["field_mismatch"], ["outcome"])
             self.assertFalse(row["assessments"]["difficulty_resolved"]["agrees"])
+
+    def test_no_sign_no_match(self):
+        from tools.check_outcomes import check_run, assessment_totals
+
+        sample = next((Path(__file__).resolve().parents[1] / "runs/2026-12-12").glob("S-*-p10911-n1-r1.json"))
+        record = json.loads(sample.read_text())
+        for event in record["outcome_records"]:
+            if event["type"] == "issuance":
+                event["criteria_version"] = "2.2"
+            elif event["type"] == "outcome":
+                event["difficulty_resolved"] = "unknown"
+        record["delivery_assessment"]["judgment"]["difficulty_resolved"]["value"] = "unknown"
+        record["delivery_assessment"]["agreement"] = None
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.json"
+            path.write_text(json.dumps(record))
+            row = check_run(path, {})
+            self.assertFalse(row["prior_sign_agreed"])
+            self.assertTrue(row["assessments"]["product_ready"]["agrees"])
+            self.assertEqual(assessment_totals([row])["both_matched"], 0)
 
     def test_joint_agreement_requires_the_same_four_cases(self):
         from tools.check_outcomes import assessment_totals

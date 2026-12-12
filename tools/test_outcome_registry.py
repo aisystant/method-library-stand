@@ -181,6 +181,26 @@ class RegistryTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             Registry(self.path, "0.16", schema_version="2.0", criteria_version="unknown")
 
+    def test_prior_sign_uses_shared_criteria_and_no_new_outcome_fields(self):
+        from tools.check_f31_assessments import delivery_prompt
+        from outcome_registry import split_criteria
+
+        patch = json.loads((TOOLS / "instruction-leading-0.17.json").read_text())
+        version = patch["outcome_criteria_version"]
+        criteria = split_criteria(version)
+        reg = Registry(self.path, "0.17", schema_version=patch["outcome_schema_version"], criteria_version=version)
+        self.assertEqual(version, "2.2")
+        self.assertIn("BEFORE choosing", delivery_prompt(criteria))
+        props = reg.tool_definition["inputSchema"]["properties"]
+        for key in ("difficulty_resolved", "product_ready"):
+            self.assertEqual(criteria["fields"][key]["criterion"], props[key]["description"])
+            self.assertTrue(props[key]["description"].startswith(split_criteria("2.1")["fields"][key]["criterion"]))
+        label = reg.issue("M.1", "draft", "test", "card")["label"]
+        args = valid_outcome(label, schema_version="2.0", product_ready="yes", difficulty_resolved="unknown")
+        self.assertFalse(reg.record_outcome(dict(args, agreement="a written ruling"))[0])
+        self.assertTrue(reg.record_outcome(args)[0])
+        self.assertNotIn("a written ruling", self.path.read_text())
+
     def test_expired_labels_are_purged(self):
         reg = Registry(records_path=self.path, rules_version="test", label_ttl_seconds=-1)
         reg.issue("M.1", "rel", "t", "card")

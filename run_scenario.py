@@ -366,14 +366,13 @@ def render_transcript(turns, models):
     """Conversation for the Evaluator. After each card read the stand adds the card's model
     threshold and the tested model, which the cut tool result does not show (criteria like
     S4 K2 depend on both)."""
+    from tools.check_generated_task_products import review_turns
+
     lines = []
-    for t in turns:
+    for t in review_turns(turns):
         lines.append(f"USER: {t['user']}")
         for c in t["calls"]:
             if c["tool"].endswith("record_outcome"):
-                # Its arguments carry the AI's self-check and the person's answer; showing them would make the
-                # Evaluator's Q1 depend on the self-check it is compared with.
-                lines.append("[library call: record_outcome (arguments not shown)]")
                 continue
             lines.append(f"[library call: {c['tool']} {json.dumps(c['input'], ensure_ascii=False)}"
                          f" -> {c.get('result_excerpt', '')[:200]}]")
