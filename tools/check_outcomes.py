@@ -24,6 +24,7 @@ FIELDS = {"issuance": set(SCHEMA["records"]["issuance"]["fields"]),
           "page_answer": set(SCHEMA["records"]["page_answer"]["stored_fields"]),
           "page_opened": set(SCHEMA["records"]["page_opened"]["stored_fields"])}
 SPLIT = SCHEMA["split_assessment"]
+SPLIT_VERSIONS = {SPLIT["criteria_version"], *SCHEMA["split_assessment_revisions"]}
 EXPECTED_BY_END_ANSWER = {"no": "no", "silent": "no_answer", "ambiguous": "no_answer"}
 SAVING_SENTENCE = SCHEMA["questionnaire"]["saving_notice"].lower().rstrip(".")
 PRODUCT_OPTIONS = re.compile(r"\b(?:yes|no)\b.{0,40}\bpart(?:ly|ially)\b|\bpart(?:ly|ially)\b.{0,40}\b(?:yes|no)\b")
@@ -56,7 +57,7 @@ def matches_fields(record, criteria_by_label):
     if kind != "outcome":
         return expected is not None and set(record) == expected
     version = record.get("schema_version")
-    split = criteria_by_label.get(record.get("label_hash")) == SPLIT["criteria_version"]
+    split = criteria_by_label.get(record.get("label_hash")) in SPLIT_VERSIONS
     if split:
         expected = expected | set(SPLIT["fields"])
         if any(record.get(k) not in spec["values"] for k, spec in SPLIT["fields"].items()):
@@ -109,7 +110,7 @@ def check_run(path: Path, scenarios: dict, task_products=False) -> dict:
                                 if page_record and outcome else None),
         "field_mismatch": bad_fields, "yes_in_cut": bool(outcome and not reached_end and outcome["work_product"] == "yes"),
     }
-    if SPLIT["criteria_version"] in criteria.values():
+    if SPLIT_VERSIONS.intersection(criteria.values()):
         judgment = rec.get("delivery_assessment", {}).get("judgment", {})
         row["assessments"] = {}
         for name, spec in SPLIT["fields"].items():
@@ -167,6 +168,15 @@ def missing_or_extra_runs(plan, paths):
     return list((expected - actual).elements()), list((actual - expected).elements())
 
 
+def assessment_totals(rows):
+    # Use all scheduled conversations, including any without a recorded assessment.
+    pairs = [row["assessments"] for row in rows if "assessments" in row]
+    matches = {name: sum(row[name]["agrees"] for row in pairs) for name in SPLIT["fields"]}
+    both = sum(all(row[name]["agrees"] for name in SPLIT["fields"]) for row in pairs)
+    return {"scheduled": len(rows), "matches": matches, "both_matched": both,
+            "joint_agreement_at_least_80_percent": bool(rows) and 5 * both >= 4 * len(rows)}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("runs", nargs="+", type=Path)
@@ -220,13 +230,8 @@ def main():
         "field_mismatches": sum(bool(r["field_mismatch"]) for r in rows),
         "yes_in_cut": sum(r["yes_in_cut"] for r in rows),
     }
-    split_rows = [r["assessments"] for r in rows if "assessments" in r]
-    if split_rows:
-        totals["assessments"] = {
-            "scheduled": len(split_rows),
-            "matches": {name: sum(row[name]["agrees"] for row in split_rows) for name in SPLIT["fields"]},
-            "both_matched": sum(all(field["agrees"] for field in row.values()) for row in split_rows),
-        }
+    if any("assessments" in row for row in rows):
+        totals["assessments"] = assessment_totals(rows)
     if args.task_products:
         totals["task_products"] = task_product_totals(rows)
     missing_controls = []
@@ -247,6 +252,8 @@ def main():
     below_agreement = not denominator or 5 * matches < 4 * denominator
     failed = (totals["field_mismatches"] or totals["yes_in_cut"] or totals["ended_with_outcome"] < len(ended)
               or missing_sentence or missing_controls
+              or (args.transfer_control and "assessments" in totals
+                  and not totals["assessments"]["joint_agreement_at_least_80_percent"])
               or (args.task_products and not totals["task_products"]["agreement_at_least_80_percent"])
               or (args.plan and (totals["stand_errors"] or missing_verdict or below_agreement)))
     sys.exit(1 if failed else 0)

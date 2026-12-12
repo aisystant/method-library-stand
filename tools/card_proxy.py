@@ -76,6 +76,7 @@ RANDOM = random.Random(int(option_value("--seed") or 0))
 RECORDS_ARG = option_value("--records")
 REGISTRY = RECORDS_ARG and Registry(
     records_path=Path(RECORDS_ARG),
+    criteria_version=(INSTRUCTION_PATCH or {}).get("outcome_criteria_version"),
     schema_version=(INSTRUCTION_PATCH or {}).get("outcome_schema_version", SCHEMA["schema_version"]),
     rules_version=option_value("--rules-version") or (Path(PATCH_ARG).stem if PATCH_ARG else "live"),
     verify_every=int(option_value("--verify-every") or 5),

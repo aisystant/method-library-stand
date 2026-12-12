@@ -157,6 +157,30 @@ class RegistryTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             Registry(self.path, "unrecognized", schema_version="other")
 
+    def test_criteria_revision_is_shared_without_rewriting_previous_trials(self):
+        from tools.check_f31_assessments import RUBRIC, evaluate_delivery
+
+        patch = json.loads((TOOLS / "instruction-leading-0.16.json").read_text())
+        version = patch["outcome_criteria_version"]
+        reg = Registry(self.path, "0.16", schema_version=patch["outcome_schema_version"], criteria_version=version)
+        self.assertEqual(reg.issue("M.1", "draft", "test", "card")["criteria_version"], "2.1")
+        old = Registry(self.path, "0.15", schema_version="2.0")
+        previous = old.tool_definition["inputSchema"]["properties"]
+
+        def reader(prompt, history, source):
+            criteria = json.loads(prompt[len(RUBRIC):])
+            self.assertEqual(criteria["criteria_version"], version)
+            for name in ("product_ready", "difficulty_resolved"):
+                wording = reg.tool_definition["inputSchema"]["properties"][name]["description"]
+                self.assertEqual(criteria["fields"][name]["criterion"], wording)
+                self.assertNotEqual(previous[name]["description"], wording)
+            return "invalid evidence"
+
+        verdict = evaluate_delivery([{"user": "Can I finish?", "assistant": "Save this: a plan."}], reader, version)
+        self.assertEqual(verdict["invalid_reply"], "invalid evidence")
+        with self.assertRaises(ValueError):
+            Registry(self.path, "0.16", schema_version="2.0", criteria_version="unknown")
+
     def test_expired_labels_are_purged(self):
         reg = Registry(records_path=self.path, rules_version="test", label_ttl_seconds=-1)
         reg.issue("M.1", "rel", "t", "card")

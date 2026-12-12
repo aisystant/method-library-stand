@@ -90,6 +90,20 @@ def release_or_unknown(release_id) -> str:
     return release_id if isinstance(release_id, str) and RELEASE_ID.fullmatch(release_id) else "unknown"
 
 
+def split_criteria(version):
+    """Expand the version pinned at issuance for both independent readers."""
+    if version == SPLIT["criteria_version"]:
+        return SPLIT
+    changes = SCHEMA["split_assessment_revisions"].get(version)
+    if not changes:
+        raise ValueError("Unsupported assessment criteria")
+    criteria = deepcopy(SPLIT)
+    criteria["criteria_version"] = version
+    for name, text in changes.items():
+        criteria["fields"][name]["criterion"] += " " + text
+    return criteria
+
+
 def assessment_fields(version):
     if version == DEFAULT_SCHEMA:
         return {}
@@ -135,6 +149,7 @@ class Registry:
     label_ttl_seconds: int = 24 * 3600
     page_ttl_seconds: int = 72 * 3600
     schema_version: str = DEFAULT_SCHEMA
+    criteria_version: str | None = None
     _issued: dict = field(default_factory=dict)       # label hash -> (expiry, issuance record)
     _outcomes: set = field(default_factory=set)       # label hashes with an outcome (purged with the label)
     _page_codes: dict = field(default_factory=dict)   # code hash -> (expiry, label hash), until redeemed
@@ -145,12 +160,18 @@ class Registry:
     def __post_init__(self):
         # The stand selects one contract before issuance. The caller cannot switch versions.
         self.assessments = assessment_fields(self.schema_version)
+        baseline = SPLIT["criteria_version"] if self.assessments else SCHEMA["criteria"]["version"]
+        if self.criteria_version is None:
+            self.criteria_version = baseline
+        if not self.assessments and self.criteria_version != baseline:
+            raise ValueError("Unexpected criteria for legacy schema")
         self.tool_definition = deepcopy(TOOL_DEFINITION)
         if self.assessments:
-            self.tool_definition["description"] += " " + SPLIT["independence"]
+            criteria = split_criteria(self.criteria_version)
+            self.tool_definition["description"] += " " + criteria["independence"]
             schema = self.tool_definition["inputSchema"]
             schema["properties"]["schema_version"]["enum"] = [self.schema_version]
-            for name, spec in self.assessments.items():
+            for name, spec in criteria["fields"].items():
                 schema["required"].append(name)
                 schema["properties"][name] = {
                     "type": "string", "enum": spec["values"], "description": spec["criterion"]}
@@ -182,7 +203,7 @@ class Registry:
                       "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
                       "text_variant": text_variant, "rules_version": self.rules_version,
                       "questionnaire_version": SCHEMA["questionnaire"]["version"],
-                      "criteria_version": SPLIT["criteria_version"] if self.assessments else SCHEMA["criteria"]["version"],
+                      "criteria_version": self.criteria_version,
                       "in_verification_sample": in_sample, "issue_day": day()}
             self._issued[record["label_hash"]] = (time.time() + self.label_ttl_seconds, record)
             self._write(record)

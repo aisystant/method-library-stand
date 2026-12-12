@@ -142,6 +142,21 @@ class ClosingQuestionsTest(unittest.TestCase):
             self.assertEqual(row["field_mismatch"], ["outcome"])
             self.assertFalse(row["assessments"]["difficulty_resolved"]["agrees"])
 
+    def test_joint_agreement_requires_the_same_four_cases(self):
+        from tools.check_outcomes import assessment_totals
+
+        def pair(product, difficulty):
+            return {"assessments": {"product_ready": {"agrees": product},
+                                    "difficulty_resolved": {"agrees": difficulty}}}
+
+        good = pair(True, True)
+        result = assessment_totals([good, good, good, pair(True, False), pair(False, True)])
+        self.assertEqual(result["matches"], {"product_ready": 4, "difficulty_resolved": 4})
+        self.assertEqual(result["both_matched"], 3)
+        self.assertFalse(result["joint_agreement_at_least_80_percent"])
+        self.assertTrue(assessment_totals([good] * 4 + [{}])["joint_agreement_at_least_80_percent"])
+        self.assertFalse(assessment_totals([good] * 3 + [{}, {}])["joint_agreement_at_least_80_percent"])
+
     def test_bold_audit_cannot_rescue_changed_words(self):
         from tools.check_generated_task_products import audit_bold_markup
 
