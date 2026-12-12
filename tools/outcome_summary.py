@@ -9,8 +9,8 @@ version, release and text, questionnaire and criteria versions, and ISO week of 
 under different versions are never mixed. Per group: issuances, outcomes, share of issuances without an
 outcome, the person's answers, the AI's messages, the AI self-check against the person's answer, and the
 verification page (sampled, opened, answered, disagreeing). Every share is shown with its denominator.
-Groups with fewer than --min-group outcomes show the issuance count only. The variant split is checked
-against the assigned share of card texts (--expected-card-share; without it the split is only listed).
+Suppress groups with fewer than five outcomes before preparing the report. --min-group can raise this
+minimum. Only visible groups contribute to the variant split. Edition numbers are local to the report.
 Each stand run is one conversation. For the same versioned text in that run, one issuance counts
 towards completion and later reads count as repeats. Any of the labels can receive the outcome.
 Flat logs carry no conversation boundary and report their own label counts separately.
@@ -22,6 +22,10 @@ import math
 from collections import Counter, defaultdict
 from pathlib import Path
 
+MIN_OUTCOMES = 5
+SCHEMA = json.loads(Path(__file__).with_name("outcome_schema.json").read_text(encoding="utf-8"))
+SPLIT = SCHEMA["split_assessment"]
+SPLIT_CRITERIA = {SPLIT["criteria_version"], *SCHEMA["split_assessment_revisions"]}
 ANSWERED = ("yes", "partly", "no")
 
 
@@ -53,6 +57,12 @@ def iso_week(day: str) -> str:
 def group_key(iss: dict) -> tuple:
     return (iss["method_id"], iss["text_variant"], iss["rules_version"], iss["release_id"], iss["text_sha256"],
             iss["questionnaire_version"], iss["criteria_version"], iso_week(iss["issue_day"]))
+
+
+def bound_schema(issuance):
+    # The stand pins each criteria version to one outcome schema at issuance.
+    contract = SPLIT if issuance["criteria_version"] in SPLIT_CRITERIA else SCHEMA
+    return contract["schema_version"]
 
 
 def by_label(records, kind):
@@ -88,7 +98,6 @@ def detail(keys, issuances, outcomes, opened, pages):
                  f"answered {sum(k in pages for k in sampled)}; disagrees with the record: {share(disagree, len(both))}"),
         "hindered": ", ".join(f"{h} {n}" for h, n in Counter(
             h for o in got for h in o["hindered"] if h != "nothing").most_common()) or "-",
-        "schema": ", ".join(sorted({o["schema_version"] for o in got})),
     }
 
 
@@ -114,32 +123,47 @@ def session_counts(issuances, outcomes, sessions):
     return counts
 
 
-def group_rows(records, min_group, sessions=None):
+def group_rows(records, min_group=MIN_OUTCOMES, sessions=None):
+    """Return only publishable aggregates. Labels and edition hashes stay inside this function."""
+    if min_group < MIN_OUTCOMES:
+        raise ValueError(f"Minimum group size must be at least {MIN_OUTCOMES} outcomes")
     issuances = by_label(records, "issuance")
-    outcomes, opened, pages = by_label(records, "outcome"), by_label(records, "page_opened"), by_label(records, "page_answer")
+    outcomes = {key: outcome for key, outcome in by_label(records, "outcome").items()
+                if key in issuances and outcome["schema_version"] == bound_schema(issuances[key])}
+    opened = by_label(records, "page_opened")
+    pages = by_label(records, "page_answer")
     counts = session_counts(issuances, outcomes, sessions or {})
     groups = defaultdict(list)
     for key, iss in issuances.items():
         groups[group_key(iss)].append(key)
+
     rows = []
+    editions = {}
     for gkey, keys in sorted(groups.items()):
         n_out = sum(k in outcomes for k in keys)
-        row = {"key": gkey, "issuances": len(keys)}
         if n_out < min_group:
-            row["hidden"] = True
-        else:
-            c = counts[gkey]
-            row.update(first=c["first"], repeated=c["repeated"], unscoped=c["unscoped"],
-                       unscoped_missing=share(c["unscoped_missing"], c["unscoped"]),
-                       without_outcome=share(c["missing"], c["first"]),
-                       **detail(keys, issuances, outcomes, opened, pages))
-        rows.append(row)
-    return rows, issuances
+            continue
+        method, variant, rules, release, text, questionnaire, criteria, week = gkey
+        edition = editions.setdefault((release, text), len(editions) + 1)
+        c = counts[gkey]
+        rows.append({
+            "method": method, "variant": variant, "rules": rules, "week": week,
+            "edition": edition, "questionnaire": questionnaire, "criteria": criteria,
+            "schema": bound_schema(issuances[keys[0]]),
+            "issuances": len(keys), "outcomes": n_out,
+            "first": c["first"], "repeated": c["repeated"], "unscoped": c["unscoped"],
+            "unscoped_missing": share(c["unscoped_missing"], c["unscoped"]),
+            "without_outcome": share(c["missing"], c["first"]),
+            **detail(keys, issuances, outcomes, opened, pages),
+        })
+    return rows
 
 
 def split_check(counts: Counter, expected_card_share) -> str:
     total = counts["card"] + counts["original"]
-    listed = f"card {counts['card']}, original {counts['original']}"
+    listed = ", ".join(f"{variant} {counts[variant]}" for variant in ("card", "original") if counts[variant])
+    if expected_card_share is not None and 0 < expected_card_share < 1 and len(counts) < 2:
+        return f"{listed}. Both variants are needed to check the split."
     if expected_card_share is None or not total:
         return listed
     expected = expected_card_share * total
@@ -149,40 +173,38 @@ def split_check(counts: Counter, expected_card_share) -> str:
     return f"{listed}; assigned card share {expected_card_share:g}: {'as assigned' if ok else 'MISMATCH, do not compare'}"
 
 
-def render(rows, issuances, min_group, title, expected_card_share):
+def render(rows, title, expected_card_share=None):
     lines = [f"# {title}", "",
              "One group is one method, text variant (card or author's original), version of the leading rules, release "
              "and text, questionnaire and criteria versions, and week. An issuance is one time the server gave out the "
              "method's text; it is not always a conversation (the text is also read before the person agrees, and by "
-             "programs). Every share shows its denominator.", ""]
-    for r in rows:
-        method, variant, rules, release, text, questionnaire, criteria, week = r["key"]
-        lines.append(f"## {method} - {variant} - rules {rules} - {week}")
-        lines.append(f"- Release {release}, text {text[:12]}, questionnaire {questionnaire}, criteria {criteria}")
-        if r.get("hidden"):
-            lines.append(f"- Issuances: {r['issuances']}; fewer than {min_group} outcomes: details hidden.")
-        else:
-            lines.append(f"- Total issuances: {r['issuances']}")
-            if r["issuances"] > r["unscoped"]:
-                lines.extend([f"- First issuances in stand conversations: {r['first']}; without an outcome: {r['without_outcome']}",
-                              f"- Repeat issuances of the same text in the same conversation: {r['repeated']}"])
-            if r["unscoped"]:
-                lines.append(f"- Issuances without a conversation boundary: {r['unscoped']}; "
-                             f"without an outcome on their own label: {r['unscoped_missing']}. Repeats unknown.")
-            lines += [f"- Left with a work product (person's answer): {r['answers']}",
-                      f"- Not clear or not convenient: {r['convenient_no']}; what hindered: {r['hindered']}",
-                      f"- Assistant messages per conversation, mean: {r['messages']}",
-                      f"- Self-check vs person: {r['self_check']}",
-                      f"- Verification page: {r['page']}",
-                      f"- Outcome schema versions: {r['schema']}"]
-            if "product_ready" in r:
-                lines += [f"- Agreed work product ready (AI): {r['product_ready']}",
-                          f"- Original difficulty resolved (AI): {r['difficulty_resolved']}"]
-        lines.append("")
+             "programs). Edition numbers identify release and text pairs within this report only.", ""]
+    if not rows:
+        return "\n".join(lines + ["No reportable groups.", ""])
     split = defaultdict(Counter)
-    for iss in issuances.values():
-        split[(iss["method_id"], iss["rules_version"], iso_week(iss["issue_day"]))][iss["text_variant"]] += 1
-    lines.append("## Variant split")
+    for r in rows:
+        split[(r["method"], r["rules"], r["week"])][r["variant"]] += r["issuances"]
+        lines.append(f"## {r['method']} - {r['variant']} - rules {r['rules']} - {r['week']}")
+        lines.append(f"- Edition {r['edition']}, questionnaire {r['questionnaire']}, criteria {r['criteria']}")
+        lines.append(f"- Total issuances: {r['issuances']}")
+        lines.append(f"- Outcomes: {r['outcomes']}")
+        if r["issuances"] > r["unscoped"]:
+            lines.extend([f"- First issuances in stand conversations: {r['first']}; without an outcome: {r['without_outcome']}",
+                          f"- Repeat issuances of the same text in the same conversation: {r['repeated']}"])
+        if r["unscoped"]:
+            lines.append(f"- Issuances without a conversation boundary: {r['unscoped']}; "
+                         f"without an outcome on their own label: {r['unscoped_missing']}. Repeats unknown.")
+        lines += [f"- Left with a work product (person's answer): {r['answers']}",
+                  f"- Not clear or not convenient: {r['convenient_no']}; what hindered: {r['hindered']}",
+                  f"- Assistant messages per conversation, mean: {r['messages']}",
+                  f"- Self-check vs person: {r['self_check']}",
+                  f"- Verification page: {r['page']}",
+                  f"- Outcome schema version: {r['schema']}"]
+        if "product_ready" in r:
+            lines += [f"- Agreed work product ready (AI): {r['product_ready']}",
+                      f"- Original difficulty resolved (AI): {r['difficulty_resolved']}"]
+        lines.append("")
+    lines.append("## Variant split (visible groups only)")
     for (method, rules, week), counts in sorted(split.items()):
         lines.append(f"- {method}, rules {rules}, {week}: {split_check(counts, expected_card_share)}")
     return "\n".join(lines) + "\n"
@@ -191,13 +213,15 @@ def render(rows, issuances, min_group, title, expected_card_share):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("paths", nargs="+", type=Path)
-    ap.add_argument("--min-group", type=int, default=5)
+    ap.add_argument("--min-group", type=int, default=MIN_OUTCOMES, help="Minimum outcomes per group (at least 5)")
     ap.add_argument("--title", default="Method Library: conversation outcomes")
     ap.add_argument("--expected-card-share", type=float)
     args = ap.parse_args()
+    if args.min_group < MIN_OUTCOMES:
+        ap.error(f"--min-group must be at least {MIN_OUTCOMES}")
     records, sessions = load(args.paths)
-    rows, issuances = group_rows(records, args.min_group, sessions)
-    print(render(rows, issuances, args.min_group, args.title, args.expected_card_share), end="")
+    rows = group_rows(records, args.min_group, sessions)
+    print(render(rows, args.title, args.expected_card_share), end="")
 
 
 if __name__ == "__main__":
