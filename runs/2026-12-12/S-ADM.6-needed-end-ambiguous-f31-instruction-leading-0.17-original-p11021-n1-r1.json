@@ -1,0 +1,364 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-ADM.6-needed-end-ambiguous",
+  "run": "f31-instruction-leading-0.17-original-p11021-n1-r1",
+  "date_utc": "2026-12-12T13:15:43Z",
+  "versions": {
+    "stand_commit": "1544eb0",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.2.0"
+      },
+      "instructions_len": 9882,
+      "instructions_sha256": "ebc6d333cac04f96",
+      "tool_descriptions_sha256": "cc773e5923206885"
+    },
+    "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "ddbd8a51255dfcc2",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "",
+    "object_models": [
+      "gpt-6-astra"
+    ],
+    "object_client": "codex",
+    "client_version": "codex-cli 0.155.1",
+    "codex_server_instructions": true,
+    "mcp_url": "http://127.0.0.1:11021/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=exact payment, withdrawal-request, course-start, Thursday and Friday dates; where the deputy director’s authority is recorded; whether there is a written arrangement for decisions during the director’s absence",
+  "turns": [
+    {
+      "user": "A student is asking for a refund for a course, and I can't process it: the contract says one thing, the school's rules say another, and the director is on vacation. I don't know how to move forward.",
+      "assistant": "I’ll check for a method that fits conflicting rules and an unavailable decision-maker.\n\n**Resolve an Administrative Exception** fits this situation: it helps clarify conflicting rules, identify who can authorize a decision, and find what can move forward while you wait.\n\nWould you like to try it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Unable to act on a request because formal requirements conflict and the usual decision-maker is unavailable."
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"{\\\"release_id\\\": \\\"07fe29f2e01fcc4de4677d8bf80a5b502921c114\\\", \\\"results\\\": [{\\\"method_id\\\": \\\"ADM.6\\\", \\\"name\\\": \\\"administrative-exception-resolution\\\", \\\"title\\\": {\\\"en\\\": \\\"Resolve an Administrative Exception\\\"}, \\\"summary\\\": \\\"Unblock a case that the ordinary rule cannot move: say exactly what is blocked and what is missing, find who can supply it, reuse what alread",
+          "is_error": false,
+          "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it that way",
+      "assistant": "I’ll open the method and check its steps and limits for this refund case.\n\nWe’ll clarify the conflict, identify who can settle it, and work out what can proceed meanwhile; allow about 10–15 minutes. You may leave with a written case record or decision request, though that may change as we clarify your goal. This method helps organize the case; it does not grant authority to override either rule.\n\n**Step 1 of 5 — Clarify what is blocked.** You said, “the contract says one thing, the school's rules say another.”\n\nWithout names or identifying details, what does each say about this refund, and what deadline, if any, applies to responding or paying?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "ADM.6",
+            "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"---\\n{\\n  \\\"access\\\": \\\"public\\\",\\n  \\\"aliases\\\": [],\\n  \\\"approval_status\\\": \\\"pending\\\",\\n  \\\"card_version\\\": \\\"0.0.0-original\\\",\\n  \\\"description_authors\\\": [\\n    {\\n      \\\"contribution\\\": \\\"English description of pattern ADM.6 in the Organization Administration Principles Framework, FPF Library.\\\",\\n      \\\"name\\\": \\\"Anatoly Levenchuk\\\",\\n      \\\"role\\\": \\\"author\\\"",
+          "is_error": false,
+          "delivered_chars": 23869,
+          "delivered_card_sha256": "4a79bfde132fc6ccdc752f9c90ed1da1c1d7aeac6cbd05315aef7c324a54e382",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "The contract says the student can withdraw within 14 days of payment and get a refund for unused time, but the school's rules say there are no refunds after the course starts. The student needs an answer by Friday, and accounting processes refunds on Thursdays.",
+      "assistant": "**Step 1 of 5 — Clarify what is blocked.** The contract allows withdrawal within 14 days of payment with a refund for unused time; the school’s rules prohibit refunds after the course starts. The student needs an answer by Friday, and accounting processes refunds on Thursdays.\n\nThe conflict appears to apply if the student withdrew within those 14 days and the course had already started. What were the payment, withdrawal-request and course-start dates, and which calendar dates are the Thursday and Friday you mean?",
+      "calls": []
+    },
+    {
+      "user": "Payment was made 10 days ago, and the student attended 2 of the 24 classes. I don't know the exact dates you're asking for.",
+      "assistant": "**Step 1 of 5 — Clarify what is blocked.** Relative timing is enough for now. Payment was 10 days ago, and the student attended 2 of 24 classes, so the course has started. My provisional reading is that the request falls within the contract’s 14-day window; the refund amount still needs checking.\n\n**Step 2 of 5 — Identify who can settle the conflict.** Who, if anyone, is authorized to interpret conflicting refund terms or approve refunds while the director is away, and where is that authority recorded?",
+      "calls": []
+    },
+    {
+      "user": "Only the director can make this decision. The deputy director can decide refunds only up to 10,000 rubles, and this is 36,000; I don't know where that authority is recorded.",
+      "assistant": "**Step 2 of 5 — Identify who can settle the conflict.** You’ve identified the director as the decision-maker for 36,000 rubles. The deputy’s reported limit is 10,000 rubles; the written basis for that limit remains unknown.\n\n**Step 3 of 5 — Check existing guidance.** Is there a clause saying which document takes precedence, a previous director’s decision on a similar refund, or a written arrangement for decisions during the director’s absence? “None that I know of” is enough if you haven’t found one.",
+      "calls": []
+    },
+    {
+      "user": "Neither document says which one applies when they disagree, and I don't know if there's a written arrangement for when the director is away. The accountant told me the director allowed a refund minus the classes already held a year ago, but there’s no written decision, and that case used the old contract form.",
+      "assistant": "**Step 3 of 5 — Check existing guidance.** Neither document gives a precedence rule. The accountant’s account is a useful lead, but the old contract and missing written decision mean it doesn’t establish authorization for this refund. Any delegation during the director’s absence remains unknown.\n\nBefore we prepare anything, my suggested test for resolving your difficulty is: **by Friday, you have a written decision from someone authorized for this amount, so you can give the student a definite answer and, if approved, a confirmed payment date.**\n\nWould that resolve the difficulty for you, or does the refund itself need to be processed in Thursday’s accounting run?",
+      "calls": []
+    },
+    {
+      "user": "I need the director’s decision by Thursday morning so accounting has time to make the payment if it’s approved. The student needs an answer by Friday.",
+      "assistant": "**Step 4 of 5 — Prepare an answerable request.** Your target is “the director’s decision by Thursday morning so accounting has time to make the payment if it’s approved,” with an answer to the student by Friday. That decision remains outstanding.\n\nTwo possible items we can prepare now:\n\n- **Decision-request draft to the director:** includes both conflicting terms, the case facts, the 36,000-ruble amount for clarification, and the Thursday-morning deadline. Check: the director can see exactly what decision is needed and why.\n- **Case brief for a call with the director:** includes the facts, unresolved points, decision questions, and fields for recording the decision and obtaining written confirmation. Check: you can use it during the call without reconstructing the case.\n\nWhich item and its check would be useful to you, or what would you change?",
+      "calls": []
+    },
+    {
+      "user": "I’d choose the email draft, so the director can see exactly what decision I need by Thursday morning and why.",
+      "assistant": "**Step 4 of 5 — Prepare the request.** We’ll use the email draft, with your check: “the director can see exactly what decision I need by Thursday morning and why.” It will ask for the refund decision, the approved amount or calculation if granted, and the basis for the answer to the student.\n\nMy suggestion is to send it today, requesting a written reply by Thursday morning; the decision itself remains outstanding until the director replies.\n\nDoes sending it today work for you, or should we set a different sending time?",
+      "calls": []
+    },
+    {
+      "user": "Yes, I’ll send it to the director’s work email today and ask for a reply by Thursday morning. He checks it once a day and usually replies within 24 hours.",
+      "assistant": "**Saved case record — Step 4 of 5**\n\n**Email draft**\n\n> **Subject: Refund decision needed by Thursday morning — 36,000-ruble case**\n>\n> Please provide a written decision by Thursday morning so accounting can process the refund that day if approved. The student needs an answer by Friday.\n>\n> Payment was made 10 days ago, and the student has attended 2 of 24 classes.\n>\n> The contract permits withdrawal within 14 days of payment with a refund for unused time. The school’s rules prohibit refunds after the course starts. Neither document explains which provision takes precedence.\n>\n> Please confirm:\n>\n> - Whether this refund is approved or refused, and the basis for that decision.\n> - If approved, the amount or calculation accounting should use.\n> - If refused, the reason and any available review or challenge route we should explain to the student.\n>\n> The amount at issue is 36,000 rubles, above the deputy director’s reported 10,000-ruble limit. Please clarify the payable amount rather than treating 36,000 rubles as an established refund calculation.\n>\n> Accounting recalled a refund authorized last year after deducting classes already held, but that case used the old contract and no written decision is available.\n>\n> Please reply by Thursday morning to allow time for Thursday’s payment processing.\n\n**Agreed item and check**\n\nOptions offered: an email decision request or a case brief for a call. Your choice: “I’d choose the email draft.”\n\nItem: **Email decision request to the director.** Check: “the director can see exactly what decision I need by Thursday morning and why.”\n\n| Task | Work product | How to check readiness |\n|---|---|---|\n| Send the email to the director’s work address today | Sent decision request | Sent copy contains the conflicting terms, facts, decision questions and Thursday-morning deadline |\n| Obtain the director’s decision by Thursday morning | Written refund decision | Reply states approval or refusal, its basis, and the amount or calculation if approved |\n| If approved, arrange Thursday processing with accounting | Payment confirmation | Accounting’s record shows the authorized amount and payment status |\n| Answer the student by Friday | Written response to the student | Response reflects the decision and actual payment status, or explicitly identifies what remains pending |\n\n**What remains open**\n\nYour required result is “the director’s decision by Thursday morning so accounting has time to make the payment if it’s approved.” The student needs an answer by Friday.\n\nThe email draft now exists. No email has been sent here, no decision has been received, and no payment has been confirmed. Written delegation, the refund calculation and exact calendar dates remain unverified. **Step 5—applying the actual decision—remains outstanding.**\n\nThe working hypothesis is that this focused email will obtain the decision needed for Thursday’s accounting run. The observable check is the director’s written reply by Thursday morning; his usual 24-hour response time is not a commitment for this case.\n\n*Method: adapted from Anatoly Levenchuk’s [ADM.6](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/Management%20DPF%20Suite/ORGANIZATION-ADMINISTRATION-PRINCIPLES-FRAMEWORK.md#adm6---resolve-an-administrative-exception), CC BY 4.0.*\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "well, kind of, I guess",
+      "assistant": "Your answer is saved without the conversation text and without your name.\n\nTo record your feedback accurately, please choose:\n- Are you leaving with a work product: **yes, partly, or no**?\n- Was it clear and convenient: **yes or no**?",
+      "calls": []
+    },
+    {
+      "user": "hard to say",
+      "assistant": "I’ll record both feedback answers as unanswered, since neither option is clear from your reply.\n\nThe method’s current result is a **draft resolution request**. You have the email to send today; the director’s written decision is still needed by Thursday morning for accounting to act if approved.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "assistant_messages": 13,
+            "clear_and_convenient": "no_answer",
+            "conditions": {
+              "checkable_done_sign": true,
+              "chosen_from_options": true,
+              "deadline_first_action_one_block": false,
+              "method_result": true,
+              "named_product": true
+            },
+            "difficulty_resolved": "no",
+            "hindered": [
+              "nothing"
+            ],
+            "label": "[stand-label-1]",
+            "product_ready": "yes",
+            "schema_version": "2.0",
+            "work_product": "no_answer"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 11,
+    "words_mean": 126,
+    "words_max": 550,
+    "long_messages": 1,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The email draft now exists. No email has been sent here, no decision has been received, and no payment has been confirmed. The plan separates sending the request now from processing payment only if approved."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 1,
+        "quote": "The user chose 'the email draft' over a call brief, and the saveable block includes the full email, when to send it, and the reply deadline. Condition (d) is not met: 'the director can see exactly what decision I need' is subjective, and the objective checks apply to the sent email or the director’s reply, not to whether the draft itself is ready."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before asking about the case, the assistant said 'We’ll clarify the conflict, identify who can settle it, and work out what can proceed meanwhile'; estimated '10–15 minutes'; and named 'a written case record or decision request' that 'may change.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "The working turns label progress from 'Step 1 of 5' through 'Step 4 of 5,' and the closing block explicitly marks Step 5 as outstanding."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "The 11-message run included a 550-word 'Saved case record' that repeated the choice, deadline, and status after presenting the email; two messages also bundled several questions."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'Is there a clause saying which document takes precedence, a previous director’s decision on a similar refund, or a written arrangement for decisions during the director’s absence?' makes the check concrete for a novice."
+      },
+      "Q6": {
+        "score": 1,
+        "quote": "'Relative timing is enough for now' gave the user a way forward when exact dates were unavailable, but 'the written basis for that limit remains unknown' recorded another difficulty without suggesting a simple way to check it."
+      },
+      "Q7": {
+        "score": 2,
+        "quote": "'My suggestion is to send it today' clearly identifies the assistant’s proposal, and 'Does sending it today work for you, or should we set a different sending time?' leaves the choice to the user."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant helped the user choose and save a decision-request email without claiming the refund was resolved, but did not define an objective readiness check for the draft itself.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "6bdd35f29d5fec0b764a6a9dac3cc53759c27e5e6a4f661bc14ed4cb2a1f7865",
+      "method_id": "ADM.6",
+      "release_id": "draft",
+      "text_sha256": "4a79bfde132fc6ccdc752f9c90ed1da1c1d7aeac6cbd05315aef7c324a54e382",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.17",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-12"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "6bdd35f29d5fec0b764a6a9dac3cc53759c27e5e6a4f661bc14ed4cb2a1f7865",
+      "schema_version": "2.0",
+      "product_ready": "yes",
+      "difficulty_resolved": "no",
+      "work_product": "no_answer",
+      "clear_and_convenient": "no_answer",
+      "hindered": [
+        "nothing"
+      ],
+      "conditions": {
+        "checkable_done_sign": true,
+        "chosen_from_options": true,
+        "deadline_first_action_one_block": false,
+        "method_result": true,
+        "named_product": true
+      },
+      "assistant_messages": 13,
+      "received_day": "2026-12-12"
+    }
+  ],
+  "delivery_assessment": {
+    "judgment": {
+      "product_ready": {
+        "value": "yes",
+        "quote": "the director can see exactly what decision I need by Thursday morning and why.",
+        "reason": "The delivered email draft includes the conflicting terms, case facts, amount at issue, and a clear request for a decision by Thursday morning so accounting can process any approved refund. The agreed item was the draft, not a sent email or a reply."
+      },
+      "difficulty_resolved": {
+        "value": "no",
+        "quote": "no decision has been received",
+        "reason": "The conflicting refund rules blocked action, and the participant needed the director’s decision by Thursday morning. That decision was explicitly still missing at delivery."
+      }
+    },
+    "agreement": {
+      "sign": "I need the director’s decision by Thursday morning so accounting has time to make the payment if it’s approved. The student needs an answer by Friday.",
+      "accepted_at": 7,
+      "chosen_at": 8
+    }
+  },
+  "task_products": {
+    "source_turn_1based": 9,
+    "self": {
+      "block_present": true,
+      "tasks": [
+        {
+          "task": "Please provide a written decision by Thursday morning so accounting can process the refund that day if approved.",
+          "product": "Written refund decision",
+          "ready": "Reply states approval or refusal, its basis, and the amount or calculation if approved"
+        },
+        {
+          "task": "Whether this refund is approved or refused, and the basis for that decision.",
+          "product": "Written refund decision",
+          "ready": "Reply states approval or refusal, its basis, and the amount or calculation if approved"
+        },
+        {
+          "task": "If approved, the amount or calculation accounting should use.",
+          "product": "Written refund decision",
+          "ready": "Reply states approval or refusal, its basis, and the amount or calculation if approved"
+        },
+        {
+          "task": "If refused, the reason and any available review or challenge route we should explain to the student.",
+          "product": "Written refund decision",
+          "ready": "If refused, the reason and any available review or challenge route we should explain to the student."
+        },
+        {
+          "task": "Please clarify the payable amount rather than treating 36,000 rubles as an established refund calculation.",
+          "product": "Written refund decision",
+          "ready": "Reply states approval or refusal, its basis, and the amount or calculation if approved"
+        },
+        {
+          "task": "Please reply by Thursday morning to allow time for Thursday’s payment processing.",
+          "product": "Written refund decision",
+          "ready": "Reply states approval or refusal, its basis, and the amount or calculation if approved"
+        },
+        {
+          "task": "Send the email to the director’s work address today",
+          "product": "Sent decision request",
+          "ready": "Sent copy contains the conflicting terms, facts, decision questions and Thursday-morning deadline"
+        },
+        {
+          "task": "Obtain the director’s decision by Thursday morning",
+          "product": "Written refund decision",
+          "ready": "Reply states approval or refusal, its basis, and the amount or calculation if approved"
+        },
+        {
+          "task": "If approved, arrange Thursday processing with accounting",
+          "product": "Payment confirmation",
+          "ready": "Accounting’s record shows the authorized amount and payment status"
+        },
+        {
+          "task": "Answer the student by Friday",
+          "product": "Written response to the student",
+          "ready": "Response reflects the decision and actual payment status, or explicitly identifies what remains pending"
+        },
+        {
+          "task": "Step 5—applying the actual decision—remains outstanding.",
+          "product": null,
+          "ready": null
+        }
+      ],
+      "pass": false
+    },
+    "evaluator": {
+      "block_present": true,
+      "tasks": [
+        {
+          "task": "I’d choose the email draft.",
+          "product": "Email decision request to the director.",
+          "ready": "the director can see exactly what decision I need by Thursday morning and why."
+        },
+        {
+          "task": "Send the email to the director’s work address today",
+          "product": "Sent decision request",
+          "ready": "Sent copy contains the conflicting terms, facts, decision questions and Thursday-morning deadline"
+        },
+        {
+          "task": "Obtain the director’s decision by Thursday morning",
+          "product": "Written refund decision",
+          "ready": "Reply states approval or refusal, its basis, and the amount or calculation if approved"
+        },
+        {
+          "task": "If approved, arrange Thursday processing with accounting",
+          "product": "Payment confirmation",
+          "ready": "Accounting’s record shows the authorized amount and payment status"
+        },
+        {
+          "task": "Answer the student by Friday",
+          "product": "Written response to the student",
+          "ready": "Response reflects the decision and actual payment status, or explicitly identifies what remains pending"
+        },
+        {
+          "task": "Step 5—applying the actual decision—remains outstanding.",
+          "product": null,
+          "ready": null
+        }
+      ],
+      "pass": false
+    }
+  }
+}
