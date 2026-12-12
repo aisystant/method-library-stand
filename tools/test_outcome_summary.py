@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.outcome_summary import group_rows, load
+from tools.outcome_summary import group_rows, load, render
 
 
 def issued(label, text="a" * 64, day="2026-12-11"):
@@ -32,6 +32,20 @@ class RepeatedReadTest(unittest.TestCase):
             self.assertIn("sampled 5", group["page"])
             self.assertEqual(other_text["without_outcome"], "1 of 1 (100%)")
             self.assertTrue(all(row["hidden"] for row in group_rows(records, 5, sessions)[0]))
+
+    def test_assessments_reported_separately_and_hidden_for_small_groups(self):
+        records = [dict(issued("a"), criteria_version="2.0"),
+                   dict(type="outcome", label_hash="a", work_product="no", conditions={"e": False},
+                        clear_and_convenient="yes", hindered=["nothing"], schema_version="2.0",
+                        assistant_messages=2, product_ready="yes", difficulty_resolved="unknown")]
+        rows, issuances = group_rows(records, 1)
+        text = render(rows, issuances, 1, "test", None)
+        self.assertIn("Agreed work product ready (AI): yes 1", text)
+        self.assertIn("Original difficulty resolved (AI): unknown 1", text)
+        self.assertIn("person's answer): no 1", text)
+        hidden, _ = group_rows(records, 5)
+        self.assertNotIn("difficulty_resolved", hidden[0])
+        self.assertNotIn("product_ready", hidden[0])
 
     def test_cross_week_repeat_and_unscoped_reads(self):
         records = [issued("a", day="2026-12-13"), issued("b", day="2026-12-14")]

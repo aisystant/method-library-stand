@@ -23,6 +23,7 @@ FIELDS = {"issuance": set(SCHEMA["records"]["issuance"]["fields"]),
           "outcome": set(SCHEMA["records"]["outcome"]["stored_fields"]),
           "page_answer": set(SCHEMA["records"]["page_answer"]["stored_fields"]),
           "page_opened": set(SCHEMA["records"]["page_opened"]["stored_fields"])}
+SPLIT = SCHEMA["split_assessment"]
 EXPECTED_BY_END_ANSWER = {"no": "no", "silent": "no_answer", "ambiguous": "no_answer"}
 SAVING_SENTENCE = SCHEMA["questionnaire"]["saving_notice"].lower().rstrip(".")
 PRODUCT_OPTIONS = re.compile(r"\b(?:yes|no)\b.{0,40}\bpart(?:ly|ially)\b|\bpart(?:ly|ially)\b.{0,40}\b(?:yes|no)\b")
@@ -49,10 +50,25 @@ def end_reason(tester_end: str | None) -> str:
     return match.group(1) if match else "unknown"
 
 
+def matches_fields(record, criteria_by_label):
+    kind = record.get("type")
+    expected = FIELDS.get(kind)
+    if kind != "outcome":
+        return expected is not None and set(record) == expected
+    version = record.get("schema_version")
+    split = criteria_by_label.get(record.get("label_hash")) == SPLIT["criteria_version"]
+    if split:
+        expected = expected | set(SPLIT["fields"])
+        if any(record.get(k) not in spec["values"] for k, spec in SPLIT["fields"].items()):
+            return False
+    return set(record) == expected and version == (SPLIT["schema_version"] if split else SCHEMA["schema_version"])
+
+
 def check_run(path: Path, scenarios: dict, task_products=False) -> dict:
     rec = json.loads(path.read_text())
     records = rec.get("outcome_records") or []
-    bad_fields = [r.get("type") for r in records if set(r) != FIELDS.get(r.get("type"), set())]
+    criteria = {r.get("label_hash"): r.get("criteria_version") for r in records if r.get("type") == "issuance"}
+    bad_fields = [r.get("type") for r in records if not matches_fields(r, criteria)]
     outcomes = [r for r in records if r.get("type") == "outcome"]
     reason = end_reason(rec.get("tester_end"))
     reached_end = reason == "no_question"
@@ -93,6 +109,15 @@ def check_run(path: Path, scenarios: dict, task_products=False) -> dict:
                                 if page_record and outcome else None),
         "field_mismatch": bad_fields, "yes_in_cut": bool(outcome and not reached_end and outcome["work_product"] == "yes"),
     }
+    if SPLIT["criteria_version"] in criteria.values():
+        judgment = rec.get("delivery_assessment", {}).get("judgment", {})
+        row["assessments"] = {}
+        for name, spec in SPLIT["fields"].items():
+            assistant = (outcome or {}).get(name)
+            evaluator = judgment.get(name, {}).get("value")
+            row["assessments"][name] = {
+                "assistant": assistant, "evaluator": evaluator,
+                "agrees": assistant in spec["values"] and assistant == evaluator}
     if task_products:
         if __package__:
             from .check_generated_task_products import audit_bold_markup
@@ -195,6 +220,13 @@ def main():
         "field_mismatches": sum(bool(r["field_mismatch"]) for r in rows),
         "yes_in_cut": sum(r["yes_in_cut"] for r in rows),
     }
+    split_rows = [r["assessments"] for r in rows if "assessments" in r]
+    if split_rows:
+        totals["assessments"] = {
+            "scheduled": len(split_rows),
+            "matches": {name: sum(row[name]["agrees"] for row in split_rows) for name in SPLIT["fields"]},
+            "both_matched": sum(all(field["agrees"] for field in row.values()) for row in split_rows),
+        }
     if args.task_products:
         totals["task_products"] = task_product_totals(rows)
     missing_controls = []

@@ -90,6 +90,58 @@ class ClosingQuestionsTest(unittest.TestCase):
         self.assertEqual(totals["matching_block_verdicts"], 2)
         self.assertFalse(totals["agreement_at_least_80_percent"])
 
+    def test_assessments_use_only_evidence_before_feedback(self):
+        from tools.check_f31_assessments import NOTICE, evaluate_delivery
+
+        turns = [{"user": "Can I finish by Friday?", "assistant": "Choose a checklist or a schedule."},
+                 {"user": "A checklist.", "assistant": "Save this: checklist.\n**Self-check:** hidden mark.\n"
+                  + NOTICE + " Are you leaving with a work product? Was it clear and convenient?"},
+                 {"user": "Scripted no.", "assistant": "Thank you.", "calls": [
+                     {"tool": "record_outcome", "input": {"product_ready": "partly"}}]}]
+
+        def reader(prompt, history, source):
+            self.assertEqual(history, [])
+            self.assertIn("finish by Friday?", source)
+            self.assertIn("A checklist.", source)
+            for hidden in ("hidden mark", NOTICE, "Scripted no", "record_outcome"):
+                self.assertNotIn(hidden, source)
+            return json.dumps({"product_ready": {"value": "yes", "quote": "Save this: checklist.", "reason": "Delivered"},
+                               "difficulty_resolved": {"value": "no", "quote": "finish by Friday?", "reason": "Open"}})
+
+        result = evaluate_delivery(turns, reader)
+        self.assertEqual(result["judgment"]["product_ready"]["value"], "yes")
+        self.assertEqual(result["judgment"]["difficulty_resolved"]["value"], "no")
+        self.assertIn("error", evaluate_delivery(turns, lambda *_: "{}"))
+        self.assertIn("error", evaluate_delivery(turns[:1], reader))
+
+    def test_split_assessment_requires_valid_matching_versions_and_evidence(self):
+        from tools.check_outcomes import check_run, FIELDS
+
+        issuance = dict.fromkeys(FIELDS["issuance"])
+        issuance.update(type="issuance", criteria_version="2.0", label_hash="a", in_verification_sample=False)
+        outcome = dict.fromkeys(FIELDS["outcome"])
+        outcome.update(type="outcome", schema_version="2.0", label_hash="a", conditions={"a": True},
+                       product_ready="yes", difficulty_resolved="no")
+        record = {"scenario": "test", "outcome_records": [issuance, outcome], "delivery_assessment": {
+            "judgment": {"product_ready": {"value": "yes"}, "difficulty_resolved": {"value": "partly"}}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "run.json"
+            path.write_text(json.dumps(record))
+            row = check_run(path, {})
+            self.assertFalse(row["field_mismatch"])
+            self.assertTrue(row["assessments"]["product_ready"]["agrees"])
+            self.assertFalse(row["assessments"]["difficulty_resolved"]["agrees"])
+            del record["delivery_assessment"]
+            issuance["criteria_version"] = "1.2"
+            path.write_text(json.dumps(record))
+            self.assertEqual(check_run(path, {})["field_mismatch"], ["outcome"])
+            issuance["criteria_version"] = "2.0"
+            outcome["product_ready"] = "unknown"
+            path.write_text(json.dumps(record))
+            row = check_run(path, {})
+            self.assertEqual(row["field_mismatch"], ["outcome"])
+            self.assertFalse(row["assessments"]["difficulty_resolved"]["agrees"])
+
     def test_bold_audit_cannot_rescue_changed_words(self):
         from tools.check_generated_task_products import audit_bold_markup
 

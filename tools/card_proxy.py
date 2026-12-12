@@ -46,7 +46,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from outcome_registry import SCHEMA, TOOL_DEFINITION, TOOL_NAME, Registry, page_form
+from outcome_registry import SCHEMA, TOOL_NAME, Registry, page_form
 
 UPSTREAM = "https://lib.aisystant.ai/mcp"
 PORT, METHOD_ID, CARD_ARG = int(sys.argv[1]), sys.argv[2], sys.argv[3]
@@ -76,6 +76,7 @@ RANDOM = random.Random(int(option_value("--seed") or 0))
 RECORDS_ARG = option_value("--records")
 REGISTRY = RECORDS_ARG and Registry(
     records_path=Path(RECORDS_ARG),
+    schema_version=(INSTRUCTION_PATCH or {}).get("outcome_schema_version", SCHEMA["schema_version"]),
     rules_version=option_value("--rules-version") or (Path(PATCH_ARG).stem if PATCH_ARG else "live"),
     verify_every=int(option_value("--verify-every") or 5),
     label_ttl_seconds=int(float(option_value("--label-ttl-hours") or 24) * 3600))
@@ -250,7 +251,7 @@ OUTCOME_BLOCK_PREFIX = "[Outcome recording]"
 
 def with_tool_definition(request: dict, reply: dict) -> dict:
     if REGISTRY and request.get("method") == "tools/list" and "result" in reply:
-        reply["result"]["tools"].append(TOOL_DEFINITION)
+        reply["result"]["tools"].append(REGISTRY.tool_definition)
     return reply
 
 

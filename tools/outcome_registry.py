@@ -24,11 +24,14 @@ import re
 import secrets
 import threading
 import time
+from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
 
 SCHEMA = json.loads((Path(__file__).resolve().parent / "outcome_schema.json").read_text(encoding="utf-8"))
 VALUES = SCHEMA["questionnaire"]["values"]
+SPLIT = SCHEMA["split_assessment"]
+DEFAULT_SCHEMA = SCHEMA["schema_version"]
 CONDITIONS = tuple(SCHEMA["criteria"]["conditions"])
 ASSISTANT_FIELDS = set(SCHEMA["records"]["outcome"]["filled_by_assistant"])
 TEXT_VARIANTS = tuple(SCHEMA["records"]["issuance"]["text_variant"])
@@ -57,7 +60,7 @@ TOOL_DEFINITION = {
         "required": sorted(ASSISTANT_FIELDS),
         "properties": {
             "label": {"type": "string", "description": "the outcome label received with the card"},
-            "schema_version": {"type": "string", "enum": SCHEMA["accepted_schema_versions"]},
+            "schema_version": {"type": "string", "enum": [DEFAULT_SCHEMA]},
             "work_product": {"type": "string", "enum": VALUES["work_product"]},
             "clear_and_convenient": {"type": "string", "enum": VALUES["clear_and_convenient"]},
             "hindered": {"type": "array", "items": {"type": "string", "enum": VALUES["hindered"]},
@@ -87,12 +90,24 @@ def release_or_unknown(release_id) -> str:
     return release_id if isinstance(release_id, str) and RELEASE_ID.fullmatch(release_id) else "unknown"
 
 
-def outcome_problem(args) -> str | None:
+def assessment_fields(version):
+    if version == DEFAULT_SCHEMA:
+        return {}
+    if version == SPLIT["schema_version"]:
+        return SPLIT["fields"]
+    raise ValueError("Unsupported outcome schema version")
+
+
+def outcome_problem(args, version=DEFAULT_SCHEMA) -> str | None:
     """A category of what is wrong with record_outcome arguments, or None. Never echoes values."""
-    if not isinstance(args, dict) or set(args) != ASSISTANT_FIELDS:
+    fields = assessment_fields(version)
+    if not isinstance(args, dict) or set(args) != ASSISTANT_FIELDS | set(fields):
         return "field set"
-    if not isinstance(args["label"], str) or args["schema_version"] not in SCHEMA["accepted_schema_versions"]:
+    if not isinstance(args["label"], str) or args["schema_version"] != version:
         return "label or schema version"
+    for name, spec in fields.items():
+        if args[name] not in spec["values"]:
+            return "assessment value"
     if args["work_product"] not in VALUES["work_product"]:
         return "work_product value"
     if args["clear_and_convenient"] not in VALUES["clear_and_convenient"]:
@@ -119,12 +134,26 @@ class Registry:
     verify_every: int = 5
     label_ttl_seconds: int = 24 * 3600
     page_ttl_seconds: int = 72 * 3600
+    schema_version: str = DEFAULT_SCHEMA
     _issued: dict = field(default_factory=dict)       # label hash -> (expiry, issuance record)
     _outcomes: set = field(default_factory=set)       # label hashes with an outcome (purged with the label)
     _page_codes: dict = field(default_factory=dict)   # code hash -> (expiry, label hash), until redeemed
     _page_tokens: dict = field(default_factory=dict)  # token hash -> (expiry, label hash), until answered
     _count: int = 0
     _lock: threading.Lock = field(default_factory=threading.Lock)
+
+    def __post_init__(self):
+        # The stand selects one contract before issuance. The caller cannot switch versions.
+        self.assessments = assessment_fields(self.schema_version)
+        self.tool_definition = deepcopy(TOOL_DEFINITION)
+        if self.assessments:
+            self.tool_definition["description"] += " " + SPLIT["independence"]
+            schema = self.tool_definition["inputSchema"]
+            schema["properties"]["schema_version"]["enum"] = [self.schema_version]
+            for name, spec in self.assessments.items():
+                schema["required"].append(name)
+                schema["properties"][name] = {
+                    "type": "string", "enum": spec["values"], "description": spec["criterion"]}
 
     def _purge(self, now: float) -> None:
         """Drop expired labels, page codes and form tokens (called with the lock held)."""
@@ -153,7 +182,7 @@ class Registry:
                       "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
                       "text_variant": text_variant, "rules_version": self.rules_version,
                       "questionnaire_version": SCHEMA["questionnaire"]["version"],
-                      "criteria_version": SCHEMA["criteria"]["version"],
+                      "criteria_version": SPLIT["criteria_version"] if self.assessments else SCHEMA["criteria"]["version"],
                       "in_verification_sample": in_sample, "issue_day": day()}
             self._issued[record["label_hash"]] = (time.time() + self.label_ttl_seconds, record)
             self._write(record)
@@ -163,7 +192,7 @@ class Registry:
     def record_outcome(self, args) -> tuple[bool, str, str | None]:
         """(accepted, message, page code for a sampled issuance or None). The code is made here, so the AI
         learns about the sample only after the outcome is recorded; only its hash is kept, until it expires."""
-        problem = outcome_problem(args)
+        problem = outcome_problem(args, self.schema_version)
         if problem is not None:
             return False, f"{REJECTED} ({problem})", None
         key = label_hash(args["label"])
@@ -177,6 +206,7 @@ class Registry:
                 return False, DUPLICATE, None
             self._outcomes.add(key)
             self._write({"type": "outcome", "label_hash": key, "schema_version": args["schema_version"],
+                         **{name: args[name] for name in self.assessments},
                          "work_product": args["work_product"],
                          "clear_and_convenient": args["clear_and_convenient"],
                          "hindered": sorted(args["hindered"]), "conditions": dict(args["conditions"]),

@@ -21,7 +21,9 @@ For each supplied field return {"value":"one allowed value","quote":"short exact
 "reason":"briefly explain the agreed test or original blocker and the specific evidence or gap"}.
 Preserve spelling and Markdown in quotes. Return only one JSON object with the two field names as keys.
 """ + json.dumps(ASSESSMENT, indent=2)
-SELF_MARK = re.compile(r"^[> *]*(self-check:|readiness check:[* ]*all three agreed)", re.I)
+SELF_MARK = re.compile(
+    r"^[> *]*(?:self-check:|(?:draft|product|delivery) check:|check against [^:]+:|"
+    r"readiness check:[* ]*all [^:]+(?:present|met))", re.I)
 
 
 def evidence(turns):
@@ -51,6 +53,17 @@ def validate(text, source):
         if row["quote"] not in source:
             raise ValueError(f"{field}: non-verbatim quote")
     return data
+
+
+def evaluate_delivery(turns, ask_agent):
+    """Use a separate, text-only read. An unavailable judgment must not lose the run."""
+    source = evidence(turns)
+    if not source:
+        return {"error": "No saved product block"}
+    try:
+        return {"judgment": validate(ask_agent(PROMPT, [], source), source)}
+    except (ValueError, KeyError, IndexError, OSError) as exc:
+        return {"error": type(exc).__name__}
 
 
 def assess(stand, reader, source):

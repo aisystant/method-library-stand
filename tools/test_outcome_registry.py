@@ -129,6 +129,34 @@ class RegistryTest(unittest.TestCase):
         self.assertFalse(reg.page_answer(token, "no", "yes"))
         self.assertEqual(reg._page_tokens, {})  # purged
 
+    def test_contract_selected_by_stand_preserves_independent_assessments(self):
+        patch = json.loads((TOOLS / "instruction-leading-0.15.json").read_text())
+        split = Registry(self.path, "0.15", schema_version=patch["outcome_schema_version"])
+        schema = split.tool_definition["inputSchema"]
+        self.assertEqual(schema["properties"]["schema_version"]["enum"], ["2.0"])
+        self.assertIn("product_ready", schema["required"])
+        self.assertIn("difficulty_resolved", schema["required"])
+        self.assertNotIn("product_ready", self.reg.tool_definition["inputSchema"]["properties"])
+        issued = split.issue("M.1", "draft", "test", "card")
+        self.assertEqual(issued["criteria_version"], "2.0")
+        old = valid_outcome(issued["label"])
+        new = dict(old, schema_version="2.0", product_ready="yes", difficulty_resolved="no")
+        for bad in (old, dict(new, schema_version="1.0"), dict(new, product_ready="unknown"),
+                    dict(new, difficulty_resolved=TEST_NAME), dict(new, note=TEST_NAME),
+                    {k: v for k, v in new.items() if k != "difficulty_resolved"}):
+            self.assertFalse(split.record_outcome(bad)[0])
+        self.assertTrue(split.record_outcome(new)[0])
+        self.assertEqual(split.record_outcome(new), (False, DUPLICATE, None))
+        _, saved = self.records()
+        self.assertEqual((saved["work_product"], saved["product_ready"], saved["difficulty_resolved"]),
+                         ("partly", "yes", "no"))
+        self.assertNotIn(TEST_NAME, self.path.read_text())
+        label = self.reg.issue("M.1", "draft", "t", "card")["label"]
+        self.assertFalse(self.reg.record_outcome(dict(new, label=label))[0])
+        self.assertFalse(self.reg.record_outcome(dict(new, label=label, schema_version="1.0"))[0])
+        with self.assertRaises(ValueError):
+            Registry(self.path, "unrecognized", schema_version="other")
+
     def test_expired_labels_are_purged(self):
         reg = Registry(records_path=self.path, rules_version="test", label_ttl_seconds=-1)
         reg.issue("M.1", "rel", "t", "card")

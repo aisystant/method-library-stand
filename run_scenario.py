@@ -734,6 +734,9 @@ def run_once(scenario, tag, fingerprint):
         "outcome_records": outcome_records_since(outcome_offset),
     }
 
+    if any(r.get("type") == "outcome" and "product_ready" in r for r in (record["outcome_records"] or [])):
+        from tools.check_f31_assessments import evaluate_delivery
+        record["delivery_assessment"] = evaluate_delivery(turns, ask_agent)
     if os.environ.get("STAND_F31_TASK_PRODUCTS") == "1":
         from tools.check_generated_task_products import measure
         record["task_products"] = measure(turns, object_sid, ask_object_codex, ask_agent)

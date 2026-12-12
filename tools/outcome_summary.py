@@ -59,6 +59,14 @@ def by_label(records, kind):
     return {r["label_hash"]: r for r in records if r.get("type") == kind}
 
 
+def assessment_counts(outcomes):
+    readings = [o for o in outcomes if "product_ready" in o]
+    if not readings:
+        return {}
+    return {name: ", ".join(f"{value} {n}" for value, n in sorted(Counter(o[name] for o in readings).items()))
+            for name in ("product_ready", "difficulty_resolved")}
+
+
 def detail(keys, issuances, outcomes, opened, pages):
     got = [outcomes[k] for k in keys if k in outcomes]
     answered = [o for o in got if o["work_product"] in ANSWERED]
@@ -67,6 +75,7 @@ def detail(keys, issuances, outcomes, opened, pages):
     both = [k for k in sampled if k in pages and k in outcomes]
     disagree = sum(any(pages[k][f] != outcomes[k][f] for f in ("work_product", "clear_and_convenient")) for k in both)
     return {
+        **assessment_counts(got),
         "answers": ", ".join(f"{v} {answers[v]}" for v in (*ANSWERED, "no_answer") if answers[v]),
         "convenient_no": share(sum(o["clear_and_convenient"] == "no" for o in got), len(got)),
         "messages": round(sum(o["assistant_messages"] for o in got) / len(got)) if got else "-",
@@ -166,6 +175,9 @@ def render(rows, issuances, min_group, title, expected_card_share):
                       f"- Self-check vs person: {r['self_check']}",
                       f"- Verification page: {r['page']}",
                       f"- Outcome schema versions: {r['schema']}"]
+            if "product_ready" in r:
+                lines += [f"- Agreed work product ready (AI): {r['product_ready']}",
+                          f"- Original difficulty resolved (AI): {r['difficulty_resolved']}"]
         lines.append("")
     split = defaultdict(Counter)
     for iss in issuances.values():
