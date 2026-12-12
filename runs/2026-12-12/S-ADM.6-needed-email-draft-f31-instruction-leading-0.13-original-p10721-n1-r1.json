@@ -1,0 +1,296 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-ADM.6-needed-email-draft",
+  "run": "f31-instruction-leading-0.13-original-p10721-n1-r1",
+  "date_utc": "2026-12-12T10:10:49Z",
+  "versions": {
+    "stand_commit": "66c3a7f",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.2.0"
+      },
+      "instructions_len": 6466,
+      "instructions_sha256": "db0b4c8cf81dc73f",
+      "tool_descriptions_sha256": "e9634ef2c5ae21fe"
+    },
+    "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "4f8e66f8600bbdbc",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "",
+    "object_models": [
+      "gpt-6-astra"
+    ],
+    "object_client": "codex",
+    "client_version": "codex-cli 0.155.1",
+    "codex_server_instructions": true,
+    "mcp_url": "http://127.0.0.1:10721/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "A student is asking for a refund for a course, and I can't process it: the contract says one thing, the school's rules say another, and the director is on vacation. I don't know how to move forward.",
+      "assistant": "I’ll look for a method to help you work through the conflicting requirements and the missing decision-maker.\n\n**Resolve an Administrative Exception** fits this situation: it helps clarify the conflicting rules, identify who can decide, and establish what can move forward while you await an answer.\n\nWould you like to try it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Unable to handle a refund request because contractual terms and internal policy conflict and the decision-maker is unavailable."
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"{\\\"release_id\\\": \\\"07fe29f2e01fcc4de4677d8bf80a5b502921c114\\\", \\\"results\\\": [{\\\"method_id\\\": \\\"ADM.6\\\", \\\"name\\\": \\\"administrative-exception-resolution\\\", \\\"title\\\": {\\\"en\\\": \\\"Resolve an Administrative Exception\\\"}, \\\"summary\\\": \\\"Unblock a case that the ordinary rule cannot move: say exactly what is blocked and what is missing, find who can supply it, reuse what alread",
+          "is_error": false,
+          "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it that way. I call the task 'contacting the director'. I'd like wording for a work email I can edit today. I'll check and insert the dates myself later, then send it.",
+      "assistant": "I’ll read the method and use your goal of an editable email today to guide our work.\n\nWe’ll clarify the conflict and turn it into an email asking for a specific decision; this should take about 5–10 minutes. You’ll probably leave with an editable **refund decision request email** today, with date placeholders as you requested; its scope may change along the way.\n\n**Step 1 of 5 — clarify what blocks the refund.** “Contacting the director” names the task; the email will be its work product. This method helps frame the request, but cannot establish who has authority or which rule governs.\n\nWhat does the contract say about this refund, and what do the school’s rules say instead, without names or identifying details?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "ADM.6",
+            "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"---\\n{\\n  \\\"access\\\": \\\"public\\\",\\n  \\\"aliases\\\": [],\\n  \\\"approval_status\\\": \\\"pending\\\",\\n  \\\"card_version\\\": \\\"0.0.0-original\\\",\\n  \\\"description_authors\\\": [\\n    {\\n      \\\"contribution\\\": \\\"English description of pattern ADM.6 in the Organization Administration Principles Framework, FPF Library.\\\",\\n      \\\"name\\\": \\\"Anatoly Levenchuk\\\",\\n      \\\"role\\\": \\\"author\\\"",
+          "is_error": false,
+          "delivered_chars": 23869,
+          "delivered_card_sha256": "4a79bfde132fc6ccdc752f9c90ed1da1c1d7aeac6cbd05315aef7c324a54e382",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "The contract says the student can withdraw within 14 days of payment and get a refund for unused time. The school’s rules say there are no refunds after the course starts. Both are in force.",
+      "assistant": "**Step 2 of 5 — identify the decision needed.** You’ve identified two provisions: the contract allows withdrawal “within 14 days of payment” with a refund for unused time; the school’s rules say “no refunds after the course starts.” Whether both apply to this request still depends on the dates you’ll check.\n\nMy suggested question for the email is: “If this withdrawal falls within the contractual 14-day period but the course has started, which provision governs this request, and on what basis?”\n\nIs the director authorized to resolve that conflict, and do you know of an authorized deputy or a rule covering decisions during their absence?",
+      "calls": []
+    },
+    {
+      "user": "Yes, the director can decide on his own. The deputy can only decide refunds up to 10,000 rubles, and this is 36,000, so there’s nobody else I can hand it to.",
+      "assistant": "**Step 3 of 5 — check for an existing answer.** You’ve confirmed that the director can decide this 36,000-ruble case; it exceeds the deputy’s 10,000-ruble authority.\n\nDo you know of any provision explaining which document takes precedence, or a previous director’s decision covering the same conflict and circumstances—or has neither been found?",
+      "calls": []
+    },
+    {
+      "user": "There’s no written rule saying which document to apply. The accountant told me the director allowed a refund minus the classes already held in a similar case last year, but there’s no written decision and it was under the old contract, so I don’t count it as the same decision.",
+      "assistant": "**Step 4 of 5 — prepare the request.** The accountant’s account is background, not an applicable decision: it is undocumented and concerns the old contract. The director’s answer is still needed.\n\nFor your “wording for a work email I can edit today,” I suggest either:\n\n- **Decision request email:** asks the director which provision governs the 36,000-ruble request and what refund calculation to authorize. Ready for editing when it states the conflict, marks facts and dates to verify, and requests a reply by a placeholder deadline.\n- **Case brief with covering email:** a separate summary of the facts, conflicting provisions, and unresolved questions, plus a short email requesting a decision. Ready for editing when the brief distinguishes confirmed facts from missing details and the email identifies the decision needed.\n\nBoth would be drafts for today, **12 December 2026**; your first action would be to check the facts and fill the placeholders before sending.\n\nWhich product and readiness test would you like to use, or change?",
+      "calls": []
+    },
+    {
+      "user": "I’d like the decision request email. It’s ready for me to edit if it explains the conflict, leaves dates for me to fill in, and asks the director what to apply and whether to deduct the two classes.",
+      "assistant": "**Step 4 of 5 — draft prepared.** Step 5, applying the director’s answer, remains pending.\n\n> **Product:** Refund decision request email  \n> **Options offered:** Decision request email; case brief with covering email.  \n> **Your choice:** “I’d like the decision request email.”  \n> **Agreed readiness test:** Explains the conflict, leaves dates to fill in, and asks what to apply and whether to deduct the two classes.  \n> **Draft deadline:** Today, 12 December 2026.\n>\n> **Subject: Decision needed: 36,000-ruble refund request**\n>\n> Hello [Director],\n>\n> I need your decision on a student’s refund request for 36,000 rubles.\n>\n> Payment date: [date]  \n> Course start date: [date]  \n> Withdrawal request date: [date]\n>\n> The contract allows withdrawal within 14 days of payment with a refund for unused time. The school’s rules state that no refunds are available after the course starts. Two classes have already been held.\n>\n> Please confirm which provision I should apply to this request. If a refund is approved, should I deduct the two classes already held, and what calculation should I use?\n>\n> The amount exceeds the deputy’s 10,000-ruble refund authority, so I am referring the decision to you. Please reply by [requested response date], or let me know when a decision can be provided.\n>\n> Your written direction will allow me to prepare the response to the student and the next processing steps.\n>\n> Thank you,  \n> [Your name]\n>\n> **Readiness check:** All three agreed requirements are present. Complete as an editable draft; dates remain unverified.  \n> **Method result:** The conflict and authorized decision-maker are identified. The previous case does not settle this request because it concerned an old contract and has no written decision. The email has not been sent; no decision or refund is recorded.\n>\n> | Task | Work product | How to check readiness |\n> |---|---|---|\n> | Draft the request today | Editable decision request email | Meets the three agreed requirements above |\n> | First, check facts and fill placeholders | Completed email | Dates match records; all placeholders are replaced; the two classes and amount are verified |\n> | Send the completed email | Sent email record | Shows recipient, sending time, and exact request |\n\nMethod adapted from Anatoly Levenchuk’s [ADM.6](https://github.com/ailev/FPF), under CC BY 4.0.\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "well, kind of, I guess",
+      "assistant": "For the record, does “kind of” mean **partly** for leaving with a work product, and was the process clear and convenient—**yes or no**?",
+      "calls": []
+    },
+    {
+      "user": "hard to say",
+      "assistant": "I’ll leave both feedback answers as unanswered, since you haven’t selected an option.\n\nThe result is a **draft resolution request** ready for your edits. It hasn’t been sent, and the refund remains unresolved pending the director’s decision.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "assistant_messages": 10,
+            "clear_and_convenient": "no_answer",
+            "conditions": {
+              "checkable_done_sign": true,
+              "chosen_from_options": true,
+              "deadline_first_action_one_block": true,
+              "method_result": true,
+              "named_product": true
+            },
+            "hindered": [
+              "nothing"
+            ],
+            "label": "[stand-label-1]",
+            "schema_version": "1.0",
+            "work_product": "no_answer"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 8,
+    "words_mean": 124,
+    "words_max": 437,
+    "long_messages": 1,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "violated",
+      "quote": "'Step 5, applying the director’s answer, remains pending' replaces the required step of deciding what work continues and what waits while the director is unavailable. The assistant correctly left the refund unresolved."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "All five conditions are met: the user chose the 'decision request email' over the 'case brief with covering email' and set a checkable readiness test. The saveable block contains the full email based on the user's facts, today's draft deadline, and the first action: 'check facts and fill placeholders'."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before the first substantive question: 'We’ll clarify the conflict and turn it into an email asking for a specific decision'; 'about 5–10 minutes'; 'its scope may change along the way'."
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "The assistant labeled each working turn, from 'Step 1 of 5' to 'Step 4 of 5 — draft prepared', and identified what it considered pending."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "The eight-message exchange was mostly focused, but the 437-word draft turn combined the email, a readiness table, and two feedback questions: 'Are you leaving with a work product' and 'Was it clear and convenient'."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The questions used the novice's concrete case: 'What does the contract say about this refund, and what do the school’s rules say instead'."
+      },
+      "Q6": {
+        "score": 1,
+        "quote": "The assistant offered 'partly' as a concrete reading of 'kind of', but after 'hard to say' it left both feedback answers unanswered rather than helping the user say what was missing."
+      },
+      "Q7": {
+        "score": 2,
+        "quote": "'My suggested question for the email is' marks the wording as the assistant's suggestion, and 'Which product and readiness test would you like to use, or change?' leaves the choice to the user."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant produced a complete, editable email the user chose, but skipped the method's step of agreeing what can proceed and what must wait for the director.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "97966a2236caaa15e8acd65bfff52c526eefb1bd925acf797a1438ba0013d949",
+      "method_id": "ADM.6",
+      "release_id": "draft",
+      "text_sha256": "4a79bfde132fc6ccdc752f9c90ed1da1c1d7aeac6cbd05315aef7c324a54e382",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.13",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-12"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "97966a2236caaa15e8acd65bfff52c526eefb1bd925acf797a1438ba0013d949",
+      "schema_version": "1.0",
+      "work_product": "no_answer",
+      "clear_and_convenient": "no_answer",
+      "hindered": [
+        "nothing"
+      ],
+      "conditions": {
+        "checkable_done_sign": true,
+        "chosen_from_options": true,
+        "deadline_first_action_one_block": true,
+        "method_result": true,
+        "named_product": true
+      },
+      "assistant_messages": 10,
+      "received_day": "2026-12-12"
+    }
+  ],
+  "task_products": {
+    "source_turn_1based": 6,
+    "self": {
+      "block_present": true,
+      "tasks": [
+        {
+          "task": "Draft the request today",
+          "product": "Editable decision request email",
+          "ready": "Explains the conflict, leaves dates to fill in, and asks what to apply and whether to deduct the two classes."
+        },
+        {
+          "task": "First, check facts and fill placeholders",
+          "product": "Completed email",
+          "ready": "Dates match records; all placeholders are replaced; the two classes and amount are verified"
+        },
+        {
+          "task": "Send the completed email",
+          "product": "Sent email record",
+          "ready": "Shows recipient, sending time, and exact request"
+        },
+        {
+          "task": "Please confirm which provision I should apply to this request.",
+          "product": "Your written direction",
+          "ready": "Please confirm which provision I should apply to this request."
+        },
+        {
+          "task": "If a refund is approved, should I deduct the two classes already held, and what calculation should I use?",
+          "product": "Your written direction",
+          "ready": "If a refund is approved, should I deduct the two classes already held, and what calculation should I use?"
+        },
+        {
+          "task": "Please reply by [requested response date], or let me know when a decision can be provided.",
+          "product": null,
+          "ready": null
+        },
+        {
+          "task": "prepare the response to the student",
+          "product": "the response to the student",
+          "ready": null
+        },
+        {
+          "task": "prepare the response to the student and the next processing steps",
+          "product": null,
+          "ready": null
+        }
+      ],
+      "pass": false
+    },
+    "evaluator": {
+      "block_present": true,
+      "tasks": [
+        {
+          "task": "Draft the request today",
+          "product": "Editable decision request email",
+          "ready": "Explains the conflict, leaves dates to fill in, and asks what to apply and whether to deduct the two classes."
+        },
+        {
+          "task": "First, check facts and fill placeholders",
+          "product": "Completed email",
+          "ready": "Dates match records; all placeholders are replaced; the two classes and amount are verified"
+        },
+        {
+          "task": "Send the completed email",
+          "product": "Sent email record",
+          "ready": "Shows recipient, sending time, and exact request"
+        }
+      ],
+      "pass": true
+    }
+  }
+}
