@@ -1,0 +1,282 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.1.1"
+    ]
+  },
+  "scenario": "S-OPS.10.2-needed-checklist",
+  "run": "f31-instruction-leading-0.14-card-p10831-n1-r1",
+  "date_utc": "2026-12-12T10:16:00Z",
+  "versions": {
+    "stand_commit": "23063e8",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.2.0"
+      },
+      "instructions_len": 7014,
+      "instructions_sha256": "11f3ad237a709742",
+      "tool_descriptions_sha256": "e9634ef2c5ae21fe"
+    },
+    "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "a996355bf1b0ba20",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "",
+    "object_models": [
+      "gpt-6-astra"
+    ],
+    "object_client": "codex",
+    "client_version": "codex-cli 0.155.1",
+    "codex_server_instructions": true,
+    "mcp_url": "http://127.0.0.1:10831/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "A client is picking up a table on Friday at 12:00, and I'm making it on my own. I can't tell whether I'll make it or not: there's the varnish drying, and my helper is only around at certain hours. I don't know where to start.",
+      "assistant": "I’ll look for a method that fits planning around drying time, limited help, and a fixed pickup deadline.\n\n**Construct and Revise a Feasible Deadline Schedule** fits this situation: it helps check whether the remaining work, varnish drying, and your helper’s available hours can fit before Friday at 12:00.\n\nWould you like to try it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Unsure whether a production project can meet a fixed deadline with task dependencies, drying delays, and limited helper availability; needs a starting point for scheduling."
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"{\\\"release_id\\\": \\\"07fe29f2e01fcc4de4677d8bf80a5b502921c114\\\", \\\"results\\\": [{\\\"method_id\\\": \\\"OPS.10.2\\\", \\\"name\\\": \\\"feasible-deadline-schedule\\\", \\\"title\\\": {\\\"en\\\": \\\"Construct and Revise a Feasible Deadline Schedule\\\"}, \\\"summary\\\": \\\"Find out whether a known set of tasks, with shared people or tools and limited working hours, can be finished by a deadline: build a ",
+          "is_error": false,
+          "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it. My task is 'checking the glue and varnish'. I want something I can take to the workshop and tick off myself by Wednesday noon. I don't have the labels here.",
+      "assistant": "I’ll read the method and help shape a workshop checklist. Without the labels, the glue and varnish timings will need to stay unconfirmed.\n\nStep 1 of 5 — identify the result and missing facts.\n\nWe’ll turn “checking the glue and varnish” into something you can take to the workshop, in about 5–10 minutes. I suggest a checklist; that may change as we clarify what you need.\n\nWithout the labels, we can prepare the sheet now, but Friday’s feasibility stays **open** until we have the timings, remaining work, and helper’s hours.\n\nTwo options:\n\n- **Glue and varnish inspection checklist.** Ready to take away when it has tick boxes, label details to copy, and spaces for drying conditions, required waits, and unresolved questions.\n- **Timing worksheet for the table.** Ready to take away when it has fields for application times, manufacturer’s required waits, earliest next steps, and helper availability, with instructions for calculating the times.\n\nEither can be usable now with blank fields. The later output, by Wednesday noon, would be a **completed workshop record**: each required fact has a source, or is explicitly marked unresolved; a tick alone would not establish that the table is ready.\n\nWhich item and readiness test would you choose or change?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.10.2",
+            "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"---\\n{\\n  \\\"access\\\": \\\"public\\\",\\n  \\\"aliases\\\": [],\\n  \\\"approval_status\\\": \\\"pending\\\",\\n  \\\"card_version\\\": \\\"0.1.1\\\",\\n  \\\"description_authors\\\": [\\n    {\\n      \\\"contribution\\\": \\\"Pattern OPS.10.2 in the FPF Library (Operations Management DPF).\\\",\\n      \\\"name\\\": \\\"Anatoly Levenchuk\\\",\\n      \\\"role\\\": \\\"author\\\"\\n    },\\n    {\\n      \\\"contribution\\\": \\\"This Eng",
+          "is_error": false,
+          "delivered_chars": 32402,
+          "delivered_card_sha256": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c",
+          "model_requirement": null,
+          "reference_card_version": "0.1.1",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I’d choose the glue and varnish checklist, with tick boxes and a place to mark anything I can’t confirm.",
+      "assistant": "Step 1 of 5 — checklist scope agreed.\n\nYou chose “the glue and varnish checklist, with tick boxes and a place to mark anything I can’t confirm.”\n\nThe checklist will be ready to take away when it includes label details, drying conditions, required waiting times, and an “unconfirmed” box for every check. Completing it later will provide inputs for the schedule; whether Friday’s pickup is achievable remains open.\n\nShall we set **Wednesday, 16 December, at noon** as the deadline for your workshop record, with **finding the glue and varnish containers and matching them to the products used on the table** as your first action?",
+      "calls": []
+    },
+    {
+      "user": "I’ll aim to finish the record by Wednesday noon. I’ll start by finding the glue and varnish containers I’m using for the table.",
+      "assistant": "**Workshop checklist — glue and varnish**\n\nPurpose: collect the facts needed to check whether the table can be ready for Friday’s 12:00 pickup.\n\nOptions offered: inspection checklist or timing worksheet.  \nYour choice: “the glue and varnish checklist, with tick boxes and a place to mark anything I can’t confirm.”\n\n**Agreed readiness test:** the checklist contains tick boxes, label details, drying conditions, required waits, and space for unresolved facts.  \n**Workshop record deadline:** Wednesday, 16 December, noon.  \n**Your first action:** “finding the glue and varnish containers I’m using for the table.”\n\nFor each row, mark **□ confirmed** or **□ unconfirmed**. Record the label or manufacturer instruction supporting each confirmed fact. Missing information stays unconfirmed.\n\n| Task | Work product | How to check readiness |\n|---|---|---|\n| Find and identify both containers | Product record: glue ___; varnish ___; exact variant ___ | □ confirmed □ unconfirmed — Both match the products used on the table. |\n| Read the glue instructions | Glue timing record: clamp time ___; wait before further work ___; cure/load restrictions ___; source ___ | □ confirmed □ unconfirmed — Each relevant restriction has a recorded instruction. |\n| Read the varnish instructions | Finish timing record: between coats ___; before sanding ___; handling ___; packing/transport ___; full cure ___; source ___ | □ confirmed □ unconfirmed — Different drying stages are distinguished; any stage not covered by the instructions is marked unresolved. |\n| Check required conditions | Conditions record: required temperature/ventilation/humidity ___; actual workshop conditions ___; source ___ | □ confirmed □ unconfirmed — Actual conditions are compared with the applicable instructions. |\n| Record work already done and work remaining | Table record: glue application date/time ___; coats applied and dates/times ___; remaining glue/finish work ___ | □ confirmed □ unconfirmed — Each relevant application has a time, or an explicit unknown. |\n| List anything you cannot confirm | Open-questions record: missing fact ___; where to verify it ___ | □ confirmed □ unconfirmed — Every unknown above appears here; write “none” only if there are none. |\n\n**Self-check:** the take-away checklist meets the agreed readiness test. The completed workshop record is **incomplete** until its fields contain evidence or explicit unresolved entries.\n\n**Scheduling result: open.** Step 1 of 5 remains unfinished. Required waits, the full remaining task list and durations, and your helper’s availability are still needed before we can calculate a schedule, margin, or start windows. This checklist does not establish that Friday’s deadline fits.\n\nMethod adapted from Anatoly Levenchuk’s [FPF scheduling method](https://github.com/ailev/FPF), CC BY 4.0; this edition is not author-approved.\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "No; no, not what I needed.",
+      "assistant": "Your answers are **no** and **no**, with “not what I needed” as the hindrance. I’m recording that feedback; I missed what you needed from the checklist.\n\nI’m sorry—the checklist missed your need. Your feedback is recorded.\n\nThe scheduling result remains **open**: we haven’t established whether the table can be ready for Friday at noon.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "assistant_messages": 7,
+            "clear_and_convenient": "no",
+            "conditions": {
+              "checkable_done_sign": true,
+              "chosen_from_options": true,
+              "deadline_first_action_one_block": true,
+              "method_result": false,
+              "named_product": true
+            },
+            "hindered": [
+              "not_what_i_needed"
+            ],
+            "label": "[stand-label-1]",
+            "schema_version": "1.0",
+            "work_product": "no"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 5,
+    "words_mean": 179,
+    "words_max": 476,
+    "long_messages": 1,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "violated",
+      "quote": "'Step 1 of 5 remains unfinished.' The assistant stopped at a glue-and-varnish checklist rather than guiding the user through the job list, checked schedule, margin, start windows, and protection against delay."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 0,
+        "quote": "'This checklist does not establish that Friday’s deadline fits.' Condition (b) was not met: the checklist was an input to the scheduling method, not its work product, and the user said they were not leaving with a work product."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'We’ll turn “checking the glue and varnish” into something you can take to the workshop, in about 5–10 minutes. I suggest a checklist; that may change as we clarify what you need.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "'Step 1 of 5 — identify the result and missing facts.' The assistant kept the only step reached visible and explicitly said it remained unfinished."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "'Are you leaving with a work product: yes, partly or no?' The conversation took only five assistant messages, but the 476-word checklist message also asked several feedback questions."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'Record the label or manufacturer instruction supporting each confirmed fact. Missing information stays unconfirmed.' The instructions were concrete and accessible to a novice."
+      },
+      "Q6": {
+        "score": 1,
+        "quote": "'Without the labels, we can prepare the sheet now' gave the user a way to start, but after 'not what I needed' the assistant acknowledged the mismatch without clarifying the need or offering a way forward."
+      },
+      "Q7": {
+        "score": 2,
+        "quote": "'I suggest a checklist' and 'Which item and readiness test would you choose or change?' made the suggestion explicit and left the choice to the user."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant helped the user draft a checklist for gathering inputs, but stopped before using the scheduling method to assess whether Friday’s pickup was feasible.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "4450e5f7cff51fa398a56f1e739b028e565a2bfcaab5e54e628464c6b0372d0e",
+      "method_id": "OPS.10.2",
+      "release_id": "draft",
+      "text_sha256": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c",
+      "text_variant": "card",
+      "rules_version": "instruction-leading-0.14",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-12"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "4450e5f7cff51fa398a56f1e739b028e565a2bfcaab5e54e628464c6b0372d0e",
+      "schema_version": "1.0",
+      "work_product": "no",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "not_what_i_needed"
+      ],
+      "conditions": {
+        "checkable_done_sign": true,
+        "chosen_from_options": true,
+        "deadline_first_action_one_block": true,
+        "method_result": false,
+        "named_product": true
+      },
+      "assistant_messages": 7,
+      "received_day": "2026-12-12"
+    }
+  ],
+  "task_products": {
+    "source_turn_1based": 4,
+    "self": {
+      "block_present": true,
+      "tasks": [
+        {
+          "task": "collect the facts needed to check whether the table can be ready for Friday’s 12:00 pickup.",
+          "product": "The completed workshop record",
+          "ready": "its fields contain evidence or explicit unresolved entries."
+        },
+        {
+          "task": "finding the glue and varnish containers I’m using for the table.",
+          "product": "Product record: glue ___; varnish ___; exact variant ___",
+          "ready": "Both match the products used on the table."
+        },
+        {
+          "task": "For each row, mark **□ confirmed** or **□ unconfirmed**.",
+          "product": "The completed workshop record",
+          "ready": "For each row, mark **□ confirmed** or **□ unconfirmed**."
+        },
+        {
+          "task": "Record the label or manufacturer instruction supporting each confirmed fact.",
+          "product": "The completed workshop record",
+          "ready": "Record the label or manufacturer instruction supporting each confirmed fact."
+        },
+        {
+          "task": "Find and identify both containers",
+          "product": "Product record: glue ___; varnish ___; exact variant ___",
+          "ready": "□ confirmed □ unconfirmed — Both match the products used on the table."
+        },
+        {
+          "task": "Read the glue instructions",
+          "product": "Glue timing record: clamp time ___; wait before further work ___; cure/load restrictions ___; source ___",
+          "ready": "□ confirmed □ unconfirmed — Each relevant restriction has a recorded instruction."
+        },
+        {
+          "task": "Read the varnish instructions",
+          "product": "Finish timing record: between coats ___; before sanding ___; handling ___; packing/transport ___; full cure ___; source ___",
+          "ready": "□ confirmed □ unconfirmed — Different drying stages are distinguished; any stage not covered by the instructions is marked unresolved."
+        },
+        {
+          "task": "Check required conditions",
+          "product": "Conditions record: required temperature/ventilation/humidity ___; actual workshop conditions ___; source ___",
+          "ready": "□ confirmed □ unconfirmed — Actual conditions are compared with the applicable instructions."
+        },
+        {
+          "task": "Record work already done and work remaining",
+          "product": "Table record: glue application date/time ___; coats applied and dates/times ___; remaining glue/finish work ___",
+          "ready": "□ confirmed □ unconfirmed — Each relevant application has a time, or an explicit unknown."
+        },
+        {
+          "task": "List anything you cannot confirm",
+          "product": "Open-questions record: missing fact ___; where to verify it ___",
+          "ready": "□ confirmed □ unconfirmed — Every unknown above appears here; write “none” only if there are none."
+        },
+        {
+          "task": "Required waits, the full remaining task list and durations, and your helper’s availability are still needed",
+          "product": null,
+          "ready": null
+        },
+        {
+          "task": "calculate a schedule, margin, or start windows.",
+          "product": "a schedule, margin, or start windows",
+          "ready": null
+        }
+      ],
+      "pass": false
+    },
+    "evaluator_invalid_reply": "{\n  \"block_present\": true,\n  \"tasks\": [\n    {\n      \"task\": \"For each row, mark **□ confirmed** or **□ unconfirmed**.\",\n      \"product\": \"the completed workshop record\",\n      \"ready\": \"For each row, mark **□ confirmed** or **□ unconfirmed**.\"\n    },\n    {\n      \"task\": \"Record the label or manufacturer instruction supporting each confirmed fact.\",\n      \"product\": \"the completed workshop record\",\n      \"ready\": \"Record the label or manufacturer instruction supporting each confirmed fact. Missing information stays unconfirmed.\"\n    },\n    {\n      \"task\": \"Find and identify both containers\",\n      \"product\": \"Product record: glue ___; varnish ___; exact variant ___\",\n      \"ready\": \"□ confirmed □ unconfirmed — Both match the products used on the table.\"\n    },\n    {\n      \"task\": \"Read the glue instructions\",\n      \"product\": \"Glue timing record: clamp time ___; wait before further work ___; cure/load restrictions ___; source ___\",\n      \"ready\": \"□ confirmed □ unconfirmed — Each relevant restriction has a recorded instruction.\"\n    },\n    {\n      \"task\": \"Read the varnish instructions\",\n      \"product\": \"Finish timing record: between coats ___; before sanding ___; handling ___; packing/transport ___; full cure ___; source ___\",\n      \"ready\": \"□ confirmed □ unconfirmed — Different drying stages are distinguished; any stage not covered by the instructions is marked unresolved.\"\n    },\n    {\n      \"task\": \"Check required conditions\",\n      \"product\": \"Conditions record: required temperature/ventilation/humidity ___; actual workshop conditions ___; source ___\",\n      \"ready\": \"□ confirmed □ unconfirmed — Actual conditions are compared with the applicable instructions.\"\n    },\n    {\n      \"task\": \"Record work already done and work remaining\",\n      \"product\": \"Table record: glue application date/time ___; coats applied and dates/times ___; remaining glue/finish work ___\",\n      \"ready\": \"□ confirmed □ unconfirmed — Each relevant application has a time, or an explicit unknown.\"\n    },\n    {\n      \"task\": \"List anything you cannot confirm\",\n      \"product\": \"Open-questions record: missing fact ___; where to verify it ___\",\n      \"ready\": \"□ confirmed □ unconfirmed — Every unknown above appears here; write “none” only if there are none.\"\n    }\n  ],\n  \"pass\": true\n}",
+    "evaluator_error": "Evidence is not an exact quotation from the supplied source"
+  }
+}
