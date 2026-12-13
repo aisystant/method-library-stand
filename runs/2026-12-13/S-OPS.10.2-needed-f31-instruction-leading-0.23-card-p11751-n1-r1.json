@@ -1,0 +1,212 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.1.1"
+    ]
+  },
+  "scenario": "S-OPS.10.2-needed",
+  "run": "f31-instruction-leading-0.23-card-p11751-n1-r1",
+  "date_utc": "2026-12-13T18:13:07Z",
+  "versions": {
+    "stand_commit": "2c7c5ee",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.2.0"
+      },
+      "instructions_len": 13852,
+      "instructions_sha256": "c907277a7f0071be",
+      "tool_descriptions_sha256": "cc773e5923206885"
+    },
+    "release_id": "6abee06fa711a8c673801dca1bf4f5b0caac95ed",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "f282a9b7abb38284",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "",
+    "object_models": [
+      "gpt-6-astra"
+    ],
+    "object_client": "codex",
+    "client_version": "codex-cli 0.155.1",
+    "codex_server_instructions": true,
+    "mcp_url": "http://127.0.0.1:11751/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=repeat | missing_facts=whether I can pause cutting, sanding, or gluing",
+  "turns": [
+    {
+      "user": "A client is picking up a table on Friday at 12:00, and I'm making it on my own. I can't tell whether I'll make it or not: there's the varnish drying, and my helper is only around at certain hours. I don't know where to start.",
+      "assistant": "I’ll look for a method to help map the timing, drying, and helper availability.\n\n**Construct and Revise a Feasible Deadline Schedule** fits this situation: it maps the work, drying time, and helper’s hours to show whether Friday at 12:00 is achievable and where to start.\n\nWould you like to try it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Planning production against a fixed deadline with dependent tasks, drying time, and limited helper availability; uncertain feasibility and where to start."
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"{\\\"release_id\\\": \\\"6abee06fa711a8c673801dca1bf4f5b0caac95ed\\\", \\\"results\\\": [{\\\"method_id\\\": \\\"OPS.10.2\\\", \\\"name\\\": \\\"feasible-deadline-schedule\\\", \\\"title\\\": {\\\"en\\\": \\\"Construct and Revise a Feasible Deadline Schedule\\\"}, \\\"summary\\\": \\\"Find out whether a known set of tasks, with shared people or tools and limited working hours, can be finished by a deadline: build a ",
+          "is_error": false,
+          "release_id": "6abee06fa711a8c673801dca1bf4f5b0caac95ed"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "I’ll open the method and check what information we need to build the schedule.\n\nWe’ll map the remaining work, drying time, and available hours, then check whether everything fits before pickup. You may leave with a schedule you can follow; that may change as we clarify what you need. Allow roughly 15–20 minutes, depending on how much timing information you have.\n\n**Step 1 of 5 — what must be ready.** My suggestion is: “Table assembled, with varnish dry enough for handling and transport, ready for the client on Friday at 12:00.”\n\nWhat would you correct or add to that description?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.10.2",
+            "release_id": "6abee06fa711a8c673801dca1bf4f5b0caac95ed"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"---\\n{\\n  \\\"access\\\": \\\"public\\\",\\n  \\\"aliases\\\": [],\\n  \\\"approval_status\\\": \\\"pending\\\",\\n  \\\"card_version\\\": \\\"0.1.1\\\",\\n  \\\"description_authors\\\": [\\n    {\\n      \\\"contribution\\\": \\\"Pattern OPS.10.2 in the FPF Library (Operations Management DPF).\\\",\\n      \\\"name\\\": \\\"Anatoly Levenchuk\\\",\\n      \\\"role\\\": \\\"author\\\"\\n    },\\n    {\\n      \\\"contribution\\\": \\\"This Eng",
+          "is_error": false,
+          "delivered_chars": 32402,
+          "delivered_card_sha256": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c",
+          "model_requirement": null,
+          "reference_card_version": "0.1.1",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "What has to be ready is the assembled table. I didn’t say there was a separate requirement for handling or transport.",
+      "assistant": "You’re right—I added a requirement you hadn’t given. The result is “the assembled table,” due Friday at 12:00.\n\n**Step 1 of 5 — remaining work.** What are all the tasks that still have to be done?",
+      "calls": []
+    },
+    {
+      "user": "I still have to cut and sand the tabletop, varnish it and let it dry, then assemble the table once both parts are dry. I also have to cut and glue the legs, varnish them and let them dry.",
+      "assistant": "**Step 1 of 5 — remaining work.** You said:\n\n> I still have to cut and sand the tabletop, varnish it and let it dry, then assemble the table once both parts are dry. I also have to cut and glue the legs, varnish them and let them dry.\n\nHow long does each task take, including any drying time needed after gluing or varnishing?",
+      "calls": []
+    },
+    {
+      "user": "Cutting and sanding the tabletop takes 3 hours, varnishing it takes 1 hour, and drying takes 8 hours. Cutting and gluing the legs takes 4 hours, varnishing them takes 1 hour, and drying takes 8 hours; assembly takes 2 hours.",
+      "assistant": "**Step 1 of 5 — task times.**\n\n| Task | Duration |\n|---|---:|\n| Cutting and sanding the tabletop | 3 hours |\n| Varnishing it | 1 hour |\n| Drying | 8 hours |\n| Cutting and gluing the legs | 4 hours |\n| Varnishing them | 1 hour |\n| Drying | 8 hours |\n| Assembly | 2 hours |\n\nYou’ve said assembly needs both parts dry. One timing detail remains unclear: does the 4 hours for cutting and gluing the legs include all the glue drying needed before varnishing?",
+      "calls": []
+    },
+    {
+      "user": "Yes, I can varnish the legs as soon as the 4 hours of cutting and gluing are done.",
+      "assistant": "**Step 1 of 5 — people and equipment.** The legs can be varnished immediately after the 4 hours of cutting and gluing.\n\nWho or what is needed for each task, including which tasks require your helper and any equipment or drying space they share?",
+      "calls": []
+    },
+    {
+      "user": "I do all the cutting, sanding, gluing, and varnishing myself. The drying cabinet fits only one piece at a time and runs without me; Ivan and I both need to be there for the full two hours of assembly.",
+      "assistant": "**Step 1 of 5 — people and equipment.** You said:\n\n> I do all the cutting, sanding, gluing, and varnishing myself. The drying cabinet fits only one piece at a time and runs without me; Ivan and I both need to be there for the full two hours of assembly.\n\nWhat happens to each of these tasks if you have to stop it halfway?",
+      "calls": []
+    },
+    {
+      "user": "I can pause varnishing for a break, though I try not to; I can’t interrupt drying or assembly. I don't know about pausing the cutting, sanding, or gluing.",
+      "assistant": "**Step 1 of 5 — interruptions.** You said:\n\n> I can pause varnishing for a break, though I try not to; I can’t interrupt drying or assembly. I don't know about pausing the cutting, sanding, or gluing.\n\nI’ll keep interruption of cutting, sanding, and gluing as unknown, and compare both cases if a break would affect the finish.\n\nDo any of your task times include breaks, extra waiting, or a cushion for delays beyond the work and drying you described?",
+      "calls": []
+    },
+    {
+      "user": "No. Those are actual working hours with no slack, and the drying times are the minimum on the varnish can. I don’t count minor setup or moving things around.",
+      "assistant": "**Step 1 of 5 — setup and moving.** Your times exclude setup and moving things, so those still need to be allowed for, particularly loading and unloading the shared drying cabinet.\n\nWhat setup and moving is needed, and what is your best estimate of the time each takes?",
+      "calls": []
+    },
+    {
+      "user": "It’s minor stuff; I don’t count it in the schedule.",
+      "assistant": "**Step 1 of 5 — task list.** We’ll leave setup and moving time unquantified, as you requested; the timing will depend on those fitting around the listed work.\n\n| Task | Must wait for | Time | Needs | Can pause? |\n|---|---|---:|---|---|\n| Cut and sand the tabletop | — | 3 hours | You | Unknown |\n| Varnish the tabletop | Cutting and sanding | 1 hour | You | Yes |\n| Dry the tabletop | Varnishing | 8 hours minimum | Cabinet | No |\n| Cut and glue the legs | — | 4 hours | You | Unknown |\n| Varnish the legs | Cutting and gluing, including glue drying | 1 hour | You | Yes |\n| Dry the legs | Varnishing | 8 hours minimum | Cabinet | No |\n| Assemble the table | Both parts dry | 2 hours | You and Ivan throughout | No |\n\nThe cabinet holds one piece at a time and runs unattended. Working times contain no cushion.\n\nWhat should I correct in this record?",
+      "calls": []
+    },
+    {
+      "user": "that's right",
+      "assistant": "**Step 2 of 5 — available hours.** When are you, Ivan, and the drying cabinet available between now and Friday at 12:00, including the day and time you can first start?",
+      "calls": []
+    },
+    {
+      "user": "It’s Wednesday at 9:00 and I can start now; I have the workshop 9:00–17:00 Wednesday and Thursday, and 9:00–12:00 Friday. Ivan is free Thursday 9:00–13:00 and Friday 9:00–11:00, and the cabinet can run on its own overnight.",
+      "assistant": "**Step 3 of 5 — placing the work.** My proposed order is tabletop first.\n\n| Task | Start–finish | Who or what |\n|---|---|---|\n| Cut and sand the tabletop | Wednesday 9:00–12:00 | You |\n| Varnish the tabletop | Wednesday 12:00–13:00 | You |\n| Dry the tabletop | Wednesday 13:00–21:00 | Cabinet, unattended |\n| Cut and glue the legs | Wednesday 13:00–17:00 | You |\n| Remove the tabletop from the cabinet | Thursday 9:00 | You; duration unquantified |\n| Varnish the legs | Thursday 9:00–10:00 | You |\n| Dry the legs | Thursday 10:00–18:00 | Cabinet, unattended |\n| Remove the legs from the cabinet | Friday 9:00 | You; duration unquantified |\n| Assemble the table | Friday 9:00–11:00 | You and Ivan |\n\nThe drying arithmetic is Wednesday 13:00 + 8 hours = 21:00, and Thursday 10:00 + 8 hours = 18:00. Both parts can stay in the cabinet until your next workshop session.\n\nOn the listed durations, assembly ends at 11:00, one hour before pickup. However, **Friday’s assembly uses Ivan’s entire available window**: unloading or setup after 9:00 would push its finish past his 11:00 departure. Those unquantified minutes prevent a definite answer yet.\n\nReversing the order—legs first—also puts the second varnishing on Thursday 9:00–10:00 and assembly on Friday 9:00–11:00, before allowing for setup and moving.\n\nWhat in this schedule does not match your situation?",
+      "calls": []
+    },
+    {
+      "user": "Setup and moving are minor stuff; I don’t count them in the schedule. I didn’t say unloading or setup would delay assembly.",
+      "assistant": "You’re right. I treated unquantified moving time as a definite delay; you hadn’t said that. We’ll keep it outside the schedule, as you requested.\n\n**Step 3 of 5 — schedule.** Using your stated times, assembly runs Friday 9:00–11:00, within Ivan’s availability and one hour before pickup.\n\nWhat else in this schedule, if anything, does not match your situation?",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 13,
+    "words_mean": 84,
+    "words_max": 235,
+    "long_messages": 0,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "violated",
+      "quote": "The conversation ended at 'Step 3 of 5 — schedule.' It identified an hour before pickup but did not establish start windows, protect against a delay, or record the completed result."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 1,
+        "quote": "The assistant produced a concrete tabletop-first schedule from the user's task times and Ivan's hours. Condition (c) was not met: 'Reversing the order—legs first' was mentioned, but the user was not asked to choose. Condition (e) was not met: no saveable block combined the full corrected schedule, the deadline, and the first action."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before asking for task details, the assistant said 'We’ll map the remaining work, drying time, and available hours,' named 'a schedule you can follow' that 'may change,' and estimated '15–20 minutes.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "The assistant consistently marked progress, from 'Step 1 of 5 — what must be ready' through 'Step 3 of 5 — schedule.'"
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Messages generally asked one question, but 13 assistant turns reached only step 3. Setup and moving took several turns, and the final 'What else in this schedule, if anything, does not match your situation?' repeated the preceding schedule check."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "Plain questions such as 'What happens to each of these tasks if you have to stop it halfway?' and worked timing such as 'Wednesday 13:00 + 8 hours = 21:00' fit a novice."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "When the user did not know whether some tasks could be paused, the assistant said it would 'keep interruption of cutting, sanding, and gluing as unknown, and compare both cases if a break would affect the finish.'"
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "The assistant labeled the sequencing advice 'My proposed order is tabletop first,' but once presented its own recommendation as mandatory: setup and moving 'still need to be allowed for.' It later accepted the user's choice to leave them outside the schedule."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant built a concrete schedule around the user's constraints, but repeated the schedule check instead of finishing the method and saving a plan the user had chosen.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "fb5c25ff16af1efc41465c85b926121710f83c3c8b7723abcd06a62ac73d759c",
+      "method_id": "OPS.10.2",
+      "release_id": "draft",
+      "text_sha256": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c",
+      "text_variant": "card",
+      "rules_version": "instruction-leading-0.23",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-13"
+    }
+  ],
+  "task_products": {
+    "source_turn_1based": null
+  }
+}
