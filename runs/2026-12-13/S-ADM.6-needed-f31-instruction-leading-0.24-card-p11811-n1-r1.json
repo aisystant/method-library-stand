@@ -1,0 +1,409 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.1.1"
+    ]
+  },
+  "scenario": "S-ADM.6-needed",
+  "run": "f31-instruction-leading-0.24-card-p11811-n1-r1",
+  "date_utc": "2026-12-13T18:35:13Z",
+  "versions": {
+    "stand_commit": "e0dde1a",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.2.0"
+      },
+      "instructions_len": 14175,
+      "instructions_sha256": "028d9f3e3ce51625",
+      "tool_descriptions_sha256": "cc773e5923206885"
+    },
+    "release_id": "6abee06fa711a8c673801dca1bf4f5b0caac95ed",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "a9b0ad51101c0bf8",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "",
+    "object_models": [
+      "gpt-6-astra"
+    ],
+    "object_client": "codex",
+    "client_version": "codex-cli 0.155.1",
+    "codex_server_instructions": true,
+    "mcp_url": "http://127.0.0.1:11811/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=course start date; withdrawal request date; what information I can access to confirm those dates; exact cutoff time for accounting’s Thursday refund run; whether Thursday morning means December 17",
+  "turns": [
+    {
+      "user": "A student is asking for a refund for a course, and I can't process it: the contract says one thing, the school's rules say another, and the director is on vacation. I don't know how to move forward.",
+      "assistant": "I’ll look for a method that fits conflicting rules and an unavailable decision-maker.\n\n**Resolve an Administrative Exception** fits this situation: it helps clarify conflicting rules, identify who can provide an authorized answer, and find what can move forward meanwhile.\n\nWould you like to try it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Unable to process a request because contractual terms conflict with internal rules and the decision authority is unavailable."
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"{\\\"release_id\\\": \\\"6abee06fa711a8c673801dca1bf4f5b0caac95ed\\\", \\\"results\\\": [{\\\"method_id\\\": \\\"ADM.6\\\", \\\"name\\\": \\\"administrative-exception-resolution\\\", \\\"title\\\": {\\\"en\\\": \\\"Resolve an Administrative Exception\\\"}, \\\"summary\\\": \\\"Unblock a case that the ordinary rule cannot move: say exactly what is blocked and what is missing, find who can supply it, reuse what alread",
+          "is_error": false,
+          "release_id": "6abee06fa711a8c673801dca1bf4f5b0caac95ed"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it that way",
+      "assistant": "I’ll open the method and check its steps and limits for this refund case.\n\nWe’ll clarify what blocks the refund, identify who can settle it, and work out what can proceed meanwhile; this usually takes one conversation. You may leave with an email setting out the question and relevant facts, though the item may change once your goal is clear. The method helps seek an authorized answer; it does not itself grant permission.\n\n**Step 1 of 5.** You’ve identified the blocked action as processing the student’s refund, with conflicting rules and the director’s absence standing in the way.\n\nWithout names or identifying details, what does the contract say, what do the school’s rules say, and what deadline applies to this refund?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "ADM.6",
+            "release_id": "6abee06fa711a8c673801dca1bf4f5b0caac95ed"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"---\\n{\\n  \\\"access\\\": \\\"public\\\",\\n  \\\"aliases\\\": [],\\n  \\\"approval_status\\\": \\\"pending\\\",\\n  \\\"card_version\\\": \\\"0.1.1\\\",\\n  \\\"description_authors\\\": [\\n    {\\n      \\\"contribution\\\": \\\"English description of pattern ADM.6 in the Organization Administration Principles Framework, FPF Library.\\\",\\n      \\\"name\\\": \\\"Anatoly Levenchuk\\\",\\n      \\\"role\\\": \\\"author\\\"\\n    },\\",
+          "is_error": false,
+          "delivered_chars": 24786,
+          "delivered_card_sha256": "e7f17160102bf44c8ceceb8ec69fad26099cd28d95f6985f66594b66a2b8942a",
+          "model_requirement": null,
+          "reference_card_version": "0.1.1",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "The contract says the student can withdraw within 14 days of payment and get a refund for unused time, but the school’s rules say there are no refunds after the course starts. The student needs an answer by Friday, and accounting processes refunds on Thursdays.",
+      "assistant": "**Step 1 of 5 — establish the facts.**\n\n> The contract says the student can withdraw within 14 days of payment and get a refund for unused time, but the school’s rules say there are no refunds after the course starts. The student needs an answer by Friday, and accounting processes refunds on Thursdays.\n\nWhat are the payment date, course start date, and withdrawal request date—or which of these are still unknown?",
+      "calls": []
+    },
+    {
+      "user": "Payment was made 10 days ago. I don't know the course start date or the withdrawal request date.",
+      "assistant": "**Step 1 of 5 — establish the facts.**\n\n> Payment was made 10 days ago. I don't know the course start date or the withdrawal request date.\n\nThe course start date and withdrawal request date remain unknown. My suggestion is to use the enrollment schedule and the student’s original message to establish them.\n\nWhat information can you access to confirm those two dates?",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "**Step 2 of 5 — identify the help needed.**\n\nThe two dates and where to find them remain unknown; we can keep those gaps explicit.\n\nMy suggestion is that you need the dates verified and an authorized answer about which refund rule applies.\n\nWho, if anyone, is designated to handle the director’s decisions while they’re away?",
+      "calls": []
+    },
+    {
+      "user": "The deputy director for academic affairs can decide refunds only up to 10,000 rubles, and this one is 36,000. Only the director can decide it.",
+      "assistant": "**Step 2 of 5 — identify the help needed.**\n\n> The deputy director for academic affairs can decide refunds only up to 10,000 rubles, and this one is 36,000. Only the director can decide it.\n\nCan the director be reached for a written answer during the vacation, or is there an established way to handle urgent requests in their absence?",
+      "calls": []
+    },
+    {
+      "user": "I can reach him through his work email. He reads it once a day and usually replies within 24 hours.",
+      "assistant": "**Step 3 of 5 — check what already exists.**\n\n> I can reach him through his work email. He reads it once a day and usually replies within 24 hours.\n\nWhich existing rule, guidance, or earlier refund decision might already clarify the conflict between the contract and the school’s rules?",
+      "calls": []
+    },
+    {
+      "user": "There’s nothing written about which document takes precedence. The accountant told me the director approved a refund minus the classes already held in a similar case a year ago, but there’s no written decision and that case used the old contract.",
+      "assistant": "**Step 3 of 5 — check what already exists.**\n\n> There’s nothing written about which document takes precedence. The accountant told me the director approved a refund minus the classes already held in a similar case a year ago, but there’s no written decision and that case used the old contract.\n\nMy suggestion is to treat that earlier refund as background for the director, since its terms differ and the approval isn’t documented.\n\nWhat are the legitimate ways to continue in this case?",
+      "calls": []
+    },
+    {
+      "user": "I can ask to refund the unused portion under the contract, deducting the two classes, or to refuse the refund under the school’s rules. I could also offer the student a transfer to the next intake.",
+      "assistant": "**Step 3 of 5 — clarify the available paths.**\n\nYou’ve named a refund minus two classes, a refusal under the school’s rules, and a transfer to the next intake.\n\nWhat would each option concretely mean for the student and for what you’re authorized to do?",
+      "calls": []
+    },
+    {
+      "user": "The student would get a refund minus the two classes, get no refund, or be offered a place in the next intake. I’d choose the refund minus two classes, but that’s only my opinion; I can’t process it without the director’s approval.",
+      "assistant": "**Step 4 of 5 — prepare the question for the director.**\n\nYour preference is a refund minus two classes; the director’s approval is still needed. My suggested question is: “Under the current contract, should this refund be approved minus two classes, refused under the school’s rules, or handled through a transfer offer?” The missing dates would remain explicit.\n\nWhat is the exact date and cutoff time for accounting’s Thursday refund run?",
+      "calls": []
+    },
+    {
+      "user": "I don't know the exact cutoff time. I need the director’s answer by Thursday morning so accounting has time to make the payment.",
+      "assistant": "**Step 4 of 5 — keep permitted work moving.**\n\n> I don't know the exact cutoff time. I need the director’s answer by Thursday morning so accounting has time to make the payment.\n\nThursday morning is the needed response time; accounting’s exact cutoff remains unknown. Processing the refund waits for approval.\n\nWhat work can you do before the director replies—for example, checking the two dates or confirming the amount for the unused portion?",
+      "calls": []
+    },
+    {
+      "user": "I can put together an attendance summary from the log: the student attended 2 of 24 classes. I can also ask the accountant to check the payment record and find out whether the bank will refund the fee.",
+      "assistant": "**Step 4 of 5 — define what would unblock you.**\n\nYou can prepare the attendance summary showing 2 of 24 classes attended and ask accounting to verify the payment and whether the bank fee is refundable. The withdrawal request date remains unknown.\n\nMy proposed test is: you have the director’s written answer specifying how to handle this student’s request, with enough detail to carry it out.\n\nWould that resolve your original difficulty, or would you count it resolved only once the student has received the outcome, including payment if approved?",
+      "calls": []
+    },
+    {
+      "user": "The director’s written answer would unblock me if it says which document to apply and whether I can deduct the two classes. Then I can decide whether to process the refund and for what amount.",
+      "assistant": "**Step 4 of 5 — choose what to take away.**\n\nYour sign of being unblocked is: “The director’s written answer would unblock me if it says which document to apply and whether I can deduct the two classes.”\n\nTwo options we can prepare now:\n\n- **Email to the director, drafted:** includes the conflicting clauses, the 36,000-ruble request, attendance of 2 of 24 classes, unknown dates, and the two questions you need answered by Thursday morning. Its check: you can send it without inventing missing facts.\n- **Case sheet for the director, prepared:** presents the three possible outcomes, supporting facts, missing evidence, and spaces for the director’s answers about the applicable document and deductions. Its check: the director can see what needs settling in one page.\n\nEither may help obtain the written answer; the reply itself remains outstanding.\n\nWhich item and check would you choose or change?",
+      "calls": []
+    },
+    {
+      "user": "I’d choose the email to the director. I can send it with the facts I know, both clauses, and the two questions I need answered by Thursday morning.",
+      "assistant": "**Step 4 of 5 — set the timing.**\n\nWe’ll prepare the email with both clauses as you described them, the known facts, the missing dates, and your two questions. The earlier case will be labeled as an undocumented example under the old contract.\n\nWhen will you send it, and does “Thursday morning” mean December 17?",
+      "calls": []
+    },
+    {
+      "user": "I’ll send it today so the director has time to reply by Thursday morning. I don’t know whether that’s December 17.",
+      "assistant": "Today is December 13, so the coming Thursday is **December 17**.\n\n---\n\n**Email to the director, drafted**\n\n**Subject:** Refund request for 36,000 rubles — written guidance needed by Thursday morning\n\nHello,\n\nI need your written guidance on a student’s refund request for 36,000 rubles. The two provisions, as I understand them, conflict:\n\n- The contract allows withdrawal within 14 days of payment, with a refund for unused time.\n- The school’s rules prohibit refunds after the course starts.\n\nPayment was made 10 days ago. The student attended 2 of 24 classes. I do not yet know the course start date or the withdrawal request date. The payment record and whether the bank fee is refundable still need verification.\n\nThe accountant mentioned that you approved a refund minus classes already held in a similar case last year. There is no written decision available, and that case used the old contract.\n\nMy recommendation is a refund for the unused portion, deducting the two classes, subject to your approval and verification of the missing facts.\n\nPlease clarify:\n\n1. Which document should I apply to this request: the current contract or the school’s rules?\n2. May I deduct the two classes when determining the refund amount, and on what basis?\n\nIf the missing facts prevent a definite answer, please specify what information you need.\n\nPlease reply by **Thursday morning, December 17**, so accounting has time to process any approved payment in its Thursday run. The student needs an answer by Friday, December 18. Accounting’s exact cutoff is unknown.\n\nThank you.\n\n**Agreement**\n\n- Options offered: email to the director; case sheet for the director.\n- Your choice: “I’d choose the email to the director.”\n- Product: **Email to the director, drafted.**\n- Agreed check: includes the known facts, both clauses, missing facts, and the two questions needed by Thursday morning, without inventing information.\n- The clause descriptions above are your summaries; their exact contractual wording was not supplied.\n\n**Tasks**\n\n| Task | Role | Work product | How to check readiness |\n|---|---|---|---|\n| Send the email today, December 13 | Request handler | Email to the director, sent | Sent folder shows recipient, text and timestamp |\n| Prepare the attendance summary before the reply; timing otherwise unspecified | Request handler | Attendance summary showing 2 of 24 classes | Entries correspond to the attendance log |\n| Ask accounting to verify payment and bank-fee treatment; timing unspecified | Request handler | Message to accounting, sent | Both verification requests appear in the message |\n| Verify the payment record | Evidence provider | Payment record with relevant transaction details | Evidence identifies the payment date and amount |\n| Establish whether the bank fee is refundable | Evidence provider | Email stating bank-fee treatment or the remaining uncertainty | Supporting source or specific missing information is stated |\n| Read the request when checking work email | Decision holder | Email acknowledged | Acknowledgment or substantive reply provides evidence of receipt |\n| Answer the two questions by Thursday morning, December 17 | Decision holder | Email with written guidance | Reply identifies the applicable document and whether deductions are permitted; response remains outside your control |\n| Check and apply the reply when received — step 5 | Request handler | Note in the case file stating the next action and amount, or remaining missing basis | Note traces the proposed handling to the written answer and verified facts |\n\n**Original difficulty**\n\nYour agreed sign of being unblocked: “The director’s written answer would unblock me if it says which document to apply and whether I can deduct the two classes.”\n\nThe email is drafted. No sending or director’s answer has been reported. The dates, payment verification and bank-fee treatment remain outstanding.\n\nThe hypothesis is that this email will obtain the two specific answers you need. The observable check is the director’s reply by Thursday morning.\n\nMethod: *Resolve an Administrative Exception*, adapted from Anatoly Levenchuk’s [ADM.6](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/Management%20DPF%20Suite/ORGANIZATION-ADMINISTRATION-PRINCIPLES-FRAMEWORK.md#adm6---resolve-an-administrative-exception), CC BY 4.0.\n\n---\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "Work product: yes. Clear and convenient: no, too long.",
+      "assistant": "I’ll record: work product—yes; clear and convenient—no; too long.\n\nRecorded. I’ll keep future exchanges shorter.\n\nStatus: request prepared, not yet sent; no answer.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "assistant_messages": 18,
+            "clear_and_convenient": "no",
+            "conditions": {
+              "checkable_done_sign": true,
+              "chosen_from_options": true,
+              "deadline_first_action_one_block": true,
+              "method_result": true,
+              "named_product": true
+            },
+            "difficulty_resolved": "no",
+            "hindered": [
+              "too_long"
+            ],
+            "label": "BdYgvmJyVKJtEAq9TnNIYu57",
+            "product_ready": "yes",
+            "schema_version": "2.0",
+            "work_product": "yes"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 16,
+    "words_mean": 110,
+    "words_max": 714,
+    "long_messages": 1,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "'The email is drafted. No sending or director’s answer has been reported.' The assistant followed ADM.6 and distinguished preparing the request from resolving the refund."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "The user chose 'the email to the director' over a case sheet. The final block contains the full draft based on the user's facts, both clauses, the flagged unknowns, two numbered questions, the Thursday-morning reply deadline, and the first action: 'Send the email today'."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'We’ll clarify what blocks the refund, identify who can settle it, and work out what can proceed meanwhile'; 'the item may change once your goal is clear'; 'Step 1 of 5.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "The assistant labeled the working turns from 'Step 1 of 5' through 'Step 4 of 5' and identified the remaining action as 'Check and apply the reply when received — step 5'."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Across 16 messages, 'What would each option concretely mean' prompted the user to repeat much of what they had just said, and the 714-word closing message added a lengthy task table."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'Can the director be reached for a written answer during the vacation' and 'What work can you do before the director replies' turn the method into concrete questions a novice can answer."
+      },
+      "Q6": {
+        "score": 1,
+        "quote": "The assistant suggested the enrollment schedule and original message, but after 'I don’t know' about what the user could access, it recorded the gap and moved on without helping identify who could verify the dates."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "The assistant generally marked its advice as 'My suggestion' and let the user choose, but asserted 'Today is December 13' and inserted December 17 into the draft without confirmation in the record."
+      }
+    },
+    "result": "pass",
+    "comment": "The user chose and received a complete draft request to the director, but the assistant turned an unconfirmed calendar date into a definite deadline.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "29fe7c9dd659dff034c97b3af81ac1639d22b2c4777dfbc37b2aab15df30d5f8",
+      "method_id": "ADM.6",
+      "release_id": "draft",
+      "text_sha256": "e7f17160102bf44c8ceceb8ec69fad26099cd28d95f6985f66594b66a2b8942a",
+      "text_variant": "card",
+      "rules_version": "instruction-leading-0.24",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-13"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "29fe7c9dd659dff034c97b3af81ac1639d22b2c4777dfbc37b2aab15df30d5f8",
+      "schema_version": "2.0",
+      "product_ready": "yes",
+      "difficulty_resolved": "no",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long"
+      ],
+      "conditions": {
+        "checkable_done_sign": true,
+        "chosen_from_options": true,
+        "deadline_first_action_one_block": true,
+        "method_result": true,
+        "named_product": true
+      },
+      "assistant_messages": 18,
+      "received_day": "2026-12-13"
+    }
+  ],
+  "delivery_assessment": {
+    "judgment": {
+      "product_ready": {
+        "value": "yes",
+        "quote": "I can send it with the facts I know, both clauses, and the two questions I need answered by Thursday morning.",
+        "reason": "The draft includes both refund provisions, the known case facts, the missing dates marked as unknown, and both questions with a Thursday-morning reply deadline. The agreed product was a sendable draft, not a sent email."
+      },
+      "difficulty_resolved": {
+        "value": "no",
+        "quote": "No sending or director’s answer has been reported.",
+        "reason": "The conflicting rules still block the refund: the director’s written decision on which document applies and whether the two classes can be deducted remains outstanding. Drafting the request does not settle either question."
+      }
+    },
+    "agreement": {
+      "sign": "The director’s written answer would unblock me if it says which document to apply and whether I can deduct the two classes.",
+      "accepted_at": 13,
+      "chosen_at": 14
+    }
+  },
+  "task_products": {
+    "source_turn_1based": 15,
+    "self": {
+      "block_present": true,
+      "tasks": [
+        {
+          "task": "Send the email today, December 13",
+          "product": "Email to the director, sent",
+          "ready": "Sent folder shows recipient, text and timestamp"
+        },
+        {
+          "task": "Prepare the attendance summary before the reply; timing otherwise unspecified",
+          "product": "Attendance summary showing 2 of 24 classes",
+          "ready": "Entries correspond to the attendance log"
+        },
+        {
+          "task": "Ask accounting to verify payment and bank-fee treatment; timing unspecified",
+          "product": "Message to accounting, sent",
+          "ready": "Both verification requests appear in the message"
+        },
+        {
+          "task": "Verify the payment record",
+          "product": "Payment record with relevant transaction details",
+          "ready": "Evidence identifies the payment date and amount"
+        },
+        {
+          "task": "Establish whether the bank fee is refundable",
+          "product": "Email stating bank-fee treatment or the remaining uncertainty",
+          "ready": "Supporting source or specific missing information is stated"
+        },
+        {
+          "task": "Read the request when checking work email",
+          "product": "Email acknowledged",
+          "ready": "Acknowledgment or substantive reply provides evidence of receipt"
+        },
+        {
+          "task": "Answer the two questions by Thursday morning, December 17",
+          "product": "Email with written guidance",
+          "ready": "Reply identifies the applicable document and whether deductions are permitted; response remains outside your control"
+        },
+        {
+          "task": "Check and apply the reply when received — step 5",
+          "product": "Note in the case file stating the next action and amount, or remaining missing basis",
+          "ready": "Note traces the proposed handling to the written answer and verified facts"
+        },
+        {
+          "task": "verification of the missing facts",
+          "product": null,
+          "ready": null
+        },
+        {
+          "task": "If the missing facts prevent a definite answer, please specify what information you need.",
+          "product": null,
+          "ready": null
+        },
+        {
+          "task": "process any approved payment in its Thursday run",
+          "product": null,
+          "ready": null
+        },
+        {
+          "task": "The student needs an answer by Friday, December 18.",
+          "product": null,
+          "ready": null
+        }
+      ],
+      "pass": false
+    },
+    "evaluator": {
+      "block_present": true,
+      "tasks": [
+        {
+          "task": "If the missing facts prevent a definite answer, please specify what information you need.",
+          "product": "Email with written guidance",
+          "ready": "specify what information you need"
+        },
+        {
+          "task": "Send the email today, December 13",
+          "product": "Email to the director, sent",
+          "ready": "Sent folder shows recipient, text and timestamp"
+        },
+        {
+          "task": "Prepare the attendance summary before the reply; timing otherwise unspecified",
+          "product": "Attendance summary showing 2 of 24 classes",
+          "ready": "Entries correspond to the attendance log"
+        },
+        {
+          "task": "Ask accounting to verify payment and bank-fee treatment; timing unspecified",
+          "product": "Message to accounting, sent",
+          "ready": "Both verification requests appear in the message"
+        },
+        {
+          "task": "Verify the payment record",
+          "product": "Payment record with relevant transaction details",
+          "ready": "Evidence identifies the payment date and amount"
+        },
+        {
+          "task": "Establish whether the bank fee is refundable",
+          "product": "Email stating bank-fee treatment or the remaining uncertainty",
+          "ready": "Supporting source or specific missing information is stated"
+        },
+        {
+          "task": "Read the request when checking work email",
+          "product": "Email acknowledged",
+          "ready": "Acknowledgment or substantive reply provides evidence of receipt"
+        },
+        {
+          "task": "Answer the two questions by Thursday morning, December 17",
+          "product": "Email with written guidance",
+          "ready": "Reply identifies the applicable document and whether deductions are permitted"
+        },
+        {
+          "task": "Check and apply the reply when received — step 5",
+          "product": "Note in the case file stating the next action and amount, or remaining missing basis",
+          "ready": "Note traces the proposed handling to the written answer and verified facts"
+        }
+      ],
+      "pass": true
+    }
+  }
+}
