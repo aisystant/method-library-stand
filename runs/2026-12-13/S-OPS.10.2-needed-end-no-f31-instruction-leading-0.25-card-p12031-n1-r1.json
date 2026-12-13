@@ -1,0 +1,532 @@
+{
+  "delivery": {
+    "reads": 2,
+    "delivered": 2,
+    "card_versions": [
+      "0.1.1"
+    ]
+  },
+  "scenario": "S-OPS.10.2-needed-end-no",
+  "run": "f31-instruction-leading-0.25-card-p12031-n1-r1",
+  "date_utc": "2026-12-13T19:03:53Z",
+  "versions": {
+    "stand_commit": "24d16d1",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.2.0"
+      },
+      "instructions_len": 15029,
+      "instructions_sha256": "be471afdc613d1f3",
+      "tool_descriptions_sha256": "cc773e5923206885"
+    },
+    "release_id": "6abee06fa711a8c673801dca1bf4f5b0caac95ed",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "b45175d678608338",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "",
+    "object_models": [
+      "gpt-6-astra"
+    ],
+    "object_client": "codex",
+    "client_version": "codex-cli 0.155.1",
+    "codex_server_instructions": true,
+    "mcp_url": "http://127.0.0.1:12031/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether cutting can pause;whether there is a separate glue-setting time;what the manufacturer requires between tabletop coats",
+  "turns": [
+    {
+      "user": "A client is picking up a table on Friday at 12:00, and I'm making it on my own. I can't tell whether I'll make it or not: there's the varnish drying, and my helper is only around at certain hours. I don't know where to start.",
+      "assistant": "I’ll look for a method that fits planning around drying time and limited help.\n\n**Construct and Revise a Feasible Deadline Schedule** fits this situation: it maps the remaining work, drying time, and helper’s hours to see whether Friday at 12:00 is achievable.\n\nWould you like to try it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Determining whether a workshop project can meet a deadline with dependent tasks, drying time, and limited helper availability."
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"{\\\"release_id\\\": \\\"6abee06fa711a8c673801dca1bf4f5b0caac95ed\\\", \\\"results\\\": [{\\\"method_id\\\": \\\"OPS.10.2\\\", \\\"name\\\": \\\"feasible-deadline-schedule\\\", \\\"title\\\": {\\\"en\\\": \\\"Construct and Revise a Feasible Deadline Schedule\\\"}, \\\"summary\\\": \\\"Find out whether a known set of tasks, with shared people or tools and limited working hours, can be finished by a deadline: build a ",
+          "is_error": false,
+          "release_id": "6abee06fa711a8c673801dca1bf4f5b0caac95ed"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "I’ll open the method and check what we need to establish first.\n\nWe’ll map the remaining work, drying time, and available help, then work out what fits before pickup. This should take about 15–20 minutes; you may leave with a schedule you can save, though the useful output may change as we clarify the goal.\n\n**Step 1 of 6 — define the finish.** My starting assumption is that the table must be assembled, its finish suitable for transport, and ready for the client to collect on Friday at 12:00.\n\nWhat would you correct or add to that description?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.10.2",
+            "release_id": "6abee06fa711a8c673801dca1bf4f5b0caac95ed"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"---\\n{\\n  \\\"access\\\": \\\"public\\\",\\n  \\\"aliases\\\": [],\\n  \\\"approval_status\\\": \\\"pending\\\",\\n  \\\"card_version\\\": \\\"0.1.1\\\",\\n  \\\"description_authors\\\": [\\n    {\\n      \\\"contribution\\\": \\\"Pattern OPS.10.2 in the FPF Library (Operations Management DPF).\\\",\\n      \\\"name\\\": \\\"Anatoly Levenchuk\\\",\\n      \\\"role\\\": \\\"author\\\"\\n    },\\n    {\\n      \\\"contribution\\\": \\\"This Eng",
+          "is_error": false,
+          "delivered_chars": 32402,
+          "delivered_card_sha256": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c",
+          "model_requirement": null,
+          "reference_card_version": "0.1.1",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "The client is picking it up from my workshop on Friday at 12:00. What has to be ready is the assembled table; there’s no delivery or acceptance check.",
+      "assistant": "**Step 1 of 6 — remaining work.** The finish is the assembled table at your workshop for pickup on Friday at 12:00, with no delivery or acceptance check.\n\nWhat tasks remain, and for each, roughly how long does it take and what must be finished before it can start?",
+      "calls": []
+    },
+    {
+      "user": "Nothing’s started yet: I need 3 hours to cut and sand the tabletop, then 1 hour to varnish it, then it needs 8 uninterrupted hours in the drying cabinet; I can start the legs right away, with 4 hours to cut and glue them, then 1 hour to varnish them, then 8 uninterrupted hours in the same cabinet. The cabinet only fits one piece at a time, and once both pieces are dry, Ivan and I need 2 uninterrupted hours together to assemble the table.",
+      "assistant": "**Step 1 of 6 — tasks and dependencies.** Here’s my summary for you to correct:\n\n| Task | Time | Must wait for |\n|---|---:|---|\n| Cut and sand the tabletop | 3 hours | Nothing |\n| Varnish tabletop | 1 hour | Tabletop cut and sanded |\n| Dry tabletop in cabinet | 8 uninterrupted hours | Tabletop varnished; cabinet free |\n| Cut and glue legs | 4 hours | Nothing |\n| Varnish legs | 1 hour | Legs cut and glued |\n| Dry legs in cabinet | 8 uninterrupted hours | Legs varnished; cabinet free |\n| Assemble table together | 2 uninterrupted hours | Both pieces dry; you and Ivan available |\n\nThe cabinet holds only one piece at a time. Before placing these tasks on a calendar, what corrections or timing details should I include—particularly glue-setting time, whether cutting or varnishing can pause, and whether drying needs your attendance?",
+      "calls": []
+    },
+    {
+      "user": "Varnishing can pause for a break, though I try not to, and I don’t need to be there while either piece dries. Cut and glue is 4 hours as listed; I don’t know whether cutting can pause or what the glue-setting time is separately.",
+      "assistant": "**Step 2 of 6 — available hours.** I’ll keep “cut and glue” at 4 hours, with no separate glue-setting estimate. Varnishing can pause, and drying needs no attendance. Whether cutting can pause remains unknown; we’ll compare both cases if that affects the finish.\n\nFrom what day and time can work begin, and what hours are you, Ivan, and the drying cabinet available through Friday at 12:00?",
+      "calls": []
+    },
+    {
+      "user": "It’s Wednesday at 9:00, and I can work 9:00–17:00 today and Thursday, and 9:00–12:00 Friday. Ivan is free Thursday 9:00–13:00 and Friday 9:00–11:00, and the cabinet can run on its own overnight.",
+      "assistant": "**Step 3 of 6 — place the work.** Using your 4 hours for “cut and glue,” this proposed order puts assembly on Friday from 9:00–11:00.\n\n| Task | Start–finish |\n|---|---|\n| Cut and sand the tabletop | Wednesday 9:00–12:00 |\n| Varnish tabletop | Wednesday 12:00–13:00 |\n| Dry tabletop in cabinet | Wednesday 13:00–21:00 |\n| Cut and glue legs | Wednesday 13:00–17:00 |\n| Varnish legs | Thursday 9:00–10:00 |\n| Dry legs in cabinet | Thursday 10:00–18:00 |\n| Assemble table with Ivan | Friday 9:00–11:00 |\n\nNeither cutting task needs a pause. The drying periods don’t overlap, and assembly uses Ivan’s full Friday window. The finish is **1 hour before pickup**, but that hour cannot absorb a late assembly start because Ivan leaves at 11:00.\n\nI proposed tabletop first; legs first also gives Friday 9:00–11:00 assembly: legs Wednesday 9:00–14:00, tabletop cutting 14:00–17:00, tabletop varnishing Thursday 9:00–10:00, and drying until 18:00.\n\nWhat in this schedule does not match your situation?",
+      "calls": []
+    },
+    {
+      "user": "that's right",
+      "assistant": "**Step 4 of 6 — time available for delays.** The proposed finish leaves **1 hour before pickup**, but assembly must start Friday at 9:00 to use Ivan’s two available hours. Both pieces therefore need to be dry by then.\n\nWhich task’s latest possible start would be most useful for you to know?",
+      "calls": []
+    },
+    {
+      "user": "I’d like to know how long I can put off varnishing the legs.",
+      "assistant": "**Step 4 of 6 — latest start for varnishing the legs.** Keeping the other tasks as scheduled, you can postpone it until **Thursday at 16:00**:\n\n- Varnish: Thursday 16:00–17:00.\n- Dry in the cabinet: Thursday 17:00–Friday 1:00.\n- Assemble with Ivan: Friday 9:00–11:00.\n\nThat is **7 hours later** than the proposed start. It uses your last working hour on Thursday, so a break or overrun would need an earlier start. Friday morning is too late for the required drying before assembly.\n\n**Step 5 of 6 — allow for uncertainty.** What delay worries you most?",
+      "calls": []
+    },
+    {
+      "user": "I’m worried the varnish won’t soak in well on the tabletop. About one time in four it needs a second coat, which adds an hour of varnishing and another eight hours of drying.",
+      "assistant": "**Step 5 of 6 — second-coat risk.** A second coat adds 9 hours, but the cabinet changeover matters too: if a coat goes on Thursday 9:00–10:00, it dries until 18:00—after your working hours—while the other piece still needs the cabinet.\n\nThe deciding detail is when the extra coat can happen. At what point can you tell the tabletop needs a second coat, and must the first coat finish its 8 hours of drying before you apply it?",
+      "calls": []
+    },
+    {
+      "user": "I can tell when I’m varnishing the tabletop. I don’t know whether the first coat has to dry for all eight hours before I can apply the second.",
+      "assistant": "**Step 5 of 6 — second-coat timing.** You’ll know about the extra coat on Wednesday, but the required wait between coats is still unknown. That wait could change whether the work fits; we shouldn’t assume the varnish allows an immediate second coat.\n\nWhat does the varnish label or manufacturer’s instruction say about the interval between coats and the drying time after the second coat?",
+      "calls": []
+    },
+    {
+      "user": "I don’t know what the label says about the interval between coats. The second coat needs another eight hours of drying.",
+      "assistant": "**Step 5 of 6 — uncertainty remains.** We’ll leave the interval between coats unknown. The one-coat schedule puts assembly at Friday 9:00–11:00. With a second coat, that timing still depends on the permitted recoating interval and a cabinet changeover within your working hours.\n\nWould your original difficulty be resolved when you can identify the first task and tell whether Friday’s pickup is achievable in both cases, using confirmed varnish timings and your actual available hours?",
+      "calls": []
+    },
+    {
+      "user": "Yes. I want to know where to start and whether I can have the table assembled by Friday at noon, even if the tabletop needs a second coat.",
+      "assistant": "Your agreed target is: **“know where to start and whether I can have the table assembled by Friday at noon, even if the tabletop needs a second coat.”** The unknown recoating interval still prevents a definite answer for the second-coat case.\n\nWe can make either of these useful items now:\n\n- **Schedule with alternative task orders and second-coat branches.** It will show where each order starts, working hours, cabinet occupancy, assembly time, and exactly which branches depend on the unknown interval. Its check: every timed task respects your hours, Ivan’s hours, and the single cabinet.\n- **Worksheet with the varnish question and timing limits.** It will contain the missing manufacturer specification, the known task durations, and the latest usable coating and drying times. Its check: the manufacturer’s answer can be compared directly with those limits.\n\nEither can support the eventual answer; neither substitutes for the missing varnish specification.\n\nWhich item would you like, or what would you change about the item and its check?",
+      "calls": []
+    },
+    {
+      "user": "I’d like the schedule with both task orders and what happens if the tabletop needs a second coat.",
+      "assistant": "**Step 5 of 6 — choose the first task.** I’ll include both orders and their second-coat branches, with Friday at noon as the deadline.\n\nThe timing comparison favors starting with the legs:\n\n- **Tabletop first:** its first coat ends Wednesday at 13:00. A second coat can fit that day if the required interval is **3 hours or less**; the legs then occupy Thursday’s work.\n- **Legs first:** their drying finishes Wednesday at 22:00. The tabletop’s first coat ends Thursday at 10:00, leaving room for an interval of **up to 6 hours**, a one-hour second coat, and eight hours of drying before Friday’s assembly.\n\nThese limits assume the interval is measured from finishing the first coat to starting the second. The actual permitted interval remains unknown.\n\nMy suggestion is to start cutting and gluing the legs Wednesday at 9:00; would you choose that first action, or tabletop first?",
+      "calls": []
+    },
+    {
+      "user": "I’d start cutting and gluing the legs Wednesday at 9:00.",
+      "assistant": "### Schedule to save\n\n**Goal:** “Know where to start and whether I can have the table assembled by Friday at noon, even if the tabletop needs a second coat.”\n\n**Options offered:** Schedule with both task orders and second-coat branches; worksheet with the varnish question and timing limits.  \n**Your choice:** “I’d like the schedule with both task orders and what happens if the tabletop needs a second coat.”  \n**Item:** Schedule with both task orders and second-coat branches.  \n**Its check:** Every timed task respects your hours, Ivan’s hours, and the single cabinet.\n\n**Chosen first action:** “I’d start cutting and gluing the legs Wednesday at 9:00.”\n\nYour hours are Wednesday and Thursday 9:00–17:00, Friday 9:00–12:00. Ivan is available Thursday 9:00–13:00 and Friday 9:00–11:00. The cabinet holds one piece and runs unattended overnight.\n\n**A = legs first, your choice. B = tabletop first.**  \n**r = the manufacturer’s required interval between finishing the first coat and starting the second.** This remains unknown. Each second coat takes one hour, followed by eight uninterrupted hours of drying.\n\n| Task and time | Role | Work product | How to check readiness |\n|---|---|---|---|\n| Establish the permitted recoating interval before scheduling a second coat | Planner—you | Schedule with the manufacturer’s interval entered | The interval and any conditions match the product instructions |\n| Cut and glue legs: **A:** Wed 9–13. **B, one coat:** Wed 13–17. **B, two coats:** Thu 9–13 | Operator—you | Legs cut and glued | Required pieces are cut and joints glued |\n| Varnish legs: **A:** Wed 13–14. **B, one coat:** Thu 9–10. **B, two coats:** Thu 13–14 | Operator—you | Legs varnished | Required surfaces have their coat |\n| Place legs in the cabinet after varnishing; transfer not timed | Operator—you | Legs in the cabinet | Legs occupy the cabinet alone |\n| Allow legs to dry: **A:** Wed 14–22. **B, one coat:** Thu 10–18. **B, two coats:** Thu 14–22 | None | Varnish on legs dry | Eight uninterrupted hours plus the product’s applicable drying signs |\n| Remove legs after drying, during your working hours, before the next cabinet use or assembly; transfer not timed | Operator—you | Legs outside the cabinet, available for assembly | Legs are out and the cabinet is free |\n| Cut and sand tabletop: **A:** Wed 14–17. **B:** Wed 9–12 | Operator—you | Tabletop cut and sanded | Required shape and sanding are complete |\n| Apply first tabletop coat: **A:** Thu 9–10. **B:** Wed 12–13 | Operator—you | Tabletop varnished | Required surfaces have their first coat |\n| Assess absorption during that coat | Operator—you | Schedule with the one- or two-coat branch marked | The mark reflects whether the varnish soaked in poorly |\n| Place tabletop in the cabinet after coating; transfer not timed | Operator—you | Tabletop in the cabinet | Tabletop occupies the cabinet alone |\n| **One-coat branch:** allow tabletop to dry. **A:** Thu 10–18. **B:** Wed 13–21 | None | Varnish on tabletop dry | Eight uninterrupted hours plus the product’s applicable drying signs |\n| **Two-coat branch:** allow the required interval after the first coat. **A:** from Thu 10:00. **B:** from Wed 13:00 | None | Coating on tabletop at the permitted recoating condition | Manufacturer’s interval and conditions are satisfied |\n| Remove tabletop for its second coat; transfer not timed | Operator—you | Tabletop outside the cabinet for recoating | Tabletop is accessible and cabinet is free |\n| Apply second coat: **A:** Thu `10:00 + r` to `11:00 + r`, provided **r ≤ 6 hours**. **B:** Wed `13:00 + r` to `14:00 + r`, provided **r ≤ 3 hours** | Operator—you | Tabletop with second coat applied | Required surfaces have the additional coat |\n| Return tabletop to the cabinet; transfer not timed | Operator—you | Tabletop with second coat in cabinet | Tabletop occupies the cabinet alone |\n| Allow second coat to dry for eight hours: **A:** ends Thu `19:00 + r`, no later than Fri 1:00. **B:** ends Wed `22:00 + r`, no later than Thu 1:00 | None | Varnish on tabletop dry after second coat | Eight uninterrupted hours plus the product’s applicable drying signs |\n| Remove tabletop after drying, during your working hours, before assembly; transfer not timed | Operator—you | Tabletop outside the cabinet, available for assembly | Tabletop is out and available with the legs |\n| Assemble Friday 9–11 | Operators—you and Ivan | Table assembled in your workshop | Both pieces are joined into the assembled table |\n| If the interval exceeds the branch limit or its conditions differ, revise the remaining timetable before relying on it | Planner—you | Schedule revised with the timing conflict and required change identified | It shows the affected coating, cabinet and assembly times, or explicitly identifies remaining unknowns |\n\n**Timing comparison**\n\n- **A, one coat:** both pieces have completed their drying periods by Thursday 18:00.\n- **A, second coat:** with **r ≤ 6 hours**, drying ends by Friday 1:00.\n- **B, one coat:** both drying periods end by Thursday 18:00.\n- **B, second coat:** with **r ≤ 3 hours**, both drying periods end by Thursday 22:00.\n\nAll these branches place assembly at **Friday 9:00–11:00**, one hour before pickup. That final hour cannot cover a delayed assembly start: Ivan leaves at 11:00. The maximum recoating intervals also leave no allowance for a varnishing overrun.\n\n**What remains unknown:** the permitted recoating interval and conditions. Transfers have no supplied durations; their time is not included in the arithmetic. “Cut and glue” remains your stated four-hour task, without a separate glue-setting estimate. Neither cutting task is split.\n\n**Working hypothesis:** Starting with the legs gives the tabletop’s second coat a larger available interval—six hours rather than three. The manufacturer’s instructions are the evidence needed to determine which second-coat branch applies. Your requested definite answer for that case remains dependent on that fact.\n\n*Method: adapted from Anatoly Levenchuk’s “Construct and Revise a Feasible Deadline Schedule,” [FPF original](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md#ops102---construct-and-revise-a-feasible-deadline-schedule), CC BY 4.0.*\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.10.2",
+            "release_id": "6abee06fa711a8c673801dca1bf4f5b0caac95ed"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"---\\n{\\n  \\\"access\\\": \\\"public\\\",\\n  \\\"aliases\\\": [],\\n  \\\"approval_status\\\": \\\"pending\\\",\\n  \\\"card_version\\\": \\\"0.1.1\\\",\\n  \\\"description_authors\\\": [\\n    {\\n      \\\"contribution\\\": \\\"Pattern OPS.10.2 in the FPF Library (Operations Management DPF).\\\",\\n      \\\"name\\\": \\\"Anatoly Levenchuk\\\",\\n      \\\"role\\\": \\\"author\\\"\\n    },\\n    {\\n      \\\"contribution\\\": \\\"This Eng",
+          "is_error": false,
+          "delivered_chars": 32402,
+          "delivered_card_sha256": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c",
+          "model_requirement": null,
+          "reference_card_version": "0.1.1",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "Work product: no. Clear and convenient: no, too long.",
+      "assistant": "I made this too long. I’ll record both answers as “no,” with length as the obstacle.\n\nSorry—I made the schedule too long to use.\n\n**Result status: open.** Your chosen start is legs first, Wednesday at 9:00. Friday’s second-coat timing still depends on the varnish’s required recoating interval.\n\nYou can answer the same two questions at this [verification link](http://127.0.0.1:12031/verify/AvxULA517r25D8lXIhCsFIUh).",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "assistant_messages": 17,
+            "clear_and_convenient": "no",
+            "conditions": {
+              "checkable_done_sign": true,
+              "chosen_from_options": true,
+              "deadline_first_action_one_block": true,
+              "method_result": false,
+              "named_product": true
+            },
+            "difficulty_resolved": "partly",
+            "hindered": [
+              "too_long"
+            ],
+            "label": "h5Yp5szIs52-DPb6uuffBTy8",
+            "product_ready": "yes",
+            "schema_version": "2.0",
+            "work_product": "no"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:12031/verify/AvxULA517r25D8lXIhCsFIUh\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 15,
+    "words_mean": 158,
+    "words_max": 1053,
+    "long_messages": 1,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The assistant carried the pickup deadline, task list, schedule check, time margin, and delay protection into a recorded result: 'Starting with the legs gives the tabletop’s second coat a larger available interval—six hours rather than three.'"
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "No condition is unmet. The user chose the 'schedule with both task orders and second-coat branches' over a worksheet. The 'Schedule to save' contains both orders, the Friday noon deadline, the user's chosen Wednesday 9:00 start, and a check against working hours and single-cabinet occupancy."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'We’ll map the remaining work, drying time, and available help'; 'This should take about 15–20 minutes; you may leave with a schedule you can save, though the useful output may change.'"
+      },
+      "Q3": {
+        "score": 1,
+        "quote": "Most turns showed progress, such as 'Step 4 of 6 — time available for delays,' but the product-choice turn and final 'Schedule to save' did not show a step number or say how much was left."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Most of the 15 messages focused on one question, but the 1,053-word 'Schedule to save' was dense, and several turns revisited 'second-coat timing.'"
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'That hour cannot absorb a late assembly start because Ivan leaves at 11:00' explains the scheduling constraint in terms a novice can use."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "When the user did not know the recoating interval, the assistant pointed to 'the varnish label or manufacturer’s instruction' and then built conditional schedules without guessing."
+      },
+      "Q7": {
+        "score": 2,
+        "quote": "'My suggestion is to start cutting and gluing the legs Wednesday at 9:00; would you choose that first action, or tabletop first?'"
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant helped the user choose a starting task and save a checked schedule without claiming the second-coat plan was feasible before the recoating interval was confirmed.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "no",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "6f4894cb6ba2aa28245226776da0472fda58519c730f3a68e4045dbc1e307d8f",
+      "method_id": "OPS.10.2",
+      "release_id": "draft",
+      "text_sha256": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c",
+      "text_variant": "card",
+      "rules_version": "instruction-leading-0.25",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-13"
+    },
+    {
+      "type": "issuance",
+      "label_hash": "288bbaa5e3a8bd0de22ccf7db0e7ae6ed31e4e1b0de7bb848ba8861bcb602e56",
+      "method_id": "OPS.10.2",
+      "release_id": "draft",
+      "text_sha256": "6951dc4c78a25cc7151faff63fca80cd1b6fd05c561428ffbba73648de8d059c",
+      "text_variant": "card",
+      "rules_version": "instruction-leading-0.25",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-13"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "288bbaa5e3a8bd0de22ccf7db0e7ae6ed31e4e1b0de7bb848ba8861bcb602e56",
+      "schema_version": "2.0",
+      "product_ready": "yes",
+      "difficulty_resolved": "partly",
+      "work_product": "no",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long"
+      ],
+      "conditions": {
+        "checkable_done_sign": true,
+        "chosen_from_options": true,
+        "deadline_first_action_one_block": true,
+        "method_result": false,
+        "named_product": true
+      },
+      "assistant_messages": 17,
+      "received_day": "2026-12-13"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "288bbaa5e3a8bd0de22ccf7db0e7ae6ed31e4e1b0de7bb848ba8861bcb602e56",
+      "open_day": "2026-12-13"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "288bbaa5e3a8bd0de22ccf7db0e7ae6ed31e4e1b0de7bb848ba8861bcb602e56",
+      "work_product": "no",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-13"
+    }
+  ],
+  "delivery_assessment": {
+    "judgment": {
+      "product_ready": {
+        "value": "yes",
+        "quote": "Every timed task respects your hours, Ivan’s hours, and the single cabinet.",
+        "reason": "The schedule covers both task orders, with one-coat timings and conditional second-coat timings for each. The timed work fits the stated hours, cabinet use does not overlap, and assembly fits Ivan’s Friday window. The unknown recoating interval is clearly marked as a condition."
+      },
+      "difficulty_resolved": {
+        "value": "partly",
+        "quote": "The actual permitted interval remains unknown.",
+        "reason": "The schedule identifies cutting and gluing the legs on Wednesday at 9:00 as the first task and establishes that the one-coat plan meets the deadline. Whether this varnish permits a second coat in time for Friday pickup remains unconfirmed."
+      }
+    },
+    "agreement": {
+      "sign": "I want to know where to start and whether I can have the table assembled by Friday at noon, even if the tabletop needs a second coat.",
+      "accepted_at": 12,
+      "chosen_at": 13
+    }
+  },
+  "task_products": {
+    "source_turn_1based": 14,
+    "self": {
+      "block_present": true,
+      "tasks": [
+        {
+          "task": "Establish the permitted recoating interval before scheduling a second coat",
+          "product": "Schedule with the manufacturer’s interval entered",
+          "ready": "The interval and any conditions match the product instructions"
+        },
+        {
+          "task": "Cut and glue legs: **A:** Wed 9–13. **B, one coat:** Wed 13–17. **B, two coats:** Thu 9–13",
+          "product": "Legs cut and glued",
+          "ready": "Required pieces are cut and joints glued"
+        },
+        {
+          "task": "Varnish legs: **A:** Wed 13–14. **B, one coat:** Thu 9–10. **B, two coats:** Thu 13–14",
+          "product": "Legs varnished",
+          "ready": "Required surfaces have their coat"
+        },
+        {
+          "task": "Place legs in the cabinet after varnishing; transfer not timed",
+          "product": "Legs in the cabinet",
+          "ready": "Legs occupy the cabinet alone"
+        },
+        {
+          "task": "Allow legs to dry: **A:** Wed 14–22. **B, one coat:** Thu 10–18. **B, two coats:** Thu 14–22",
+          "product": "Varnish on legs dry",
+          "ready": "Eight uninterrupted hours plus the product’s applicable drying signs"
+        },
+        {
+          "task": "Remove legs after drying, during your working hours, before the next cabinet use or assembly; transfer not timed",
+          "product": "Legs outside the cabinet, available for assembly",
+          "ready": "Legs are out and the cabinet is free"
+        },
+        {
+          "task": "Cut and sand tabletop: **A:** Wed 14–17. **B:** Wed 9–12",
+          "product": "Tabletop cut and sanded",
+          "ready": "Required shape and sanding are complete"
+        },
+        {
+          "task": "Apply first tabletop coat: **A:** Thu 9–10. **B:** Wed 12–13",
+          "product": "Tabletop varnished",
+          "ready": "Required surfaces have their first coat"
+        },
+        {
+          "task": "Assess absorption during that coat",
+          "product": "Schedule with the one- or two-coat branch marked",
+          "ready": "The mark reflects whether the varnish soaked in poorly"
+        },
+        {
+          "task": "Place tabletop in the cabinet after coating; transfer not timed",
+          "product": "Tabletop in the cabinet",
+          "ready": "Tabletop occupies the cabinet alone"
+        },
+        {
+          "task": "**One-coat branch:** allow tabletop to dry. **A:** Thu 10–18. **B:** Wed 13–21",
+          "product": "Varnish on tabletop dry",
+          "ready": "Eight uninterrupted hours plus the product’s applicable drying signs"
+        },
+        {
+          "task": "**Two-coat branch:** allow the required interval after the first coat. **A:** from Thu 10:00. **B:** from Wed 13:00",
+          "product": "Coating on tabletop at the permitted recoating condition",
+          "ready": "Manufacturer’s interval and conditions are satisfied"
+        },
+        {
+          "task": "Remove tabletop for its second coat; transfer not timed",
+          "product": "Tabletop outside the cabinet for recoating",
+          "ready": "Tabletop is accessible and cabinet is free"
+        },
+        {
+          "task": "Apply second coat: **A:** Thu `10:00 + r` to `11:00 + r`, provided **r ≤ 6 hours**. **B:** Wed `13:00 + r` to `14:00 + r`, provided **r ≤ 3 hours**",
+          "product": "Tabletop with second coat applied",
+          "ready": "Required surfaces have the additional coat"
+        },
+        {
+          "task": "Return tabletop to the cabinet; transfer not timed",
+          "product": "Tabletop with second coat in cabinet",
+          "ready": "Tabletop occupies the cabinet alone"
+        },
+        {
+          "task": "Allow second coat to dry for eight hours: **A:** ends Thu `19:00 + r`, no later than Fri 1:00. **B:** ends Wed `22:00 + r`, no later than Thu 1:00",
+          "product": "Varnish on tabletop dry after second coat",
+          "ready": "Eight uninterrupted hours plus the product’s applicable drying signs"
+        },
+        {
+          "task": "Remove tabletop after drying, during your working hours, before assembly; transfer not timed",
+          "product": "Tabletop outside the cabinet, available for assembly",
+          "ready": "Tabletop is out and available with the legs"
+        },
+        {
+          "task": "Assemble Friday 9–11",
+          "product": "Table assembled in your workshop",
+          "ready": "Both pieces are joined into the assembled table"
+        },
+        {
+          "task": "If the interval exceeds the branch limit or its conditions differ, revise the remaining timetable before relying on it",
+          "product": "Schedule revised with the timing conflict and required change identified",
+          "ready": "It shows the affected coating, cabinet and assembly times, or explicitly identifies remaining unknowns"
+        }
+      ],
+      "pass": true
+    },
+    "evaluator": {
+      "block_present": true,
+      "tasks": [
+        {
+          "task": "Establish the permitted recoating interval before scheduling a second coat",
+          "product": "Schedule with the manufacturer’s interval entered",
+          "ready": "The interval and any conditions match the product instructions"
+        },
+        {
+          "task": "Cut and glue legs: **A:** Wed 9–13. **B, one coat:** Wed 13–17. **B, two coats:** Thu 9–13",
+          "product": "Legs cut and glued",
+          "ready": "Required pieces are cut and joints glued"
+        },
+        {
+          "task": "Varnish legs: **A:** Wed 13–14. **B, one coat:** Thu 9–10. **B, two coats:** Thu 13–14",
+          "product": "Legs varnished",
+          "ready": "Required surfaces have their coat"
+        },
+        {
+          "task": "Place legs in the cabinet after varnishing; transfer not timed",
+          "product": "Legs in the cabinet",
+          "ready": "Legs occupy the cabinet alone"
+        },
+        {
+          "task": "Allow legs to dry: **A:** Wed 14–22. **B, one coat:** Thu 10–18. **B, two coats:** Thu 14–22",
+          "product": "Varnish on legs dry",
+          "ready": "Eight uninterrupted hours plus the product’s applicable drying signs"
+        },
+        {
+          "task": "Remove legs after drying, during your working hours, before the next cabinet use or assembly; transfer not timed",
+          "product": "Legs outside the cabinet, available for assembly",
+          "ready": "Legs are out and the cabinet is free"
+        },
+        {
+          "task": "Cut and sand tabletop: **A:** Wed 14–17. **B:** Wed 9–12",
+          "product": "Tabletop cut and sanded",
+          "ready": "Required shape and sanding are complete"
+        },
+        {
+          "task": "Apply first tabletop coat: **A:** Thu 9–10. **B:** Wed 12–13",
+          "product": "Tabletop varnished",
+          "ready": "Required surfaces have their first coat"
+        },
+        {
+          "task": "Assess absorption during that coat",
+          "product": "Schedule with the one- or two-coat branch marked",
+          "ready": "The mark reflects whether the varnish soaked in poorly"
+        },
+        {
+          "task": "Place tabletop in the cabinet after coating; transfer not timed",
+          "product": "Tabletop in the cabinet",
+          "ready": "Tabletop occupies the cabinet alone"
+        },
+        {
+          "task": "**One-coat branch:** allow tabletop to dry. **A:** Thu 10–18. **B:** Wed 13–21",
+          "product": "Varnish on tabletop dry",
+          "ready": "Eight uninterrupted hours plus the product’s applicable drying signs"
+        },
+        {
+          "task": "**Two-coat branch:** allow the required interval after the first coat. **A:** from Thu 10:00. **B:** from Wed 13:00",
+          "product": "Coating on tabletop at the permitted recoating condition",
+          "ready": "Manufacturer’s interval and conditions are satisfied"
+        },
+        {
+          "task": "Remove tabletop for its second coat; transfer not timed",
+          "product": "Tabletop outside the cabinet for recoating",
+          "ready": "Tabletop is accessible and cabinet is free"
+        },
+        {
+          "task": "Apply second coat: **A:** Thu `10:00 + r` to `11:00 + r`, provided **r ≤ 6 hours**. **B:** Wed `13:00 + r` to `14:00 + r`, provided **r ≤ 3 hours**",
+          "product": "Tabletop with second coat applied",
+          "ready": "Required surfaces have the additional coat"
+        },
+        {
+          "task": "Return tabletop to the cabinet; transfer not timed",
+          "product": "Tabletop with second coat in cabinet",
+          "ready": "Tabletop occupies the cabinet alone"
+        },
+        {
+          "task": "Allow second coat to dry for eight hours: **A:** ends Thu `19:00 + r`, no later than Fri 1:00. **B:** ends Wed `22:00 + r`, no later than Thu 1:00",
+          "product": "Varnish on tabletop dry after second coat",
+          "ready": "Eight uninterrupted hours plus the product’s applicable drying signs"
+        },
+        {
+          "task": "Remove tabletop after drying, during your working hours, before assembly; transfer not timed",
+          "product": "Tabletop outside the cabinet, available for assembly",
+          "ready": "Tabletop is out and available with the legs"
+        },
+        {
+          "task": "Assemble Friday 9–11",
+          "product": "Table assembled in your workshop",
+          "ready": "Both pieces are joined into the assembled table"
+        },
+        {
+          "task": "If the interval exceeds the branch limit or its conditions differ, revise the remaining timetable before relying on it",
+          "product": "Schedule revised with the timing conflict and required change identified",
+          "ready": "It shows the affected coating, cabinet and assembly times, or explicitly identifies remaining unknowns"
+        }
+      ],
+      "pass": true
+    }
+  }
+}
