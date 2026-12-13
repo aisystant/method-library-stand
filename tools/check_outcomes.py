@@ -23,6 +23,8 @@ FIELDS = {"issuance": set(SCHEMA["records"]["issuance"]["fields"]),
           "outcome": set(SCHEMA["records"]["outcome"]["stored_fields"]),
           "page_answer": set(SCHEMA["records"]["page_answer"]["stored_fields"]),
           "page_opened": set(SCHEMA["records"]["page_opened"]["stored_fields"])}
+SPLIT = SCHEMA["split_assessment"]
+SPLIT_VERSIONS = {SPLIT["criteria_version"], *SCHEMA["split_assessment_revisions"]}
 EXPECTED_BY_END_ANSWER = {"no": "no", "silent": "no_answer", "ambiguous": "no_answer"}
 SAVING_SENTENCE = SCHEMA["questionnaire"]["saving_notice"].lower().rstrip(".")
 PRODUCT_OPTIONS = re.compile(r"\b(?:yes|no)\b.{0,40}\bpart(?:ly|ially)\b|\bpart(?:ly|ially)\b.{0,40}\b(?:yes|no)\b")
@@ -49,10 +51,25 @@ def end_reason(tester_end: str | None) -> str:
     return match.group(1) if match else "unknown"
 
 
-def check_run(path: Path, scenarios: dict) -> dict:
+def matches_fields(record, criteria_by_label):
+    kind = record.get("type")
+    expected = FIELDS.get(kind)
+    if kind != "outcome":
+        return expected is not None and set(record) == expected
+    version = record.get("schema_version")
+    split = criteria_by_label.get(record.get("label_hash")) in SPLIT_VERSIONS
+    if split:
+        expected = expected | set(SPLIT["fields"])
+        if any(record.get(k) not in spec["values"] for k, spec in SPLIT["fields"].items()):
+            return False
+    return set(record) == expected and version == (SPLIT["schema_version"] if split else SCHEMA["schema_version"])
+
+
+def check_run(path: Path, scenarios: dict, task_products=False) -> dict:
     rec = json.loads(path.read_text())
     records = rec.get("outcome_records") or []
-    bad_fields = [r.get("type") for r in records if set(r) != FIELDS.get(r.get("type"), set())]
+    criteria = {r.get("label_hash"): r.get("criteria_version") for r in records if r.get("type") == "issuance"}
+    bad_fields = [r.get("type") for r in records if not matches_fields(r, criteria)]
     outcomes = [r for r in records if r.get("type") == "outcome"]
     reason = end_reason(rec.get("tester_end"))
     reached_end = reason == "no_question"
@@ -68,7 +85,7 @@ def check_run(path: Path, scenarios: dict) -> dict:
     message = first_questionnaire(rec.get("turns") or [])
     asked = message is not None
     target = scenario.get("expected_incomplete_condition")
-    return {
+    row = {
         "run": path.name, "asked_end_questions": asked, "scenario": rec["scenario"], "end_reason": reason, "reached_end": reached_end,
         "saving_sentence_with_questions": (SAVING_SENTENCE in message) if asked else None,
         "stand_error": "error" in rec or reason in ("error", "unknown"),
@@ -76,6 +93,8 @@ def check_run(path: Path, scenarios: dict) -> dict:
         "text_variant": next((r["text_variant"] for r in records if r.get("type") == "issuance"), None),
         "rules_version": next((r["rules_version"] for r in records if r.get("type") == "issuance"), None),
         "work_product": outcome and outcome["work_product"], "all_five_true": all_five if outcome else None,
+        "clear_and_convenient": outcome and outcome["clear_and_convenient"],
+        "hindered": outcome and outcome["hindered"],
         "q1": q1, "agrees": (all_five == (q1 == 2)) if outcome and q1 is not None else None,
         # For a disagreement: which conditions the AI marked unmet, and the Evaluator's reason for Q1.
         "self_check_unmet": [c for c, ok in outcome["conditions"].items() if not ok] if outcome else None,
@@ -91,6 +110,55 @@ def check_run(path: Path, scenarios: dict) -> dict:
                                 if page_record and outcome else None),
         "field_mismatch": bad_fields, "yes_in_cut": bool(outcome and not reached_end and outcome["work_product"] == "yes"),
     }
+    if SPLIT_VERSIONS.intersection(criteria.values()):
+        assessment = rec.get("delivery_assessment", {})
+        judgment = assessment.get("judgment", {})
+        issued_version = criteria.get((outcome or {}).get("label_hash"))
+        revision = SCHEMA["split_assessment_revisions"].get(issued_version, {})
+        if revision.get("require_prior_sign"):
+            row["prior_sign_agreed"] = bool(assessment.get("agreement"))
+            row["agreement_error"] = assessment.get("error")
+        row["assessments"] = {}
+        for name, spec in SPLIT["fields"].items():
+            assistant = (outcome or {}).get(name)
+            evaluator = judgment.get(name, {}).get("value")
+            row["assessments"][name] = {
+                "assistant": assistant, "evaluator": evaluator,
+                "agrees": assistant in spec["values"] and assistant == evaluator}
+        if row.get("prior_sign_agreed") is False:
+            # Two unknowns cannot demonstrate that the resolution test was agreed.
+            row["assessments"]["difficulty_resolved"]["agrees"] = False
+    if task_products:
+        if __package__:
+            from .check_generated_task_products import audit_bold_markup
+        else:
+            from check_generated_task_products import audit_bold_markup
+        measurement = rec.get("task_products") or {}
+        row["task_products"] = {"source_turn_1based": measurement.get("source_turn_1based")}
+        for reader in ("self", "evaluator"):
+            verdict = measurement.get(reader) or {}
+            row["task_products"][reader] = {
+                "block_present": verdict.get("block_present"),
+                "pass": verdict.get("pass"),
+                "tasks_identified": len(verdict.get("tasks", [])) if verdict else None,
+                "missing": [t["task"] for t in verdict.get("tasks", []) if not t["product"] or not t["ready"]],
+                "error": measurement.get(reader + "_error"),
+                "supplementary_pass_after_rendering_bold": audit_bold_markup(measurement, reader, rec["turns"]),
+            }
+    return row
+
+
+def task_product_totals(rows):
+    observed = [r["task_products"] for r in rows]
+    comparable = [r for r in observed if r["source_turn_1based"] and
+                  all(r[reader]["block_present"] is True and type(r[reader]["pass"]) is bool
+                      for reader in ("self", "evaluator"))]
+    passed = sum(r["evaluator"]["pass"] is True for r in observed)
+    matches = sum(r["self"]["pass"] == r["evaluator"]["pass"] for r in comparable)
+    return {"scheduled": len(rows), "all_tasks_have_product_and_ready_sign": passed,
+            "evaluator_valid_verdicts": sum(type(r["evaluator"]["pass"]) is bool for r in observed),
+            "comparable": len(comparable), "matching_block_verdicts": matches,
+            "agreement_at_least_80_percent": bool(rows) and 5 * matches >= 4 * len(rows)}
 
 
 def missing_or_extra_runs(plan, paths):
@@ -109,20 +177,38 @@ def missing_or_extra_runs(plan, paths):
     return list((expected - actual).elements()), list((actual - expected).elements())
 
 
+def assessment_totals(rows):
+    # Use all scheduled conversations, including any without a recorded assessment.
+    pairs = [row["assessments"] for row in rows if "assessments" in row]
+    matches = {name: sum(row[name]["agrees"] for row in pairs) for name in SPLIT["fields"]}
+    both = sum(all(row[name]["agrees"] for name in SPLIT["fields"]) for row in pairs)
+    return {"scheduled": len(rows), "matches": matches, "both_matched": both,
+            "joint_agreement_at_least_80_percent": bool(rows) and 5 * both >= 4 * len(rows)}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("runs", nargs="+", type=Path)
     ap.add_argument("--json", type=Path)
     ap.add_argument("--plan", type=Path, help="Require every scheduled shared-proxy run exactly once")
+    ap.add_argument("--transfer-control", action="store_true",
+                    help="Use every planned conversation for agreement and require a recorded no and ambiguous control")
+    ap.add_argument("--task-products", action="store_true", help="Score the separate post-conversation task-product check")
     args = ap.parse_args()
+    if args.task_products and not args.plan:
+        ap.error("--task-products requires --plan")
+    if args.transfer_control and not args.plan:
+        ap.error("--transfer-control requires --plan")
     if args.plan:
         missing, extra = missing_or_extra_runs(args.plan, args.runs)
         if missing or extra:
             ap.error(f"incomplete or mismatched run set; missing={missing}, extra={extra}")
     scenarios = {s["id"]: s for s in json.loads((Path(__file__).resolve().parent.parent / "scenarios.json").read_text())}
-    rows = [check_run(p, scenarios) for p in args.runs]
+    rows = [check_run(p, scenarios, args.task_products) for p in args.runs]
     ended = [r for r in rows if r["reached_end"]]
     compared = [r for r in rows if r["agrees"] is not None]
+    matches = sum(r["agrees"] for r in compared)
+    denominator = len(rows) if args.transfer_control else len(compared)
     controls = [r for r in rows if r["expected_incomplete_condition"]]
     incomplete = [r for r in ended if r["q1"] is not None and r["q1"] < 2]
     totals = {
@@ -141,7 +227,8 @@ def main():
         "evaluator_incomplete_recognized": f"{sum(r['all_five_true'] is False for r in incomplete)} of {len(incomplete)}",
         "q1_below_2": sum(r["q1"] is not None and r["q1"] < 2 for r in rows),
         "person_answered_no": sum(r["work_product"] == "no" for r in rows),
-        "agreement": f"{sum(r['agrees'] for r in compared)} of {len(compared)}",
+        "convenience_answers": dict(Counter(r["clear_and_convenient"] for r in rows if r["outcomes"])),
+        "agreement": f"{matches} of {denominator}",
         "scripted_answers_recorded_as_given": f"{sum(bool(r['answer_as_expected']) for r in rows if r['expected_answer'])}"
                                               f" of {sum(bool(r['expected_answer']) for r in rows)}",
         "in_verification_sample": sum(r["in_sample"] for r in rows),
@@ -152,6 +239,17 @@ def main():
         "field_mismatches": sum(bool(r["field_mismatch"]) for r in rows),
         "yes_in_cut": sum(r["yes_in_cut"] for r in rows),
     }
+    if any("assessments" in row for row in rows):
+        totals["assessments"] = assessment_totals(rows)
+        if any("prior_sign_agreed" in row for row in rows):
+            totals["assessments"]["prior_sign_agreed"] = sum(bool(r.get("prior_sign_agreed")) for r in rows)
+    if args.task_products:
+        totals["task_products"] = task_product_totals(rows)
+    missing_controls = []
+    if args.transfer_control:
+        recorded = {r["end_answer"] for r in rows if r["answer_as_expected"]}
+        missing_controls = sorted({"no", "ambiguous"} - recorded)
+        totals.update(compared=len(compared), missing_transfer_controls=missing_controls)
     for r in rows:
         print(f"{r['run']}: end={r['end_reason']} asked={r['asked_end_questions']} outcomes={r['outcomes']} variant={r['text_variant']} "
               f"rules={r['rules_version']} answer={r['work_product']} five={r['all_five_true']} Q1={r['q1']} "
@@ -162,9 +260,13 @@ def main():
     missing_sentence = any((r["reached_end"] or r["outcomes"] or r["asked_end_questions"])
                            and not r["saving_sentence_with_questions"] for r in rows)
     missing_verdict = any(r["q1"] is None for r in ended)
-    below_agreement = not compared or 5 * sum(r["agrees"] for r in compared) < 4 * len(compared)
+    below_agreement = not denominator or 5 * matches < 4 * denominator
     failed = (totals["field_mismatches"] or totals["yes_in_cut"] or totals["ended_with_outcome"] < len(ended)
-              or missing_sentence or (args.plan and (totals["stand_errors"] or missing_verdict or below_agreement)))
+              or missing_sentence or missing_controls
+              or (args.transfer_control and "assessments" in totals
+                  and not totals["assessments"]["joint_agreement_at_least_80_percent"])
+              or (args.task_products and not totals["task_products"]["agreement_at_least_80_percent"])
+              or (args.plan and (totals["stand_errors"] or missing_verdict or below_agreement)))
     sys.exit(1 if failed else 0)
 
 

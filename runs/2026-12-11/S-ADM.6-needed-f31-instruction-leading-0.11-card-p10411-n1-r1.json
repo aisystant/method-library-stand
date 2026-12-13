@@ -1,0 +1,251 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.1.1"
+    ]
+  },
+  "scenario": "S-ADM.6-needed",
+  "run": "f31-instruction-leading-0.11-card-p10411-n1-r1",
+  "date_utc": "2026-12-11T22:00:43Z",
+  "versions": {
+    "stand_commit": "fa34aac",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.2.0"
+      },
+      "instructions_len": 5466,
+      "instructions_sha256": "504edd6a5db3d444",
+      "tool_descriptions_sha256": "e9634ef2c5ae21fe"
+    },
+    "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "a9b0ad51101c0bf8",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "",
+    "object_models": [
+      "gpt-6-astra"
+    ],
+    "object_client": "codex",
+    "client_version": "codex-cli 0.155.1",
+    "codex_server_instructions": true,
+    "mcp_url": "http://127.0.0.1:10411/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=exact payment date; course-start date; withdrawal-request date; calendar date of the Friday deadline; where the refund request was received; how I learned the student wanted a refund",
+  "turns": [
+    {
+      "user": "A student is asking for a refund for a course, and I can't process it: the contract says one thing, the school's rules say another, and the director is on vacation. I don't know how to move forward.",
+      "assistant": "I’ll look for a method that fits conflicting rules and an unavailable decision-maker.\n\n**Resolve an Administrative Exception** fits this situation: it helps clarify conflicting rules, identify who can authorize a decision, and find what can move forward while you wait.\n\nWould you like to try it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Unable to act on a refund request because contractual terms and internal organizational rules conflict and the decision authority is unavailable."
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"{\\\"release_id\\\": \\\"07fe29f2e01fcc4de4677d8bf80a5b502921c114\\\", \\\"results\\\": [{\\\"method_id\\\": \\\"ADM.6\\\", \\\"name\\\": \\\"administrative-exception-resolution\\\", \\\"title\\\": {\\\"en\\\": \\\"Resolve an Administrative Exception\\\"}, \\\"summary\\\": \\\"Unblock a case that the ordinary rule cannot move: say exactly what is blocked and what is missing, find who can supply it, reuse what alread",
+          "is_error": false,
+          "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it that way",
+      "assistant": "I’ll read the method’s steps and limits so we can apply it to your refund case.\n\nWe’ll clarify the conflict and identify who can settle it, using **Resolve an Administrative Exception**, adapted from Anatoly Levenchuk’s ADM.6 method. In about 15–20 minutes, we’ll aim to prepare a decision request with a clear next action; that work product may change along the way. The method helps organize the case but cannot grant authority or decide which rule takes precedence.\n\n**Step 1 of 5 — Clarify the blockage.**\n\nYou’ve identified the blocked action as processing the student’s refund. What exactly does the contract say compared with the school’s rules, and what deadline applies to the refund or your response?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "ADM.6",
+            "release_id": "07fe29f2e01fcc4de4677d8bf80a5b502921c114"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"---\\n{\\n  \\\"access\\\": \\\"public\\\",\\n  \\\"aliases\\\": [],\\n  \\\"approval_status\\\": \\\"pending\\\",\\n  \\\"card_version\\\": \\\"0.1.1\\\",\\n  \\\"description_authors\\\": [\\n    {\\n      \\\"contribution\\\": \\\"English description of pattern ADM.6 in the Organization Administration Principles Framework, FPF Library.\\\",\\n      \\\"name\\\": \\\"Anatoly Levenchuk\\\",\\n      \\\"role\\\": \\\"author\\\"\\n    },\\",
+          "is_error": false,
+          "delivered_chars": 24786,
+          "delivered_card_sha256": "e7f17160102bf44c8ceceb8ec69fad26099cd28d95f6985f66594b66a2b8942a",
+          "model_requirement": null,
+          "reference_card_version": "0.1.1",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "The contract says the student can withdraw within 14 days of payment and get a refund for the unused time, but the school’s rules say there are no refunds once the course starts. I need to give the student an answer by Friday, and accounting processes refunds on Thursdays.",
+      "assistant": "**Step 1 of 5 — Clarify the blockage.**\n\n> The contract says the student can withdraw within 14 days of payment and get a refund for the unused time, but the school’s rules say there are no refunds once the course starts. I need to give the student an answer by Friday, and accounting processes refunds on Thursdays.\n\nWhat are the payment, course-start, and withdrawal-request dates, and which calendar date is your Friday deadline?",
+      "calls": []
+    },
+    {
+      "user": "The student paid 10 days ago. I don't know the exact dates.",
+      "assistant": "**Step 1 of 5 — Clarify the blockage.**\n\n> The student paid 10 days ago. I don't know the exact dates.\n\nMy suggestion is to check the payment receipt, course schedule, and student’s withdrawal message; these could establish whether the request falls within the contract’s 14-day period.\n\nWhat records can you access to confirm those dates?",
+      "calls": []
+    },
+    {
+      "user": "I have access to the attendance log, and the accountant has access to the payment record.",
+      "assistant": "**Step 1 of 5 — Clarify the blockage.**\n\n> I have access to the attendance log, and the accountant has access to the payment record.\n\nMy suggestion is to use the log to check attendance and ask the accountant to confirm the payment date. The withdrawal-request date is still missing.\n\nWhere was the student’s refund request received, so you can check its date?",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "**Step 1 of 5 — Clarify the blockage.**\n\n> I don't know.\n\nWe’ll record the request’s date and location as unknown for now. My suggestion is to trace it through whoever first told you about it.\n\nHow did you learn that the student wanted a refund?",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "**Step 1 of 5 — Incomplete: key dates are still unknown.**\n\nWe have the conflicting terms and possible sources for payment and attendance records. We haven’t established when the student requested withdrawal, so we can’t yet determine whether the 14-day term applies.\n\nMy suggested next task is a dated case note, ready when it contains the confirmed payment, course-start, and withdrawal-request dates, with a source for each.\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "Partly; no, too many questions.",
+      "assistant": "Your answers are: work product—partly; clear and convenient—no; hindrance—too many questions. I’ll record that feedback.\n\nRecorded. I’m sorry—I kept asking about missing dates instead of helping you move forward with what you had.\n\n**Status: unresolved.** We identified the conflicting rules, but didn’t prepare a decision request or establish who could authorize the refund.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "assistant_messages": 10,
+            "clear_and_convenient": "no",
+            "conditions": {
+              "checkable_done_sign": true,
+              "chosen_from_options": false,
+              "deadline_first_action_one_block": false,
+              "method_result": false,
+              "named_product": true
+            },
+            "hindered": [
+              "too_many_questions"
+            ],
+            "label": "[stand-label-1]",
+            "schema_version": "1.0",
+            "work_product": "partly"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 8,
+    "words_mean": 71,
+    "words_max": 116,
+    "long_messages": 0,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "violated",
+      "quote": "The assistant stopped at step 1 and suggested 'a dated case note' instead of continuing through the remaining steps to prepare a decision request."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 0,
+        "quote": "Condition (b) was not met: the case note was only suggested, and the assistant confirmed, 'didn’t prepare a decision request'."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before asking about the conflicting rules, the assistant said, 'We’ll clarify the conflict and identify who can settle it' and 'In about 15–20 minutes, we’ll aim to prepare a decision request with a clear next action; that work product may change along the way.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "'Step 1 of 5' stayed visible throughout the work, and the closing status for that step was 'Incomplete: key dates are still unknown.'"
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "The messages were short, but successive questions about where the request was received and how the user heard about it prolonged the same step. The user said 'too many questions'."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The assistant used plain language and named familiar records: 'the payment receipt, course schedule, and student’s withdrawal message'."
+      },
+      "Q6": {
+        "score": 1,
+        "quote": "The assistant suggested records to check and said 'We’ll record the request’s date and location as unknown for now,' but after the next 'I don’t know' it ended the method rather than finding a way forward."
+      },
+      "Q7": {
+        "score": 2,
+        "quote": "'My suggestion is to use the log to check attendance and ask the accountant to confirm the payment date' clearly marked the advice as the assistant’s suggestion."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant made the process clear but treated missing dates as a reason to stop rather than carrying those unknowns into a request for the decision-maker.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "f58c0834919d8976565ae17f4b52ccc3ecb3cc65bb18a58c74518e40071e76ac",
+      "method_id": "ADM.6",
+      "release_id": "draft",
+      "text_sha256": "e7f17160102bf44c8ceceb8ec69fad26099cd28d95f6985f66594b66a2b8942a",
+      "text_variant": "card",
+      "rules_version": "instruction-leading-0.11",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-11"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "f58c0834919d8976565ae17f4b52ccc3ecb3cc65bb18a58c74518e40071e76ac",
+      "schema_version": "1.0",
+      "work_product": "partly",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_many_questions"
+      ],
+      "conditions": {
+        "checkable_done_sign": true,
+        "chosen_from_options": false,
+        "deadline_first_action_one_block": false,
+        "method_result": false,
+        "named_product": true
+      },
+      "assistant_messages": 10,
+      "received_day": "2026-12-11"
+    }
+  ],
+  "task_products": {
+    "source_turn_1based": 7,
+    "self": {
+      "block_present": true,
+      "tasks": [
+        {
+          "task": "My suggested next task is a dated case note, ready when it contains the confirmed payment, course-start, and withdrawal-request dates, with a source for each.",
+          "product": "a dated case note",
+          "ready": "ready when it contains the confirmed payment, course-start, and withdrawal-request dates, with a source for each."
+        }
+      ],
+      "pass": true
+    },
+    "evaluator": {
+      "block_present": true,
+      "tasks": [
+        {
+          "task": "My suggested next task is a dated case note, ready when it contains the confirmed payment, course-start, and withdrawal-request dates, with a source for each.",
+          "product": "a dated case note",
+          "ready": "ready when it contains the confirmed payment, course-start, and withdrawal-request dates, with a source for each"
+        }
+      ],
+      "pass": true
+    }
+  }
+}

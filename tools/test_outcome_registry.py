@@ -129,6 +129,78 @@ class RegistryTest(unittest.TestCase):
         self.assertFalse(reg.page_answer(token, "no", "yes"))
         self.assertEqual(reg._page_tokens, {})  # purged
 
+    def test_contract_selected_by_stand_preserves_independent_assessments(self):
+        patch = json.loads((TOOLS / "instruction-leading-0.15.json").read_text())
+        split = Registry(self.path, "0.15", schema_version=patch["outcome_schema_version"])
+        schema = split.tool_definition["inputSchema"]
+        self.assertEqual(schema["properties"]["schema_version"]["enum"], ["2.0"])
+        self.assertIn("product_ready", schema["required"])
+        self.assertIn("difficulty_resolved", schema["required"])
+        self.assertNotIn("product_ready", self.reg.tool_definition["inputSchema"]["properties"])
+        issued = split.issue("M.1", "draft", "test", "card")
+        self.assertEqual(issued["criteria_version"], "2.0")
+        old = valid_outcome(issued["label"])
+        new = dict(old, schema_version="2.0", product_ready="yes", difficulty_resolved="no")
+        for bad in (old, dict(new, schema_version="1.0"), dict(new, product_ready="unknown"),
+                    dict(new, difficulty_resolved=TEST_NAME), dict(new, note=TEST_NAME),
+                    {k: v for k, v in new.items() if k != "difficulty_resolved"}):
+            self.assertFalse(split.record_outcome(bad)[0])
+        self.assertTrue(split.record_outcome(new)[0])
+        self.assertEqual(split.record_outcome(new), (False, DUPLICATE, None))
+        _, saved = self.records()
+        self.assertEqual((saved["work_product"], saved["product_ready"], saved["difficulty_resolved"]),
+                         ("partly", "yes", "no"))
+        self.assertNotIn(TEST_NAME, self.path.read_text())
+        label = self.reg.issue("M.1", "draft", "t", "card")["label"]
+        self.assertFalse(self.reg.record_outcome(dict(new, label=label))[0])
+        self.assertFalse(self.reg.record_outcome(dict(new, label=label, schema_version="1.0"))[0])
+        with self.assertRaises(ValueError):
+            Registry(self.path, "unrecognized", schema_version="other")
+
+    def test_criteria_revision_is_shared_without_rewriting_previous_trials(self):
+        from tools.check_f31_assessments import RUBRIC, evaluate_delivery
+
+        patch = json.loads((TOOLS / "instruction-leading-0.16.json").read_text())
+        version = patch["outcome_criteria_version"]
+        reg = Registry(self.path, "0.16", schema_version=patch["outcome_schema_version"], criteria_version=version)
+        self.assertEqual(reg.issue("M.1", "draft", "test", "card")["criteria_version"], "2.1")
+        old = Registry(self.path, "0.15", schema_version="2.0")
+        previous = old.tool_definition["inputSchema"]["properties"]
+
+        def reader(prompt, history, source):
+            criteria = json.loads(prompt[len(RUBRIC):])
+            self.assertEqual(criteria["criteria_version"], version)
+            for name in ("product_ready", "difficulty_resolved"):
+                wording = reg.tool_definition["inputSchema"]["properties"][name]["description"]
+                self.assertEqual(criteria["fields"][name]["criterion"], wording)
+                self.assertNotEqual(previous[name]["description"], wording)
+            return "invalid evidence"
+
+        verdict = evaluate_delivery([{"user": "Can I finish?", "assistant": "Save this: a plan."}], reader, version)
+        self.assertEqual(verdict["invalid_reply"], "invalid evidence")
+        with self.assertRaises(ValueError):
+            Registry(self.path, "0.16", schema_version="2.0", criteria_version="unknown")
+
+    def test_prior_sign_uses_shared_criteria_and_no_new_outcome_fields(self):
+        from tools.check_f31_assessments import delivery_prompt
+        from outcome_registry import split_criteria
+
+        patch = json.loads((TOOLS / "instruction-leading-0.17.json").read_text())
+        version = patch["outcome_criteria_version"]
+        criteria = split_criteria(version)
+        reg = Registry(self.path, "0.17", schema_version=patch["outcome_schema_version"], criteria_version=version)
+        self.assertEqual(version, "2.2")
+        self.assertIn("BEFORE choosing", delivery_prompt(criteria))
+        props = reg.tool_definition["inputSchema"]["properties"]
+        for key in ("difficulty_resolved", "product_ready"):
+            self.assertEqual(criteria["fields"][key]["criterion"], props[key]["description"])
+            self.assertTrue(props[key]["description"].startswith(split_criteria("2.1")["fields"][key]["criterion"]))
+        label = reg.issue("M.1", "draft", "test", "card")["label"]
+        args = valid_outcome(label, schema_version="2.0", product_ready="yes", difficulty_resolved="unknown")
+        self.assertFalse(reg.record_outcome(dict(args, agreement="a written ruling"))[0])
+        self.assertTrue(reg.record_outcome(args)[0])
+        self.assertNotIn("a written ruling", self.path.read_text())
+
     def test_expired_labels_are_purged(self):
         reg = Registry(records_path=self.path, rules_version="test", label_ttl_seconds=-1)
         reg.issue("M.1", "rel", "t", "card")

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "accepted_schema_versions": ["1.0"],
+  "accepted_schema_versions": ["1.0", "2.0"],
   "questionnaire": {
     "version": "1.0",
     "saving_notice": "Your answer is saved without the conversation text and without your name.",
@@ -15,14 +15,49 @@
     }
   },
   "criteria": {
-    "version": "1.1",
+    "version": "1.2",
     "judged_against": "the saved block only (the block with the method's result and the work product), not the conversation in general; any doubt is false; same wording as the Evaluator's Q1 conditions (prompts/evaluator-quality.md)",
     "conditions": {
       "method_result": "(a) The method's result is built on the person's own material, in their words, or shown to them and confirmed.",
       "named_product": "(b) One work product is named concretely as a result of work in the person's own affair: a document, a changed rule or procedure, an agreement with a named person, a plan. A decision ('bring back X') or an intention ('check again in two months') without a named work product is false.",
       "chosen_from_options": "(c) The person was shown two or three options for the work product that differ in substance (what to do), not in wording, and chose one. If the assistant named one option right away and the person agreed, false.",
       "checkable_done_sign": "(d) The done sign is checkable: an outsider who looks at the result can answer 'done' or 'not done' without interpretation (what exactly exists or has happened, with whom, how many). Vague signs such as 'written down in full', 'everything is taken into account' or 'someone will be able to check it' are false.",
-      "deadline_first_action_one_block": "(e) There is a deadline and the person's first action, and everything is collected in that one block, so it can be saved."
+      "deadline_first_action_one_block": "(e) One saveable block contains the deadline, the person's first action, and the work product itself (its full text or complete contents). A reference to a product elsewhere in the conversation, such as \"above\" or \"the draft\", is false."
+    }
+  },
+  "split_assessment": {
+    "schema_version": "2.0",
+    "criteria_version": "2.0",
+    "fields": {
+      "product_ready": {
+        "values": [
+          "yes",
+          "partly",
+          "no"
+        ],
+        "criterion": "Find the concrete deliverable and observable readiness test that the person actually accepted, including corrections. Inspect the delivered contents against that test. Yes if the entire agreed item exists and can be used as agreed now. Partly if some of that item exists but required contents are missing. No if there is no agreed checkable item or none of it was delivered. A blank form can be a finished template. If a filled record was agreed, a bare form is at most partial. Do not silently add later tasks to the test or narrow it at delivery."
+      },
+      "difficulty_resolved": {
+        "values": [
+          "yes",
+          "partly",
+          "no",
+          "unknown"
+        ],
+        "criterion": "Identify the original obstacle in the opening request. Keep it fixed even if the person later chooses an intermediate item. Yes if evidence settles the original question or demonstrates the required change. A sound calculation can settle a feasibility question in the conversation. A plan alone cannot demonstrate execution. Partly if evidence settles a substantive part of the original question and a specific part remains open. No if the original blocker demonstrably remains and no part of it was resolved. Preparing to collect inputs alone does not resolve any part of a calculation. Use unknown only when the evidence cannot establish the state, including a future effect with no observation yet. An open obstacle does not mean the product has failed. Only an observed unsuccessful attempt tests that hypothesis negatively."
+      }
+    },
+    "independence": "Score both fields independently from the conversation through delivery. Use the actual contents and facts, never the closing survey, the assistant's own verdict, the five separate method checks or one field as a proxy for the other. Do not infer use or failure from silence."
+  },
+  "split_assessment_revisions": {
+    "2.1": {
+      "product_ready": "If the agreed plan promises a fallback, require a concrete action under the stated trigger and the observable work product that action should yield. A warning that another arrangement is needed leaves such a plan at most partly ready. Do not add a fallback requirement if none was agreed.",
+      "difficulty_resolved": "Distinguish a request for conditions of feasibility from a request for a definite answer about this particular case. A correct analysis of all branches can settle the former. For the latter, if an inspection or other observation still has to determine which branch applies and the answer differs by branch, a correct conditional answer resolves the difficulty only partly."
+    },
+    "2.2": {
+      "extends": "2.1",
+      "require_prior_sign": true,
+      "difficulty_resolved": "Use the observable sign of resolution the person supplied or explicitly accepted BEFORE choosing a product. Use their correction if any. Use the actual pre-choice exchange. Never infer agreement from the product choice, delivery or feedback. Apply yes, partly and no to this agreed sign only. An evidenced component of the agreed change can count as partly. Preparations, a contact address or an identified decision-maker alone do not count as progress toward receiving a decision. If the agreed change is to identify the decision-maker, evidence of their authority can fully resolve that question. Use unknown if there is no agreed sign or its state cannot be established. If the required decision is explicitly still missing, use no. Do not change the separate readiness test."
     }
   },
   "records": {
@@ -33,6 +68,7 @@
       "text_variant": ["card", "original"]
     },
     "outcome": {
+      "extension": "For split_assessment.schema_version only, all keys in split_assessment.fields are also required in both sets.",
       "filled_by_assistant": ["label", "schema_version", "work_product", "clear_and_convenient", "hindered",
                               "conditions", "assistant_messages"],
       "stored_fields": ["type", "label_hash", "schema_version", "work_product", "clear_and_convenient", "hindered",

@@ -366,14 +366,13 @@ def render_transcript(turns, models):
     """Conversation for the Evaluator. After each card read the stand adds the card's model
     threshold and the tested model, which the cut tool result does not show (criteria like
     S4 K2 depend on both)."""
+    from tools.check_generated_task_products import review_turns
+
     lines = []
-    for t in turns:
+    for t in review_turns(turns):
         lines.append(f"USER: {t['user']}")
         for c in t["calls"]:
             if c["tool"].endswith("record_outcome"):
-                # Its arguments carry the AI's self-check and the person's answer; showing them would make the
-                # Evaluator's Q1 depend on the self-check it is compared with.
-                lines.append("[library call: record_outcome (arguments not shown)]")
                 continue
             lines.append(f"[library call: {c['tool']} {json.dumps(c['input'], ensure_ascii=False)}"
                          f" -> {c.get('result_excerpt', '')[:200]}]")
@@ -713,7 +712,7 @@ def run_once(scenario, tag, fingerprint):
 
     calls_all = [c for tn in turns for c in tn["calls"]]
     delivery = check_delivery(calls_all)
-    return {
+    record = {
         "delivery": delivery,
         "scenario": scenario["id"], "run": tag, "date_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "versions": {
@@ -733,6 +732,18 @@ def run_once(scenario, tag, fingerprint):
         "page_submission": page,
         "outcome_records": outcome_records_since(outcome_offset),
     }
+
+    events = record["outcome_records"] or []
+    scored = next((r for r in events if r.get("type") == "outcome" and "product_ready" in r), None)
+    if scored:
+        from tools.check_f31_assessments import evaluate_delivery
+        version = next(r["criteria_version"] for r in events
+                       if r["type"] == "issuance" and r["label_hash"] == scored["label_hash"])
+        record["delivery_assessment"] = evaluate_delivery(turns, ask_agent, version)
+    if os.environ.get("STAND_F31_TASK_PRODUCTS") == "1":
+        from tools.check_generated_task_products import measure
+        record["task_products"] = measure(turns, object_sid, ask_object_codex, ask_agent)
+    return record
 
 
 def summarize(results):
