@@ -48,7 +48,7 @@ from pathlib import Path
 
 from outcome_registry import SCHEMA, TOOL_NAME, Registry, page_form
 
-UPSTREAM = "https://lib.aisystant.ai/mcp"
+UPSTREAM = "https://open.aisystant.com/mcp"
 PORT, METHOD_ID, CARD_ARG = int(sys.argv[1]), sys.argv[2], sys.argv[3]
 MARKDOWN_IN_STRUCTURED = "--markdown-in-structured" in sys.argv[4:]
 def option_value(flag: str):
