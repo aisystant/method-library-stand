@@ -1,7 +1,7 @@
 # method-library-stand
 
 **Class:** DS/instrument
-**Purpose:** a test stand that checks how an AI assistant connected to the Aisystant Method Library MCP (`https://lib.aisystant.ai/mcp`) offers and leads a person through a method.
+**Purpose:** a test stand that checks how an AI assistant connected to the Aisystant Method Library MCP (`https://open.aisystant.com/mcp`; until 2026-12-13 `https://lib.aisystant.ai/mcp`) offers and leads a person through a method.
 **Created:** 2026-12-10 (moved here as a clean English-only repository).
 
 The stand runs a conversation between three parties and stores the record:
