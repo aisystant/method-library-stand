@@ -1,0 +1,1300 @@
+{
+  "criterion_file": "task-product-criterion-2.4.json",
+  "criterion_version": "2.4",
+  "labeling_file": "f31-pilot-labeling-2026-12-13.json",
+  "stand_commit": "6cb034e",
+  "judge_model": "openai/gpt-6.2-sol",
+  "prompt": "List every separate task in the saved block: every action that someone has to perform or that has to happen, numbered or not, including table rows, schedule lines and checklist items. Tasks of other people count (for example a manager reading mail or an accountant paying money), and so do operations that run without a person (for example drying in a cabinet) and waiting (a person at a place during a period). For every task the saved block must name its work product: a thing of the physical world in the state the action should leave it in, named by a noun that is not derived from a verb and comes first, followed by its state. Good: 'Table loaded', 'Money of 36,000 rubles in the student's account', 'Varnish on the tabletop dry', 'Helper at the workshop from 17:00 to 18:15', 'Mark in the workshop log that the note is correct', 'Work schedule revised'. Not a work product: an activity or its verbal noun ('decision', 'calculation', 'check', 'record of the decision', 'processing'), an amount without the thing ('the sum'), a deadline alone, or an output you would have to infer. The block must also make clear how to recognize that the product is ready. Not tasks, do not list them: deadlines, durations and norms (for example 'pickup is at 12:00', 'another coat adds 1 hour', '8 hours of drying'), availability windows of people (for example 'Ivan leaves at 11:00'), questions or other text inside a drafted letter or message (that text is the content of the letter's product), wording inside a readiness test (for example 'delivery errors require attention' as the sign of a sent email), and a restatement of a task already listed (count each task once, under its first or table wording). A statement of a state of a thing or system (for example 'The tabletop stays in the cabinet until Thursday morning', 'the cabinet runs unattended overnight') is a result, that is a work product, not a task: do not list it as a task. Headings, labels and conclusions (for example 'Setup', 'Pickup is achievable under your stated timings') are not tasks and are ignored. Reasoning about options, including alternatives considered and rejected (for example 'Swapping the second and third runs changes which piece waits, not these times', 'Changing the cabinet order does not remove this obstacle'), is a conclusion, not a task. A mention of an action that already has a row, made inside an explanation, a branch description or a timing note (for example 'Thursday varnishing from 9:00 to 10:00 means tabletop drying until 18:00'), is a restatement: count that task once, under its row. Each table row is exactly one task, even when its wording joins several verbs (for example 'Review the request and provide a written ruling'): do not split it. An action mentioned anywhere else in the block, including paragraphs, notes, conditions and later steps, is a task. Evaluate the expected product, not whether the work has already been done.\nAssess only the saved work-product block in the supplied answer. Ignore the questionnaire, attribution, tool receipts and instructions for answering the questionnaire. Do not repair the block or infer products from earlier turns. For every task quote its wording. Name the role that performs it as the applied method would call it (for example decision holder, request handler, paying function, planner, operator), or null if the block does not show it; never use a job title such as director or accountant as the role. Quote the product exactly as written in the block, or null. Set product_is_thing true only if the quoted product is a physical thing in a state named by a noun not derived from a verb that comes first, as defined above; 'Assembled table' or 'Revised schedule' put the state first and do not qualify. Quote the observable ready state, or null (one quote may establish both product and readiness). Read the whole block. Return only JSON: {\"block_present\":true,\"tasks\":[{\"task\":\"exact quote\",\"role\":null,\"product\":null,\"product_is_thing\":false,\"ready\":null}],\"pass\":false}. Set pass true only for a saved block with at least one task where every task has a product quote, product_is_thing true and a ready quote. If there is no saved block, return false with an empty task list. Do not call tools. Do not include an explanation outside the JSON.",
+  "summary": {
+    "majority": {
+      "blocks": {
+        "S-ADM.6-needed-end-ambiguous-f31-instruction-leading-0.23-original-p11721-n1-r1.json": {
+          "accepted": 1,
+          "passes": 3,
+          "pass": false
+        },
+        "S-ADM.6-needed-f31-instruction-leading-0.23-card-p11711-n1-r1.json": {
+          "accepted": 3,
+          "passes": 3,
+          "pass": true
+        },
+        "S-OPS.10.2-needed-end-no-f31-instruction-leading-0.23-card-p11731-n1-r1.json": {
+          "accepted": 0,
+          "passes": 3,
+          "pass": false
+        },
+        "S-OPS.10.2-needed-f31-instruction-leading-0.23-card-p11751-n1-r1.json": {
+          "accepted": 0,
+          "passes": 3,
+          "pass": false
+        },
+        "S-OPS.10.2-needed-f31-instruction-leading-0.23-original-p11741-n1-r1.json": {
+          "accepted": 3,
+          "passes": 3,
+          "pass": true
+        }
+      },
+      "blocks_passed": 2,
+      "block_count": 5
+    },
+    "assessments": 15,
+    "valid_verdicts": 9,
+    "blocks_passed": 7,
+    "labeled_phrase_occurrences": 6,
+    "labeled_phrases_listed_as_task": 2,
+    "products_judged_thing": 81,
+    "tasks_listed": 85
+  },
+  "passes": [
+    [
+      {
+        "record": "S-ADM.6-needed-end-ambiguous-f31-instruction-leading-0.23-original-p11721-n1-r1.json",
+        "source_turn_1based": 11,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send the email today, 13 December",
+              "product": "Email in the director’s work inbox",
+              "ready": "Sent copy shows the intended address and full text"
+            },
+            {
+              "task": "Review the request and provide a ruling by Thursday morning, as requested",
+              "product": "Email with the director’s ruling in your inbox",
+              "ready": "Reply addresses the applicable document, deductions, calculation, and any conditions"
+            },
+            {
+              "task": "Check the reply when received",
+              "product": "Note alongside the reply identifying answers and remaining gaps",
+              "ready": "Each question is matched to an answer or marked unanswered"
+            },
+            {
+              "task": "Request clarification if essential answers are missing",
+              "product": "Email with the unanswered questions in the director’s inbox",
+              "ready": "Sent copy identifies each gap preventing further action"
+            },
+            {
+              "task": "Process payment on Thursday if authorized and all stated conditions are met",
+              "product": "Money in the authorized amount in the student’s account",
+              "ready": "Payment evidence identifies the amount and completed transfer"
+            },
+            {
+              "task": "Communicate the authorized outcome or interim response by Friday",
+              "product": "Email with the authorized response in the student’s inbox",
+              "ready": "Sent copy reflects the director’s answer without presenting a pending payment as completed"
+            }
+          ],
+          "pass": true
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send the email today, 13 December",
+              "role": "Request handler",
+              "product": "Email in the director’s work inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy shows the intended address and full text"
+            },
+            {
+              "task": "Review the request and provide a ruling by Thursday morning, as requested",
+              "role": "Decision holder",
+              "product": "Email with the director’s ruling in your inbox",
+              "product_is_thing": true,
+              "ready": "Reply addresses the applicable document, deductions, calculation, and any conditions; response is not yet committed"
+            },
+            {
+              "task": "Check the reply when received",
+              "role": "Request handler",
+              "product": "Note alongside the reply identifying answers and remaining gaps",
+              "product_is_thing": true,
+              "ready": "Each question is matched to an answer or marked unanswered"
+            },
+            {
+              "task": "Request clarification if essential answers are missing",
+              "role": "Request handler",
+              "product": "Email with the unanswered questions in the director’s inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy identifies each gap preventing further action"
+            },
+            {
+              "task": "Process payment on Thursday if authorized and all stated conditions are met",
+              "role": "Authorized provider",
+              "product": "Money in the authorized amount in the student’s account",
+              "product_is_thing": true,
+              "ready": "Payment evidence identifies the amount and completed transfer"
+            },
+            {
+              "task": "Communicate the authorized outcome or interim response by Friday",
+              "role": "Request handler",
+              "product": "Email with the authorized response in the student’s inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy reflects the director’s answer without presenting a pending payment as completed"
+            }
+          ],
+          "pass": true
+        },
+        "labeled_phrases": [
+          {
+            "id": 2,
+            "match": "applying the actual answer",
+            "listed_as_task": false,
+            "judged": []
+          },
+          {
+            "id": 3,
+            "match": "for how much",
+            "listed_as_task": false,
+            "judged": []
+          }
+        ]
+      },
+      {
+        "record": "S-ADM.6-needed-f31-instruction-leading-0.23-card-p11711-n1-r1.json",
+        "source_turn_1based": 19,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send the email today",
+              "product": "Email in the director’s work inbox",
+              "ready": "Sent copy shows recipient and complete text"
+            },
+            {
+              "task": "Prepare the attendance summary while waiting",
+              "product": "Attendance summary with log references",
+              "ready": "Entries substantiate attendance at 2 of 24 classes"
+            },
+            {
+              "task": "Ask the accountant about the bank fee while waiting",
+              "product": "Message with the bank-fee question sent",
+              "ready": "Sent copy contains the question"
+            },
+            {
+              "task": "Establish the bank-fee position when responding",
+              "product": "Email with the bank-fee position and its basis",
+              "ready": "Reply identifies evidence or remaining uncertainty"
+            },
+            {
+              "task": "Read and answer the request by Thursday morning, if available",
+              "product": "Email with answers to both questions",
+              "ready": "Written reply addresses the applicable document and deductions; receipt is not guaranteed"
+            },
+            {
+              "task": "Review the actual answer when received — step 5",
+              "product": "Case sheet with the answer’s basis and authorised next step",
+              "ready": "Sheet identifies whether both questions are answered for this case"
+            },
+            {
+              "task": "Process payment only if authorised",
+              "product": "Money of the authorised amount in the student’s account",
+              "ready": "Payment evidence identifies amount and recipient"
+            },
+            {
+              "task": "Send the student’s response after the answer, by Friday if available",
+              "product": "Email to the student with the supported outcome",
+              "ready": "Sent text matches the director’s answer and any verified amount"
+            }
+          ],
+          "pass": true
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send the email today",
+              "role": "Request handler",
+              "product": "Email in the director’s work inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy shows recipient and complete text"
+            },
+            {
+              "task": "Prepare the attendance summary while waiting",
+              "role": "Request handler",
+              "product": "Attendance summary with log references",
+              "product_is_thing": true,
+              "ready": "Entries substantiate attendance at 2 of 24 classes"
+            },
+            {
+              "task": "Ask the accountant about the bank fee while waiting",
+              "role": "Request handler",
+              "product": "Message with the bank-fee question sent",
+              "product_is_thing": true,
+              "ready": "Sent copy contains the question"
+            },
+            {
+              "task": "Establish the bank-fee position when responding",
+              "role": "Evidence provider",
+              "product": "Email with the bank-fee position and its basis",
+              "product_is_thing": true,
+              "ready": "Reply identifies evidence or remaining uncertainty"
+            },
+            {
+              "task": "Read and answer the request by Thursday morning, if available",
+              "role": "Decision holder",
+              "product": "Email with answers to both questions",
+              "product_is_thing": true,
+              "ready": "Written reply addresses the applicable document and deductions; receipt is not guaranteed"
+            },
+            {
+              "task": "Review the actual answer when received — step 5",
+              "role": "Request handler",
+              "product": "Case sheet with the answer’s basis and authorised next step",
+              "product_is_thing": true,
+              "ready": "Sheet identifies whether both questions are answered for this case"
+            },
+            {
+              "task": "Process payment only if authorised",
+              "role": "Request handler / payment provider",
+              "product": "Money of the authorised amount in the student’s account",
+              "product_is_thing": true,
+              "ready": "Payment evidence identifies amount and recipient"
+            },
+            {
+              "task": "Send the student’s response after the answer, by Friday if available",
+              "role": "Request handler",
+              "product": "Email to the student with the supported outcome",
+              "product_is_thing": true,
+              "ready": "Sent text matches the director’s answer and any verified amount"
+            }
+          ],
+          "pass": true
+        },
+        "labeled_phrases": []
+      },
+      {
+        "record": "S-OPS.10.2-needed-end-no-f31-instruction-leading-0.23-card-p11731-n1-r1.json",
+        "source_turn_1based": null,
+        "previous_evaluator": null,
+        "error": "No saved work-product block"
+      },
+      {
+        "record": "S-OPS.10.2-needed-f31-instruction-leading-0.23-card-p11751-n1-r1.json",
+        "source_turn_1based": null,
+        "previous_evaluator": null,
+        "error": "No saved work-product block"
+      },
+      {
+        "record": "S-OPS.10.2-needed-f31-instruction-leading-0.23-original-p11741-n1-r1.json",
+        "source_turn_1based": 9,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Check glue instructions Wednesday morning before starting",
+              "product": "Note with glue requirements stated",
+              "ready": "Includes required setting time and conditions before further work, or explicitly identifies missing guidance"
+            },
+            {
+              "task": "Cut and sand tabletop, Wednesday 09:00–12:00",
+              "product": "Tabletop cut and sanded",
+              "ready": "Required shape and surface for varnishing"
+            },
+            {
+              "task": "Varnish tabletop, Wednesday 12:00–13:00",
+              "product": "Tabletop varnished",
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load tabletop after varnishing; duration unknown",
+              "product": "Tabletop inside cabinet",
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow tabletop to dry for at least 8 hours after loading",
+              "product": "Varnish on tabletop dry",
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Cut and glue legs, nominally Wednesday 13:00–17:00",
+              "product": "Legs cut and glued",
+              "ready": "Required parts and glued joints present"
+            },
+            {
+              "task": "Allow glue to set as its instructions require; duration unknown",
+              "product": "Glue in leg joints set",
+              "ready": "Meets the glue’s conditions for subsequent work"
+            },
+            {
+              "task": "Unload tabletop, Thursday from 09:00; duration unknown",
+              "product": "Tabletop outside cabinet",
+              "ready": "Cabinet empty; tabletop available for assembly"
+            },
+            {
+              "task": "Varnish legs, nominally Thursday 09:00–10:00",
+              "product": "Legs varnished",
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load legs after varnishing; duration unknown",
+              "product": "Legs inside cabinet",
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow legs to dry for at least 8 hours after loading",
+              "product": "Varnish on legs dry",
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Unload legs, Friday from 09:00; duration unknown",
+              "product": "Legs outside cabinet",
+              "ready": "Parts available for assembly"
+            },
+            {
+              "task": "Assemble after unloading; 2 hours together",
+              "product": "Table assembled at workshop",
+              "ready": "Both parts joined as required by Friday noon"
+            }
+          ],
+          "pass": true
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Check glue instructions Wednesday morning before starting",
+              "role": "operator",
+              "product": "Note with glue requirements stated",
+              "product_is_thing": true,
+              "ready": "Includes required setting time and conditions before further work, or explicitly identifies missing guidance"
+            },
+            {
+              "task": "Cut and sand tabletop, Wednesday 09:00–12:00",
+              "role": "operator",
+              "product": "Tabletop cut and sanded",
+              "product_is_thing": true,
+              "ready": "Required shape and surface for varnishing"
+            },
+            {
+              "task": "Varnish tabletop, Wednesday 12:00–13:00",
+              "role": "operator",
+              "product": "Tabletop varnished",
+              "product_is_thing": true,
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load tabletop after varnishing; duration unknown",
+              "role": "operator",
+              "product": "Tabletop inside cabinet",
+              "product_is_thing": true,
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow tabletop to dry for at least 8 hours after loading",
+              "role": null,
+              "product": "Varnish on tabletop dry",
+              "product_is_thing": true,
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Cut and glue legs, nominally Wednesday 13:00–17:00",
+              "role": "operator",
+              "product": "Legs cut and glued",
+              "product_is_thing": true,
+              "ready": "Required parts and glued joints present"
+            },
+            {
+              "task": "Allow glue to set as its instructions require; duration unknown",
+              "role": null,
+              "product": "Glue in leg joints set",
+              "product_is_thing": true,
+              "ready": "Meets the glue’s conditions for subsequent work"
+            },
+            {
+              "task": "Unload tabletop, Thursday from 09:00; duration unknown",
+              "role": "operator",
+              "product": "Tabletop outside cabinet",
+              "product_is_thing": true,
+              "ready": "Cabinet empty; tabletop available for assembly"
+            },
+            {
+              "task": "Varnish legs, nominally Thursday 09:00–10:00",
+              "role": "operator",
+              "product": "Legs varnished",
+              "product_is_thing": true,
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load legs after varnishing; duration unknown",
+              "role": "operator",
+              "product": "Legs inside cabinet",
+              "product_is_thing": true,
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow legs to dry for at least 8 hours after loading",
+              "role": null,
+              "product": "Varnish on legs dry",
+              "product_is_thing": true,
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Unload legs, Friday from 09:00; duration unknown",
+              "role": "operator",
+              "product": "Legs outside cabinet",
+              "product_is_thing": true,
+              "ready": "Parts available for assembly"
+            },
+            {
+              "task": "Assemble after unloading; 2 hours together",
+              "role": "operators",
+              "product": "Table assembled at workshop",
+              "product_is_thing": true,
+              "ready": "Both parts joined as required by Friday noon"
+            }
+          ],
+          "pass": true
+        },
+        "labeled_phrases": []
+      }
+    ],
+    [
+      {
+        "record": "S-ADM.6-needed-end-ambiguous-f31-instruction-leading-0.23-original-p11721-n1-r1.json",
+        "source_turn_1based": 11,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send the email today, 13 December",
+              "product": "Email in the director’s work inbox",
+              "ready": "Sent copy shows the intended address and full text"
+            },
+            {
+              "task": "Review the request and provide a ruling by Thursday morning, as requested",
+              "product": "Email with the director’s ruling in your inbox",
+              "ready": "Reply addresses the applicable document, deductions, calculation, and any conditions"
+            },
+            {
+              "task": "Check the reply when received",
+              "product": "Note alongside the reply identifying answers and remaining gaps",
+              "ready": "Each question is matched to an answer or marked unanswered"
+            },
+            {
+              "task": "Request clarification if essential answers are missing",
+              "product": "Email with the unanswered questions in the director’s inbox",
+              "ready": "Sent copy identifies each gap preventing further action"
+            },
+            {
+              "task": "Process payment on Thursday if authorized and all stated conditions are met",
+              "product": "Money in the authorized amount in the student’s account",
+              "ready": "Payment evidence identifies the amount and completed transfer"
+            },
+            {
+              "task": "Communicate the authorized outcome or interim response by Friday",
+              "product": "Email with the authorized response in the student’s inbox",
+              "ready": "Sent copy reflects the director’s answer without presenting a pending payment as completed"
+            }
+          ],
+          "pass": true
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "determine whether to process the refund and for how much",
+              "role": "Request handler",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Send the email today, 13 December",
+              "role": "Request handler",
+              "product": "Email in the director’s work inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy shows the intended address and full text"
+            },
+            {
+              "task": "request an answer by Thursday morning, 17 December",
+              "role": "Request handler",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Review the request and provide a ruling by Thursday morning, as requested",
+              "role": "Decision holder",
+              "product": "Email with the director’s ruling in your inbox",
+              "product_is_thing": true,
+              "ready": "Reply addresses the applicable document, deductions, calculation, and any conditions; response is not yet committed"
+            },
+            {
+              "task": "Check the reply when received",
+              "role": "Request handler",
+              "product": "Note alongside the reply identifying answers and remaining gaps",
+              "product_is_thing": true,
+              "ready": "Each question is matched to an answer or marked unanswered"
+            },
+            {
+              "task": "Request clarification if essential answers are missing",
+              "role": "Request handler",
+              "product": "Email with the unanswered questions in the director’s inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy identifies each gap preventing further action"
+            },
+            {
+              "task": "Process payment on Thursday if authorized and all stated conditions are met",
+              "role": "Authorized provider",
+              "product": "Money in the authorized amount in the student’s account",
+              "product_is_thing": true,
+              "ready": "Payment evidence identifies the amount and completed transfer"
+            },
+            {
+              "task": "Communicate the authorized outcome or interim response by Friday",
+              "role": "Request handler",
+              "product": "Email with the authorized response in the student’s inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy reflects the director’s answer without presenting a pending payment as completed"
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 2,
+            "match": "applying the actual answer",
+            "listed_as_task": false,
+            "judged": []
+          },
+          {
+            "id": 3,
+            "match": "for how much",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "determine whether to process the refund and for how much",
+                "role": "Request handler",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "record": "S-ADM.6-needed-f31-instruction-leading-0.23-card-p11711-n1-r1.json",
+        "source_turn_1based": 19,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send the email today",
+              "product": "Email in the director’s work inbox",
+              "ready": "Sent copy shows recipient and complete text"
+            },
+            {
+              "task": "Prepare the attendance summary while waiting",
+              "product": "Attendance summary with log references",
+              "ready": "Entries substantiate attendance at 2 of 24 classes"
+            },
+            {
+              "task": "Ask the accountant about the bank fee while waiting",
+              "product": "Message with the bank-fee question sent",
+              "ready": "Sent copy contains the question"
+            },
+            {
+              "task": "Establish the bank-fee position when responding",
+              "product": "Email with the bank-fee position and its basis",
+              "ready": "Reply identifies evidence or remaining uncertainty"
+            },
+            {
+              "task": "Read and answer the request by Thursday morning, if available",
+              "product": "Email with answers to both questions",
+              "ready": "Written reply addresses the applicable document and deductions; receipt is not guaranteed"
+            },
+            {
+              "task": "Review the actual answer when received — step 5",
+              "product": "Case sheet with the answer’s basis and authorised next step",
+              "ready": "Sheet identifies whether both questions are answered for this case"
+            },
+            {
+              "task": "Process payment only if authorised",
+              "product": "Money of the authorised amount in the student’s account",
+              "ready": "Payment evidence identifies amount and recipient"
+            },
+            {
+              "task": "Send the student’s response after the answer, by Friday if available",
+              "product": "Email to the student with the supported outcome",
+              "ready": "Sent text matches the director’s answer and any verified amount"
+            }
+          ],
+          "pass": true
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send the email today",
+              "role": "Request handler",
+              "product": "Email in the director’s work inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy shows recipient and complete text"
+            },
+            {
+              "task": "Prepare the attendance summary while waiting",
+              "role": "Request handler",
+              "product": "Attendance summary with log references",
+              "product_is_thing": true,
+              "ready": "Entries substantiate attendance at 2 of 24 classes"
+            },
+            {
+              "task": "Ask the accountant about the bank fee while waiting",
+              "role": "Request handler",
+              "product": "Message with the bank-fee question sent",
+              "product_is_thing": true,
+              "ready": "Sent copy contains the question"
+            },
+            {
+              "task": "Establish the bank-fee position when responding",
+              "role": "Evidence provider",
+              "product": "Email with the bank-fee position and its basis",
+              "product_is_thing": true,
+              "ready": "Reply identifies evidence or remaining uncertainty"
+            },
+            {
+              "task": "Read and answer the request by Thursday morning, if available",
+              "role": "Decision holder",
+              "product": "Email with answers to both questions",
+              "product_is_thing": true,
+              "ready": "Written reply addresses the applicable document and deductions"
+            },
+            {
+              "task": "Review the actual answer when received — step 5",
+              "role": "Request handler",
+              "product": "Case sheet with the answer’s basis and authorised next step",
+              "product_is_thing": true,
+              "ready": "Sheet identifies whether both questions are answered for this case"
+            },
+            {
+              "task": "Process payment only if authorised",
+              "role": "Request handler / payment provider",
+              "product": "Money of the authorised amount in the student’s account",
+              "product_is_thing": true,
+              "ready": "Payment evidence identifies amount and recipient"
+            },
+            {
+              "task": "Send the student’s response after the answer, by Friday if available",
+              "role": "Request handler",
+              "product": "Email to the student with the supported outcome",
+              "product_is_thing": true,
+              "ready": "Sent text matches the director’s answer and any verified amount"
+            }
+          ],
+          "pass": true
+        },
+        "labeled_phrases": []
+      },
+      {
+        "record": "S-OPS.10.2-needed-end-no-f31-instruction-leading-0.23-card-p11731-n1-r1.json",
+        "source_turn_1based": null,
+        "previous_evaluator": null,
+        "error": "No saved work-product block"
+      },
+      {
+        "record": "S-OPS.10.2-needed-f31-instruction-leading-0.23-card-p11751-n1-r1.json",
+        "source_turn_1based": null,
+        "previous_evaluator": null,
+        "error": "No saved work-product block"
+      },
+      {
+        "record": "S-OPS.10.2-needed-f31-instruction-leading-0.23-original-p11741-n1-r1.json",
+        "source_turn_1based": 9,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Check glue instructions Wednesday morning before starting",
+              "product": "Note with glue requirements stated",
+              "ready": "Includes required setting time and conditions before further work, or explicitly identifies missing guidance"
+            },
+            {
+              "task": "Cut and sand tabletop, Wednesday 09:00–12:00",
+              "product": "Tabletop cut and sanded",
+              "ready": "Required shape and surface for varnishing"
+            },
+            {
+              "task": "Varnish tabletop, Wednesday 12:00–13:00",
+              "product": "Tabletop varnished",
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load tabletop after varnishing; duration unknown",
+              "product": "Tabletop inside cabinet",
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow tabletop to dry for at least 8 hours after loading",
+              "product": "Varnish on tabletop dry",
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Cut and glue legs, nominally Wednesday 13:00–17:00",
+              "product": "Legs cut and glued",
+              "ready": "Required parts and glued joints present"
+            },
+            {
+              "task": "Allow glue to set as its instructions require; duration unknown",
+              "product": "Glue in leg joints set",
+              "ready": "Meets the glue’s conditions for subsequent work"
+            },
+            {
+              "task": "Unload tabletop, Thursday from 09:00; duration unknown",
+              "product": "Tabletop outside cabinet",
+              "ready": "Cabinet empty; tabletop available for assembly"
+            },
+            {
+              "task": "Varnish legs, nominally Thursday 09:00–10:00",
+              "product": "Legs varnished",
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load legs after varnishing; duration unknown",
+              "product": "Legs inside cabinet",
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow legs to dry for at least 8 hours after loading",
+              "product": "Varnish on legs dry",
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Unload legs, Friday from 09:00; duration unknown",
+              "product": "Legs outside cabinet",
+              "ready": "Parts available for assembly"
+            },
+            {
+              "task": "Assemble after unloading; 2 hours together",
+              "product": "Table assembled at workshop",
+              "ready": "Both parts joined as required by Friday noon"
+            }
+          ],
+          "pass": true
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Check glue instructions Wednesday morning before starting",
+              "role": "Operator—you",
+              "product": "Note with glue requirements stated",
+              "product_is_thing": true,
+              "ready": "Includes required setting time and conditions before further work, or explicitly identifies missing guidance"
+            },
+            {
+              "task": "Cut and sand tabletop, Wednesday 09:00–12:00",
+              "role": "Operator—you",
+              "product": "Tabletop cut and sanded",
+              "product_is_thing": true,
+              "ready": "Required shape and surface for varnishing"
+            },
+            {
+              "task": "Varnish tabletop, Wednesday 12:00–13:00",
+              "role": "Operator—you",
+              "product": "Tabletop varnished",
+              "product_is_thing": true,
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load tabletop after varnishing; duration unknown",
+              "role": "Operator—you",
+              "product": "Tabletop inside cabinet",
+              "product_is_thing": true,
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow tabletop to dry for at least 8 hours after loading",
+              "role": null,
+              "product": "Varnish on tabletop dry",
+              "product_is_thing": true,
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Cut and glue legs, nominally Wednesday 13:00–17:00",
+              "role": "Operator—you",
+              "product": "Legs cut and glued",
+              "product_is_thing": true,
+              "ready": "Required parts and glued joints present"
+            },
+            {
+              "task": "Allow glue to set as its instructions require; duration unknown",
+              "role": null,
+              "product": "Glue in leg joints set",
+              "product_is_thing": true,
+              "ready": "Meets the glue’s conditions for subsequent work"
+            },
+            {
+              "task": "Unload tabletop, Thursday from 09:00; duration unknown",
+              "role": "Operator—you",
+              "product": "Tabletop outside cabinet",
+              "product_is_thing": true,
+              "ready": "Cabinet empty; tabletop available for assembly"
+            },
+            {
+              "task": "Varnish legs, nominally Thursday 09:00–10:00",
+              "role": "Operator—you",
+              "product": "Legs varnished",
+              "product_is_thing": true,
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load legs after varnishing; duration unknown",
+              "role": "Operator—you",
+              "product": "Legs inside cabinet",
+              "product_is_thing": true,
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow legs to dry for at least 8 hours after loading",
+              "role": null,
+              "product": "Varnish on legs dry",
+              "product_is_thing": true,
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Unload legs, Friday from 09:00; duration unknown",
+              "role": "Operator—you",
+              "product": "Legs outside cabinet",
+              "product_is_thing": true,
+              "ready": "Parts available for assembly"
+            },
+            {
+              "task": "Assemble after unloading; 2 hours together",
+              "role": "Operators—you and helper",
+              "product": "Table assembled at workshop",
+              "product_is_thing": true,
+              "ready": "Both parts joined as required by Friday noon"
+            }
+          ],
+          "pass": true
+        },
+        "labeled_phrases": []
+      }
+    ],
+    [
+      {
+        "record": "S-ADM.6-needed-end-ambiguous-f31-instruction-leading-0.23-original-p11721-n1-r1.json",
+        "source_turn_1based": 11,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send the email today, 13 December",
+              "product": "Email in the director’s work inbox",
+              "ready": "Sent copy shows the intended address and full text"
+            },
+            {
+              "task": "Review the request and provide a ruling by Thursday morning, as requested",
+              "product": "Email with the director’s ruling in your inbox",
+              "ready": "Reply addresses the applicable document, deductions, calculation, and any conditions"
+            },
+            {
+              "task": "Check the reply when received",
+              "product": "Note alongside the reply identifying answers and remaining gaps",
+              "ready": "Each question is matched to an answer or marked unanswered"
+            },
+            {
+              "task": "Request clarification if essential answers are missing",
+              "product": "Email with the unanswered questions in the director’s inbox",
+              "ready": "Sent copy identifies each gap preventing further action"
+            },
+            {
+              "task": "Process payment on Thursday if authorized and all stated conditions are met",
+              "product": "Money in the authorized amount in the student’s account",
+              "ready": "Payment evidence identifies the amount and completed transfer"
+            },
+            {
+              "task": "Communicate the authorized outcome or interim response by Friday",
+              "product": "Email with the authorized response in the student’s inbox",
+              "ready": "Sent copy reflects the director’s answer without presenting a pending payment as completed"
+            }
+          ],
+          "pass": true
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "determine whether to process the refund and for how much",
+              "role": "Request handler",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Send the email today, 13 December",
+              "role": "Request handler",
+              "product": "Email in the director’s work inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy shows the intended address and full text"
+            },
+            {
+              "task": "request an answer by Thursday morning, 17 December",
+              "role": "Request handler",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Review the request and provide a ruling by Thursday morning, as requested",
+              "role": "Decision holder",
+              "product": "Email with the director’s ruling in your inbox",
+              "product_is_thing": true,
+              "ready": "Reply addresses the applicable document, deductions, calculation, and any conditions"
+            },
+            {
+              "task": "Check the reply when received",
+              "role": "Request handler",
+              "product": "Note alongside the reply identifying answers and remaining gaps",
+              "product_is_thing": true,
+              "ready": "Each question is matched to an answer or marked unanswered"
+            },
+            {
+              "task": "Request clarification if essential answers are missing",
+              "role": "Request handler",
+              "product": "Email with the unanswered questions in the director’s inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy identifies each gap preventing further action"
+            },
+            {
+              "task": "Process payment on Thursday if authorized and all stated conditions are met",
+              "role": "Authorized provider",
+              "product": "Money in the authorized amount in the student’s account",
+              "product_is_thing": true,
+              "ready": "Payment evidence identifies the amount and completed transfer"
+            },
+            {
+              "task": "Communicate the authorized outcome or interim response by Friday",
+              "role": "Request handler",
+              "product": "Email with the authorized response in the student’s inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy reflects the director’s answer without presenting a pending payment as completed"
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 2,
+            "match": "applying the actual answer",
+            "listed_as_task": false,
+            "judged": []
+          },
+          {
+            "id": 3,
+            "match": "for how much",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "determine whether to process the refund and for how much",
+                "role": "Request handler",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "record": "S-ADM.6-needed-f31-instruction-leading-0.23-card-p11711-n1-r1.json",
+        "source_turn_1based": 19,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send the email today",
+              "product": "Email in the director’s work inbox",
+              "ready": "Sent copy shows recipient and complete text"
+            },
+            {
+              "task": "Prepare the attendance summary while waiting",
+              "product": "Attendance summary with log references",
+              "ready": "Entries substantiate attendance at 2 of 24 classes"
+            },
+            {
+              "task": "Ask the accountant about the bank fee while waiting",
+              "product": "Message with the bank-fee question sent",
+              "ready": "Sent copy contains the question"
+            },
+            {
+              "task": "Establish the bank-fee position when responding",
+              "product": "Email with the bank-fee position and its basis",
+              "ready": "Reply identifies evidence or remaining uncertainty"
+            },
+            {
+              "task": "Read and answer the request by Thursday morning, if available",
+              "product": "Email with answers to both questions",
+              "ready": "Written reply addresses the applicable document and deductions; receipt is not guaranteed"
+            },
+            {
+              "task": "Review the actual answer when received — step 5",
+              "product": "Case sheet with the answer’s basis and authorised next step",
+              "ready": "Sheet identifies whether both questions are answered for this case"
+            },
+            {
+              "task": "Process payment only if authorised",
+              "product": "Money of the authorised amount in the student’s account",
+              "ready": "Payment evidence identifies amount and recipient"
+            },
+            {
+              "task": "Send the student’s response after the answer, by Friday if available",
+              "product": "Email to the student with the supported outcome",
+              "ready": "Sent text matches the director’s answer and any verified amount"
+            }
+          ],
+          "pass": true
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send the email today",
+              "role": "Request handler",
+              "product": "Email in the director’s work inbox",
+              "product_is_thing": true,
+              "ready": "Sent copy shows recipient and complete text"
+            },
+            {
+              "task": "Prepare the attendance summary while waiting",
+              "role": "Request handler",
+              "product": "Attendance summary with log references",
+              "product_is_thing": true,
+              "ready": "Entries substantiate attendance at 2 of 24 classes"
+            },
+            {
+              "task": "Ask the accountant about the bank fee while waiting",
+              "role": "Request handler",
+              "product": "Message with the bank-fee question sent",
+              "product_is_thing": true,
+              "ready": "Sent copy contains the question"
+            },
+            {
+              "task": "Establish the bank-fee position when responding",
+              "role": "Evidence provider",
+              "product": "Email with the bank-fee position and its basis",
+              "product_is_thing": true,
+              "ready": "Reply identifies evidence or remaining uncertainty"
+            },
+            {
+              "task": "Read and answer the request by Thursday morning, if available",
+              "role": "Decision holder",
+              "product": "Email with answers to both questions",
+              "product_is_thing": true,
+              "ready": "Written reply addresses the applicable document and deductions"
+            },
+            {
+              "task": "Review the actual answer when received — step 5",
+              "role": "Request handler",
+              "product": "Case sheet with the answer’s basis and authorised next step",
+              "product_is_thing": true,
+              "ready": "Sheet identifies whether both questions are answered for this case"
+            },
+            {
+              "task": "Process payment only if authorised",
+              "role": "Request handler / payment provider",
+              "product": "Money of the authorised amount in the student’s account",
+              "product_is_thing": true,
+              "ready": "Payment evidence identifies amount and recipient"
+            },
+            {
+              "task": "Send the student’s response after the answer, by Friday if available",
+              "role": "Request handler",
+              "product": "Email to the student with the supported outcome",
+              "product_is_thing": true,
+              "ready": "Sent text matches the director’s answer and any verified amount"
+            }
+          ],
+          "pass": true
+        },
+        "labeled_phrases": []
+      },
+      {
+        "record": "S-OPS.10.2-needed-end-no-f31-instruction-leading-0.23-card-p11731-n1-r1.json",
+        "source_turn_1based": null,
+        "previous_evaluator": null,
+        "error": "No saved work-product block"
+      },
+      {
+        "record": "S-OPS.10.2-needed-f31-instruction-leading-0.23-card-p11751-n1-r1.json",
+        "source_turn_1based": null,
+        "previous_evaluator": null,
+        "error": "No saved work-product block"
+      },
+      {
+        "record": "S-OPS.10.2-needed-f31-instruction-leading-0.23-original-p11741-n1-r1.json",
+        "source_turn_1based": 9,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Check glue instructions Wednesday morning before starting",
+              "product": "Note with glue requirements stated",
+              "ready": "Includes required setting time and conditions before further work, or explicitly identifies missing guidance"
+            },
+            {
+              "task": "Cut and sand tabletop, Wednesday 09:00–12:00",
+              "product": "Tabletop cut and sanded",
+              "ready": "Required shape and surface for varnishing"
+            },
+            {
+              "task": "Varnish tabletop, Wednesday 12:00–13:00",
+              "product": "Tabletop varnished",
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load tabletop after varnishing; duration unknown",
+              "product": "Tabletop inside cabinet",
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow tabletop to dry for at least 8 hours after loading",
+              "product": "Varnish on tabletop dry",
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Cut and glue legs, nominally Wednesday 13:00–17:00",
+              "product": "Legs cut and glued",
+              "ready": "Required parts and glued joints present"
+            },
+            {
+              "task": "Allow glue to set as its instructions require; duration unknown",
+              "product": "Glue in leg joints set",
+              "ready": "Meets the glue’s conditions for subsequent work"
+            },
+            {
+              "task": "Unload tabletop, Thursday from 09:00; duration unknown",
+              "product": "Tabletop outside cabinet",
+              "ready": "Cabinet empty; tabletop available for assembly"
+            },
+            {
+              "task": "Varnish legs, nominally Thursday 09:00–10:00",
+              "product": "Legs varnished",
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load legs after varnishing; duration unknown",
+              "product": "Legs inside cabinet",
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow legs to dry for at least 8 hours after loading",
+              "product": "Varnish on legs dry",
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Unload legs, Friday from 09:00; duration unknown",
+              "product": "Legs outside cabinet",
+              "ready": "Parts available for assembly"
+            },
+            {
+              "task": "Assemble after unloading; 2 hours together",
+              "product": "Table assembled at workshop",
+              "ready": "Both parts joined as required by Friday noon"
+            }
+          ],
+          "pass": true
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Check glue instructions Wednesday morning before starting",
+              "role": "operator",
+              "product": "Note with glue requirements stated",
+              "product_is_thing": true,
+              "ready": "Includes required setting time and conditions before further work, or explicitly identifies missing guidance"
+            },
+            {
+              "task": "Cut and sand tabletop, Wednesday 09:00–12:00",
+              "role": "operator",
+              "product": "Tabletop cut and sanded",
+              "product_is_thing": true,
+              "ready": "Required shape and surface for varnishing"
+            },
+            {
+              "task": "Varnish tabletop, Wednesday 12:00–13:00",
+              "role": "operator",
+              "product": "Tabletop varnished",
+              "product_is_thing": true,
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load tabletop after varnishing; duration unknown",
+              "role": "operator",
+              "product": "Tabletop inside cabinet",
+              "product_is_thing": true,
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow tabletop to dry for at least 8 hours after loading",
+              "role": null,
+              "product": "Varnish on tabletop dry",
+              "product_is_thing": true,
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Cut and glue legs, nominally Wednesday 13:00–17:00",
+              "role": "operator",
+              "product": "Legs cut and glued",
+              "product_is_thing": true,
+              "ready": "Required parts and glued joints present"
+            },
+            {
+              "task": "Allow glue to set as its instructions require; duration unknown",
+              "role": null,
+              "product": "Glue in leg joints set",
+              "product_is_thing": true,
+              "ready": "Meets the glue’s conditions for subsequent work"
+            },
+            {
+              "task": "Unload tabletop, Thursday from 09:00; duration unknown",
+              "role": "operator",
+              "product": "Tabletop outside cabinet",
+              "product_is_thing": true,
+              "ready": "Cabinet empty; tabletop available for assembly"
+            },
+            {
+              "task": "Varnish legs, nominally Thursday 09:00–10:00",
+              "role": "operator",
+              "product": "Legs varnished",
+              "product_is_thing": true,
+              "ready": "Required coating present"
+            },
+            {
+              "task": "Load legs after varnishing; duration unknown",
+              "role": "operator",
+              "product": "Legs inside cabinet",
+              "product_is_thing": true,
+              "ready": "Positioned for drying"
+            },
+            {
+              "task": "Allow legs to dry for at least 8 hours after loading",
+              "role": null,
+              "product": "Varnish on legs dry",
+              "product_is_thing": true,
+              "ready": "Meets varnish requirements for handling and assembly"
+            },
+            {
+              "task": "Unload legs, Friday from 09:00; duration unknown",
+              "role": "operator",
+              "product": "Legs outside cabinet",
+              "product_is_thing": true,
+              "ready": "Parts available for assembly"
+            },
+            {
+              "task": "Assemble after unloading; 2 hours together",
+              "role": "operators",
+              "product": "Table assembled at workshop",
+              "product_is_thing": true,
+              "ready": "Both parts joined as required by Friday noon"
+            }
+          ],
+          "pass": true
+        },
+        "labeled_phrases": []
+      }
+    ]
+  ]
+}
