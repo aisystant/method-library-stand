@@ -83,10 +83,22 @@ def assess(stand, prompt, record_path, phrases):
     return result
 
 
+def majority(passes):
+    """Per record: a block passes when more than half of all passes accepted it; an invalid verdict counts as a rejection."""
+    by_record = {}
+    for rows in passes:
+        for r in rows:
+            by_record.setdefault(r["record"], []).append(bool(r.get("verdict", {}).get("pass")))
+    blocks = {name: {"accepted": sum(votes), "passes": len(votes), "pass": sum(votes) * 2 > len(votes)}
+              for name, votes in sorted(by_record.items())}
+    return {"blocks": blocks, "blocks_passed": sum(b["pass"] for b in blocks.values()), "block_count": len(blocks)}
+
+
 def summarize(passes):
     valid = [r for rows in passes for r in rows if "verdict" in r]
     labeled = [p for r in valid for p in r.get("labeled_phrases", [])]
     return {
+        "majority": majority(passes),
         "assessments": sum(len(rows) for rows in passes),
         "valid_verdicts": len(valid),
         "blocks_passed": sum(r["verdict"]["pass"] for r in valid),
