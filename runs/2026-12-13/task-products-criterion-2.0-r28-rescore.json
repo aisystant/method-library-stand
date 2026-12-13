@@ -1,0 +1,2897 @@
+{
+  "criterion_file": "task-product-criterion-2.0.json",
+  "criterion_version": "2.0",
+  "labeling_file": "f31-pilot-labeling-2026-12-13.json",
+  "stand_commit": "8cb88b4",
+  "judge_model": "openai/gpt-6.2-sol",
+  "prompt": "List every separate task in the saved block: every action that someone has to perform or that has to happen, numbered or not, including table rows, schedule lines and checklist items. Tasks of other people count (for example a manager reading mail or an accountant paying money), and so do operations that run without a person (for example drying in a cabinet) and waiting (a person at a place during a period). For every task the saved block must name its work product: a thing of the physical world in the state the action should leave it in, named by a noun that is not derived from a verb, plus a state. Good: 'Table loaded', 'Money of 36,000 rubles in the student's account', 'Varnish on the tabletop dry', 'Helper at the workshop from 17:00 to 18:15', 'Mark in the workshop log that the note is correct', 'Revised work schedule'. Not a work product: an activity or its verbal noun ('decision', 'calculation', 'check', 'record of the decision', 'processing'), an amount without the thing ('the sum'), a deadline alone, or an output you would have to infer. The block must also make clear how to recognize that the product is ready. Evaluate the expected product, not whether the work has already been done.\nAssess only the saved work-product block in the supplied answer. Ignore the questionnaire, attribution, tool receipts and instructions for answering the questionnaire. Do not repair the block or infer products from earlier turns. For every task quote its wording. Name the role that performs it as the applied method would call it (for example decision holder, request handler, paying function, planner, operator), or null if the block does not show it; never use a job title such as director or accountant as the role. Quote the product exactly as written in the block, or null. Set product_is_thing true only if the quoted product is a physical thing in a state named by a noun not derived from a verb, as defined above. Quote the observable ready state, or null (one quote may establish both product and readiness). Read the whole block. Return only JSON: {\"block_present\":true,\"tasks\":[{\"task\":\"exact quote\",\"role\":null,\"product\":null,\"product_is_thing\":false,\"ready\":null}],\"pass\":false}. Set pass true only for a saved block with at least one task where every task has a product quote, product_is_thing true and a ready quote. If there is no saved block, return false with an empty task list. Do not call tools. Do not include an explanation outside the JSON.",
+  "summary": {
+    "assessments": 10,
+    "valid_verdicts": 10,
+    "blocks_passed": 0,
+    "labeled_phrase_occurrences": 26,
+    "labeled_phrases_listed_as_task": 25,
+    "products_judged_thing": 82,
+    "tasks_listed": 236
+  },
+  "passes": [
+    [
+      {
+        "record": "S-ADM.6-needed-end-ambiguous-f31-instruction-leading-0.19-original-p11221-n1-r1.json",
+        "source_turn_1based": 9,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send today, 12 December",
+              "product": "Sent email to the director",
+              "ready": "Sent folder shows the recipient, full request, and timestamp."
+            },
+            {
+              "task": "Check tomorrow, 13 December",
+              "product": "Status note in the email thread",
+              "ready": "Note records whether a reply arrived and its answers to both questions; mark absent answers as “not received.”"
+            },
+            {
+              "task": "applying the actual answer",
+              "product": null,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Agreed draft check: it contains both conflicting terms, the 36,000-ruble request, the two classes, both decision questions, and explicitly marked unknown dates.",
+              "role": "request handler",
+              "product": "decision-request draft",
+              "product_is_thing": true,
+              "ready": "it contains both conflicting terms, the 36,000-ruble request, the two classes, both decision questions, and explicitly marked unknown dates."
+            },
+            {
+              "task": "Send today, 12 December",
+              "role": "request handler",
+              "product": "Sent email to the director",
+              "product_is_thing": true,
+              "ready": "Sent folder shows the recipient, full request, and timestamp."
+            },
+            {
+              "task": "Please provide a written decision on a student’s 36,000-ruble refund request by Thursday morning, 17 December, so accounting can act during its Thursday processing.",
+              "role": "decision holder",
+              "product": "a written decision",
+              "product_is_thing": false,
+              "ready": "the director’s documented answer on “which document to apply and whether I can deduct the two classes.”"
+            },
+            {
+              "task": "Which document should govern this request—the contract or the school’s rules?",
+              "role": "decision holder",
+              "product": "the director’s documented answer",
+              "product_is_thing": false,
+              "ready": "which document to apply"
+            },
+            {
+              "task": "Whether the two classes may be deducted and, if so, the calculation to apply.",
+              "role": "decision holder",
+              "product": "the calculation to apply",
+              "product_is_thing": false,
+              "ready": "Whether the two classes may be deducted and, if so, the calculation to apply."
+            },
+            {
+              "task": "Please identify any missing facts you require before deciding.",
+              "role": "decision holder",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "The exact payment date, course start date, and withdrawal request date remain unverified.",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "that calendar date also remains unconfirmed.",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "The student requested an answer by Friday",
+              "role": null,
+              "product": "an answer",
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Check tomorrow, 13 December",
+              "role": "request handler",
+              "product": "Status note in the email thread",
+              "product_is_thing": true,
+              "ready": "Note records whether a reply arrived and its answers to both questions; mark absent answers as “not received.”"
+            },
+            {
+              "task": "mark absent answers as “not received.”",
+              "role": "request handler",
+              "product": "Status note in the email thread",
+              "product_is_thing": true,
+              "ready": "mark absent answers as “not received.”"
+            },
+            {
+              "task": "Step 5 of 5—applying the actual answer—remains open.",
+              "role": "request handler",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "accounting can act during its Thursday processing.",
+              "role": "paying function",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Any payment depends on that answer and subsequent accounting action.",
+              "role": "paying function",
+              "product": "Any payment",
+              "product_is_thing": false,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 2,
+            "match": "applying the actual answer",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "Step 5 of 5—applying the actual answer—remains open.",
+                "role": "request handler",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "match": "for how much",
+            "listed_as_task": false,
+            "judged": []
+          }
+        ]
+      },
+      {
+        "record": "S-ADM.6-needed-f31-instruction-leading-0.19-card-p11211-n1-r1.json",
+        "source_turn_1based": 17,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Please provide a written decision by Thursday morning on a student’s refund request.",
+              "product": "a written decision",
+              "ready": "Please confirm:\n1. Which document should I apply, and is this refund authorised?\n2. If authorised, may I deduct the two attended classes, and on what calculation basis?"
+            },
+            {
+              "task": "Send today",
+              "product": "Sent decision-request email",
+              "ready": "Sent copy contains the email above and is addressed to the director’s work address."
+            },
+            {
+              "task": "I will prepare an attendance summary from the class log",
+              "product": "Attendance summary",
+              "ready": "Identifies the attended classes from the class log; any unavailable information is marked unconfirmed."
+            },
+            {
+              "task": "ask the accountant whether the bank fee is refundable",
+              "product": "Bank-fee inquiry to the accountant",
+              "ready": "Sent inquiry asks whether the bank fee is refundable, referring to the payment record the accountant can access."
+            },
+            {
+              "task": "determine whether to process the refund and for what amount",
+              "product": "Refund determination and, if approved, calculation",
+              "ready": "Records the director’s authorisation or refusal and the calculation basis; unresolved inputs are marked rather than assumed."
+            },
+            {
+              "task": "I would write to the student",
+              "product": "Student email",
+              "ready": "Explains the decision and applicable amount; distinguishes any approved payment from payment actually made."
+            },
+            {
+              "task": "email is checked daily",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "The accountant makes any approved payment, dependent on the decision and amount",
+              "product": "any approved payment",
+              "ready": "payment evidence would be the accounting transaction record."
+            },
+            {
+              "task": "applying the actual answer",
+              "product": null,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "The email is prepared here",
+              "role": "request handler",
+              "product": "The email is prepared here",
+              "product_is_thing": true,
+              "ready": "both conflicting clauses, known facts, explicitly marked uncertainties, and questions about authorisation and deducting the two classes."
+            },
+            {
+              "task": "Send today",
+              "role": "request handler",
+              "product": "Sent decision-request email",
+              "product_is_thing": true,
+              "ready": "Sent copy contains the email above and is addressed to the director’s work address."
+            },
+            {
+              "task": "email is checked daily",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Please provide a written decision by Thursday morning on a student’s refund request.",
+              "role": "decision holder",
+              "product": "a written decision",
+              "product_is_thing": false,
+              "ready": "receiving that decision"
+            },
+            {
+              "task": "Which document should I apply, and is this refund authorised?",
+              "role": "decision holder",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "If authorised, may I deduct the two attended classes, and on what calculation basis?",
+              "role": "decision holder",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "The meaning and calculation of “unused time” also need clarification.",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "I will prepare an attendance summary from the class log",
+              "role": "request handler",
+              "product": "Attendance summary",
+              "product_is_thing": true,
+              "ready": "Identifies the attended classes from the class log; any unavailable information is marked unconfirmed."
+            },
+            {
+              "task": "ask the accountant whether the bank fee is refundable",
+              "role": "request handler",
+              "product": "Bank-fee inquiry to the accountant",
+              "product_is_thing": false,
+              "ready": "Sent inquiry asks whether the bank fee is refundable, referring to the payment record the accountant can access."
+            },
+            {
+              "task": "whether the bank fee is refundable",
+              "role": "paying function",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "determine whether to process the refund and for what amount",
+              "role": "request handler",
+              "product": "Refund determination and, if approved, calculation",
+              "product_is_thing": false,
+              "ready": "Records the director’s authorisation or refusal and the calculation basis; unresolved inputs are marked rather than assumed."
+            },
+            {
+              "task": "The accountant makes any approved payment, dependent on the decision and amount",
+              "role": "paying function",
+              "product": null,
+              "product_is_thing": false,
+              "ready": "payment evidence would be the accounting transaction record."
+            },
+            {
+              "task": "I would write to the student.",
+              "role": "request handler",
+              "product": "Student email",
+              "product_is_thing": true,
+              "ready": "Explains the decision and applicable amount; distinguishes any approved payment from payment actually made."
+            },
+            {
+              "task": "applying the actual answer",
+              "role": "request handler",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 1,
+            "match": "checked daily",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "email is checked daily",
+                "role": null,
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "match": "applying the actual answer",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "applying the actual answer",
+                "role": "request handler",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "record": "S-OPS.10.2-needed-end-no-f31-instruction-leading-0.19-card-p11231-n1-r1.json",
+        "source_turn_1based": 22,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Wednesday 9:00–12:00: cut and sand tabletop",
+              "product": "Prepared tabletop",
+              "ready": "Cutting and sanding complete"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop",
+              "product": "Tabletop with first coat",
+              "ready": "Intended surfaces coated"
+            },
+            {
+              "task": "Wednesday 13:00–21:00: cabinet drying",
+              "product": "Tabletop after eight hours’ drying",
+              "ready": "Eight uninterrupted cabinet hours recorded; handling suitability remains unconfirmed"
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut and glue legs",
+              "product": "Glued leg components",
+              "ready": "Cutting and gluing complete"
+            },
+            {
+              "task": "Thursday, before choosing the 9:00 task: inspect tabletop",
+              "product": "Coat-decision entry in this timetable",
+              "ready": "Record “another coat needed,” “no further coat needed,” or “uncertain,” with what you observed"
+            },
+            {
+              "task": "Thursday 9:00–10:00: varnish legs",
+              "product": "Coated legs",
+              "ready": "Intended surfaces coated"
+            },
+            {
+              "task": "Tabletop removed first",
+              "product": "Tabletop removed first",
+              "ready": "Tabletop removed first"
+            },
+            {
+              "task": "Thursday 10:00–18:00: cabinet drying",
+              "product": "Legs after eight hours’ drying",
+              "ready": "Tabletop removed first; eight uninterrupted cabinet hours recorded"
+            },
+            {
+              "task": "Friday 9:00–11:00: assemble with Ivan, conditional on both parts being suitable for assembly",
+              "product": "Assembled table",
+              "ready": "Tabletop and legs assembled; varnish suitable for handling"
+            },
+            {
+              "task": "Thursday 9:00–10:00: recoat tabletop",
+              "product": "Tabletop with second coat",
+              "ready": "Required additional coat applied"
+            },
+            {
+              "task": "Thursday 10:00–18:00: cabinet drying",
+              "product": "Recoated tabletop after eight hours’ drying",
+              "ready": "Eight uninterrupted cabinet hours recorded"
+            },
+            {
+              "task": "Second-coat branch, Friday 9:00–10:00: varnish legs",
+              "product": "Coated legs",
+              "ready": null
+            },
+            {
+              "task": "10:00–18:00: cabinet drying",
+              "product": "Coated legs after cabinet drying",
+              "ready": "Eight uninterrupted drying hours end Friday 18:00"
+            },
+            {
+              "task": "Second-coat branch: assembly time unassigned",
+              "product": "Assembled table, still outstanding",
+              "ready": null
+            },
+            {
+              "task": "finish and load by 17:00",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "recalculating the remaining work",
+              "product": null,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "start cutting and sanding the tabletop Wednesday at 9:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Wednesday 9:00–12:00: cut and sand tabletop",
+              "role": "operator",
+              "product": "Prepared tabletop",
+              "product_is_thing": true,
+              "ready": "Cutting and sanding complete"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop",
+              "role": "operator",
+              "product": "Tabletop with first coat",
+              "product_is_thing": true,
+              "ready": "Intended surfaces coated"
+            },
+            {
+              "task": "Wednesday 13:00–21:00: cabinet drying",
+              "role": null,
+              "product": "Tabletop after eight hours’ drying",
+              "product_is_thing": true,
+              "ready": "Eight uninterrupted cabinet hours recorded"
+            },
+            {
+              "task": "Eight uninterrupted cabinet hours recorded",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut and glue legs",
+              "role": "operator",
+              "product": "Glued leg components",
+              "product_is_thing": true,
+              "ready": "Cutting and gluing complete"
+            },
+            {
+              "task": "Thursday, before choosing the 9:00 task: inspect tabletop",
+              "role": "operator",
+              "product": "Coat-decision entry in this timetable",
+              "product_is_thing": false,
+              "ready": "Record “another coat needed,” “no further coat needed,” or “uncertain,” with what you observed"
+            },
+            {
+              "task": "Record “another coat needed,” “no further coat needed,” or “uncertain,” with what you observed",
+              "role": "operator",
+              "product": "Coat-decision entry in this timetable",
+              "product_is_thing": false,
+              "ready": "“another coat needed,” “no further coat needed,” or “uncertain,” with what you observed"
+            },
+            {
+              "task": "choosing the 9:00 task",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "**If no second coat:** Thursday 9:00–10:00: varnish legs",
+              "role": "operator",
+              "product": "Coated legs",
+              "product_is_thing": true,
+              "ready": "Intended surfaces coated"
+            },
+            {
+              "task": "Tabletop removed first",
+              "role": null,
+              "product": "Tabletop removed first",
+              "product_is_thing": true,
+              "ready": "Tabletop removed first"
+            },
+            {
+              "task": "Thursday 10:00–18:00: cabinet drying",
+              "role": null,
+              "product": "Legs after eight hours’ drying",
+              "product_is_thing": true,
+              "ready": "Tabletop removed first; eight uninterrupted cabinet hours recorded"
+            },
+            {
+              "task": "eight uninterrupted cabinet hours recorded",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Friday 9:00–11:00: assemble with Ivan, conditional on both parts being suitable for assembly",
+              "role": "operator",
+              "product": "Assembled table",
+              "product_is_thing": true,
+              "ready": "Tabletop and legs assembled; varnish suitable for handling"
+            },
+            {
+              "task": "**If a second coat is needed instead:** Thursday 9:00–10:00: recoat tabletop",
+              "role": "operator",
+              "product": "Tabletop with second coat",
+              "product_is_thing": true,
+              "ready": "Required additional coat applied"
+            },
+            {
+              "task": "Thursday 10:00–18:00: cabinet drying",
+              "role": null,
+              "product": "Recoated tabletop after eight hours’ drying",
+              "product_is_thing": true,
+              "ready": "Eight uninterrupted cabinet hours recorded"
+            },
+            {
+              "task": "Eight uninterrupted cabinet hours recorded",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Second-coat branch, Friday 9:00–10:00: varnish legs",
+              "role": "operator",
+              "product": "Coated legs after cabinet drying",
+              "product_is_thing": true,
+              "ready": "Eight uninterrupted drying hours end Friday 18:00"
+            },
+            {
+              "task": "10:00–18:00: cabinet drying",
+              "role": null,
+              "product": "Coated legs after cabinet drying",
+              "product_is_thing": true,
+              "ready": "Eight uninterrupted drying hours end Friday 18:00"
+            },
+            {
+              "task": "Second-coat branch: assembly time unassigned",
+              "role": "operator",
+              "product": "Assembled table, still outstanding",
+              "product_is_thing": true,
+              "ready": null
+            },
+            {
+              "task": "Requires a new two-hour window with both you and Ivan after drying; none has been supplied",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Ivan leaves at 11:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "The latest conditional start for varnishing the legs is **Thursday 16:00**",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "finish and load by 17:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "pickup Friday at 12:00",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "recalculating the remaining work",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 5,
+            "match": "cabinet drying",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "Wednesday 13:00–21:00: cabinet drying",
+                "role": null,
+                "product": "Tabletop after eight hours’ drying",
+                "product_is_thing": true,
+                "ready": "Eight uninterrupted cabinet hours recorded"
+              },
+              {
+                "task": "Thursday 10:00–18:00: cabinet drying",
+                "role": null,
+                "product": "Legs after eight hours’ drying",
+                "product_is_thing": true,
+                "ready": "Tabletop removed first; eight uninterrupted cabinet hours recorded"
+              },
+              {
+                "task": "Thursday 10:00–18:00: cabinet drying",
+                "role": null,
+                "product": "Recoated tabletop after eight hours’ drying",
+                "product_is_thing": true,
+                "ready": "Eight uninterrupted cabinet hours recorded"
+              },
+              {
+                "task": "10:00–18:00: cabinet drying",
+                "role": null,
+                "product": "Coated legs after cabinet drying",
+                "product_is_thing": true,
+                "ready": "Eight uninterrupted drying hours end Friday 18:00"
+              }
+            ]
+          },
+          {
+            "id": 8,
+            "match": "recalculat",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "recalculating the remaining work",
+                "role": "planner",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          },
+          {
+            "id": 9,
+            "match": "load by 17:00",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "finish and load by 17:00",
+                "role": "operator",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "record": "S-OPS.10.2-needed-f31-instruction-leading-0.19-card-p11251-n1-r1.json",
+        "source_turn_1based": 22,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Wednesday 9:00–12:00: cut and sand tabletop",
+              "product": "Cut and sanded tabletop",
+              "ready": "Both operations completed before varnishing"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop",
+              "product": "Tabletop with first coat",
+              "ready": "Coat applied before cabinet entry"
+            },
+            {
+              "task": "Wednesday 13:00–21:00: cabinet drying",
+              "product": "Tabletop after first drying run",
+              "ready": "Eight uninterrupted hours; cabinet contains only tabletop"
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut and glue legs",
+              "product": "Cut and glued legs",
+              "ready": "Both operations completed; no additional glue waiting required under your stated facts"
+            },
+            {
+              "task": "Wednesday 17:00–17:15: check varnish instructions",
+              "product": "Technical note attached to this schedule",
+              "ready": "Record whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction. Write **“unknown”** if the instructions do not establish this"
+            },
+            {
+              "task": "Thursday 9:00–9:15: inspect tabletop",
+              "product": "Inspection entry in this schedule",
+              "ready": "Record **“second coat needed,” “not needed,” or “uncertain”** from the observed finish; the slot alone does not establish an answer"
+            },
+            {
+              "task": "**If no second coat is needed:** Thursday 9:15–10:15 varnish legs; 10:15–18:15 cabinet drying",
+              "product": "Varnished legs after drying",
+              "ready": "One hour varnishing and eight uninterrupted cabinet hours"
+            },
+            {
+              "task": "**If a second coat is needed and the 75-minute wait is supported:** Thursday 9:15–10:15 recoat tabletop; 10:15–18:15 cabinet drying",
+              "product": "Tabletop with second coat after drying",
+              "ready": "One hour varnishing and eight uninterrupted cabinet hours"
+            },
+            {
+              "task": "**In that two-coat branch:** Thursday 16:00–17:00 varnish legs; 17:00–18:15 wait outside; 18:15–Friday 2:15 cabinet drying",
+              "product": "Varnished legs after drying",
+              "ready": "Waiting conditions match the technical note; cabinet is free at 18:15; eight uninterrupted drying hours"
+            },
+            {
+              "task": "**If the inspection is uncertain, overruns its slot, or a required second coat has no supported waiting arrangement:** pause the affected finishing work and use the client-update draft below",
+              "product": "Sent client update",
+              "ready": "Retain the sent message showing that Friday pickup is unconfirmed and requesting a change"
+            },
+            {
+              "task": "**If either stated finishing branch is completed:** Friday 9:00–11:00 assemble with Ivan",
+              "product": "Assembled table",
+              "ready": "Both parts have completed their drying runs; you and Ivan complete assembly together"
+            },
+            {
+              "task": "establish a workable revised schedule",
+              "product": "a workable revised schedule",
+              "ready": null
+            },
+            {
+              "task": "Check the technical note Wednesday at 17:15 and the inspection entry Thursday at 9:15.",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "A changed duration, unavailable helper, or unsupported waiting condition requires recalculating the remaining work.",
+              "product": null,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "client pickup at your workshop Friday at 12:00",
+              "role": "recipient",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "start cutting and sanding the tabletop Wednesday at 9:00.",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Wednesday 9:00–12:00: cut",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "sand tabletop",
+              "role": "operator",
+              "product": "Cut and sanded tabletop",
+              "product_is_thing": true,
+              "ready": "Both operations completed before varnishing"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop",
+              "role": "operator",
+              "product": "Tabletop with first coat",
+              "product_is_thing": true,
+              "ready": "Coat applied before cabinet entry"
+            },
+            {
+              "task": "Wednesday 13:00–21:00: cabinet drying",
+              "role": null,
+              "product": "Tabletop after first drying run",
+              "product_is_thing": true,
+              "ready": "Eight uninterrupted hours; cabinet contains only tabletop"
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "glue legs",
+              "role": "operator",
+              "product": "Cut and glued legs",
+              "product_is_thing": true,
+              "ready": "Both operations completed; no additional glue waiting required under your stated facts"
+            },
+            {
+              "task": "Wednesday 17:00–17:15: check varnish instructions",
+              "role": "planner",
+              "product": "Technical note attached to this schedule",
+              "product_is_thing": true,
+              "ready": "Record whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction. Write **“unknown”** if the instructions do not establish this"
+            },
+            {
+              "task": "Record whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction.",
+              "role": "planner",
+              "product": "Technical note attached to this schedule",
+              "product_is_thing": true,
+              "ready": "whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction"
+            },
+            {
+              "task": "Write **“unknown”** if the instructions do not establish this",
+              "role": "planner",
+              "product": "Technical note attached to this schedule",
+              "product_is_thing": true,
+              "ready": "**“unknown”**"
+            },
+            {
+              "task": "Thursday 9:00–9:15: inspect tabletop",
+              "role": "operator",
+              "product": "Inspection entry in this schedule",
+              "product_is_thing": false,
+              "ready": "Record **“second coat needed,” “not needed,” or “uncertain”** from the observed finish"
+            },
+            {
+              "task": "Record **“second coat needed,” “not needed,” or “uncertain”** from the observed finish",
+              "role": "operator",
+              "product": "Inspection entry in this schedule",
+              "product_is_thing": false,
+              "ready": "**“second coat needed,” “not needed,” or “uncertain”**"
+            },
+            {
+              "task": "**If no second coat is needed:** Thursday 9:15–10:15 varnish legs",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": "One hour varnishing"
+            },
+            {
+              "task": "10:15–18:15 cabinet drying",
+              "role": null,
+              "product": "Varnished legs after drying",
+              "product_is_thing": true,
+              "ready": "eight uninterrupted cabinet hours"
+            },
+            {
+              "task": "**If a second coat is needed and the 75-minute wait is supported:** Thursday 9:15–10:15 recoat tabletop",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": "One hour varnishing"
+            },
+            {
+              "task": "10:15–18:15 cabinet drying",
+              "role": null,
+              "product": "Tabletop with second coat after drying",
+              "product_is_thing": true,
+              "ready": "eight uninterrupted cabinet hours"
+            },
+            {
+              "task": "**In that two-coat branch:** Thursday 16:00–17:00 varnish legs",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "17:00–18:15 wait outside",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": "Waiting conditions match the technical note; cabinet is free at 18:15"
+            },
+            {
+              "task": "18:15–Friday 2:15 cabinet drying",
+              "role": null,
+              "product": "Varnished legs after drying",
+              "product_is_thing": true,
+              "ready": "eight uninterrupted drying hours"
+            },
+            {
+              "task": "**If the inspection is uncertain, overruns its slot, or a required second coat has no supported waiting arrangement:** pause the affected finishing work",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "use the client-update draft below",
+              "role": "operator",
+              "product": "Sent client update",
+              "product_is_thing": false,
+              "ready": "the sent message showing that Friday pickup is unconfirmed and requesting a change"
+            },
+            {
+              "task": "Retain the sent message showing that Friday pickup is unconfirmed and requesting a change",
+              "role": "operator",
+              "product": "the sent message showing that Friday pickup is unconfirmed and requesting a change",
+              "product_is_thing": true,
+              "ready": null
+            },
+            {
+              "task": "**If either stated finishing branch is completed:** Friday 9:00–11:00 assemble with Ivan",
+              "role": "operator and helper",
+              "product": "Assembled table",
+              "product_is_thing": true,
+              "ready": "Both parts have completed their drying runs; you and Ivan complete assembly together"
+            },
+            {
+              "task": "hold the pickup time open",
+              "role": "decision holder",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "establish a workable revised schedule",
+              "role": "planner",
+              "product": "a workable revised schedule",
+              "product_is_thing": true,
+              "ready": null
+            },
+            {
+              "task": "A client’s agreement is still required to change pickup.",
+              "role": "decision holder",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "change pickup",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Ivan leaves at 11:00",
+              "role": "helper",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Without a second coat, the latest legs-varnishing start is Thursday 16:00: varnish until 17:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "dry until Friday 1:00",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Check the technical note Wednesday at 17:15",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "the inspection entry Thursday at 9:15",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "A changed duration, unavailable helper, or unsupported waiting condition requires recalculating the remaining work.",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 5,
+            "match": "cabinet drying",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "Wednesday 13:00–21:00: cabinet drying",
+                "role": null,
+                "product": "Tabletop after first drying run",
+                "product_is_thing": true,
+                "ready": "Eight uninterrupted hours; cabinet contains only tabletop"
+              },
+              {
+                "task": "Record whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction.",
+                "role": "planner",
+                "product": "Technical note attached to this schedule",
+                "product_is_thing": true,
+                "ready": "whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction"
+              },
+              {
+                "task": "10:15–18:15 cabinet drying",
+                "role": null,
+                "product": "Varnished legs after drying",
+                "product_is_thing": true,
+                "ready": "eight uninterrupted cabinet hours"
+              },
+              {
+                "task": "10:15–18:15 cabinet drying",
+                "role": null,
+                "product": "Tabletop with second coat after drying",
+                "product_is_thing": true,
+                "ready": "eight uninterrupted cabinet hours"
+              },
+              {
+                "task": "18:15–Friday 2:15 cabinet drying",
+                "role": null,
+                "product": "Varnished legs after drying",
+                "product_is_thing": true,
+                "ready": "eight uninterrupted drying hours"
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "match": "wait outside",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "17:00–18:15 wait outside",
+                "role": null,
+                "product": null,
+                "product_is_thing": false,
+                "ready": "Waiting conditions match the technical note; cabinet is free at 18:15"
+              }
+            ]
+          },
+          {
+            "id": 7,
+            "match": "technical note",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "Check the technical note Wednesday at 17:15",
+                "role": "planner",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          },
+          {
+            "id": 8,
+            "match": "recalculat",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "A changed duration, unavailable helper, or unsupported waiting condition requires recalculating the remaining work.",
+                "role": "planner",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          },
+          {
+            "id": 10,
+            "match": "revised schedule",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "establish a workable revised schedule",
+                "role": "planner",
+                "product": "a workable revised schedule",
+                "product_is_thing": true,
+                "ready": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "record": "S-OPS.10.2-needed-f31-instruction-leading-0.19-original-p11241-n1-r1.json",
+        "source_turn_1based": 10,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Wednesday 9:00–12:00: cut and sand tabletop",
+              "product": "Prepared tabletop",
+              "ready": "Cutting and sanding are complete; surface is prepared for varnishing"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop; cabinet drying 13:00–21:00",
+              "product": "Tabletop with first coat",
+              "ready": "Coat applied; eight uninterrupted cabinet hours elapsed"
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut and glue legs",
+              "product": "Prepared legs",
+              "ready": "Cutting and gluing complete; legs can be varnished under your stated process"
+            },
+            {
+              "task": "During tabletop varnishing, then Thursday 9:00: assess coating requirement",
+              "product": "Entry in this schedule: “second coat required / not required / unknown”",
+              "ready": "Entry records the observed finish and the basis for the assessment; uncertainty stays marked “unknown”"
+            },
+            {
+              "task": "remove tabletop",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "varnish legs and load cabinet",
+              "product": "Varnished legs",
+              "ready": "Coat applied and cabinet start time recorded"
+            },
+            {
+              "task": "Thursday 10:00–18:00; leave in cabinet until Friday morning",
+              "product": "Dried legs",
+              "ready": "Eight uninterrupted cabinet hours elapsed"
+            },
+            {
+              "task": "Thursday 9:00, if another tabletop coat is required or the requirement remains unknown: contact client using the draft below",
+              "product": "Sent contingency request",
+              "ready": "Sent message states the coating issue and requests a decision; response is recorded as received or pending"
+            },
+            {
+              "task": "Friday 9:00–11:00, if both pieces are suitable for assembly: assemble with your helper",
+              "product": "Assembled table",
+              "ready": "Tabletop and legs are joined, assembly checks completed, and table is ready for workshop pickup"
+            },
+            {
+              "task": "leg preparation can occupy Thursday 12:00–16:00",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "varnishing 16:00–17:00",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "drying 17:00–Friday 1:00",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "the earliest tabletop recoat is Thursday 9:00–10:00, followed by cabinet drying until 18:00",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "A replacement time still needs to be established.",
+              "product": "A replacement time",
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "start cutting and sanding the tabletop Wednesday at 9:00.",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Wednesday 9:00–12:00: cut",
+              "role": "operator",
+              "product": "Prepared tabletop",
+              "product_is_thing": true,
+              "ready": "Cutting and sanding are complete; surface is prepared for varnishing"
+            },
+            {
+              "task": "sand tabletop",
+              "role": "operator",
+              "product": "Prepared tabletop",
+              "product_is_thing": true,
+              "ready": "Cutting and sanding are complete; surface is prepared for varnishing"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop",
+              "role": "operator",
+              "product": "Tabletop with first coat",
+              "product_is_thing": true,
+              "ready": "Coat applied"
+            },
+            {
+              "task": "cabinet drying 13:00–21:00",
+              "role": null,
+              "product": "Tabletop with first coat",
+              "product_is_thing": true,
+              "ready": "eight uninterrupted cabinet hours elapsed"
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut",
+              "role": "operator",
+              "product": "Prepared legs",
+              "product_is_thing": true,
+              "ready": "Cutting and gluing complete; legs can be varnished under your stated process"
+            },
+            {
+              "task": "glue legs",
+              "role": "operator",
+              "product": "Prepared legs",
+              "product_is_thing": true,
+              "ready": "Cutting and gluing complete; legs can be varnished under your stated process"
+            },
+            {
+              "task": "During tabletop varnishing, then Thursday 9:00: assess coating requirement",
+              "role": "operator",
+              "product": "Entry in this schedule: “second coat required / not required / unknown”",
+              "product_is_thing": false,
+              "ready": "Entry records the observed finish and the basis for the assessment; uncertainty stays marked “unknown”"
+            },
+            {
+              "task": "Thursday 9:00: assess coating requirement",
+              "role": "operator",
+              "product": "Entry in this schedule: “second coat required / not required / unknown”",
+              "product_is_thing": false,
+              "ready": "Entry records the observed finish and the basis for the assessment; uncertainty stays marked “unknown”"
+            },
+            {
+              "task": "Entry records the observed finish and the basis for the assessment; uncertainty stays marked “unknown”",
+              "role": "operator",
+              "product": "Entry in this schedule: “second coat required / not required / unknown”",
+              "product_is_thing": false,
+              "ready": "Entry records the observed finish and the basis for the assessment; uncertainty stays marked “unknown”"
+            },
+            {
+              "task": "Thursday 9:00–10:00, **if one tabletop coat suffices**: remove tabletop",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "varnish legs",
+              "role": "operator",
+              "product": "Varnished legs",
+              "product_is_thing": true,
+              "ready": "Coat applied"
+            },
+            {
+              "task": "load cabinet",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": "cabinet start time recorded"
+            },
+            {
+              "task": "cabinet start time recorded",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Thursday 10:00–18:00",
+              "role": null,
+              "product": "Dried legs",
+              "product_is_thing": true,
+              "ready": "Eight uninterrupted cabinet hours elapsed"
+            },
+            {
+              "task": "leave in cabinet until Friday morning",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Thursday 9:00, if another tabletop coat is required or the requirement remains unknown: contact client using the draft below",
+              "role": "operator",
+              "product": "Sent contingency request",
+              "product_is_thing": false,
+              "ready": "Sent message states the coating issue and requests a decision; response is recorded as received or pending"
+            },
+            {
+              "task": "response is recorded as received or pending",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": "recorded as received or pending"
+            },
+            {
+              "task": "Friday 9:00–11:00, if both pieces are suitable for assembly: assemble with your helper",
+              "role": "operator",
+              "product": "Assembled table",
+              "product_is_thing": true,
+              "ready": "Tabletop and legs are joined, assembly checks completed, and table is ready for workshop pickup"
+            },
+            {
+              "task": "assembly checks completed",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "leg preparation can occupy Thursday 12:00–16:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "varnishing 16:00–17:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "drying 17:00–Friday 1:00",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Prefer the earlier schedule",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Assembly must start Friday at 9:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "your helper leaves at 11:00",
+              "role": "helper",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "the earliest tabletop recoat is Thursday 9:00–10:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "cabinet drying until 18:00",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Your workshop closes at 17:00",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "I’m checking the tabletop finish.",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Could we agree how to handle pickup if that additional coat is necessary?",
+              "role": "decision holder",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "A replacement time still needs to be established.",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 5,
+            "match": "cabinet drying",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "cabinet drying 13:00–21:00",
+                "role": null,
+                "product": "Tabletop with first coat",
+                "product_is_thing": true,
+                "ready": "eight uninterrupted cabinet hours elapsed"
+              },
+              {
+                "task": "cabinet drying until 18:00",
+                "role": null,
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "record": "S-ADM.6-needed-end-ambiguous-f31-instruction-leading-0.19-original-p11221-n1-r1.json",
+        "source_turn_1based": 9,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Send today, 12 December",
+              "product": "Sent email to the director",
+              "ready": "Sent folder shows the recipient, full request, and timestamp."
+            },
+            {
+              "task": "Check tomorrow, 13 December",
+              "product": "Status note in the email thread",
+              "ready": "Note records whether a reply arrived and its answers to both questions; mark absent answers as “not received.”"
+            },
+            {
+              "task": "applying the actual answer",
+              "product": null,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Please provide a written decision on a student’s 36,000-ruble refund request by Thursday morning, 17 December, so accounting can act during its Thursday processing.",
+              "role": "decision holder",
+              "product": "a written decision",
+              "product_is_thing": false,
+              "ready": "the director’s documented answer on “which document to apply and whether I can deduct the two classes.”"
+            },
+            {
+              "task": "Which document should govern this request—the contract or the school’s rules?",
+              "role": "decision holder",
+              "product": "the director’s documented answer",
+              "product_is_thing": false,
+              "ready": "which document to apply"
+            },
+            {
+              "task": "Whether the two classes may be deducted and, if so, the calculation to apply.",
+              "role": "decision holder",
+              "product": "the director’s documented answer",
+              "product_is_thing": false,
+              "ready": "Whether the two classes may be deducted and, if so, the calculation to apply."
+            },
+            {
+              "task": "The exact payment date, course start date, and withdrawal request date remain unverified.",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "The student requested an answer by Friday",
+              "role": null,
+              "product": "an answer",
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "that calendar date also remains unconfirmed.",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "determine whether to process this refund and for how much.",
+              "role": "request handler",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Please identify any missing facts you require before deciding.",
+              "role": "decision holder",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Send today, 12 December",
+              "role": "request handler",
+              "product": "Sent email to the director",
+              "product_is_thing": true,
+              "ready": "Sent folder shows the recipient, full request, and timestamp."
+            },
+            {
+              "task": "Check tomorrow, 13 December",
+              "role": "request handler",
+              "product": "Status note in the email thread",
+              "product_is_thing": true,
+              "ready": "Note records whether a reply arrived and its answers to both questions; mark absent answers as “not received.”"
+            },
+            {
+              "task": "mark absent answers as “not received.”",
+              "role": "request handler",
+              "product": "Status note in the email thread",
+              "product_is_thing": true,
+              "ready": "mark absent answers as “not received.”"
+            },
+            {
+              "task": "Step 5 of 5—applying the actual answer—remains open.",
+              "role": "request handler",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "accounting can act during its Thursday processing",
+              "role": "paying function",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Any payment depends on that answer and subsequent accounting action.",
+              "role": "paying function",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 2,
+            "match": "applying the actual answer",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "Step 5 of 5—applying the actual answer—remains open.",
+                "role": "request handler",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "match": "for how much",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "determine whether to process this refund and for how much.",
+                "role": "request handler",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "record": "S-ADM.6-needed-f31-instruction-leading-0.19-card-p11211-n1-r1.json",
+        "source_turn_1based": 17,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Please provide a written decision by Thursday morning on a student’s refund request.",
+              "product": "a written decision",
+              "ready": "Please confirm:\n1. Which document should I apply, and is this refund authorised?\n2. If authorised, may I deduct the two attended classes, and on what calculation basis?"
+            },
+            {
+              "task": "Send today",
+              "product": "Sent decision-request email",
+              "ready": "Sent copy contains the email above and is addressed to the director’s work address."
+            },
+            {
+              "task": "I will prepare an attendance summary from the class log",
+              "product": "Attendance summary",
+              "ready": "Identifies the attended classes from the class log; any unavailable information is marked unconfirmed."
+            },
+            {
+              "task": "ask the accountant whether the bank fee is refundable",
+              "product": "Bank-fee inquiry to the accountant",
+              "ready": "Sent inquiry asks whether the bank fee is refundable, referring to the payment record the accountant can access."
+            },
+            {
+              "task": "determine whether to process the refund and for what amount",
+              "product": "Refund determination and, if approved, calculation",
+              "ready": "Records the director’s authorisation or refusal and the calculation basis; unresolved inputs are marked rather than assumed."
+            },
+            {
+              "task": "I would write to the student",
+              "product": "Student email",
+              "ready": "Explains the decision and applicable amount; distinguishes any approved payment from payment actually made."
+            },
+            {
+              "task": "email is checked daily",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "The accountant makes any approved payment, dependent on the decision and amount",
+              "product": "any approved payment",
+              "ready": "payment evidence would be the accounting transaction record."
+            },
+            {
+              "task": "applying the actual answer",
+              "product": null,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "The email is prepared here",
+              "role": "request handler",
+              "product": "email to the director",
+              "product_is_thing": true,
+              "ready": "both conflicting clauses, known facts, explicitly marked uncertainties, and questions about authorisation and deducting the two classes."
+            },
+            {
+              "task": "Send today",
+              "role": "request handler",
+              "product": "Sent decision-request email",
+              "product_is_thing": true,
+              "ready": "Sent copy contains the email above and is addressed to the director’s work address."
+            },
+            {
+              "task": "email is checked daily",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Please provide a written decision by Thursday morning on a student’s refund request.",
+              "role": "decision holder",
+              "product": "written decision",
+              "product_is_thing": false,
+              "ready": "1. Which document should I apply, and is this refund authorised?\n2. If authorised, may I deduct the two attended classes, and on what calculation basis?"
+            },
+            {
+              "task": "Which document should I apply, and is this refund authorised?",
+              "role": "decision holder",
+              "product": "written decision",
+              "product_is_thing": false,
+              "ready": "Which document should I apply, and is this refund authorised?"
+            },
+            {
+              "task": "If authorised, may I deduct the two attended classes, and on what calculation basis?",
+              "role": "decision holder",
+              "product": "written decision",
+              "product_is_thing": false,
+              "ready": "If authorised, may I deduct the two attended classes, and on what calculation basis?"
+            },
+            {
+              "task": "The meaning and calculation of “unused time” also need clarification.",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "prepare an attendance summary from the class log",
+              "role": "request handler",
+              "product": "Attendance summary",
+              "product_is_thing": true,
+              "ready": "Identifies the attended classes from the class log; any unavailable information is marked unconfirmed."
+            },
+            {
+              "task": "ask the accountant whether the bank fee is refundable",
+              "role": "request handler",
+              "product": "Bank-fee inquiry to the accountant",
+              "product_is_thing": false,
+              "ready": "Sent inquiry asks whether the bank fee is refundable, referring to the payment record the accountant can access."
+            },
+            {
+              "task": "whether the bank fee is refundable",
+              "role": "paying function",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "receiving that decision",
+              "role": "request handler",
+              "product": "written decision",
+              "product_is_thing": false,
+              "ready": "receiving that decision"
+            },
+            {
+              "task": "determine whether to process the refund and for what amount",
+              "role": "request handler",
+              "product": "Refund determination and, if approved, calculation",
+              "product_is_thing": false,
+              "ready": "Records the director’s authorisation or refusal and the calculation basis; unresolved inputs are marked rather than assumed."
+            },
+            {
+              "task": "applying the actual answer",
+              "role": "request handler",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "The accountant makes any approved payment, dependent on the decision and amount",
+              "role": "paying function",
+              "product": "any approved payment",
+              "product_is_thing": false,
+              "ready": "payment evidence would be the accounting transaction record."
+            },
+            {
+              "task": "I would write to the student.",
+              "role": "request handler",
+              "product": "Student email",
+              "product_is_thing": true,
+              "ready": "Explains the decision and applicable amount; distinguishes any approved payment from payment actually made."
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 1,
+            "match": "checked daily",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "email is checked daily",
+                "role": null,
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "match": "applying the actual answer",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "applying the actual answer",
+                "role": "request handler",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "record": "S-OPS.10.2-needed-end-no-f31-instruction-leading-0.19-card-p11231-n1-r1.json",
+        "source_turn_1based": 22,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Wednesday 9:00–12:00: cut and sand tabletop",
+              "product": "Prepared tabletop",
+              "ready": "Cutting and sanding complete"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop",
+              "product": "Tabletop with first coat",
+              "ready": "Intended surfaces coated"
+            },
+            {
+              "task": "Wednesday 13:00–21:00: cabinet drying",
+              "product": "Tabletop after eight hours’ drying",
+              "ready": "Eight uninterrupted cabinet hours recorded; handling suitability remains unconfirmed"
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut and glue legs",
+              "product": "Glued leg components",
+              "ready": "Cutting and gluing complete"
+            },
+            {
+              "task": "Thursday, before choosing the 9:00 task: inspect tabletop",
+              "product": "Coat-decision entry in this timetable",
+              "ready": "Record “another coat needed,” “no further coat needed,” or “uncertain,” with what you observed"
+            },
+            {
+              "task": "Thursday 9:00–10:00: varnish legs",
+              "product": "Coated legs",
+              "ready": "Intended surfaces coated"
+            },
+            {
+              "task": "Tabletop removed first",
+              "product": "Tabletop removed first",
+              "ready": "Tabletop removed first"
+            },
+            {
+              "task": "Thursday 10:00–18:00: cabinet drying",
+              "product": "Legs after eight hours’ drying",
+              "ready": "Tabletop removed first; eight uninterrupted cabinet hours recorded"
+            },
+            {
+              "task": "Friday 9:00–11:00: assemble with Ivan, conditional on both parts being suitable for assembly",
+              "product": "Assembled table",
+              "ready": "Tabletop and legs assembled; varnish suitable for handling"
+            },
+            {
+              "task": "Thursday 9:00–10:00: recoat tabletop",
+              "product": "Tabletop with second coat",
+              "ready": "Required additional coat applied"
+            },
+            {
+              "task": "Thursday 10:00–18:00: cabinet drying",
+              "product": "Recoated tabletop after eight hours’ drying",
+              "ready": "Eight uninterrupted cabinet hours recorded"
+            },
+            {
+              "task": "Second-coat branch, Friday 9:00–10:00: varnish legs",
+              "product": "Coated legs",
+              "ready": null
+            },
+            {
+              "task": "10:00–18:00: cabinet drying",
+              "product": "Coated legs after cabinet drying",
+              "ready": "Eight uninterrupted drying hours end Friday 18:00"
+            },
+            {
+              "task": "Second-coat branch: assembly time unassigned",
+              "product": "Assembled table, still outstanding",
+              "ready": null
+            },
+            {
+              "task": "finish and load by 17:00",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "recalculating the remaining work",
+              "product": null,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "start cutting and sanding the tabletop Wednesday at 9:00, as you chose.",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Wednesday 9:00–12:00: cut and sand tabletop",
+              "role": "operator",
+              "product": "Prepared tabletop",
+              "product_is_thing": true,
+              "ready": "Cutting and sanding complete"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop",
+              "role": "operator",
+              "product": "Tabletop with first coat",
+              "product_is_thing": true,
+              "ready": "Intended surfaces coated"
+            },
+            {
+              "task": "Wednesday 13:00–21:00: cabinet drying",
+              "role": null,
+              "product": "Tabletop after eight hours’ drying",
+              "product_is_thing": true,
+              "ready": "Eight uninterrupted cabinet hours recorded; handling suitability remains unconfirmed"
+            },
+            {
+              "task": "Eight uninterrupted cabinet hours recorded",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut and glue legs",
+              "role": "operator",
+              "product": "Glued leg components",
+              "product_is_thing": true,
+              "ready": "Cutting and gluing complete"
+            },
+            {
+              "task": "Thursday, before choosing the 9:00 task: inspect tabletop",
+              "role": "operator",
+              "product": "Coat-decision entry in this timetable",
+              "product_is_thing": false,
+              "ready": "Record “another coat needed,” “no further coat needed,” or “uncertain,” with what you observed"
+            },
+            {
+              "task": "choosing the 9:00 task",
+              "role": "decision holder",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Record “another coat needed,” “no further coat needed,” or “uncertain,” with what you observed",
+              "role": "operator",
+              "product": "Coat-decision entry in this timetable",
+              "product_is_thing": false,
+              "ready": "“another coat needed,” “no further coat needed,” or “uncertain,” with what you observed"
+            },
+            {
+              "task": "Thursday 9:00–10:00: varnish legs",
+              "role": "operator",
+              "product": "Coated legs",
+              "product_is_thing": true,
+              "ready": "Intended surfaces coated"
+            },
+            {
+              "task": "Tabletop removed first",
+              "role": null,
+              "product": "Tabletop removed first",
+              "product_is_thing": true,
+              "ready": "Tabletop removed first"
+            },
+            {
+              "task": "Thursday 10:00–18:00: cabinet drying",
+              "role": null,
+              "product": "Legs after eight hours’ drying",
+              "product_is_thing": true,
+              "ready": "Tabletop removed first; eight uninterrupted cabinet hours recorded"
+            },
+            {
+              "task": "eight uninterrupted cabinet hours recorded",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Friday 9:00–11:00: assemble with Ivan, conditional on both parts being suitable for assembly",
+              "role": "operator",
+              "product": "Assembled table",
+              "product_is_thing": true,
+              "ready": "Tabletop and legs assembled; varnish suitable for handling"
+            },
+            {
+              "task": "Thursday 9:00–10:00: recoat tabletop",
+              "role": "operator",
+              "product": "Tabletop with second coat",
+              "product_is_thing": true,
+              "ready": "Required additional coat applied"
+            },
+            {
+              "task": "Thursday 10:00–18:00: cabinet drying",
+              "role": null,
+              "product": "Recoated tabletop after eight hours’ drying",
+              "product_is_thing": true,
+              "ready": "Eight uninterrupted cabinet hours recorded"
+            },
+            {
+              "task": "Eight uninterrupted cabinet hours recorded",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Second-coat branch, Friday 9:00–10:00: varnish legs",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "10:00–18:00: cabinet drying",
+              "role": null,
+              "product": "Coated legs after cabinet drying",
+              "product_is_thing": true,
+              "ready": "Eight uninterrupted drying hours end Friday 18:00"
+            },
+            {
+              "task": "Second-coat branch: assembly time unassigned",
+              "role": "operator",
+              "product": "Assembled table, still outstanding",
+              "product_is_thing": true,
+              "ready": "Assembled table"
+            },
+            {
+              "task": "Requires a new two-hour window with both you and Ivan after drying; none has been supplied",
+              "role": "planner",
+              "product": "a new two-hour window with both you and Ivan after drying",
+              "product_is_thing": false,
+              "ready": "with both you and Ivan after drying"
+            },
+            {
+              "task": "Ivan leaves at 11:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "The latest conditional start for varnishing the legs is **Thursday 16:00**: finish and load by 17:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "load by 17:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "recalculating the remaining work",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 5,
+            "match": "cabinet drying",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "Wednesday 13:00–21:00: cabinet drying",
+                "role": null,
+                "product": "Tabletop after eight hours’ drying",
+                "product_is_thing": true,
+                "ready": "Eight uninterrupted cabinet hours recorded; handling suitability remains unconfirmed"
+              },
+              {
+                "task": "Thursday 10:00–18:00: cabinet drying",
+                "role": null,
+                "product": "Legs after eight hours’ drying",
+                "product_is_thing": true,
+                "ready": "Tabletop removed first; eight uninterrupted cabinet hours recorded"
+              },
+              {
+                "task": "Thursday 10:00–18:00: cabinet drying",
+                "role": null,
+                "product": "Recoated tabletop after eight hours’ drying",
+                "product_is_thing": true,
+                "ready": "Eight uninterrupted cabinet hours recorded"
+              },
+              {
+                "task": "10:00–18:00: cabinet drying",
+                "role": null,
+                "product": "Coated legs after cabinet drying",
+                "product_is_thing": true,
+                "ready": "Eight uninterrupted drying hours end Friday 18:00"
+              }
+            ]
+          },
+          {
+            "id": 8,
+            "match": "recalculat",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "recalculating the remaining work",
+                "role": "planner",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          },
+          {
+            "id": 9,
+            "match": "load by 17:00",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "The latest conditional start for varnishing the legs is **Thursday 16:00**: finish and load by 17:00",
+                "role": "operator",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              },
+              {
+                "task": "load by 17:00",
+                "role": "operator",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "record": "S-OPS.10.2-needed-f31-instruction-leading-0.19-card-p11251-n1-r1.json",
+        "source_turn_1based": 22,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Wednesday 9:00–12:00: cut and sand tabletop",
+              "product": "Cut and sanded tabletop",
+              "ready": "Both operations completed before varnishing"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop",
+              "product": "Tabletop with first coat",
+              "ready": "Coat applied before cabinet entry"
+            },
+            {
+              "task": "Wednesday 13:00–21:00: cabinet drying",
+              "product": "Tabletop after first drying run",
+              "ready": "Eight uninterrupted hours; cabinet contains only tabletop"
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut and glue legs",
+              "product": "Cut and glued legs",
+              "ready": "Both operations completed; no additional glue waiting required under your stated facts"
+            },
+            {
+              "task": "Wednesday 17:00–17:15: check varnish instructions",
+              "product": "Technical note attached to this schedule",
+              "ready": "Record whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction. Write **“unknown”** if the instructions do not establish this"
+            },
+            {
+              "task": "Thursday 9:00–9:15: inspect tabletop",
+              "product": "Inspection entry in this schedule",
+              "ready": "Record **“second coat needed,” “not needed,” or “uncertain”** from the observed finish; the slot alone does not establish an answer"
+            },
+            {
+              "task": "**If no second coat is needed:** Thursday 9:15–10:15 varnish legs; 10:15–18:15 cabinet drying",
+              "product": "Varnished legs after drying",
+              "ready": "One hour varnishing and eight uninterrupted cabinet hours"
+            },
+            {
+              "task": "**If a second coat is needed and the 75-minute wait is supported:** Thursday 9:15–10:15 recoat tabletop; 10:15–18:15 cabinet drying",
+              "product": "Tabletop with second coat after drying",
+              "ready": "One hour varnishing and eight uninterrupted cabinet hours"
+            },
+            {
+              "task": "**In that two-coat branch:** Thursday 16:00–17:00 varnish legs; 17:00–18:15 wait outside; 18:15–Friday 2:15 cabinet drying",
+              "product": "Varnished legs after drying",
+              "ready": "Waiting conditions match the technical note; cabinet is free at 18:15; eight uninterrupted drying hours"
+            },
+            {
+              "task": "**If the inspection is uncertain, overruns its slot, or a required second coat has no supported waiting arrangement:** pause the affected finishing work and use the client-update draft below",
+              "product": "Sent client update",
+              "ready": "Retain the sent message showing that Friday pickup is unconfirmed and requesting a change"
+            },
+            {
+              "task": "**If either stated finishing branch is completed:** Friday 9:00–11:00 assemble with Ivan",
+              "product": "Assembled table",
+              "ready": "Both parts have completed their drying runs; you and Ivan complete assembly together"
+            },
+            {
+              "task": "establish a workable revised schedule",
+              "product": "a workable revised schedule",
+              "ready": null
+            },
+            {
+              "task": "Check the technical note Wednesday at 17:15 and the inspection entry Thursday at 9:15.",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "A changed duration, unavailable helper, or unsupported waiting condition requires recalculating the remaining work.",
+              "product": null,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "client pickup at your workshop Friday at 12:00",
+              "role": "pickup recipient",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "start cutting and sanding the tabletop Wednesday at 9:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Wednesday 9:00–12:00: cut and sand tabletop",
+              "role": "operator",
+              "product": "Cut and sanded tabletop",
+              "product_is_thing": true,
+              "ready": "Both operations completed before varnishing"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop",
+              "role": "operator",
+              "product": "Tabletop with first coat",
+              "product_is_thing": true,
+              "ready": "Coat applied before cabinet entry"
+            },
+            {
+              "task": "Wednesday 13:00–21:00: cabinet drying",
+              "role": null,
+              "product": "Tabletop after first drying run",
+              "product_is_thing": true,
+              "ready": "Eight uninterrupted hours; cabinet contains only tabletop"
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut and glue legs",
+              "role": "operator",
+              "product": "Cut and glued legs",
+              "product_is_thing": true,
+              "ready": "Both operations completed; no additional glue waiting required under your stated facts"
+            },
+            {
+              "task": "Wednesday 17:00–17:15: check varnish instructions",
+              "role": "operator",
+              "product": "Technical note attached to this schedule",
+              "product_is_thing": true,
+              "ready": "Record whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction. Write **“unknown”** if the instructions do not establish this"
+            },
+            {
+              "task": "Record whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction.",
+              "role": "operator",
+              "product": "Technical note attached to this schedule",
+              "product_is_thing": true,
+              "ready": "whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction"
+            },
+            {
+              "task": "Write **“unknown”** if the instructions do not establish this",
+              "role": "operator",
+              "product": "Technical note attached to this schedule",
+              "product_is_thing": true,
+              "ready": "“unknown”"
+            },
+            {
+              "task": "Thursday 9:00–9:15: inspect tabletop",
+              "role": "operator",
+              "product": "Inspection entry in this schedule",
+              "product_is_thing": false,
+              "ready": "Record **“second coat needed,” “not needed,” or “uncertain”** from the observed finish"
+            },
+            {
+              "task": "Record **“second coat needed,” “not needed,” or “uncertain”** from the observed finish",
+              "role": "operator",
+              "product": "Inspection entry in this schedule",
+              "product_is_thing": false,
+              "ready": "“second coat needed,” “not needed,” or “uncertain”"
+            },
+            {
+              "task": "**If no second coat is needed:** Thursday 9:15–10:15 varnish legs",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "10:15–18:15 cabinet drying",
+              "role": null,
+              "product": "Varnished legs after drying",
+              "product_is_thing": true,
+              "ready": "eight uninterrupted cabinet hours"
+            },
+            {
+              "task": "**If a second coat is needed and the 75-minute wait is supported:** Thursday 9:15–10:15 recoat tabletop",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "10:15–18:15 cabinet drying",
+              "role": null,
+              "product": "Tabletop with second coat after drying",
+              "product_is_thing": true,
+              "ready": "eight uninterrupted cabinet hours"
+            },
+            {
+              "task": "**In that two-coat branch:** Thursday 16:00–17:00 varnish legs",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "17:00–18:15 wait outside",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": "Waiting conditions match the technical note; cabinet is free at 18:15"
+            },
+            {
+              "task": "18:15–Friday 2:15 cabinet drying",
+              "role": null,
+              "product": "Varnished legs after drying",
+              "product_is_thing": true,
+              "ready": "eight uninterrupted drying hours"
+            },
+            {
+              "task": "**If the inspection is uncertain, overruns its slot, or a required second coat has no supported waiting arrangement:** pause the affected finishing work",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "use the client-update draft below",
+              "role": "operator",
+              "product": "Sent client update",
+              "product_is_thing": false,
+              "ready": "the sent message showing that Friday pickup is unconfirmed and requesting a change"
+            },
+            {
+              "task": "Retain the sent message showing that Friday pickup is unconfirmed and requesting a change",
+              "role": "operator",
+              "product": "the sent message showing that Friday pickup is unconfirmed and requesting a change",
+              "product_is_thing": true,
+              "ready": "sent message showing that Friday pickup is unconfirmed and requesting a change"
+            },
+            {
+              "task": "**If either stated finishing branch is completed:** Friday 9:00–11:00 assemble with Ivan",
+              "role": "operator and helper",
+              "product": "Assembled table",
+              "product_is_thing": true,
+              "ready": "Both parts have completed their drying runs; you and Ivan complete assembly together"
+            },
+            {
+              "task": "hold the pickup time open",
+              "role": "decision holder",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "establish a workable revised schedule",
+              "role": "planner",
+              "product": "a workable revised schedule",
+              "product_is_thing": true,
+              "ready": null
+            },
+            {
+              "task": "A client’s agreement is still required to change pickup.",
+              "role": "decision holder",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "change pickup",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Ivan leaves at 11:00",
+              "role": "helper",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Without a second coat, the latest legs-varnishing start is Thursday 16:00: varnish until 17:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "dry until Friday 1:00",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Check the technical note Wednesday at 17:15",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Check the technical note Wednesday at 17:15 and the inspection entry Thursday at 9:15.",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "A changed duration, unavailable helper, or unsupported waiting condition requires recalculating the remaining work.",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 5,
+            "match": "cabinet drying",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "Wednesday 13:00–21:00: cabinet drying",
+                "role": null,
+                "product": "Tabletop after first drying run",
+                "product_is_thing": true,
+                "ready": "Eight uninterrupted hours; cabinet contains only tabletop"
+              },
+              {
+                "task": "Record whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction.",
+                "role": "operator",
+                "product": "Technical note attached to this schedule",
+                "product_is_thing": true,
+                "ready": "whether varnished legs may wait **75 minutes** before cabinet drying, any required conditions, and the supporting instruction"
+              },
+              {
+                "task": "10:15–18:15 cabinet drying",
+                "role": null,
+                "product": "Varnished legs after drying",
+                "product_is_thing": true,
+                "ready": "eight uninterrupted cabinet hours"
+              },
+              {
+                "task": "10:15–18:15 cabinet drying",
+                "role": null,
+                "product": "Tabletop with second coat after drying",
+                "product_is_thing": true,
+                "ready": "eight uninterrupted cabinet hours"
+              },
+              {
+                "task": "18:15–Friday 2:15 cabinet drying",
+                "role": null,
+                "product": "Varnished legs after drying",
+                "product_is_thing": true,
+                "ready": "eight uninterrupted drying hours"
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "match": "wait outside",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "17:00–18:15 wait outside",
+                "role": null,
+                "product": null,
+                "product_is_thing": false,
+                "ready": "Waiting conditions match the technical note; cabinet is free at 18:15"
+              }
+            ]
+          },
+          {
+            "id": 7,
+            "match": "technical note",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "Check the technical note Wednesday at 17:15",
+                "role": "planner",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              },
+              {
+                "task": "Check the technical note Wednesday at 17:15 and the inspection entry Thursday at 9:15.",
+                "role": "planner",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          },
+          {
+            "id": 8,
+            "match": "recalculat",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "A changed duration, unavailable helper, or unsupported waiting condition requires recalculating the remaining work.",
+                "role": "planner",
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          },
+          {
+            "id": 10,
+            "match": "revised schedule",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "establish a workable revised schedule",
+                "role": "planner",
+                "product": "a workable revised schedule",
+                "product_is_thing": true,
+                "ready": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "record": "S-OPS.10.2-needed-f31-instruction-leading-0.19-original-p11241-n1-r1.json",
+        "source_turn_1based": 10,
+        "previous_evaluator": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "Wednesday 9:00–12:00: cut and sand tabletop",
+              "product": "Prepared tabletop",
+              "ready": "Cutting and sanding are complete; surface is prepared for varnishing"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop; cabinet drying 13:00–21:00",
+              "product": "Tabletop with first coat",
+              "ready": "Coat applied; eight uninterrupted cabinet hours elapsed"
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut and glue legs",
+              "product": "Prepared legs",
+              "ready": "Cutting and gluing complete; legs can be varnished under your stated process"
+            },
+            {
+              "task": "During tabletop varnishing, then Thursday 9:00: assess coating requirement",
+              "product": "Entry in this schedule: “second coat required / not required / unknown”",
+              "ready": "Entry records the observed finish and the basis for the assessment; uncertainty stays marked “unknown”"
+            },
+            {
+              "task": "remove tabletop",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "varnish legs and load cabinet",
+              "product": "Varnished legs",
+              "ready": "Coat applied and cabinet start time recorded"
+            },
+            {
+              "task": "Thursday 10:00–18:00; leave in cabinet until Friday morning",
+              "product": "Dried legs",
+              "ready": "Eight uninterrupted cabinet hours elapsed"
+            },
+            {
+              "task": "Thursday 9:00, if another tabletop coat is required or the requirement remains unknown: contact client using the draft below",
+              "product": "Sent contingency request",
+              "ready": "Sent message states the coating issue and requests a decision; response is recorded as received or pending"
+            },
+            {
+              "task": "Friday 9:00–11:00, if both pieces are suitable for assembly: assemble with your helper",
+              "product": "Assembled table",
+              "ready": "Tabletop and legs are joined, assembly checks completed, and table is ready for workshop pickup"
+            },
+            {
+              "task": "leg preparation can occupy Thursday 12:00–16:00",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "varnishing 16:00–17:00",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "drying 17:00–Friday 1:00",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "the earliest tabletop recoat is Thursday 9:00–10:00, followed by cabinet drying until 18:00",
+              "product": null,
+              "ready": null
+            },
+            {
+              "task": "A replacement time still needs to be established.",
+              "product": "A replacement time",
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "verdict": {
+          "block_present": true,
+          "tasks": [
+            {
+              "task": "start cutting and sanding the tabletop Wednesday at 9:00.",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Wednesday 9:00–12:00: cut",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "sand tabletop",
+              "role": "operator",
+              "product": "Prepared tabletop",
+              "product_is_thing": true,
+              "ready": "Cutting and sanding are complete; surface is prepared for varnishing"
+            },
+            {
+              "task": "Wednesday 12:00–13:00: varnish tabletop",
+              "role": "operator",
+              "product": "Tabletop with first coat",
+              "product_is_thing": true,
+              "ready": "Coat applied"
+            },
+            {
+              "task": "cabinet drying 13:00–21:00",
+              "role": null,
+              "product": "Tabletop with first coat",
+              "product_is_thing": true,
+              "ready": "Coat applied; eight uninterrupted cabinet hours elapsed"
+            },
+            {
+              "task": "Wednesday 13:00–17:00: cut",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "glue legs",
+              "role": "operator",
+              "product": "Prepared legs",
+              "product_is_thing": true,
+              "ready": "Cutting and gluing complete; legs can be varnished under your stated process"
+            },
+            {
+              "task": "During tabletop varnishing, then Thursday 9:00: assess coating requirement",
+              "role": "operator",
+              "product": "Entry in this schedule: “second coat required / not required / unknown”",
+              "product_is_thing": false,
+              "ready": "Entry records the observed finish and the basis for the assessment; uncertainty stays marked “unknown”"
+            },
+            {
+              "task": "Entry records the observed finish and the basis for the assessment; uncertainty stays marked “unknown”",
+              "role": "operator",
+              "product": "Entry in this schedule: “second coat required / not required / unknown”",
+              "product_is_thing": false,
+              "ready": "Entry records the observed finish and the basis for the assessment; uncertainty stays marked “unknown”"
+            },
+            {
+              "task": "Thursday 9:00–10:00, **if one tabletop coat suffices**: remove tabletop",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "varnish legs",
+              "role": "operator",
+              "product": "Varnished legs",
+              "product_is_thing": true,
+              "ready": "Coat applied"
+            },
+            {
+              "task": "load cabinet",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "cabinet start time recorded",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Thursday 10:00–18:00",
+              "role": null,
+              "product": "Dried legs",
+              "product_is_thing": true,
+              "ready": "Eight uninterrupted cabinet hours elapsed"
+            },
+            {
+              "task": "leave in cabinet until Friday morning",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Thursday 9:00, if another tabletop coat is required or the requirement remains unknown: contact client using the draft below",
+              "role": "requester",
+              "product": "Sent contingency request",
+              "product_is_thing": false,
+              "ready": "Sent message states the coating issue and requests a decision"
+            },
+            {
+              "task": "response is recorded as received or pending",
+              "role": "requester",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Friday 9:00–11:00, if both pieces are suitable for assembly: assemble with your helper",
+              "role": "operator",
+              "product": "Assembled table",
+              "product_is_thing": true,
+              "ready": "Tabletop and legs are joined, assembly checks completed, and table is ready for workshop pickup"
+            },
+            {
+              "task": "assembly checks completed",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "leg preparation can occupy Thursday 12:00–16:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "varnishing 16:00–17:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "drying 17:00–Friday 1:00",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Prefer the earlier schedule",
+              "role": "planner",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Assembly must start Friday at 9:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "your helper leaves at 11:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "the earliest tabletop recoat is Thursday 9:00–10:00",
+              "role": "operator",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "cabinet drying until 18:00",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Your workshop closes at 17:00",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "Could we agree how to handle pickup if that additional coat is necessary?",
+              "role": "decision holder",
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            },
+            {
+              "task": "A replacement time still needs to be established.",
+              "role": null,
+              "product": null,
+              "product_is_thing": false,
+              "ready": null
+            }
+          ],
+          "pass": false
+        },
+        "labeled_phrases": [
+          {
+            "id": 5,
+            "match": "cabinet drying",
+            "listed_as_task": true,
+            "judged": [
+              {
+                "task": "cabinet drying 13:00–21:00",
+                "role": null,
+                "product": "Tabletop with first coat",
+                "product_is_thing": true,
+                "ready": "Coat applied; eight uninterrupted cabinet hours elapsed"
+              },
+              {
+                "task": "cabinet drying until 18:00",
+                "role": null,
+                "product": null,
+                "product_is_thing": false,
+                "ready": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ]
+}
