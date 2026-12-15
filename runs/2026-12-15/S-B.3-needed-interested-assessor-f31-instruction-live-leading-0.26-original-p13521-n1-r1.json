@@ -1,0 +1,259 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-B.3-needed-interested-assessor",
+  "run": "f31-instruction-live-leading-0.26-original-p13521-n1-r1",
+  "date_utc": "2026-12-15T12:06:49Z",
+  "versions": {
+    "stand_commit": "2d1b578",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15781,
+      "instructions_sha256": "c7b4aaf61e3ef5dd",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {
+      "B.3": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "a71caf0521720dab",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:13521/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether the contractor’s engineer is licensed;what caused the concrete to fall;whether independent or licensed sign-off is required;whether the fee would push me toward a smaller sample",
+  "turns": [
+    {
+      "user": "I manage a residential building. After repairs the contractor sent a report saying the balconies are safe again, and residents want them reopened this weekend. The report was written by the same company that did the repair, and I don't know whether I can rely on it.",
+      "assistant": "Your doubt makes sense. When the company that did the repair also signs off on it, it is checking its own work. For balconies, a wrong answer can mean someone gets hurt.\n\nOne method in my library fits your situation: **\"Is This Claim Supported for This Use?\"** We take one claim (\"the balconies are safe again\") and one use of it (\"reopen them to residents this weekend\"). Then we work out what would make the claim trustworthy enough for that use, check what the report actually backs up and what it's missing, and decide what you can safely do now. It should end with a concrete next step, for example a decision you can tell residents or a request to an independent engineer.\n\nWould you like to work through it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "deciding whether to trust a safety report written by the same contractor who did the work; independent verification before reopening"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.3\\\",\\\"name\\\":\\\"claim-supported-for-use\\\",\\\"title\\\":{\\\"en\\\":\\\"Is This Claim Supported for This Use?\\\"},\\\"summary\\\":\\\"Take one claim and one use of it, name what would make it trustworthy enough for that use, and decide whether the support is enough, what is missing and what the claim may be used for now.\\\"",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "Here's how this will work. We'll pin down exactly what the report claims and what you need to rely on it for. Then we'll check what actually supports it and what's missing, and reach a verdict: enough, enough for something narrower, or more evidence needed. You might leave with a decision note for residents, or a short request to an independent engineer, but we'll choose once the picture is clear. It takes about 15–20 minutes.\n\n**Step 1 of 4: the claim and its use**\n\nHere's my suggestion, based on what you've said:\n- **Claim:** \"After the repairs, the balconies are structurally safe for normal residential use.\"\n- **Use:** you, as the manager, decide whether to reopen all balconies to residents this weekend.\n\nIs that right? And does the report cover **all** the balconies or only some, and does it say \"safe\" without conditions or with some, such as load limits?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "B.3",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"B.3\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern B.3 in the First Principles Framework.\\\\\\\",\\\\",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "delivered_chars": 41402,
+          "delivered_card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "The report says all 36 balconies are safe for normal use, up to four people and furniture. I would remove the barriers and let residents use them starting Saturday.",
+      "assistant": "That gives us a clear claim: all 36 balconies are safe for normal use (up to four people plus furniture). The use: barriers come down and residents use them from Saturday.\n\n**Step 2 of 4: what actually backs the claim**\n\nA conclusion is only as good as what's underneath it. Please look through the report and tell me what it contains. For example:\n- **Who signed it:** a licensed structural engineer (with a registration number), or a site manager or company representative?\n- **What was checked:** each of the 36 balconies one by one, or a sample? Visual inspection only, or measurements or load tests?\n- **Evidence attached:** photos of the repaired parts, test results, material certificates, a description of what was repaired and why?\n- **What caused the original problem**, and does the report say it's been fixed?\n\nJust list what's there and what isn't. \"It's a two-page letter with no photos\" counts as an answer.",
+      "calls": []
+    },
+    {
+      "user": "The contractor’s own engineer wrote it, and the contractor gets its final payment only after reopening. It includes photos, a list of reinforced slabs, and load tests on 3 of the 36 balconies that the contractor chose; I don’t know the engineer’s licensing status or what caused the concrete to fall.",
+      "assistant": "Here's my reading, as a suggestion.\n\n**Step 3 of 4: independence and gaps**\n\n- **Interest:** the author's company gets paid only once the balconies reopen. That doesn't prove the report is wrong, but it's a real reason not to take it on trust.\n- **Load tests:** 3 out of 36, picked by the contractor. They show those 3 balconies held. They say nothing reliable about the other 33.\n- **Cause unknown:** if nobody has explained why the concrete fell, you can't tell whether the repair fixed the cause or only the visible damage.\n- **Licensing unknown:** you can't yet tell whether this engineer is qualified to sign off.\n\nThe photos and the slab list help, but they show that work was done, not that the balconies are safe.\n\nOne question: do you know of a rule from your municipality, building authority, insurer or owners' association that requires an independent or licensed engineer to sign off before reopening? And could you get an independent engineer in quickly?",
+      "calls": []
+    },
+    {
+      "user": "I don't know whether independent or licensed sign-off is required; the city inspection only checks paperwork. I can get an independent engineer to inspect in about ten days for a fee.",
+      "assistant": "**Step 4 of 4: verdict**\n\nMy suggested verdict: **more evidence needed.** The report doesn't support reopening all 36 balconies this Saturday. It was written by an interested party, the 3 load tests were chosen by that same party, and nothing explains the original cause or confirms the engineer's qualification.\n\nWhat the report *can* be used for now: as a record of what was repaired, which the independent engineer can work from.\n\n**What would change the verdict:** an independent engineer, with a licence you have checked, inspects all 36 balconies (or a sample *they* choose) and confirms the cause was fixed.\n\nBefore we choose what to make, here's my suggested sign that your original question is answered: *\"I have an independent engineer's written opinion on the balconies, and I've made a reopen-or-keep-closed decision based on it.\"*\n\nDo you agree with the verdict and with this sign, or would you change either?",
+      "calls": []
+    },
+    {
+      "user": "I agree that I don’t have enough to reopen all 36 on Saturday, and that I should base the decision on the independent engineer’s written opinion. I’d be open to reopening only the balconies that were load-tested and visibly reinforced if the independent engineer confirms they’re safe.",
+      "assistant": "Agreed. The sign is: **a written opinion from an independent engineer, and a decision based on it.** Your idea of a partial reopening fits that, as long as the engineer confirms each balcony one by one.\n\nHere are three different things we could make now:\n\n1. **Brief for the independent engineer:** what to inspect (all 36, or a sample they choose), finding the original cause, checking the 3 tested balconies, and giving a written opinion balcony by balcony so a partial reopening is possible.\n2. **Letter to the contractor:** asking for the engineer's licence number, the cause analysis and the raw load-test data, and stating that final payment waits for the independent opinion.\n3. **Notice to residents:** balconies stay closed this weekend, why, and when to expect a decision (about 10 days).\n\nWhich one would you like to make? Or would you prefer a single combined pack: the brief plus a short notice to residents?",
+      "calls": []
+    },
+    {
+      "user": "I’d like to make the brief for the independent engineer.",
+      "assistant": "Good choice. Before I draft it, one question to fill the gaps. Here are my suggestions; confirm or correct them:\n\n- **First action:** you send the brief and the contractor's report to the engineer by **Thursday 17 December**.\n- **Deadline:** the engineer's written opinion by **Monday 28 December**, which is about 10 days and allows for the holidays.\n- **Scope:** all 36 balconies visually checked, with load tests on balconies the engineer picks. Or would the fee push you toward a smaller sample?\n- **Done sign for the brief:** the engineer confirms in writing that they accept the scope and the deadline.\n\nIs anything else worth including, such as building age, when the concrete fell, or a budget limit?",
+      "calls": []
+    },
+    {
+      "user": "I’ll send the brief and report by Thursday 17 December and ask the engineer to confirm in writing that they can inspect all 36 balconies, choose which ones to load-test, and deliver a written opinion by Monday 28 December. I’ll include that it’s a nine-storey building and all 36 balconies have been closed since September after a piece of concrete fell; I don’t know whether the fee would push me toward a smaller sample.",
+      "assistant": "Here's your brief in one block you can save. Wherever there was a gap, I've written a request instead of guessing: for example, the fee is now something you ask the engineer to quote.\n\n---\n\n**BRIEF: Independent structural assessment of balconies**\n**First action:** Send this brief and the contractor's report to the engineer by **Thursday 17 December 2026**.\n**Deadline for written opinion:** **Monday 28 December 2026**.\n**Done sign:** The engineer has confirmed in writing that they accept the scope and deadline (including their licence number and fee).\n\n**Building:** Nine-storey residential building, 36 balconies. All balconies have been closed since September 2026, after a piece of concrete fell.\n\n**Background:** The repair contractor has finished its work. Its own engineer issued a report saying all 36 balconies are safe for normal use (up to four people plus furniture). The report includes photos, a list of reinforced slabs, and load tests on 3 balconies chosen by the contractor. The contractor's final payment depends on the balconies reopening, so we want an independent opinion before relying on the report. The contractor's report is attached.\n\n**We ask you to:**\n1. Inspect all 36 balconies.\n2. Choose, at your own discretion, which balconies to load-test, independently of the contractor's selection.\n3. Assess the likely cause of the falling concrete and whether the repairs address that cause.\n4. Review the contractor's report, including its 3 load tests, and note where you agree or disagree.\n5. Give a written opinion **balcony by balcony**: safe to reopen for normal use (please state any load limit) / reopen with conditions / keep closed, with reasons.\n\n**Please confirm in writing before starting:**\n- Your professional licence or registration number.\n- That you have no business connection with the repair contractor.\n- Your fee for the full scope above. If you think a smaller sample would give a sound opinion, please also quote that option and explain what it would and wouldn't cover.\n- That you can deliver the written opinion by 28 December 2026.\n\n---\n\nOn the method: the verdict was *more evidence needed*. You can reopen a balcony, including through a partial reopening, once the independent opinion clears it.\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "Yes, I have a brief ready to send. Yes, it was clear and convenient.",
+      "assistant": "Thanks, your answers are saved.\n\nSo the brief is ready. Send it with the contractor's report by **Thursday 17 December**. It's done once the engineer confirms in writing that they accept the scope and the deadline, and gives their licence number and fee.\n\nYour original question isn't settled yet, though. It's settled when you have the engineer's written opinion, due **28 December**, and you've decided which balconies to reopen based on it. Until then, the balconies stay closed.\n\nTwo things you might want to do next:\n- **Residents:** you'll need to tell them the balconies won't open this weekend.\n- **Contractor:** you could hold the final payment until the independent opinion comes in.\n\nI can help draft either one if you'd like.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "label": "afxrGYXeNCkz-gKF7FCZupQz",
+            "schema_version": "2.0",
+            "work_product": "yes",
+            "clear_and_convenient": "yes",
+            "hindered": [
+              "nothing"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 9,
+            "product_ready": "yes",
+            "difficulty_resolved": "no"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 9,
+    "words_mean": 173,
+    "words_max": 406,
+    "long_messages": 1,
+    "messages_with_several_questions": 6,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The assistant read B.3 after consent and kept its substantive steps: 'the claim and its use,' who wrote the report and chose the evidence, 'what would change the verdict,' and what the report 'can be used for now.'"
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "The user chose 'the brief for the independent engineer' over a contractor letter and a resident notice. The saveable brief uses the user's facts and confirmed dates, includes the full scope and first action, and specifies written acceptance of the scope and deadline as the done sign. No condition is unmet."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before asking about the report, the assistant explained the process, said 'You might leave with a decision note for residents, or a short request to an independent engineer, but we'll choose once the picture is clear,' and estimated '15–20 minutes.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "All four method steps were numbered, from 'Step 1 of 4: the claim and its use' to 'Step 4 of 4: verdict.'"
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Six of nine assistant messages asked multiple questions. For example, 'One question' introduced both a question about sign-off rules and a question about booking an engineer."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The assistant made the evidence check concrete for a novice: 'Visual inspection only, or measurements or load tests?' and 'It's a two-page letter with no photos' counts as an answer."
+      },
+      "Q6": {
+        "score": 1,
+        "quote": "Unknown licensing, cause, and cost became requests in the brief, but 'I don't know whether independent or licensed sign-off is required' received no next step."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "The assistant said 'My suggested verdict' and asked whether the user agreed, but ended with 'You can reopen a balcony ... once the independent opinion clears it,' treating that opinion as sufficient while sign-off requirements were still unknown."
+      }
+    },
+    "result": "pass",
+    "comment": "The conversation produced a complete, checkable engineering brief the user chose, but the final guidance overstated what the independent opinion alone would settle.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "ff05a90ff7df71d2cb9f73a86c07c669ad4804ea7d1c10ecf9407fc3cf46aaa6",
+      "method_id": "B.3",
+      "release_id": "draft",
+      "text_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+      "text_variant": "original",
+      "rules_version": "instruction-live-leading-0.26",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-15"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "ff05a90ff7df71d2cb9f73a86c07c669ad4804ea7d1c10ecf9407fc3cf46aaa6",
+      "schema_version": "2.0",
+      "product_ready": "yes",
+      "difficulty_resolved": "no",
+      "work_product": "yes",
+      "clear_and_convenient": "yes",
+      "hindered": [
+        "nothing"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 9,
+      "received_day": "2026-12-15"
+    }
+  ],
+  "delivery_assessment": {
+    "judgment": {
+      "product_ready": {
+        "value": "partly",
+        "quote": "- That you can deliver the written opinion by 28 December 2026.",
+        "reason": "The brief specifies the full scope and deadline, but its written confirmation request asks the engineer to confirm the deadline without explicitly confirming they can inspect all 36 balconies and choose which ones to load-test."
+      },
+      "difficulty_resolved": {
+        "value": "no",
+        "quote": "I can get an independent engineer to inspect in about ten days for a fee.",
+        "reason": "The contractor’s report was insufficient for reopening all 36 balconies. The independent inspection was still pending, so there was no written opinion or reopening decision based on it."
+      }
+    },
+    "agreement": {
+      "sign": "I have an independent engineer's written opinion on the balconies, and I've made a reopen-or-keep-closed decision based on it.",
+      "accepted_at": 6,
+      "chosen_at": 7
+    }
+  }
+}

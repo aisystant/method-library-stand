@@ -50,3 +50,17 @@
 - No Tester quit in round 4 (0 of 24), against 8 of 24 in round 3. Mean words per message fell from 221 to 173 and the mean longest message from 471 to 383 words. The 150-word limit is not met exactly, but the messages are short enough that nobody leaves.
 - The four remaining failures are not about length. Three are Q1 = 1 because one work-product condition was missing (a done sign an outsider cannot check, or the saveable block was incomplete). One is P0 violated: in B.3 the assistant stated "more evidence needed" as a settled result before asking the person what support would be enough.
 - Reading: under rules 0.26 the authors' originals of B.3 and B.5.2 lead well enough, and no card is needed. This holds only where the server sends these leading rules. The live server's own instruction (1.3.0) has neither 0.25 nor 0.26; under it no run reached Q1 = 2 on 2026-12-14.
+
+## Rounds 5-7: the exact instruction proposed for method-library (#43)
+
+The proxy patch `tools/instruction-live-leading-0.26.json` sends the leading part of 0.26 before the live server's own closing rules (`closing-rules-1`), which is the composition of method-library #43. Each round has 12 conversations, one per story and persona (`tools/source-trial-f17-r5.plan`, `-r6`, `-r7`).
+
+| Round | Change | Passed | B.3 | B.5.2 | Saving notice with the questions |
+|---|---|---|---|---|---|
+| 5 | first version; the patch lacked `deliver_closing_message` (stand error) | 9 of 12 | 6 of 6 | 3 of 6 | 0 of 10 (invalid: no closing message delivered) |
+| 6 | closing message delivered | 10 of 12 | 6 of 6 | 4 of 6 | 0 of 12 |
+| 7 | the first sentence of 0.26 restored ("always begin the questions with this exact notice") | 8 of 12 | 3 of 6 | 5 of 6 | 11 of 11 |
+
+- The saving notice needs that first sentence. Without it the notice was missing even when the closing message reached the model (round 6). With it the notice appeared 11 of 11 times. #43 now carries the sentence (93b2ea7).
+- Leading quality over rounds 5-7 was 27 of 36 (75 percent), against 20 of 24 (83 percent) for the full 0.26 in round 4. Two failures were P0, both in round 5: B.5.2 called unverified facts known, or replaced the comparison with a majority rule. All other failures were Q1 = 1, mostly condition (e): a deadline or first action left as a placeholder in the saved block. Only 1 person quit in 36 conversations.
+- Against the live server today (0 of 6 complete work products on 2026-12-14), the composition is a clear improvement. Whether it reaches 10 of 12 per method needs more conversations: B.3 alone ranged from 3 to 6 of 6 between rounds.
