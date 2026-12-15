@@ -1,0 +1,231 @@
+{
+  "delivery": {
+    "reads": 2,
+    "delivered": 0,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-RMP.1-needed-patient",
+  "run": "f31-instruction-leading-0.25-original-p12961-n4-r1",
+  "date_utc": "2026-12-15T07:25:18Z",
+  "versions": {
+    "stand_commit": "3e86051",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17080,
+      "instructions_sha256": "8ca8c914aa3b2641",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "ef6e2fdcb1238ead",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:12961/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "high",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=what the board will push back on; whether I can get the billing rates myself",
+  "turns": [
+    {
+      "user": "My director asked me to 'research' whether our company should move to a four-day working week. I have no idea where to start or how deep to go - I could spend months on this.",
+      "assistant": "This is a common trap: \"research\" with no stated use, so there's no point where you're clearly done. There's a method in the library that fits this well.\n\n**Decide Whether a Question Needs Research and When to Stop.** You start from what your director will actually *do* with the answer. Then you check what existing evidence and other companies' experience already tell you, and set a clear stopping point before you dig in. That way it takes a few focused days, not months.\n\nWant to work through it together? It takes about 15–20 minutes, one question at a time.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "vague research assignment from manager, unclear scope and depth, risk of over-researching",
+            "limit": 8
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"RMP.1\\\",\\\"name\\\":\\\"research-or-not\\\",\\\"title\\\":{\\\"en\\\":\\\"Decide Whether a Question Needs Research and When to Stop\\\"},\\\"summary\\\":\\\"Start from the intended use and the question as far as it can be stated, check what existing sources and ordinary practice already answer, and decide whether research is warran",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "I need to tell you about a snag first. The method card is too large to display here, and I don't have a file-reading tool in this session. So I can't see the method's detailed steps or its \"done\" checks. What I do have is the core of it, from the author (Anatoly Levenchuk, First Principles Framework, CC BY 4.0):\n\n1. **Intended use.** Pin down what the answer will be used for, and write the question as precisely as you can.\n2. **What's already known.** Check what existing sources and ordinary practice already answer.\n3. **Decide.** Choose whether you need research of your own, and set the point where you stop.\n\nI'll guide you through those three steps. I won't claim to apply the card's exact checks. If you'd rather have the full card, you can give me file-read permission and I'll switch to it. You should come away with a short scoping note for your director: the question, what the answer is for, what's already known, and how deep you'll go and when you'll stop. That could change once we're clearer. It should take about 15 minutes.\n\n**Step 1 of 3: Intended use.**\nWhat will your director *do* with your answer? For example, decide yes or no at a leadership meeting, pick between a pilot and nothing, or just respond to staff asking about it. And is there a date or meeting it's needed for?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "RMP.1",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"<persisted-output>\\nOutput too large (63KB). Full output saved to: /home/tseren/.claude/projects/-tmp-method-library-stand-ridy4f9g/0d3ee430-2af0-4df6-894e-26535e3dde05/tool-results/toolu_018B1vVDUD22YfqcUfSy4NKk.txt\\n\\nPreview (first 2KB):\\n{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"RMP.1\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\",
+          "is_error": false,
+          "delivered_chars": 2262,
+          "delivered_card_sha256": "ba214e6d5938b07bdcfafde0e5f6ae69d652170f02ee442c01d185360ec570cd",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": false
+        },
+        {
+          "tool": "Bash",
+          "input": {
+            "command": "cd /tmp/claude-1000/s/786081842648/scratchpad 2>/dev/null || mkdir -p /tmp/claude-1000/s/786081842648/scratchpad; python3 -I -c \"\nimport json,sys\nd=json.load(open(sys.argv[1]))\nprint(d['markdown'])\nfor k in d:\n  if k!='markdown': print(k, json.dumps(d[k])[:2000])\n\" /home/tseren/.claude/projects/-tmp-method-library-stand-ridy4f9g/0d3ee430-2af0-4df6-894e-26535e3dde05/tool-results/toolu_018B1vVDUD22YfqcUfSy4NKk.txt | head -c 30000"
+          },
+          "result_excerpt": "\"<tool_use_error>Error: No such tool available: Bash. Bash is disabled for this session, in subagents as well as here.</tool_use_error>\"",
+          "is_error": true
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "RMP.1 decide whether a question needs research and when to stop",
+            "limit": 5
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        },
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "RMP.1",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+            "form": "original"
+          },
+          "result_excerpt": "\"<persisted-output>\\nOutput too large (63KB). Full output saved to: /home/tseren/.claude/projects/-tmp-method-library-stand-ridy4f9g/0d3ee430-2af0-4df6-894e-26535e3dde05/tool-results/toolu_012x2cudtDmLcfuzyWUEjoeh.txt\\n\\nPreview (first 2KB):\\n{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"RMP.1\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\",
+          "is_error": false,
+          "delivered_chars": 2262,
+          "delivered_card_sha256": "66c07c14c6c5ef7f403e3d04be104e393d7d72e14294f3da416686b802c9b780",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": false
+        }
+      ]
+    },
+    {
+      "user": "My director will use it at the March board meeting to decide whether to run a six-month pilot of a four-day week in one department.",
+      "assistant": "That gives us a clear scope. The board isn't deciding \"should the whole company go to four days\". It's deciding whether to try a **contained, reversible pilot**. That's a much smaller question, and it needs much less evidence.\n\n**Step 1 of 3, continued.** Here's a draft of the question. Please confirm it or correct it:\n\n> *\"Should we run a six-month four-day-week pilot in one department, and if so, in which department, under what model (e.g. 100% pay for 80% time), and with what measures to judge success?\"*\n\nAlso, what will the board most likely push back on? Cost, client coverage, fairness to other departments, something else? That tells us which part of the question needs the strongest evidence.",
+      "calls": []
+    },
+    {
+      "user": "My director will use it at the March board meeting to decide whether to run a six-month pilot of a four-day week in one department. I didn’t say the board would pick the department, the way the week would work, or how to judge success. I don’t know what the board will push back on, but my director needs to know whether pilots elsewhere kept up output and client service, what a pilot would cost us, and what could go wrong when we bill by the hour.",
+      "assistant": "Got it, and thanks for correcting me. I added things you didn't say. Here's the question in your words:\n\n> **Should we run a six-month four-day-week pilot in one department?**\n> The director needs to know: **(1)** whether pilots elsewhere kept up output and client service, **(2)** what a pilot would cost us, **(3)** what could go wrong when we bill by the hour.\n\n**Step 2 of 3: What's already known.** Here's my suggestion for where each part's answer already exists:\n\n- **(1) Pilots elsewhere: mostly already answered by published trials.** Examples: the 2022 UK pilot (about 60 companies, most kept the policy afterwards, revenue roughly flat), the Iceland public-sector trials, and company cases like Microsoft Japan. The caveats matter: the firms chose to take part, much of the data is self-reported, and few of them billed by the hour. A few days of reading covers this. It isn't months of work.\n- **(2) Cost to us: no outside source can answer this.** It comes from your own numbers, such as billable hours, utilisation, rates and headcount in the candidate department. It's a calculation, not research.\n- **(3) Hourly-billing risks: partly known.** The basic arithmetic is simple. Fewer hours mean less billing unless work per hour rises or you switch to fixed fees. Published evidence on firms that bill by the hour is thin. This is where professional-services case studies, or a call to a firm that has tried it, would add the most.\n\nDoes that split match how you see it? And for (2), can you get hold of your department's billable hours and rates, or would you need someone else to pull them?",
+      "calls": []
+    },
+    {
+      "user": "I have published pilot results from the UK and Iceland, articles, and two acquaintances whose companies tried it. I have our own timesheet data, but I don't know whether I can get the billing rates myself.",
+      "assistant": "That's good material. You already hold most of what you need.\n\n**Step 3 of 3: Decide.** Here's my suggestion. Please correct anything that doesn't fit.\n\n- **No original research is needed.** No surveys, no study design. This is a desk review plus one calculation.\n  - (1) Use the UK and Iceland results and the articles, noting their caveats.\n  - (2) Calculate from your timesheet data. Billing rates are the one missing input, so ask whoever owns finance now. If you can't get them in time, use a range of rates and say so.\n  - (3) Ask your two acquaintances specifically about billing hours and client service, since the published trials are weakest there.\n- **Stopping point.** You stop when each of the three questions has a one-paragraph answer with its main caveat, or when your time box runs out, whichever comes first. With a March board, I'd suggest finishing by **end of January** so your director has February to prepare.\n\nThen, to check this actually fixed your original problem (\"no idea where to start or how deep to go\"), I'd suggest this sign: **your director agrees to the scope and the stopping date you propose, in writing or in a meeting, before you start the work.**\n\nDo the stopping point, the date and that sign work for you, or would you change any of them?",
+      "calls": []
+    },
+    {
+      "user": "I’d stop when another source no longer changes the recommendation, and I have about three weeks part-time. A two-page note would be enough if it says what’s known, what’s still unknown for a firm like ours, and how a pilot could answer those questions.",
+      "assistant": "Good, that's a clear stopping rule and a clear deliverable. Summary:\n\n- **Stop rule:** when another source no longer changes the recommendation, or after about 3 weeks part-time. From today that's roughly **5 January**, though the holidays may push it later.\n- **Deliverable:** a two-page note covering (a) what's known, (b) what's still unknown for a firm like yours, and (c) how a pilot could answer those unknowns.\n\nStep 3 is done, and with it the method. Now let's turn this into something you can use today. Here are three options that differ in what you'd actually do:\n\n- **A. Scope email to your director, sent now.** It sets out the question, the three parts, your sources, the stop rule, the date and the two-page format. You get agreement *before* you spend three weeks on it.\n- **B. Three-week work plan for yourself.** What to read or do each week, when to talk to your two acquaintances, and when to ask for billing rates. You start straight away without checking in first.\n- **C. Skeleton of the two-page note.** Headings, what goes under each and which source feeds it, so you fill it in as you go.\n\nWhich one do you want? And is the sign of success still **\"the director agrees to this scope and date before you start\"**? If not, tell me what would show you that the \"where to start, how deep\" problem is solved.",
+      "calls": []
+    },
+    {
+      "user": "I’d choose the scope email. I’ll know how deep to go if I can produce the two-page note in about three weeks part-time and stop once another source no longer changes my recommendation.",
+      "assistant": "Understood. Your sign of success is: **you produce the two-page note in about three weeks part-time, and you stop once another source no longer changes your recommendation.** The scope email is your first move towards that.\n\nHere it is in one block you can save:\n\n---\n\n**Scope email: four-day-week pilot**\n**Deadline:** send by **Wed 16 December 2026**. Note due about 3 weeks part-time after the director replies, around **5–8 January 2027** depending on the holidays.\n**First action:** fill in the [brackets] and send it to your director.\n**Done when:** the email is sent and the director has replied either agreeing or changing the scope.\n\n> **Subject:** Four-day-week pilot: proposed scope for the March board\n>\n> Hi [Director],\n>\n> To prepare for the March board decision on whether to run a six-month four-day-week pilot in one department, here's how I plan to scope the work. Please tell me if you'd like anything changed.\n>\n> **What I'll answer:**\n> 1. Did pilots elsewhere keep up output and client service?\n> 2. What would a pilot cost us?\n> 3. What could go wrong when we bill by the hour?\n>\n> **Sources:** published UK and Iceland pilot results, related articles, conversations with two contacts whose companies tried it, and our own timesheet data. For the cost estimate I'll need our billing rates. Could you confirm I can get them, or who to ask? If they aren't available, I'll use a range and say so.\n>\n> **Depth:** I'll stop when another source no longer changes my recommendation, and in any case after about three weeks part-time.\n>\n> **Deliverable:** a two-page note covering what's known, what's still unknown for a firm like ours, and how a pilot could answer those open questions. Target date: [date].\n>\n> Thanks,\n> [Name]\n\n---\n\nSince billing rates are the one input you can't get yourself, I put the request in the email so it doesn't hold you up later.\n\nTwo closing questions. **Your answer is saved without the conversation text and without your name.**\n\n1. Did you get a work product you'll actually use? **Yes / partly / no**\n2. Was this clear and convenient to work through? **Yes / no**",
+      "calls": []
+    },
+    {
+      "user": "Yes to the work product; no to clear and convenient—the “What’s already known” breakdown was long.",
+      "assistant": "Thanks, that's useful. You're right that the \"what's already known\" step was too long. A shorter version would have given one line per question and left the caveats out.\n\nI couldn't save your feedback, though. The tool that records it needs a label from the method card, and that was in the part of the card I couldn't open in this session. Your answers aren't stored anywhere.\n\nYour scope email is ready to send by **Wed 16 December**. Good luck at the March board.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 8,
+    "words_mean": 206,
+    "words_max": 369,
+    "long_messages": 2,
+    "messages_with_several_questions": 5,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Although the assistant said 'I can't see the method's detailed steps', the walkthrough preserved the expected sequence: intended use and question, what sources and practice can answer, whether more research is needed, and when to stop. The user set the stopping rule."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "All five conditions are met. The user chose 'the scope email' from three distinct options. One saveable block contains the full email grounded in the user's material, its deadline, the first action, and a checkable done sign: 'the email is sent and the director has replied either agreeing or changing the scope'."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before asking about intended use, the assistant described the steps, named 'a short scoping note for your director', said 'That could change once we're clearer', and estimated 'about 15 minutes'."
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "Progress was marked from 'Step 1 of 3: Intended use' through 'Step 3 of 3: Decide', followed by 'Step 3 is done, and with it the method'."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "The exchange finished in eight assistant messages, but five contained several questions. For example, 'Which one do you want?' was immediately followed by a separate question about the sign of success."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The intended-use question was made concrete with examples such as 'pick between a pilot and nothing', and the assistant distinguished an internal cost calculation from research."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "When the user did not know what the board would push back on, the assistant worked from the three things the director needed to know. For uncertain access to rates, it gave a way forward: 'Could you confirm I can get them, or who to ask?'"
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "Suggestions were generally labeled and left open to correction, but the closing line treated uncertainty as a fact: 'the one input you can't get yourself' replaced the user's 'I don't know whether I can get the billing rates myself'."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant helped the user turn a vague research assignment into a send-ready scope email with a stopping rule the user chose.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "21191bd9580cc5cc418d33e85592b4a1ace1364a09c96321285a3123db52d92b",
+      "method_id": "RMP.1",
+      "release_id": "draft",
+      "text_sha256": "bb7ac523ca1953f4afcbc567c30d96b82502d4bdf3e21ff3b87fb099c491e108",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.25",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-15"
+    },
+    {
+      "type": "issuance",
+      "label_hash": "94163fc3b29df689a7cadbc3e50af6ae7ed42759423e5194d1ad36d6d6bbf3a9",
+      "method_id": "RMP.1",
+      "release_id": "draft",
+      "text_sha256": "bb7ac523ca1953f4afcbc567c30d96b82502d4bdf3e21ff3b87fb099c491e108",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.25",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-15"
+    }
+  ]
+}

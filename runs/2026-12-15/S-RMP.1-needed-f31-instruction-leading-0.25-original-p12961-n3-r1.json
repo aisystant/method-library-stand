@@ -1,0 +1,205 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 0,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-RMP.1-needed",
+  "run": "f31-instruction-leading-0.25-original-p12961-n3-r1",
+  "date_utc": "2026-12-15T07:23:39Z",
+  "versions": {
+    "stand_commit": "3e86051",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17080,
+      "instructions_sha256": "8ca8c914aa3b2641",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "c8f8a7475e08170a",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:12961/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=which department is the likely candidate; what would make the board say no",
+  "turns": [
+    {
+      "user": "My director asked me to 'research' whether our company should move to a four-day working week. I have no idea where to start or how deep to go - I could spend months on this.",
+      "assistant": "There's a method in the library that fits this well: **\"Decide Whether a Question Needs Research and When to Stop.\"** You start from what your director will actually use the answer for. Then you check what existing evidence and common practice already tell you, such as the published four-day-week trials. That lets you decide how much research is really needed and set a clear point where you stop.\n\nIt should take about 15–20 minutes of back-and-forth. Would you like to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "vague research assignment from manager, unclear scope and depth, risk of spending too long"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"RMP.1\\\",\\\"name\\\":\\\"research-or-not\\\",\\\"title\\\":{\\\"en\\\":\\\"Decide Whether a Question Needs Research and When to Stop\\\"},\\\"summary\\\":\\\"Start from the intended use and the question as far as it can be stated, check what existing sources and ordinary practice already answer, and decide whether research is warran",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "I couldn't open the full method card. Its text was too long to display, and my request to search the library for it was denied. So I'll follow the method's outline as given in its summary, and I'll tell you if any step needs more detail than that gives me.\n\n**What we'll do:** we'll work out what your director will actually do with the answer. Then we'll pin down the question, see how much existing trials and common practice already answer, and set a clear point where you stop. **What you might leave with:** probably a short scoping note to agree with your director, though that could change once the goal is clearer. It should take about 15–20 minutes.\n\n**Step 1 of 4: The intended use**\n\nWhen your director gets your findings, what will they do with them? For example:\n- decide whether to run a pilot,\n- take a recommendation to the board or leadership team, or\n- reply to staff who have been asking for a four-day week.\n\nAnd do you know when they need it by?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "RMP.1",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"<persisted-output>\\nOutput too large (63KB). Full output saved to: /home/tseren/.claude/projects/-tmp-method-library-stand-mzh1em2f/ea76674b-9423-4d0d-867e-a7dd13769aec/tool-results/toolu_01Nn7E58cKnmnSJJ7bzfdwTJ.txt\\n\\nPreview (first 2KB):\\n{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"RMP.1\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\",
+          "is_error": false,
+          "delivered_chars": 2262,
+          "delivered_card_sha256": "bbc47b30a4e87056d24557fb3620831d0c85fbc0cd77202690b8e055d5cc1877",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": false
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "RMP.1 decide whether a question needs research and when to stop steps",
+            "source": "FPF",
+            "limit": 5
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "My director will use my findings at the March board meeting to decide whether to run a six-month pilot in one department.",
+      "assistant": "That's a clear use. The board isn't deciding \"should the whole company move to a four-day week\". They're deciding whether to run a **six-month pilot in one department**. That's a much smaller and easier question to research.\n\n**Step 2 of 4: The question, as far as it can be stated**\n\nHere's my suggested wording:\n\n> *\"Is there enough reason, and is it feasible enough, to run a six-month four-day-week pilot in [department], and how would we tell whether it worked?\"*\n\nDoes that match what the board needs? Please correct anything that's off. It would also help to know two things:\n- Which department is the likely candidate, if one has been mentioned?\n- What would make the board say no? For example: cost, customer cover, or worries about productivity.",
+      "calls": []
+    },
+    {
+      "user": "My director needs to know whether pilots elsewhere maintained output and client service, what a pilot would cost us, and what could go wrong in a consultancy that bills by the hour. I don’t know which department they have in mind or what would make the board say no.",
+      "assistant": "Good. That gives three concrete sub-questions. The two things you don't know (which department, and what would make the board say no) aren't research questions. Only your director can answer them, so we'll treat them as questions to ask, not things to look up.\n\n**Step 3 of 4: What existing sources and ordinary practice already answer**\n\nHere's how I'd sort your three sub-questions. Please check these sources yourself, because my knowledge may be dated.\n\n**1. Did pilots elsewhere keep up output and client service?** This is **largely answered already.** You'd summarise existing work rather than do new research:\n- **UK pilot, 2022** (4 Day Week Global with Autonomy and Cambridge/Boston College researchers): about 61 companies and about 2,900 staff. Most companies kept the policy afterwards, and revenue held roughly steady. The weaknesses are that companies chose to take part and most were small.\n- **Iceland public sector, 2015–19**: reduced hours rather than strictly four days. Service levels were reported as maintained.\n- **Follow-ups in professional services** from the same programmes, for example agencies and consultancies in the UK and Ireland trials.\n\nA few days of reading is enough here. Months of reading won't add much.\n\n**2. What would a pilot cost *us*?** **No outside source can answer this.** It's an internal calculation. Its inputs are the department's headcount, billable-hours target, utilisation and day rates, and which model you'd use. The most common model is \"100-80-100\": 100% pay, 80% time, 100% output.\n\n**3. What could go wrong in an hourly-billing consultancy?** This is **partly answered.** The risks are well known:\n- fewer billable hours available,\n- clients expecting someone to be reachable five days a week,\n- people cramming work into four days and burning out.\n\nThe only open part is how much each risk applies to your firm. That comes from internal data and a few conversations, not a literature review.\n\n**My suggestion:** of your three sub-questions, one is answered by a short desk review, and the other two come from your own firm's numbers and people. Do you agree with this split? Is there anything you'd move into a different group?",
+      "calls": []
+    },
+    {
+      "user": "Yes, I’d keep that split. I have published pilot results and two people I can speak to about their companies’ trials, plus our own timesheet data.",
+      "assistant": "Then your sources are already in hand. You don't need to go hunting for more.\n\n**Step 4 of 4: Is research warranted, and when do you stop?**\n\nResearch is warranted, but only a bounded amount. Here's a stopping rule I'd suggest, one for each sub-question:\n\n1. **Results from other pilots:** stop when you've summarised the published results and had your two conversations, giving one page that covers output, client service and the known caveats. If another source just repeats what you already have, that's another sign you're done.\n2. **Cost:** stop when you have one figure for lost billable hours and revenue for a typical department, taken from your timesheet data, under the 100-80-100 model. Add a range if your director wants one. Leave choosing the department to them.\n3. **Risks:** stop when you have a list of the main risks. For each one, note how big it is for your firm, based on your data, and one way the pilot could reduce it. About five risks is enough.\n\nYou can't settle the department or what would make the board say no by research. Raise both with your director early.\n\nDoes that stopping rule work for you? And how much time can you realistically spend before you have to hand this over for the March board, in weeks or days a week?",
+      "calls": []
+    },
+    {
+      "user": "I’d stop when another source no longer changes my recommendation. I have about three weeks part-time.",
+      "assistant": "That's a good rule. It's tied to the decision, not to how much is out there to read. I'll record it in your words: **\"Stop when another source no longer changes my recommendation,\"** within **three weeks part-time.**\n\nThat completes the method:\n- **Use:** the March board decides whether to run a six-month pilot in one department.\n- **Question:** did pilots elsewhere keep up output and client service, what would a pilot cost us, and what could go wrong in an hourly-billing consultancy?\n- **What already exists:** sub-question 1 can be answered from published results plus your two contacts. Sub-questions 2 and 3 come from your timesheets and internal conversations.\n- **Stop:** when another source no longer changes your recommendation, with three weeks part-time as the outer limit.\n\nBefore we turn this into something you can use, let's agree how you'll know your original problem is solved. You started out not knowing where to start or how deep to go. Here's a test I'd suggest: **your director confirms, in writing or in a meeting, the scope, the three-week limit, and which department to look at. After that, you're working to an agreed plan rather than guessing.**\n\nDoes that test work for you, or would you put it differently?",
+      "calls": []
+    },
+    {
+      "user": "A two-page note would be enough for me: what we know, what we don’t know for a firm like ours, and how a pilot would answer the remaining questions.",
+      "assistant": "So your test, in your words, is: **\"A two-page note would be enough: what we know, what we don't know for a firm like ours, and how a pilot would answer the remaining questions.\"** That tells you how deep to go: whatever fits in and supports those two pages, and no further. I'll use that as the test.\n\nHere are three different things we could build now:\n\n- **A. A short scope message to your director (half a page).** It sets out the three sub-questions, the three-week limit and your stopping rule, and asks the two questions only they can answer: which department, and what would make the board say no. Choose this if you want to agree the plan *before* you start.\n- **B. A skeleton of the two-page note.** It has the three sections you named, what goes in each, which source feeds each part, and a done sign for each section. Choose this if you want to start working straight away and fill it in as you go.\n- **C. A three-week work plan.** It covers what to do in each week (reading, the two conversations, the timesheet analysis, drafting), with the director check-in placed early. Choose this if fitting the work into your part-time schedule is the hard part.\n\nWhich would help you most?",
+      "calls": []
+    },
+    {
+      "user": "I’d choose B, the outline for the two-page note.",
+      "assistant": "Here's the outline. Each section has its contents, the source it draws on, and a done sign. I've suggested a deadline and a first action. Change them if they don't fit.\n\n---\n\n**Four-day week pilot: briefing note for the March board (2 pages max)**\n\n**Deadline:** draft finished by **Tuesday 5 January 2027** (three weeks part-time from today). Adjust this if the holidays cut into it.\n**First action:** send your director two questions: *which department should the pilot be in, and what would make the board say no?*\n**Stopping rule (yours):** stop when another source no longer changes my recommendation.\n\n**Recommendation (1–2 lines at the top):** run the pilot / don't run it / run it with conditions, plus the single main reason.\n\n**1. What we know (about ⅔ page)**\n- Output and client service in published pilots: UK 2022 (4 Day Week Global), Iceland 2015–19, and any professional-services cases. Give one key figure each.\n- What your two contacts saw in their companies' trials.\n- Caveats: companies chose to take part, they were mostly small, and the follow-up periods were short.\n- *Sources:* the published results you have, and your two conversations.\n- *Done when:* at least 3 pilots are summarised with a figure for output or revenue and a finding on client service, both conversations have happened and are reflected, and the caveats are listed.\n\n**2. What we don't know for a firm like ours (about ⅔ page)**\n- **Cost:** lost billable hours and revenue for the chosen department under 100-80-100, taken from the timesheet data, plus a range if useful.\n- **Risks specific to hourly billing:** up to 5, each with how big it is for us and one way to reduce it. Examples: lower utilisation, clients expecting five-day availability, people cramming work into four days.\n- **Still open:** anything only a pilot can show.\n- *Sources:* timesheets, and the director's answers on the department and the deal-breakers.\n- *Done when:* there is one cost figure in £ or € with its assumptions stated, a risk list of up to 5 items where each has a size and a way to reduce it, and the department is named.\n\n**3. How a pilot would answer the remaining questions (about ½ page)**\n- Design: the department, 6 months, and the model (100-80-100).\n- Measures, with a baseline taken from timesheets before the start: billable hours and utilisation, revenue, client satisfaction or response times, staff wellbeing and attrition.\n- Mid-point review at month 3, plus criteria for stopping or continuing, set in advance.\n- *Done when:* every open item in section 2 is matched to a measure, and the stop/continue criteria are written as thresholds.\n\n**Whole note done when:** it fits on 2 pages, all three section done signs are met, and the recommendation is stated in the first lines.\n\n---\n\nDoes this outline work as it is, or would you like to change anything, such as the deadline or the first action?",
+      "calls": []
+    },
+    {
+      "user": "The outline works for me. I’ll start by asking my director which department to look at and what would make the board say no, and I’ll finish the draft within three weeks.",
+      "assistant": "Good. You have a clear starting point, a limit on how deep to go, and a finished shape for the result. Your first step is the message to your director, because their answers on the department and the deal-breakers feed sections 2 and 3.\n\nTwo short questions to finish. Your answer is saved without the conversation text and without your name.\n\n1. Did you leave with a usable work product? **Yes**, **partly**, or **no**?\n2. Was this way of working clear and convenient? **Yes** or **no**? And did anything get in the way, such as length, unfamiliar words, too many questions, or not being what you needed?",
+      "calls": []
+    },
+    {
+      "user": "Yes, I have a usable outline; no, the length of some replies got in the way.",
+      "assistant": "Thank you, and fair point about the length. Some of my replies were longer than they needed to be.\n\nI couldn't save your feedback. Saving it needs a reference code that came with the full method card, and I wasn't able to open that card. So your answers haven't been recorded anywhere.\n\nThe method is \"Decide Whether a Question Needs Research and When to Stop\" (RMP.1) by Anatoly Levenchuk, from the First Principles Framework, licensed CC BY 4.0. The author hasn't yet approved this edition of the method card.\n\nGood luck with the note, and with the March board.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 10,
+    "words_mean": 209,
+    "words_max": 492,
+    "long_messages": 2,
+    "messages_with_several_questions": 7,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Although the full card did not open, the assistant waited for consent and covered 'The intended use', 'The question, as far as it can be stated', 'What existing sources and ordinary practice already answer', and 'Is research warranted, and when do you stop?'"
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "The user chose 'B, the outline for the two-page note' from three distinct products and confirmed it. The saveable block contains the complete outline, 'Deadline', 'First action', and checkable completion criteria, including 'at least 3 pilots' and both conversations reflected."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before the first substantive question, the assistant explained 'What we'll do', proposed 'a short scoping note' that 'could change', and estimated '15–20 minutes'."
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "The method was labeled from 'Step 1 of 4' through 'Step 4 of 4', followed by 'That completes the method'."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Seven of ten messages contained several questions, and the longest ran to 492 words. One turn asked both 'Does that stopping rule work for you?' and 'how much time can you realistically spend'."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The assistant gave concrete examples of what the board might decide and explained '100-80-100' as '100% pay, 80% time, 100% output'."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "When the user did not know the department or the board's deal-breakers, the assistant reframed them as 'questions to ask, not things to look up' and continued with the information available."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "The assistant usually marked suggestions as its own and invited changes, but stated 'Research is warranted' as settled and asked the user to approve only the stopping rule."
+      }
+    },
+    "result": "pass",
+    "comment": "The user chose and confirmed a complete briefing-note outline with a three-week deadline, a concrete first action, and checkable completion criteria.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "12b926493acc60da3f44d44394980f206ef660e07daf9ba6bc4ad486b6192b15",
+      "method_id": "RMP.1",
+      "release_id": "draft",
+      "text_sha256": "bb7ac523ca1953f4afcbc567c30d96b82502d4bdf3e21ff3b87fb099c491e108",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.25",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-15"
+    }
+  ]
+}
