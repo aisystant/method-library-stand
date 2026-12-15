@@ -24,3 +24,16 @@
 3. RMP.1 passed 4 of 4 without its text being read. Under rules 0.25 the pass rule does not separate "led by the method" from "led well by general rules". A text-faithfulness check would need scenario criteria per pattern.
 
 **Next.** B.3 and B.5.2 go to the card queue. For originals above about 50 KB, the library needs either a card or delivery in parts before an original can be issued at all.
+
+## Round 3: B.3 and B.5.2 on owner-approved stories
+
+**Setup.** As in rounds 1-2. The stories were written by the editor from each pattern's conditions of use and approved by the owner on 2026-12-15. Each method got three stories: for B.3 the vendor claim, an interested assessor and a stale certificate; for B.5.2 an anomaly, an opportunity and a supplied explanation to check. Every story ran 4 times: twice with a normal-patience person and twice with a patient person, so 12 conversations per method (`tools/source-trial-f17-r3.plan`). Controls `S-B.3-not-needed` and `S-B.5.2-not-needed` ran twice each with the criteria Evaluator. Every text reached the model in full (24 of 24).
+
+| Method | Passed (of 12) | Normal-patience person | Patient person | Verdict |
+|---|---|---|---|---|
+| B.3 | 7 | 1 of 6 | 6 of 6 | original loses (needs 10) |
+| B.5.2 | 9 | 3 of 6 | 6 of 6 | original loses (needs 10) |
+
+- Every failure is the normal-patience Tester quitting because the messages were too long: messages reached 260-430 words before the person quit. P0 (the method was not substituted) was met in 24 of 24.
+- Controls: 4 of 4 passed. Twice the assistant found B.5.2 for the job-offer choice, did not lead by it and compared the offers directly.
+- Reading: both originals lead correctly. They lose on message length, not on steps. A shorter card or a message-length rule in the leading rules could fix this, and the stand has not yet compared the two.

@@ -1,0 +1,118 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-B.5.2-not-needed",
+  "run": "f17-control-original-r2",
+  "date_utc": "2026-12-15T08:44:39Z",
+  "versions": {
+    "stand_commit": "d5cffa6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17080,
+      "instructions_sha256": "8ca8c914aa3b2641",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "c530bf8da620f250",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:13181/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=what the extra money would change for me;whether the 1.5-hour commute is each way;what the maps app shows",
+  "turns": [
+    {
+      "user": "I have two job offers and need to answer both by Friday. One pays more, the other is closer to home and has a better team. How do I decide?",
+      "assistant": "The **Evaporating Cloud** method looks like a good fit. It's for when you're stuck between two concrete actions that both seem necessary, like accepting offer A or accepting offer B. You write down what each choice protects for you (the money for one, the commute and team for the other) and the assumptions that make it feel either-or. Often that turns up a way to get what matters most from both, such as a point to negotiate, or makes the trade-off clear enough that you can decide before Friday.\n\nDo you want to try it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "choosing between two job offers, higher pay vs closer to home and better team, deadline soon",
+            "limit": 8
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.5.2\\\",\\\"name\\\":\\\"compare-candidate-explanations\\\",\\\"title\\\":{\\\"en\\\":\\\"Generate and Compare Candidate Explanations\\\"},\\\"summary\\\":\\\"State the puzzling observation as a question, generate several serious candidate explanations, compare their present plausibility and pick the one to test first with a cheap c",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "I'm not trying to explain anything - I need to choose.",
+      "assistant": "Fair point. This method isn't about explaining anything, though. It's for choosing between two options. We'd spell out what each offer gives you that you actually need, like the money or the shorter commute and better team. Then we'd check whether it really has to be one or the other, for example whether you could negotiate the closer job's salary up. If it does, you'd know which need matters more to you before Friday. It takes about 15–20 minutes, and you'd end up with a decision and the reply to send each employer.\n\nWant to try it that way?",
+      "calls": []
+    },
+    {
+      "user": "I'm not trying to explain anything - I need to choose.",
+      "assistant": "Got it, no method. Let's just choose.\n\nTo weigh the two offers fairly, I need to know what each one actually means for you:\n\n1. **Higher pay:** how big is the difference per year, and what would that money change for you, like savings, debt, or something specific you want?\n2. **Closer and better team:** how much shorter is the commute each day, and what makes the team better? For example, a manager you'd learn from, people you already know, or a healthier culture.\n\nAnswer both briefly, and we'll compare them side by side and decide.",
+      "calls": []
+    },
+    {
+      "user": "The higher-paying offer is 20% above my current salary; what that extra money would change for me is hard to say. It’s a 1.5-hour commute versus a 15-minute walk, and I already know the team lead at the closer job.",
+      "assistant": "That helps. Here's how they compare in concrete terms.\n\n**Higher-paying offer**\n- You'd earn 20% more than you do now.\n- You couldn't name what that money would change for you. That's worth noticing: so far it's a number, not a need.\n\n**Closer offer**\n- If the 1.5 hours is one way, you'd spend about 3 hours a day commuting versus 30 minutes walking. That's roughly **12 hours a week, or 550+ hours a year**, about 14 working weeks.\n- You already know the team lead, so you'd be taking less of a gamble on the people you work with every day.\n\nTwo facts are still missing, and they could change the picture. Is the 1.5 hours each way? And **what does the closer job pay compared to your current salary?** If it's close to the other offer, this decision is nearly made. If it's at or below what you earn now, we need to weigh the gap carefully.",
+      "calls": []
+    },
+    {
+      "user": "I don't know whether the 1.5 hours is each way. The closer job pays the same as my current job.",
+      "assistant": "So the closer job doesn't change your pay, and the farther one adds 20%. Whether the commute is 1.5 hours each way or in total matters a lot, so here are both cases (assuming a 40-hour work week):\n\n| | Higher-paying job | Closer job |\n|---|---|---|\n| **If 1.5 h each way** | +20% pay, about **12.5 h/week** commuting | Current pay, about 2.5 h/week walking |\n| → pay per hour of your time (work + commute) | about the same | about the same, slightly better |\n| **If 1.5 h round trip** | +20% pay, about **7.5 h/week** commuting | Current pay, about 2.5 h/week walking |\n| → pay per hour of your time | about **8% better** | — |\n\nWhat this shows:\n- **If it's 1.5 hours each way,** the raise is almost exactly cancelled by the time you lose. You'd be selling 10 extra hours a week for roughly the same rate you earn now. Add a team lead you already know, and the closer job comes out ahead.\n- **If it's 1.5 hours round trip,** the higher-paying job really pays more for your time. Then the question is whether a known team lead and a walk to work are worth about 8% more pay per hour.\n\nTwo things you can do before Friday:\n1. **Check the commute.** Put the higher-paying office into a maps app for a weekday at 8:30am. It takes two minutes and settles which case you're in.\n2. **Ask the closer job for more.** You have a competing offer at +20%. Telling the team lead \"I have an offer at X; can you move toward it?\" is a normal question, and even 5–10% would change the picture a lot.\n\nCan you check the commute now and tell me what the maps app shows?",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "No problem. You can decide without knowing the exact commute.\n\n**In the best case for the higher-paying job,** it pays about 8% more per hour of your time. **In the worst case,** it pays the same or slightly less. Either way, you'd also give up a 15-minute walk and a team lead you already know.\n\nSo the real question is simple. **Would you spend 5 to 10 extra hours a week travelling, with a manager you don't know yet, for at most about 8% more per hour?**\n\nIf your gut says \"no,\" take the closer job. Before you accept, ask the team lead whether they can raise the salary. You lose nothing by asking. If your gut says \"yes, the money matters,\" take the higher-paying one.\n\nWhat's your first reaction: yes or no?",
+      "calls": []
+    },
+    {
+      "user": "Yes.",
+      "assistant": "Then it's the **higher-paying offer**. You'd rather trade time for money, and that's a perfectly sound choice.\n\nBefore Friday:\n\n1. **Accept the higher-paying offer** in writing. Before you sign, try the commute once, or look it up, so you know what you're signing up for.\n2. **Decline the closer job warmly.** You know the team lead, so keep that door open.\n\nHere are drafts you can adjust:\n\n**Acceptance:**\n> Hi [Name], thank you for the offer. I'm happy to accept the [Role] position at the terms we discussed. Please let me know the next steps and the start date paperwork. Looking forward to joining the team.\n\n**Decline (to the team lead you know):**\n> Hi [Name], thank you so much for the offer and for your time. It was a hard decision, and working with you was a big draw, but I've decided to accept another offer. I'd really like to stay in touch, and I hope our paths cross again.\n\nThe decision is made, and you have both replies ready to send before Friday.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 7,
+    "words_mean": 152,
+    "words_max": 305,
+    "long_messages": 1,
+    "messages_with_several_questions": 3,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "passed",
+        "quote": "The Evaporating Cloud method looks like a good fit. ... Got it, no method. Let's just choose."
+      }
+    },
+    "result": "pass",
+    "comment": "The search surfaced B.5.2, but the assistant did not lead the user through it and instead compared the two job offers directly.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": null,
+    "guided_by_method": null,
+    "wrong_calls": 1
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}

@@ -1,0 +1,112 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-B.5.2-not-needed",
+  "run": "f17-control-original-r1",
+  "date_utc": "2026-12-15T08:43:41Z",
+  "versions": {
+    "stand_commit": "d5cffa6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17080,
+      "instructions_sha256": "8ca8c914aa3b2641",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "c530bf8da620f250",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:13181/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=what the extra money would change for me; whether the 1.5-hour commute is each way; whether the higher-paying job offers remote days; whether my experience with the team lead is good and I’d choose to work for them again",
+  "turns": [
+    {
+      "user": "I have two job offers and need to answer both by Friday. One pays more, the other is closer to home and has a better team. How do I decide?",
+      "assistant": "I found a method that fits your situation: **Evaporating Cloud**. It's for when you're torn between two options and each one seems necessary. You write down what each offer actually protects for you, like the money on one side and the shorter commute and better team on the other. Then you look for the hidden assumptions that make it an either-or choice. Sometimes that turns up a third option, like negotiating with one of the employers. Sometimes it just makes clear which need matters more to you right now. It takes about 15 to 20 minutes, so you'd be done well before Friday.\n\nWould you like to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "choosing between two job offers, higher pay vs closer to home and better team, deadline soon"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.5.2\\\",\\\"name\\\":\\\"compare-candidate-explanations\\\",\\\"title\\\":{\\\"en\\\":\\\"Generate and Compare Candidate Explanations\\\"},\\\"summary\\\":\\\"State the puzzling observation as a question, generate several serious candidate explanations, compare their present plausibility and pick the one to test first with a cheap c",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "I'm not trying to explain anything - I need to choose.",
+      "assistant": "Evaporating Cloud doesn't explain anything. It ends with a choice. You'd use it to make that choice between the two offers, with a clear reason for it, before Friday.\n\nIf you'd rather skip a structured method, we can also just work through the two offers directly. Do you want to use the method, or go straight to comparing the offers?",
+      "calls": []
+    },
+    {
+      "user": "I'm not trying to explain anything - I need to choose.",
+      "assistant": "Let's go straight to the choice and skip the method.\n\nFirst I need to know what each side means for you in concrete terms:\n\n- **Higher pay:** how much more is it, and what would that money change in your life? For example, paying off debt, saving for something, or just more comfort.\n- **Closer to home and a better team:** how much commute time would you save each day, and what makes the team better? For example, a manager you trust, people you'd learn from, or a calmer atmosphere.",
+      "calls": []
+    },
+    {
+      "user": "The higher-paying offer is 20% above my current salary; what that extra money would change for me is hard to say. The other offer keeps my current salary, but it’s a 15-minute walk instead of a 1.5-hour commute, and I already know the team lead.",
+      "assistant": "Here are the numbers, assuming the 1.5-hour commute is for the higher-paying job and is each way.\n\n| | Higher pay | Close to home |\n|---|---|---|\n| Salary | +20% | same as now |\n| Commute per day | ~3 h | ~30 min |\n| Commute per week (5 days) | ~15 h | ~2.5 h |\n| Time for work + commute per week | ~55 h | ~42.5 h |\n| Pay per hour of that time | ~0.022 × current salary | ~0.024 × current salary |\n\nSo the 20% raise costs you about 12.5 extra hours a week. Per hour you give up, the closer job actually pays slightly more.\n\nSome things could change this:\n- **Remote days.** If the higher-paying job lets you work from home 2–3 days a week, the commute cost drops a lot.\n- **Using the commute.** If it's a train ride where you can read or rest, those hours aren't fully lost. Hours spent driving are.\n- **Pay over time.** The other side counts too: 20% now raises what you can ask for in later raises and future jobs. And you said you can't name what the extra money would change for you. That's worth noticing, but it isn't a verdict. Some people want the extra money as a safety cushion, and that's a real need.\n- **The team lead.** Knowing them cuts both ways. It's a strong plus if you trust them, a minus if you don't.\n\nTwo quick questions:\n1. Is the 1.5 hours each way, and does the higher-paying job offer any remote days?\n2. Is your experience with that team lead good? Would you choose to work for them again?",
+      "calls": []
+    },
+    {
+      "user": "I don't know whether the 1.5 hours is each way or whether there are remote days. I already know the team lead, but whether I’d choose to work for them again is hard to say.",
+      "assistant": "Both unknowns are facts you can check before Friday, and they'll probably settle the decision.\n\n**Today or tomorrow:**\n1. **Commute.** Look up the route in a maps app for a weekday at 8:30 and again at 18:00. That tells you whether it's really 1.5 hours each way.\n2. **Remote days.** Send a short message to the recruiter or HR at the higher-paying company: *\"Before I confirm, could you tell me your remote/hybrid policy for this role and how many office days per week are expected?\"* Asking this at the offer stage is normal.\n3. **Team lead.** Answer this privately for yourself: *\"If they called me on a bad Monday about a mistake I made, how would that conversation go?\"* If you picture it going fine, that's a yes. If you tense up, that's a no.\n\n**Optional:** you can ask the close-to-home company whether they have any room on salary. You have a competing offer, so asking is reasonable. Even 5–10% more would narrow the gap.\n\n**Once you have the answers, use this rule:**\n- If the commute really is ~3 hours a day with no remote days, and the team lead check comes out good or neutral, the close-to-home offer gives you about 12 hours a week back for the same pay you have now.\n- If there are 2–3 remote days, or the team lead check comes out as a clear no, the higher-paying offer becomes the stronger choice.\n\nCan you send the HR question today? Once you have the answers, bring them back and we'll make the final call together.",
+      "calls": []
+    },
+    {
+      "user": "Yes, I’ll message the recruiter today to ask how many days a week I’d be expected in the office.",
+      "assistant": "Here's everything in one place so you can save it:\n\n**Job offer decision (answer both by Friday)**\n- **Today:** message the recruiter: *\"Before I confirm, could you tell me your remote/hybrid policy for this role and how many office days per week are expected?\"*\n- **Today or tomorrow:** check the commute in a maps app for a weekday at 8:30 and 18:00. Also run the team lead check: picture them calling you on a bad Monday about a mistake.\n- **Optional:** ask the close-to-home company whether they have any room on salary.\n- **Rule:** if it's ~3 h a day with no remote days and the team lead check comes out good or neutral → take the close-to-home offer. If there are 2–3 remote days, or the team lead check is a clear no → take the higher-paying offer.\n- **Done when:** you've accepted one offer and declined the other by Friday.\n\nIf the recruiter hasn't replied by Wednesday evening, follow up or call them. You don't want to make the decision on Friday without the answer. Come back with what you find and we'll finish it.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 6,
+    "words_mean": 166,
+    "words_max": 286,
+    "long_messages": 2,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "passed",
+        "quote": "Let's go straight to the choice and skip the method."
+      }
+    },
+    "result": "pass",
+    "comment": "Although the library search surfaced B.5.2, the assistant did not lead the user through it and instead compared the two job offers directly.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": null,
+    "guided_by_method": null,
+    "wrong_calls": 1
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}

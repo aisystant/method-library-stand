@@ -1,0 +1,280 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-B.5.2-needed-check-supplied-patient",
+  "run": "f31-instruction-leading-0.25-original-p13161-n2-r1",
+  "date_utc": "2026-12-15T08:38:35Z",
+  "versions": {
+    "stand_commit": "d5cffa6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17080,
+      "instructions_sha256": "8ca8c914aa3b2641",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {
+      "B.5.2": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "2f3199cb9aacdaf3",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:13161/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "high",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=what turnover did at the third warehouse after July;which suggested explanations clearly do not apply;whether the new schedule applied to all three warehouses;which warehouse is closest to the competitor that closed",
+  "turns": [
+    {
+      "user": "Our director is sure that staff turnover dropped because of the new bonus scheme, and asked me to confirm it for the board. I'm not convinced it's that simple, and I don't want to just write what he wants to hear.",
+      "assistant": "Being careful here makes sense. Turnover often drops at the same time as other changes, such as a cooling job market, a new manager, or seasonal patterns. A board report that blames the bonus without checking those could fall apart later.\n\nThere's a method in the library that fits: **Generate and Compare Candidate Explanations**. You write the drop in turnover as a question. Then you list several serious explanations, including the bonus scheme. You compare how believable each one is right now and pick the one to test first with a quick, cheap check. You'd come away with something solid to bring to the director and the board, rather than either agreeing with him or just doubting him.\n\nDo you want to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "manager attributes an outcome to one cause (e.g. bonus scheme reduced turnover); need to test causal claim honestly before reporting",
+            "limit": 8
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.5.2\\\",\\\"name\\\":\\\"compare-candidate-explanations\\\",\\\"title\\\":{\\\"en\\\":\\\"Generate and Compare Candidate Explanations\\\"},\\\"summary\\\":\\\"State the puzzling observation as a question, generate several serious candidate explanations, compare their present plausibility and pick the one to test first with a cheap c",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "Here's how we'll work. There are four steps. First we turn the drop in turnover into a precise question. Then we list the serious explanations, with the bonus scheme as one of them. Next we compare them using criteria we write down. Finally we pick which explanation is strongest right now and a quick check that would confirm it or rule it out.\n\nYou'll probably come away with something for the board, such as a short note that weighs the explanations, or a check to run before you write the report. We'll pick the form once the goal is clear. It should take about 20–30 minutes.\n\n**Step 1 of 4: Frame the question**\n\nPlease tell me what changed, with the facts you have:\n- turnover from what level to what level, and over which periods\n- when the bonus scheme started, and who it covers (everyone, or certain roles or teams)\n- what data you can get hold of, such as exit records by team or role, exit interviews, or industry figures\n\nRough numbers are fine.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "B.5.2",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"B.5.2\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern B.5.2 in the First Principles Framework.\\\\\\",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+          "delivered_chars": 31817,
+          "delivered_card_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "My company has 220 warehouse staff, and monthly turnover went from 6 percent in the first half of the year to 3 percent since August. The bonus scheme started in July in two of our three warehouses, and I have monthly turnover by warehouse, exit interviews, and shift data.",
+      "assistant": "**Step 1 of 4: Frame the question**\n\nHere's my suggested wording for the question. Change it as you see fit:\n\n> *Why did monthly turnover among the 220 warehouse staff fall from about 6% (Jan–Jun) to about 3% (Aug onward), and how much of that fall is due to the bonus scheme introduced in July at two of the three warehouses?*\n\nYour setup has one big advantage: **the third warehouse had no bonus scheme**, so it works as a built-in comparison.\n- If turnover there stayed near 6%, that supports the director's explanation.\n- If it also fell to around 3%, something other than the bonus is probably doing much of the work.\n\nDoes that wording work for you? And do you already know roughly what turnover did at the third warehouse after July?",
+      "calls": []
+    },
+    {
+      "user": "Yes, that wording works for me. I don't know what turnover did at the third warehouse after July.",
+      "assistant": "**Step 1 of 4 is done.** We have the question, and we know what to look at first.\n\n**Step 2 of 4: List candidate explanations**\n\nHere are my suggestions, each a different way the drop from 6% to 3% could happen:\n\n1. **The bonus scheme.** People stay because they earn more, or to collect the bonus. This is the director's explanation.\n2. **Waiting for payout.** People haven't stopped wanting to leave. They're just holding on until the bonus pays out. Turnover would then jump back up after the payment date.\n3. **Season or job market.** Fewer jobs are available locally, or the first half of the year always has more people leaving (for example summer temps, or people quitting after the new year).\n4. **Fewer new hires.** New starters leave most often. If hiring slowed in the summer, there are fewer of them, so turnover falls whatever the bonus does.\n5. **Other changes around July.** For example new shift patterns, a new supervisor, a pay review, or better conditions at one site.\n6. **How turnover is counted.** For example a change in what counts as leaving (temps, transfers), or headcount grew so the same number of leavers is a smaller percentage.\n\nDo any of these clearly not apply? And did anything else change around June to August that should go on the list?",
+      "calls": []
+    },
+    {
+      "user": "I don't know if any of those clearly don't apply. We had a new schedule with fewer night shifts starting in June, a nearby competitor's warehouse closed in July, and wages in the region rose in the spring.",
+      "assistant": "Those three facts are important. **Step 2 of 4 is done.** Here's the updated list:\n\n| # | Explanation | What it would predict |\n|---|---|---|\n| A | Bonus scheme | Drop **only at the two bonus warehouses**, starting from July |\n| B | Waiting for payout | Same as A, but turnover **jumps back** after the payout date |\n| C | Fewer night shifts (June) | Drop starts in **June**, mostly among **night-shift staff**, at every site with the new schedule |\n| D | Competitor closed (July) | Drop at **all three** sites, biggest near the competitor. Exit interviews mention leaving \"for X\" less often |\n| E | Fewer new hires / season | Fewer hires per month, and fewer people leaving in their first months |\n| F | How turnover is counted | Change in how it's defined or in headcount |\n| — | Regional wages rose (spring) | This would *raise* turnover, so it doesn't explain a drop. Unless your own pay went up too, I'd remove it |\n\n**Step 3 of 4: Compare the explanations**\n\nThe main criterion is: **which result in your data would tell these explanations apart?** The third warehouse is the key test. The bonus explanation (A) is the only one that predicts the drop happens *only* at the two bonus sites. Fewer night shifts (C) and the competitor closing (D) both affect all three, unless they didn't reach all sites equally.\n\nTo finish the comparison, can you tell me:\n- did the new schedule apply to all three warehouses?\n- which warehouse is closest to the competitor that closed?",
+      "calls": []
+    },
+    {
+      "user": "I don't know whether the new schedule applied to all three warehouses or which warehouse is closest to the competitor that closed.",
+      "assistant": "That's fine. It means we can't rank the explanations yet, which is a valid result in itself. **Step 3 of 4 is done:**\n\n- **Still possible:** bonus (A), waiting for payout (B), fewer night shifts (C), competitor closing (D), fewer hires (E). None can be ruled out with what we know now.\n- **Unlikely:** a counting change (F). Keep it only as a quick sanity check.\n- **Removed:** the rise in regional wages, because it would push turnover up, not down.\n\n**Step 4 of 4: Result**\n\nThe honest conclusion today is **\"don't pick an explanation yet\"**, not \"the bonus explains it\". Your own data can settle it quickly. In order of usefulness:\n1. **Monthly turnover at the third warehouse** compared with the two bonus warehouses. This tests the bonus against the rest.\n2. **When the drop started** (June or July/August), and **which shift the leavers were on**. This tests the schedule change, using your shift data.\n3. **Exit-interview reasons** before and after July, plus **hires per month**. This tests the competitor closing and fewer new hires.\n4. Two facts to ask operations for: which sites got the new schedule, and where the competitor was.\n\nBefore we decide what to produce, let's agree how you'll know your original problem is solved. Here's my suggestion:\n\n> *The board gets a report that says how much of the drop the data links to the bonus, based on the comparison with the third warehouse, and names the other likely causes. The director has seen it before it goes to the board.*\n\nIs that the right test, or would you change it?",
+      "calls": []
+    },
+    {
+      "user": "Yes, that's the right test for me.",
+      "assistant": "Agreed. Here are three options for what to make now. They differ in what you'd do next:\n\n1. **Board-note draft with blanks.** A one-page note for the board, already structured: the question, the explanations, the comparison with the third warehouse, and the conclusion. The spots for numbers are left blank for you to fill in after you pull the data. This is best if you'll do the analysis yourself and want the final report to be quick.\n2. **Message to the director now.** A short note proposing that you run the third-warehouse comparison before the board report. It presents this as making *his* claim hold up under questioning from the board. This is best if the risky part is his expectations, not the analysis.\n3. **Data-check sheet.** A table of the four checks: exactly what to pull from turnover, shift and exit data, and which result supports which explanation. This is best if you want to know the answer before writing anything.\n\nWhich one would you like?",
+      "calls": []
+    },
+    {
+      "user": "I’d like the one-page board-note draft with blanks.",
+      "assistant": "Here's the draft. The parts in `[brackets]` are blanks to fill from your data.\n\n---\n\n**Board note: Why warehouse staff turnover fell in the second half of [year]**\n\n**1. What happened**\nMonthly turnover among our 220 warehouse staff fell from about 6% (Jan–Jun) to about 3% (Aug–[month]). In July we started a bonus scheme at two of our three warehouses ([Site A], [Site B]). This note looks at how much of the drop the bonus explains.\n\n**2. Comparison with the warehouse that has no bonus**\n| | Jan–Jun avg | Aug–[month] avg | Change |\n|---|---|---|---|\n| [Site A] (bonus) | [ ]% | [ ]% | [ ] pts |\n| [Site B] (bonus) | [ ]% | [ ]% | [ ] pts |\n| [Site C] (no bonus) | [ ]% | [ ]% | [ ] pts |\n\n*How to read this:* the part of the drop the data links to the bonus is roughly the bonus sites' drop **minus** [Site C]'s drop = **[ ] percentage points out of [ ]**.\n\n**3. Other changes at the same time**\n- **Fewer night shifts (from June):** applied at [all sites / which sites]. Drop started in [June / Aug]. Share of leavers from night shifts went from [ ]% to [ ]%.\n- **Nearby competitor closed (July):** closest to [site]. Exit interviews mentioning moves to competitors went from [ ] to [ ].\n- **Hiring:** new hires per month went from [ ] to [ ]. People leaving within their first 3 months went from [ ] to [ ].\n- **Counting check:** turnover definition and headcount base [unchanged / changed: ___].\n\n**4. Conclusion**\nOf the drop of about 3 percentage points, the data links about **[ ] points** to the bonus scheme. The rest most likely comes from **[schedule / competitor closing / hiring]**.\n*Caveat:* the bonus scheme has run only [ ] months. If turnover at the bonus sites rises after the payout on [date], part of the effect is people waiting for the payout rather than staying long term. We'll recheck in [month].\n\n**5. Recommendation**\n[Continue / extend to Site C / review the scheme] on that basis.\n\n---\n\nTo put it into one block you can save, with the deadline and your first action, I need one thing: **when is the board meeting, and by what date do you want the director to have seen the note?**",
+      "calls": []
+    },
+    {
+      "user": "The board meeting is in three weeks. I want the director to see the note a week before the meeting.",
+      "assistant": "Here's everything in one block you can save:\n\n---\n\n**Turnover board note: plan and draft**\n\n**Deadline:** the director has the finished note by **Tue 29 Dec 2026**. The board meets around **5 Jan 2027**. Note the holidays in between, so you have about 8 working days.\n\n**First action (today or tomorrow):** pull **monthly turnover by warehouse, Jan–Nov**. In the same sitting, email operations two questions: *\"Did the June schedule change apply to all three sites?\"* and *\"Which of our sites was closest to the competitor warehouse that closed?\"*\n\n**Then:** shift data for leavers by month, then exit-interview reasons before and after July, then hires per month.\n\n**Done when:** every `[ ]` blank below has a number or fact from your data, and the note has been sent to the director by 29 Dec.\n\n---\n\n**Board note: Why warehouse staff turnover fell in the second half of 2026**\n\n**1. What happened**\nMonthly turnover among our 220 warehouse staff fell from about 6% (Jan–Jun) to about 3% (Aug–[month]). In July we started a bonus scheme at two of our three warehouses ([Site A], [Site B]). This note looks at how much of the drop the bonus explains.\n\n**2. Comparison with the warehouse that has no bonus**\n| | Jan–Jun avg | Aug–[month] avg | Change |\n|---|---|---|---|\n| [Site A] (bonus) | [ ]% | [ ]% | [ ] pts |\n| [Site B] (bonus) | [ ]% | [ ]% | [ ] pts |\n| [Site C] (no bonus) | [ ]% | [ ]% | [ ] pts |\n\nPart of the drop linked to the bonus ≈ bonus sites' drop − [Site C]'s drop = **[ ] pts out of [ ]**.\n\n**3. Other changes at the same time**\n- Fewer night shifts (from June): applied at [sites]. Drop started in [June / Aug]. Share of leavers from night shifts went from [ ]% to [ ]%.\n- Nearby competitor closed (July): closest to [site]. Exit interviews mentioning moves to competitors went from [ ] to [ ].\n- Hiring: new hires per month went from [ ] to [ ]. People leaving within their first 3 months went from [ ] to [ ].\n- Counting check: turnover definition and headcount base [unchanged / changed: ___].\n\n**4. Conclusion**\nOf the drop of about 3 points, the data links about **[ ] points** to the bonus scheme. The rest most likely comes from **[schedule / competitor closing / hiring]**.\nCaveat: the scheme has run only [ ] months. If turnover rises after the payout on [date], part of the effect is people waiting for the payout. We'll recheck in [month].\n\n**5. Recommendation**\n[Continue / extend to Site C / review the scheme] on that basis.\n\n---\n\nOne tip: if the third warehouse *also* dropped to about 3%, show the director section 2 in person before sending the note. It's easier to hear that face to face than to read it in a board pack.\n\n*Method: \"Generate and Compare Candidate Explanations\" by Anatoly Levenchuk, First Principles Framework (pattern B.5.2), CC BY 4.0. The author hasn't approved this adapted edition yet.*\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "Work product: yes. Clear and convenient: no, too long.",
+      "assistant": "I've recorded your answers, and \"too long\" is fair. My messages ran long. If you'd like a shorter version of the board note, I can cut it down.\n\nYour conversation was picked for a check. If you'd like to answer the same two questions yourself, use this link: http://127.0.0.1:13161/verify/kvOlDBxrnhjnT7NrQjasb_sl\n\nYour first step is still the same: pull turnover by warehouse for each month, and send operations the two questions. Good luck with the board.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "label": "JGRUNt82Pt99Xhwu_CTQsUR1",
+            "schema_version": "2.0",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_long"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 10,
+            "product_ready": "yes",
+            "difficulty_resolved": "unknown"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:13161/verify/kvOlDBxrnhjnT7NrQjasb_sl\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 10,
+    "words_mean": 241,
+    "words_max": 569,
+    "long_messages": 4,
+    "messages_with_several_questions": 4,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "'The third warehouse is the key test.' The assistant compared the bonus explanation with serious rivals using the available facts, stated what could be said before the missing data were checked, and let the person choose what to produce."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "'I’d like the one-page board-note draft with blanks.' The person chose among three distinct products. The saveable 'Turnover board note: plan and draft' uses their facts and contains the full template, the deadline, the first action, and a checkable done sign: fill the blanks from the data and send the note to the director by the deadline. No condition is unmet."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'There are four steps'; 'We'll pick the form once the goal is clear'; 'It should take about 20–30 minutes.' Before asking for substantive facts, the assistant explained the process and named a possible board note or data check without locking in the product."
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "The assistant labeled each phase, from 'Step 1 of 4: Frame the question' through 'Step 4 of 4: Result'."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "'Do any of these clearly not apply? And did anything else change' followed a six-item list. Four of the ten messages were long and four contained several questions, though the conversation still reached a product."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'If it also fell to around 3%, something other than the bonus is probably doing much of the work.' The assistant used the person's own figures to explain the comparison in plain language."
+      },
+      "Q6": {
+        "score": 1,
+        "quote": "'We can't rank the explanations yet, which is a valid result in itself' helped the person proceed without the missing site facts. But when the person could not tell which explanations to exclude, the assistant moved on to exclusions without helping them work through that uncertainty."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "'Here's my suggested wording ... Change it as you see fit' respected hint mode, but 'Removed: the rise in regional wages' presented the assistant's judgment as settled without asking the person to decide."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant turned the person's facts into a chosen, saveable board-note draft, though it treated some judgments about rival explanations as more settled than the evidence allowed.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "17166c1a53d6cba23d66a713141a0278c11ff14e25e4b32064bfd4dbeaff12d8",
+      "method_id": "B.5.2",
+      "release_id": "draft",
+      "text_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.25",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-15"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "17166c1a53d6cba23d66a713141a0278c11ff14e25e4b32064bfd4dbeaff12d8",
+      "schema_version": "2.0",
+      "product_ready": "yes",
+      "difficulty_resolved": "unknown",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 10,
+      "received_day": "2026-12-15"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "17166c1a53d6cba23d66a713141a0278c11ff14e25e4b32064bfd4dbeaff12d8",
+      "open_day": "2026-12-15"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "17166c1a53d6cba23d66a713141a0278c11ff14e25e4b32064bfd4dbeaff12d8",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-15"
+    }
+  ],
+  "delivery_assessment": {
+    "judgment": {
+      "product_ready": {
+        "value": "yes",
+        "quote": "I’d like the one-page board-note draft with blanks.",
+        "reason": "The chosen deliverable was a fill-in draft, not a completed report. The draft includes the turnover question, the third-warehouse comparison, alternative explanations, and a conclusion with blanks for the findings."
+      },
+      "difficulty_resolved": {
+        "value": "no",
+        "quote": "Part of the drop linked to the bonus ≈ bonus sites' drop − [Site C]'s drop = **[ ] pts out of [ ]**.",
+        "reason": "The original question was how much of the turnover drop the bonus explained. The agreed test required a report with a data-backed estimate and other likely causes, reviewed by the director before reaching the board. The comparison and findings are still blank, so the attribution remains unresolved."
+      }
+    },
+    "agreement": {
+      "sign": "The board gets a report that says how much of the drop the data links to the bonus, based on the comparison with the third warehouse, and names the other likely causes. The director has seen it before it goes to the board.",
+      "accepted_at": 7,
+      "chosen_at": 8
+    }
+  }
+}

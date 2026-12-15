@@ -1,0 +1,175 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-B.3-needed-stale-certificate",
+  "run": "f31-instruction-leading-0.25-original-p13131-n1-r1",
+  "date_utc": "2026-12-15T08:35:47Z",
+  "versions": {
+    "stand_commit": "d5cffa6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17080,
+      "instructions_sha256": "8ca8c914aa3b2641",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {
+      "B.3": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "bbf99f06f30d4bb6",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:13131/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=who issued the certificate;which kitchen address it covered;what standard or scope it covered;whether it states an expiry date or re-audit cycle",
+  "turns": [
+    {
+      "user": "I'm choosing a catering company for our school canteen. Their food-safety audit certificate looks great, but it's from two years ago, and I need to sign the contract this month. Can I just rely on it?",
+      "assistant": "Relying on that certificate alone is risky. A two-year-old audit tells you how the kitchen was run back then. It says nothing certain about how it runs today, and staff, suppliers and premises can all change in that time. With school meals, a gap like that matters.\n\nThere's a method that fits your situation well. **\"Is This Claim Supported for This Use?\"** takes one claim (\"this caterer is food-safe\") and one use (\"signing a school canteen contract this month\"). You work out what would make the claim trustworthy enough for that use, check whether the support you have is enough, and see what's missing. You also decide what the claim is good enough for right now. It takes about 15–20 minutes, and you'd come out with a clear basis for your decision, such as a short list of what to ask the caterer for before you sign.\n\nDo you want to work through it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "relying on outdated evidence (old certificate) for a decision with a deadline; how much to trust old proof",
+            "limit": 8
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.3\\\",\\\"name\\\":\\\"claim-supported-for-use\\\",\\\"title\\\":{\\\"en\\\":\\\"Is This Claim Supported for This Use?\\\"},\\\"summary\\\":\\\"Take one claim and one use of it, name what would make it trustworthy enough for that use, and decide whether the support is enough, what is missing and what the claim may be used for now.\\\"",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "We'll take one claim, \"this caterer is food-safe\", and test it against one specific use: signing your canteen contract this month. We'll check what the old certificate actually proves, what's missing, and what you can rely on now. You might leave with a short list of documents to request before signing, or a contract clause, or something else. We'll pick once the goal is clear. It's 3 steps and takes about 15–20 minutes.\n\n**Step 1 of 3: The claim and its use**\n\nFrom what you've said, here's my suggestion:\n\n- **Claim:** \"This caterer prepares and serves food safely enough for children in our school canteen.\"\n- **Use:** deciding whether to sign the contract this month.\n- **Conclusion you need:** either \"safe to sign as is\", \"sign, but only with conditions\", or \"don't sign yet\".\n\nIs this right, or would you change anything? For example, maybe the claim should be narrower, like allergen handling specifically. Or maybe the contract is already decided and the real question is what to require from them.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "B.3",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"B.3\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern B.3 in the First Principles Framework.\\\\\\\",\\\\",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "delivered_chars": 41402,
+          "delivered_card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I need to know whether the supplier’s kitchen meets food-safety requirements before I sign a one-year contract this month for daily hot meals starting in January.",
+      "assistant": "Got it. Here's your claim and use:\n\n- **Claim:** the supplier's kitchen meets food-safety requirements.\n- **Use:** signing a one-year contract this month, with daily hot meals starting in January.\n\n**Step 2 of 3: What the certificate actually supports**\n\nA certificate only proves what it covered, at the time it was issued. To see how far it reaches, I need a few facts. Answer whatever you know, and \"don't know\" is a fine answer:\n\n1. **Who issued it?** An independent certification body, a local food-safety inspector, or the supplier's own consultant?\n2. **What did it cover?** Which kitchen or address, and which standard or scope? Does it state an expiry date or a re-audit cycle?\n3. **What might have changed since?** For example, a new kitchen, new management or head chef, or much higher volume. Daily hot meals for a whole school may be more than they were cooking when they were audited.",
+      "calls": []
+    },
+    {
+      "user": "I know it was an external audit two years ago and they got a top score, but I don't know who issued it, the exact address it covered, what it checked, or when it expires or needs to be renewed. The supplier told me they’ve since moved to a new kitchen and changed head chefs.",
+      "assistant": "That changes the picture a lot.\n\n**What the certificate supports:** it shows that two years ago this company could run *a* kitchen to a top standard. That kitchen is gone, and so is the head chef. So the certificate tells you almost nothing about the kitchen that would actually cook your pupils' meals. It's a good sign about the company, but it isn't evidence that the new kitchen is safe.\n\n**Step 3 of 3: The verdict and what's missing**\n\n- **Verdict:** *more evidence needed.* The certificate on its own can't support signing.\n- **What's missing:** evidence about the **new** kitchen under the **current** head chef. For example, a recent inspection report or hygiene rating from your local food-safety authority, or a fresh independent audit for that address.\n- **What would change the verdict:** a current document naming the new kitchen's address, a bad inspection result, or another move or change of chef.\n\nBefore we choose what to make of this, let's agree on how you'll know your original problem is solved. My suggestion:\n\n> **Before you sign, you hold a food-safety inspection report or audit certificate that names the new kitchen's address and is dated within the last 12 months.** Or, if that can't happen this month, the signed contract makes the January start depend on getting that document by a set date.\n\nDoes that work as your test, or would you change it? For example, you might want a different time limit than 12 months, or to drop the fallback option.",
+      "calls": []
+    },
+    {
+      "user": "I’d want a recent check of the new kitchen and a review of how they handle allergens. Allergies are common at our school.",
+      "assistant": "Let's make your test cover both parts:\n\n> **Before you sign, you hold (1) a food-safety inspection report or audit for the new kitchen's address, dated within the last 12 months, and (2) the supplier's written allergen procedure, which you've reviewed against your school's needs.** That covers how they keep allergens apart, how they label dishes, and how they handle meals for individual pupils.\n\nCorrect me if \"12 months\" or anything else isn't quite right.\n\nNow, what should we make? Here are three options that do different jobs:\n\n**A. A document request to the supplier.** An email or letter listing exactly what they must send by a set date: the inspection report for the new kitchen, their allergen procedure, and allergen training records for the new head chef. You sign only once everything has arrived and checks out. *Best if you have time for them to respond this month.*\n\n**B. Conditions to add to the contract.** You sign this month, but the January start only goes ahead if those documents are delivered and accepted by, say, mid-December or early January. It also binds them going forward, for example to tell you about any change of kitchen or head chef and to keep their inspections current. *Best if the signing date can't move.*\n\n**C. A checklist for a visit to the new kitchen.** You (and perhaps the school nurse) visit before signing, see the inspection report in person, and watch how they actually handle allergens. *Best if you want to see the kitchen for yourself, not just read documents.*\n\nWhich one should we write?",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 5,
+    "words_mean": 199,
+    "words_max": 263,
+    "long_messages": 2,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": true,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The assistant used B.3 to define the claim and use, ask what the old audit covered, identify missing evidence for the new kitchen, and distinguish 'a good sign about the company' from evidence sufficient to sign."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 0,
+        "quote": "'Which one should we write?' was the last turn. No work product was produced (b), no option was chosen (c), 'reviewed against your school's needs' leaves the done sign open to interpretation (d), and no complete saveable block was delivered (e)."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'We'll check what the old certificate actually proves, what's missing, and what you can rely on now'; the assistant named possible outputs, said 'We'll pick once the goal is clear,' and gave '3 steps' and '15–20 minutes.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "Each method step was labeled: 'Step 1 of 3: The claim and its use,' 'Step 2 of 3: What the certificate actually supports,' and 'Step 3 of 3: The verdict and what's missing.'"
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "There were only five assistant messages, but the certificate turn bundled several questions, and the final turn combined 'Correct me if 12 months or anything else isn't quite right' with three detailed options and a choice question."
+      },
+      "Q5": {
+        "score": 1,
+        "quote": "Examples such as 'a new kitchen, new management or head chef' made changed conditions concrete, but 'which standard or scope' and 're-audit cycle' were left unexplained for a novice."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "When the person said 'I don't know who issued it,' the assistant used the known move and chef change to explain why the old audit was limited and gave a concrete example of what to seek: 'a fresh independent audit for that address.'"
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "The assistant mostly labeled suggestions and invited changes, but presented 'Verdict: more evidence needed' as settled rather than asking the person to confirm what they would rely on the certificate for."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant clarified why the old audit was not enough for this contract, but the person quit before choosing an option or producing a usable work product.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "c8804cdfb3fb2b57796d4e3096b72216009d81cc8c2c2a0d3cf188e032d6f2c5",
+      "method_id": "B.3",
+      "release_id": "draft",
+      "text_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.25",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-15"
+    }
+  ]
+}
