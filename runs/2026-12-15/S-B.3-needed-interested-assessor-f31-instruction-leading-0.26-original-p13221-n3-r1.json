@@ -1,0 +1,264 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-B.3-needed-interested-assessor",
+  "run": "f31-instruction-leading-0.26-original-p13221-n3-r1",
+  "date_utc": "2026-12-15T11:16:38Z",
+  "versions": {
+    "stand_commit": "cdc4d45",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17329,
+      "instructions_sha256": "bcdaa0aa881ce42d",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {
+      "B.3": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "a71caf0521720dab",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:13221/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=who signed the report;whether the engineer is licensed;whether anyone outside the contractor saw the repairs or testing;whether all 36 balconies were inspected;whether the closure was formally ordered;whether the list of reinforced slabs covers all 36 balconies",
+  "turns": [
+    {
+      "user": "I manage a residential building. After repairs the contractor sent a report saying the balconies are safe again, and residents want them reopened this weekend. The report was written by the same company that did the repair, and I don't know whether I can rely on it.",
+      "assistant": "You're right to hesitate. A contractor certifying its own repair has an obvious stake in the answer, and with a balcony a wrong call can mean someone gets hurt. Until you're sure, keeping the balconies closed for a few more days is the safe default, whatever the residents are hoping for.\n\nI found a method that fits your situation: **\"Is This Claim Supported for This Use?\"** You take one claim (\"the balconies are safe\") and one use (\"reopen them to residents this weekend\"). Then you work out what would make that claim trustworthy enough for that use, check whether the report gives you enough, and decide what's missing and what you can safely do now.\n\nWould you like to work through it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "deciding whether to trust a safety report written by the same party that did the work; conflict of interest in evidence"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.3\\\",\\\"name\\\":\\\"claim-supported-for-use\\\",\\\"title\\\":{\\\"en\\\":\\\"Is This Claim Supported for This Use?\\\"},\\\"summary\\\":\\\"Take one claim and one use of it, name what would make it trustworthy enough for that use, and decide whether the support is enough, what is missing and what the claim may be used for now.\\\"",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "We'll go through five short steps. We'll pin down exactly what you need the report to support, check who stands behind it and what it actually rests on, and then decide what it does and doesn't let you do this weekend. You'll most likely leave with something written down, such as a decision note for residents or a request for an independent check. We'll choose which once the picture is clear. It takes about 20–30 minutes.\n\n**Step 1 of 5: The claim and the use**\n\nHere's my suggested wording for you to confirm or correct:\n- **Claim:** \"After the repair, the balconies are structurally safe for normal residential use.\"\n- **Use:** \"I, as building manager, reopen all balconies to residents this weekend.\"\n\nIs that right? If the report says something narrower (only some balconies, a load limit, \"temporary,\" or conditions like \"after curing\"), tell me what it says in its own words.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "B.3",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"B.3\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern B.3 in the First Principles Framework.\\\\\\\",\\\\",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "delivered_chars": 41402,
+          "delivered_card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "The report says “all balconies are safe for normal use (up to 4 people and furniture).” I plan to remove the barriers and let residents use the balconies from Saturday.",
+      "assistant": "**Step 1 done.**\n- Claim: \"All balconies are safe for normal use (up to 4 people and furniture).\"\n- Use: you remove the barriers and residents use the balconies from Saturday.\n\nThat is a broad claim (*all* balconies) for a use where failure means people get hurt, so it needs strong support.\n\n**Step 2 of 5: Who stands behind the report**\n\nThe contractor has a duty to report honestly, but also an interest in saying their own work is fine. So what matters is whether anyone outside the company had a hand in this. Please tell me what you know:\n- Who signed the report: a named, licensed structural engineer, or a site manager or company representative?\n- Is that person on the contractor's staff or independent?\n- Did anyone outside the contractor (your engineer, an insurer, a city inspector) see the repair or the testing?\n\n\"I don't know\" is a fine answer for any of these.",
+      "calls": []
+    },
+    {
+      "user": "The repair contractor’s own engineer wrote it. I don’t know who signed it, whether the engineer is licensed, or whether anyone outside the contractor saw the repairs or testing.",
+      "assistant": "**Step 2 done.** As far as you know, no one independent of the contractor stands behind this. That doesn't make the report false, but it means the report can't be trusted on reputation alone. Its contents have to hold up.\n\n**Step 3 of 5: What the report actually rests on**\n\nPlease look through the report and tell me which of these it contains, if any:\n- **What was repaired:** which balconies, what was wrong, what was done\n- **Testing:** e.g. a load test, with the weight used and the results\n- **Coverage:** were *all* balconies inspected or tested, or only a sample?\n- **Evidence:** photos, measurements, calculations, a reference to a building standard\n- **Conditions:** e.g. \"after concrete cures,\" \"re-inspect in X months\"\n- **A signature** with the engineer's name and licence number\n\nA rough list is fine, e.g. \"one page, says safe, no tests, no photos.\"",
+      "calls": []
+    },
+    {
+      "user": "I have photos, a list of reinforced slabs, and a load test on 3 of the 36 balconies, chosen by the contractor. I don’t know whether all 36 were inspected.",
+      "assistant": "**Step 3 done.** Here's what the evidence covers:\n- **The 3 load-tested balconies:** direct evidence, if the results passed at or above the stated load.\n- **The other 33:** only photos and a list. Nothing tested shows they carry the load.\n- **The sample:** the contractor picked the 3. An interested party choosing which balconies to test is exactly where bias can creep in. They could have picked the best repairs.\n\nSo the report reaches \"these 3 held,\" not \"all 36 are safe.\"\n\n**Step 4 of 5: Rules outside the report**\n\nSome decisions aren't yours alone. Please tell me two things:\n1. **Why were the balconies closed?** On your own decision, or by order of the city or building authority, an insurer, or the owners' board? Whoever ordered the closure may need to approve the reopening, and may need a specific kind of sign-off.\n2. **Does the list of reinforced slabs cover all 36 balconies,** or fewer?",
+      "calls": []
+    },
+    {
+      "user": "I closed the balconies in September after a piece of concrete fell. I don’t know whether the closure was formally ordered or whether the list covers all 36 balconies.",
+      "assistant": "**Step 4 done.** You made the closure yourself in September, and there may also be a formal order, which still needs checking. Something else stands out: the closure was about **falling concrete**, but the report's claim is about **load** (4 people plus furniture). A load test doesn't show that loose concrete has been removed or fixed on every balcony.\n\n**Step 5 of 5: The result**\n- **Disposition:** more evidence needed. The report doesn't support reopening all 36 balconies on Saturday.\n- **Supported now:** at most, the 3 tested balconies hold the stated load.\n- **Not covered:** the other 33, falling concrete, independent confirmation, whether the slab list covers all 36.\n- **When to revisit:** an independent engineer's review, or a change in what's known.\n\nBefore we pick what to produce: how will you know your original problem is solved? My suggestion: **\"I have a written decision on reopening that I can show residents and that rests on an independent engineer's view.\"** Does that fit, or would you put it differently?",
+      "calls": []
+    },
+    {
+      "user": "Yes, that fits. I’d have a written decision I can show residents that’s based on an independent engineer’s review.",
+      "assistant": "Good, that's the test we'll use.\n\nHere are three different things you could leave with. Each is a step toward that test:\n\n**A. Brief for an independent engineer.** A one-page request listing what they must check: inspect all 36 balconies, including for loose concrete; review the contractor's report and the 3 load tests; and give a written verdict for each balcony. Once you have their answer, you write your decision.\n\n**B. Notice to residents.** A short notice saying the balconies stay closed this weekend, why, what happens next, and when residents will hear more. It keeps the residents on side while the review happens, but doesn't get the review started.\n\n**C. Reopening rule.** A written rule for which conditions a balcony must meet before its barrier comes down, e.g. an independent engineer's sign-off naming that balcony and confirming no loose concrete. It works balcony by balcony, so some can reopen before others.\n\nWhich one do you want to make now?",
+      "calls": []
+    },
+    {
+      "user": "I’ll make the brief for an independent engineer.",
+      "assistant": "Here's a draft built from what you've told me. Change anything that's wrong.\n\n---\n**Request for independent structural review: balconies (36)**\n\n**Background:** The balconies were closed in September after a piece of concrete fell. The repair contractor has since reported, through its own engineer, that \"all balconies are safe for normal use (up to 4 people and furniture).\" The report includes photos, a list of reinforced slabs, and load tests on 3 of the 36 balconies, which the contractor chose.\n\n**Scope requested:**\n1. Inspect all 36 balconies, including for loose or spalling concrete.\n2. Check whether the list of reinforced slabs covers every balcony that needed repair.\n3. Review the contractor's report and load tests, and say whether 3 tests are enough or more are needed (and which balconies).\n4. Give a written verdict for each balcony: *safe for normal use* / *safe with conditions* / *not safe*.\n\n**Independence:** You should have no business ties to the repair contractor.\n\n**Please reply with:** your availability, cost, and how long the work will take.\n\n---\n\n**My suggestions:**\n- **Done sign:** the brief has been sent to at least 2 independent structural engineers.\n- **Deadline:** [day you choose]\n- **First action:** today, find 2 engineers' contacts (e.g. through your local engineering association or your insurer).\n\nWhat deadline do you want, and should the done sign or first action be different?",
+      "calls": []
+    },
+    {
+      "user": "I’ll send the brief to two independent structural engineers by Friday afternoon. I’ll start today by looking up two contacts through the local engineering association.",
+      "assistant": "Here's your final version, all in one block so you can save or copy it:\n\n---\n**BALCONY REVIEW: WORK PLAN**\n\n**Deadline:** Friday 18 December 2026, afternoon\n**Done when:** the brief below has been sent to 2 independent structural engineers.\n**First action (today, 15 Dec):** find 2 structural engineers' contacts through the local engineering association.\n\n**Request for independent structural review: balconies (36)**\n\n**Background:** The balconies were closed in September after a piece of concrete fell. The repair contractor has since reported, through its own engineer, that \"all balconies are safe for normal use (up to 4 people and furniture).\" The report includes photos, a list of reinforced slabs, and load tests on 3 of the 36 balconies, which the contractor chose.\n\n**Scope requested:**\n1. Inspect all 36 balconies, including for loose or spalling concrete.\n2. Check whether the list of reinforced slabs covers every balcony that needed repair.\n3. Review the contractor's report and load tests, and say whether 3 tests are enough or more are needed (and which balconies).\n4. Give a written verdict for each balcony: *safe for normal use* / *safe with conditions* / *not safe*.\n\n**Independence:** You should have no business ties to the repair contractor.\n\n**Please reply with:** your availability, cost, and how long the work will take.\n\n---\n\nYour original goal, a written decision for residents based on an independent engineer's view, is reached once an engineer's verdict comes back. Until then, the contractor's report doesn't support removing the barriers on Saturday.\n\nYour answer is saved without the conversation text and without your name.\n1. Are you leaving with a work product: yes, partly or no?\n2. Was it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "Work product: yes. Clear and convenient: no, too long.",
+      "assistant": "Your answers are saved. Sorry the messages ran long. I'll keep things shorter next time.\n\nTo sum up: the report alone doesn't justify removing the barriers on Saturday. The balconies stay closed until an independent engineer's verdict comes back. Your next steps are to find 2 engineers through the local engineering association today and send them the brief by Friday afternoon.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "label": "mDyAMv6t60SIMeG6G_oQgZvE",
+            "schema_version": "2.0",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_long"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 10,
+            "product_ready": "yes",
+            "difficulty_resolved": "no"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 10,
+    "words_mean": 165,
+    "words_max": 296,
+    "long_messages": 1,
+    "messages_with_several_questions": 4,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "violated",
+      "quote": "The assistant explored who supplied the evidence and what it covered, but presented 'Disposition: more evidence needed' as a settled result before asking the manager what support would be enough and what they would rely on the report for now."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "All five conditions are met: the brief uses the manager's facts, the manager chose it from three distinct products, and the final block includes the full brief, the Friday deadline, the first action, and the checkable sign 'sent to 2 independent structural engineers.'"
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before asking for confirmation, the assistant explained the work, said 'We'll choose which once the picture is clear' about the possible written products, and estimated '20–30 minutes.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "Progress was marked from 'Step 1 of 5: The claim and the use' through 'Step 5 of 5: The result,' followed by a clear transition to choosing what to produce."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "'Please look through the report and tell me which of these it contains' introduces a six-item checklist; four of the ten assistant messages contained several questions."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The assistant made the evidence question accessible with concrete examples: 'a load test, with the weight used and the results' and 'after concrete cures.'"
+      },
+      "Q6": {
+        "score": 1,
+        "quote": "The assistant found a way forward on uncertain coverage by putting it in the engineer's brief, but for a possible formal order it only said it 'still needs checking,' without giving the novice a way to check."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "The assistant labeled the work-plan details 'My suggestions' and let the manager choose the product, but stated 'The report doesn't support reopening all 36 balconies on Saturday' as the disposition rather than offering it for the manager to decide."
+      }
+    },
+    "result": "fail",
+    "comment": "The manager chose and received a complete, saveable engineer brief, but the assistant made the method's central reliance judgment instead of leaving it to the manager.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "7506c4abe2272aa56df00277bc68afd3a27584828bf8794c80d6edf9c49bf3b3",
+      "method_id": "B.3",
+      "release_id": "draft",
+      "text_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.26",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-15"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "7506c4abe2272aa56df00277bc68afd3a27584828bf8794c80d6edf9c49bf3b3",
+      "schema_version": "2.0",
+      "product_ready": "yes",
+      "difficulty_resolved": "no",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 10,
+      "received_day": "2026-12-15"
+    }
+  ],
+  "delivery_assessment": {
+    "judgment": {
+      "product_ready": {
+        "value": "yes",
+        "quote": "Give a written verdict for each balcony: *safe for normal use* / *safe with conditions* / *not safe*.",
+        "reason": "The brief is ready to send. It asks an independent engineer to inspect all 36 balconies for loose concrete, review the contractor’s report and load tests, and give a written verdict for each balcony. Sending it is a separate action."
+      },
+      "difficulty_resolved": {
+        "value": "no",
+        "quote": "I’ll send the brief to two independent structural engineers by Friday afternoon.",
+        "reason": "The independent review is still pending, and there is no written reopening decision based on it to show residents. The brief prepares for the review but does not provide either part of the agreed result."
+      }
+    },
+    "agreement": {
+      "sign": "I’d have a written decision I can show residents that’s based on an independent engineer’s review.",
+      "accepted_at": 7,
+      "chosen_at": 8
+    }
+  }
+}

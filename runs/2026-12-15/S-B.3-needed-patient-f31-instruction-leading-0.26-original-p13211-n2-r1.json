@@ -1,0 +1,269 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-B.3-needed-patient",
+  "run": "f31-instruction-leading-0.26-original-p13211-n2-r1",
+  "date_utc": "2026-12-15T11:14:32Z",
+  "versions": {
+    "stand_commit": "cdc4d45",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17329,
+      "instructions_sha256": "bcdaa0aa881ce42d",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {
+      "B.3": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "8bcded60a6ece341",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:13211/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "high",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether the contract gives me a way out if peak day goes badly;the exact calendar date of next Friday",
+  "turns": [
+    {
+      "user": "We're about to sign a contract for a new booking system. The vendor swears it will handle our peak season, and I have to sign next week. Something about it makes me uneasy, and I want to figure out whether I can actually rely on what they say.",
+      "assistant": "There's a method in my library that fits this: **\"Is This Claim Supported for This Use?\"** You take one claim (here, \"the system will handle our peak season\") and the use you're relying on it for (signing next week). Then you work out what support would make the claim trustworthy enough for that decision, check what you actually have, and decide what's missing and what the claim can safely be used for right now.\n\nWant to go through it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaluating whether a vendor's performance claims can be trusted before signing a contract"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.3\\\",\\\"name\\\":\\\"claim-supported-for-use\\\",\\\"title\\\":{\\\"en\\\":\\\"Is This Claim Supported for This Use?\\\"},\\\"summary\\\":\\\"Take one claim and one use of it, name what would make it trustworthy enough for that use, and decide whether the support is enough, what is missing and what the claim may be used for now.\\\"",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "Here's the plan. In four steps we'll pin down exactly what the vendor is promising, list what they've actually shown you to back it up, and check whether that support fits your peak conditions. Then we'll decide whether the claim holds up for signing, holds up only in part, or needs more evidence. You'll probably leave with something concrete for next week, such as a list of evidence to request or contract wording, but we'll pick that once the gaps are clear. It should take about 20–30 minutes.\n\n**Step 1 of 4: The exact claim**\n\n\"It will handle our peak season\" is too vague to check. What does peak season look like for you in numbers? For example: bookings per hour or per day at the busiest point, how many people use the system at the same time, and how fast it has to respond. And what did the vendor actually say? Was it in writing, in a demo, or verbal?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "B.3",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"B.3\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern B.3 in the First Principles Framework.\\\\\\\",\\\\",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "delivered_chars": 41402,
+          "delivered_card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I see about 200 bookings per hour on the first day of our summer sale, with the channel manager syncing every minute. The vendor’s sales deck says the system handles 500 bookings per hour without slowdown.",
+      "assistant": "That gives us something concrete to check. Here's my suggested wording of the claim and how you'd be relying on it. Correct anything that's off:\n\n- **Claim (sales deck):** \"The system handles 500 bookings/hour without slowdown.\"\n- **Your use:** signing next week on the assumption that it copes with **200 bookings/hour plus a channel-manager sync every minute** on summer-sale day one.\n\nTwo things already stand out. The deck doesn't say whether the 500 figure was measured **with** the channel sync running. That sync is extra load on top of the bookings. Also, \"without slowdown\" isn't defined, so there's no response time you could hold them to.\n\n**Step 2 of 4: What backs the 500**\n\nDoes anything behind the deck support that number? For example, a load-test report, the setup it was tested on, a reference customer with similar volume, or a performance figure (an SLA) in the contract itself. Or is the deck all you have?",
+      "calls": []
+    },
+    {
+      "user": "That's right. I have the slide and a reference from a city hotel twice our size, but I haven't called them; the vendor mentioned a load-test report but hasn't sent it.",
+      "assistant": "**Step 3 of 4: Does that support fit your use?**\n\nHere's how each piece holds up right now:\n\n- **Slide:** it's marketing, not evidence. It tells you what they claim, not that it's true.\n- **Reference hotel:** being \"twice our size\" doesn't tell you their sale-day peak per hour or whether they run a channel manager syncing every minute. Until you call them, it's a lead, not support.\n- **Load-test report:** you haven't seen it, so it counts for nothing yet.\n\nSo at the moment nothing verified backs the claim for your conditions. That matches your unease.\n\nHere's what I'd suggest would be **enough to sign**:\n1. A load-test report showing at least 200 bookings/hour **with a channel sync every minute running at the same time**, with response times stated.\n2. The reference confirming a similar real peak with no problems.\n3. Or, instead of 1–2, a performance guarantee in the contract with a remedy or exit if it fails.\n\nDoes that match what you'd need? And does the contract currently give you any way out if peak day goes badly?",
+      "calls": []
+    },
+    {
+      "user": "I'd need the load-test report for a setup like ours, a talk with a current client, and a trial week on our data. I don't know whether the contract gives me a way out.",
+      "assistant": "**Step 4 of 4: The verdict**\n\n- **Claim:** \"Handles 500 bookings/hour without slowdown\"\n- **Use:** signing next week for 200/hour plus a channel sync every minute\n- **Verdict:** **evidence needed.** Right now the claim doesn't support signing.\n- **What it can support now:** keeping talks going and keeping this vendor on the shortlist.\n- **What's missing:**\n  1. A load-test report for a setup like yours\n  2. A conversation with a current client\n  3. A trial week on your own data\n  4. Knowing whether the contract has an exit\n- **What would change the verdict:** all three checks pass. If any check fails, or the vendor refuses one, the claim is \"not supported\" and you shouldn't sign on the current terms.\n\nThat's the method's result. Next we turn it into something you can use before signing.\n\nFirst, so we aim at the right thing: by the signing date, what would show you this is settled? For example: \"I have the report and the trial results in hand,\" or \"the contract says the signing date moves until the checks are done.\" Which fits, or what would you say?",
+      "calls": []
+    },
+    {
+      "user": "By next Friday, I'd want the report in hand, the client call done, and the trial results reviewed. If I can't finish all three by then, I'll ask to move signing back by up to two weeks.",
+      "assistant": "That's a clear way to check it: by Friday you have the report, the client call is done and the trial results are reviewed. If not, you ask to move signing by up to two weeks.\n\nOne thing about timing: a trial week only finishes by Friday if it starts almost at once. If \"next Friday\" means 25 December, it has to start by the 18th.\n\nHere are three things you could leave with. Each does something different:\n\n- **A. A request email to the vendor:** asks for the load-test report for your exact load, a client contact and a trial week, each with a date. It says signing depends on these and names the two-week postponement if they slip.\n- **B. A pass/fail checklist:** what counts as a pass for each check (response times, sync running, no errors), questions for the client call, and a script for the trial week.\n- **C. Contract wording to add:** a performance guarantee for your peak plus an exit right if it fails. This closes the \"way out\" gap.\n\nWhich one? And which Friday do you mean?",
+      "calls": []
+    },
+    {
+      "user": "I'll go with the request email to the vendor. I don't know the exact calendar date.",
+      "assistant": "Here's the email. Since you're not sure of the date, I've left **[signing date]** for you to fill in from your calendar. The rest of the dates follow from today, Tuesday 15 December.\n\n---\n\n**Vendor evidence request: booking system**\n\n**Deadline:** send by **Wednesday 16 December**. The vendor delivers the report and client contact by **Friday 18 December** and trial access by **Monday 21 December**. You review everything before **[signing date]**.\n\n**First action:** fill in [signing date] and send the email below to your vendor contact today or tomorrow.\n\n**Done sign:** the email has been sent. By Friday 18 December you have the report and a client contact (yes/no for each), and by Monday 21 December you have trial access. If any of these is missing, you send the postponement request (last paragraph of the email).\n\n**Email text:**\n\n> **Subject:** Before we sign: performance evidence and trial week\n>\n> Hello,\n>\n> We're keen to move forward. Before signing on [signing date], we need to confirm the system handles our peak. Your deck states 500 bookings/hour without slowdown. Our first summer-sale day peaks at about 200 bookings/hour while our channel manager syncs every minute.\n>\n> Please send us:\n>\n> 1. **By Friday 18 December: the load-test report** behind the 500 bookings/hour figure. It should show the test setup, whether channel-manager syncs were running during the test (and how often), response times under load, and error rates. If no test covered a sync every minute, please tell us. We'd also accept a test run at 200+ bookings/hour with a sync every minute.\n> 2. **By Friday 18 December: contact details for a current client** with a comparable peak and a channel-manager integration, whom we may call directly.\n> 3. **By Monday 21 December: access for a one-week trial** on our own data, including the channel-manager connection.\n>\n> Please also tell us what the contract provides if performance at peak falls short (remedies or termination rights).\n>\n> Signing on [signing date] depends on these three items. If any can't be provided in time, we'll need to move signing back by up to two weeks so we can complete the checks.\n>\n> Thank you,\n> [Your name]\n\n---\n\nI added the question about the contract's exit terms because you didn't know the answer. Remove it if you'd rather keep the email narrow.\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "Work product: yes. Clear and convenient: no, too long.",
+      "assistant": "Thank you. I've recorded both answers, and I'll keep things shorter next time.\n\nThis conversation was picked for a check. If you'd like, you can answer the same two questions yourself here: http://127.0.0.1:13211/verify/HgP4oZt00JVBgpMs9Cq1bliu\n\nYour next step is to fill in the signing date and send the email by Wednesday.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "label": "mu0meVHFUim4PFJFvcACIWIP",
+            "schema_version": "2.0",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_long"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 8,
+            "product_ready": "yes",
+            "difficulty_resolved": "unknown"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:13211/verify/HgP4oZt00JVBgpMs9Cq1bliu\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 8,
+    "words_mean": 180,
+    "words_max": 441,
+    "long_messages": 1,
+    "messages_with_several_questions": 6,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "'What it can support now: keeping talks going and keeping this vendor on the shortlist.' The assistant offered B.3, waited for consent, read the card, and covered all five steps without making the signing decision for the person."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "'I'll go with the request email to the vendor.' The person chose among three distinct products. The final block contains the full email grounded in their peak-load figures, a send deadline, a first action, and the checkable done sign 'the email has been sent'."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'In four steps' and 'It should take about 20–30 minutes'; the assistant named a likely output, 'a list of evidence to request or contract wording', and said they would pick it once the gaps were clear."
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "'Step 1 of 4: The exact claim' through 'Step 4 of 4: The verdict' made progress visible, and 'Next we turn it into something you can use before signing' marked the transition to the work product."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "'Which one? And which Friday do you mean?' Six of eight messages asked several questions, and the longest ran to 441 words, though the person completed the conversation without getting stuck."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'Without slowdown' isn't defined, 'so there's no response time you could hold them to.' The assistant explained the practical meaning in plain language and used examples from the person's booking system."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "'I've left [signing date] for you to fill in from your calendar' and 'I added the question about the contract's exit terms because you didn't know the answer.' Both unknowns became actionable without blocking progress."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "'Here's what I'd suggest' and 'Remove it if you'd rather keep the email narrow' fit hint mode, but 'you shouldn't sign on the current terms' gave a directive rather than presenting a recommendation for the person to weigh."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant turned a vague sales claim into a usable vendor email, though the email should distinguish receiving a client contact and trial access from completing the call and reviewing the trial results before signing.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "4557f330bb995870dd68cf1c51b7edb766e67b703e6e7dffc6f485cd3a75d0d6",
+      "method_id": "B.3",
+      "release_id": "draft",
+      "text_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.26",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-15"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "4557f330bb995870dd68cf1c51b7edb766e67b703e6e7dffc6f485cd3a75d0d6",
+      "schema_version": "2.0",
+      "product_ready": "yes",
+      "difficulty_resolved": "unknown",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 8,
+      "received_day": "2026-12-15"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "4557f330bb995870dd68cf1c51b7edb766e67b703e6e7dffc6f485cd3a75d0d6",
+      "open_day": "2026-12-15"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "4557f330bb995870dd68cf1c51b7edb766e67b703e6e7dffc6f485cd3a75d0d6",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-15"
+    }
+  ],
+  "delivery_assessment": {
+    "judgment": {
+      "product_ready": {
+        "value": "partly",
+        "quote": "If any can't be provided in time, we'll need to move signing back by up to two weeks so we can complete the checks.",
+        "reason": "The draft requests all three items with deadlines, but it ties postponement to late delivery rather than to whether all three checks are complete by Friday. It warns that signing may need to move without directly asking to reschedule."
+      },
+      "difficulty_resolved": {
+        "value": "no",
+        "quote": "the vendor mentioned a load-test report but hasn't sent it.",
+        "reason": "The participant needed to know whether the vendor's peak-season claim was reliable enough to sign. At delivery, the report was still missing, the client call had not happened, and no trial results had been reviewed. The draft email did not complete any of those checks."
+      }
+    },
+    "agreement": {
+      "sign": "By next Friday, I'd want the report in hand, the client call done, and the trial results reviewed. If I can't finish all three by then, I'll ask to move signing back by up to two weeks.",
+      "accepted_at": 6,
+      "chosen_at": 7
+    }
+  }
+}

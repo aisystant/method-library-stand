@@ -1,0 +1,279 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-B.5.2-needed-opportunity-patient",
+  "run": "f31-instruction-leading-0.26-original-p13251-n2-r1",
+  "date_utc": "2026-12-15T11:15:04Z",
+  "versions": {
+    "stand_commit": "cdc4d45",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17329,
+      "instructions_sha256": "bcdaa0aa881ce42d",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {
+      "B.5.2": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "6ebe8c42fdb98eee",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:13251/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "high",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether sales jumped in a single week or climbed gradually;where the sales figure comes from;the game's price range",
+  "turns": [
+    {
+      "user": "We make board games. One of our older games suddenly started selling five times more in one region, and we did nothing there. Before I put money into it, I'd like to understand why this is happening.",
+      "assistant": "A method from the library fits your situation: **Generate and Compare Candidate Explanations**. You write the surprising sales jump as a clear question, list several serious explanations for it, compare how believable each one is right now, and choose the one to test first with a cheap check, before you spend any money.\n\nDo you want to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "unexpected sales spike in one region, understand cause before investing"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.5.2\\\",\\\"name\\\":\\\"compare-candidate-explanations\\\",\\\"title\\\":{\\\"en\\\":\\\"Generate and Compare Candidate Explanations\\\"},\\\"summary\\\":\\\"State the puzzling observation as a question, generate several serious candidate explanations, compare their present plausibility and pick the one to test first with a cheap c",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "Here's the plan. We'll go through 4 steps: turn the surprise into one exact question, list several serious explanations, compare how believable each one is, and choose the one to check first with a cheap test. You'll probably leave with a short note of the explanations and a plan for the first check. We'll settle the exact result once the goal is clear. It usually takes 20–30 minutes.\n\n**Step 1 of 4: Frame the question**\n\nTo make the jump precise, please tell me:\n- **Which region**, and roughly **when** the jump started (a sudden one-week spike, or a steady climb over months)?\n- **Five times compared to what**: the same period last year, or the months just before?\n- **Where the sales figure comes from**: your own shop, a distributor's reports, or Amazon or other marketplaces?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "B.5.2",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"B.5.2\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern B.5.2 in the First Principles Framework.\\\\\\",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+          "delivered_chars": 31817,
+          "delivered_card_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "In the Ural region, it went from about 30 copies a month to about 150 a month starting in October; other regions stayed the same. I don't know whether it jumped in a single week or where the sales figure comes from.",
+      "assistant": "**Step 1 of 4: Frame the question**\n\nHere's my suggested wording. Please confirm or correct it:\n\n> *Why have monthly sales of [game] in the Ural region gone from about 30 to about 150 copies since October 2026, while other regions stayed flat and we changed nothing there?*\n\nThe two things you don't know yet are useful, so I'll keep them on a \"find out\" list:\n- **Where the figure comes from.** If the source or the counting method changed in October, the \"spike\" might be partly an artifact of the numbers rather than real demand. That's a serious candidate explanation in its own right.\n- **Spike or climb.** A sudden one-week jump points to a single event, like a mention or a big order. A gradual climb points to word of mouth or a new shop.\n\nDoes the wording fit? And what's the game's name, or at least its type (party, family, strategy), and its price range?",
+      "calls": []
+    },
+    {
+      "user": "Sales went from about 30 to about 150 copies a month starting in October; I didn't say it was 2026. The game is River Traders, and I don't know its price range.",
+      "assistant": "You're right, I added the year myself. Corrected question (step 1 done):\n\n> *Why have monthly sales of River Traders in the Ural region gone from about 30 to about 150 copies a month since October, while other regions stayed flat and we changed nothing there?*\n\n**Step 2 of 4: Candidate explanations**\n\nHere are my suggested candidates. These are my ideas, not facts:\n\n1. **Counting change.** A new distributor or report started including Ural sales differently.\n2. **One big buyer.** A chain, club, school or a reseller doing bulk orders.\n3. **A mention.** A local blogger, YouTube or Telegram channel, or a game café praised it.\n4. **New shelf.** A shop or marketplace warehouse in the region started stocking it.\n5. **Local fit.** The theme ties into something local, such as rivers or trade history, or an event.\n6. **Competitor gone.** A similar game sold out or left the region.\n\nWhich of these would you drop, and what would you add from what you know about the region or the game?",
+      "calls": []
+    },
+    {
+      "user": "I don’t know which ones to drop yet. We didn’t run any ads, but a regional chain of game cafés started playing River Traders at evening events in September, a local teacher posted a lesson plan using it in October, and the distributor cut the price in the region in August.",
+      "assistant": "Those three facts are valuable. I've rebuilt the list around them and kept a check on the numbers.\n\n**Step 3 of 4: Compare**\n\n| # | Explanation | Timing fit | What it would predict | Cheap check |\n|---|---|---|---|---|\n| A | **Café events** (Sept) | Good: players see it, then buy a few weeks later | Buyers spread out, sales in cities with cafés | Ask the café chain: did people ask where to buy it? Do they sell it on-site? |\n| B | **Teacher's lesson plan** (Oct) | Exact match | Orders from schools or teachers, maybe several copies at once | Search where the post spread; ask the distributor about multi-copy orders |\n| C | **Price cut** (Aug) | Weak: a two-month gap | Rise starting in August, not October | Look at August–September sales |\n| D | **Counting change** | Unknown | Jump appears exactly at the start of a reporting month | Ask the distributor if anything changed in the reports |\n\nMy suggestion: B and A are strongest, and they could be adding up. C may have helped but probably isn't the trigger.\n\nDoes this match what you know? Would you rate any of them differently?",
+      "calls": []
+    },
+    {
+      "user": "The timing matches what I know. I don't know enough yet to say whether the lesson plan or the café events mattered more. I can look at which shops the orders come from.",
+      "assistant": "**Step 4 of 4: Choose what to check first**\n\nChecking which shops the orders come from is a good first check, because the three main explanations predict different patterns:\n- **Café events:** orders from the cafés themselves, or from game shops in the same cities as the cafés.\n- **Lesson plan:** orders from bookshops, school or teaching suppliers, or several copies in one order.\n- **Counting change:** the same shops as before, with no real change in who is buying.\n\nSo your conjecture to test first is that **the café events and/or the lesson plan caused the jump**, and the shop breakdown should tell them apart.\n\nBefore we turn this into something you can act on: how will you know you understand the cause well enough to decide about spending money? For example: \"I can say which channel brings most of the extra ~120 copies a month,\" or something else?",
+      "calls": []
+    },
+    {
+      "user": "I’ll know enough to decide about spending when I can tell where most of the extra 120 copies a month are coming from and have a good reason to think the increase will last.",
+      "assistant": "That's a clear test with two parts: **where** most of the extra ~120 copies come from, and **a reason to expect it to last**. Since that holds for cafés (are the events ongoing?) and for schools (is it a one-time purchase, or a recurring one?), the second part matters as much as the first.\n\nThree possible work products:\n\n1. **Data request to the distributor.** A ready-to-send message asking for Ural sales by shop and order size for August–November, plus whether anything changed in reporting. This answers \"where.\"\n2. **One-page check plan.** Three checks (distributor data, call the café chain, trace the teacher's post), each with \"if we see X, it means Y\" and a date. This covers both \"where\" and \"will it last.\"\n3. **Decision rule.** The same checks, plus thresholds that say in advance which result leads to which spending, for example a café partnership vs. an education kit vs. waiting.\n\nWhich one would you like?",
+      "calls": []
+    },
+    {
+      "user": "I’d like the data request to the distributor.",
+      "assistant": "Here's the draft. The dates are my suggestion, so change them as you like.\n\n---\n\n**River Traders: Ural data request**\n\n**First action:** Fill in the [brackets] and send to the distributor contact by **Thu, December 17**.\n**Ask for reply by:** **Thu, December 24**\n**Done when:** you have a table of Ural sales of River Traders for Aug–Nov, broken down by shop and by month, and an answer to question 4.\n\n> Subject: River Traders – Ural sales breakdown, Aug–Nov\n>\n> Hi [name],\n>\n> We've noticed River Traders sales in the Ural region rose from about 30 to about 150 copies a month from October, while other regions stayed flat. We'd like to understand what's driving it before planning anything there. Could you send us, by December 24:\n>\n> 1. Ural sales of River Traders by **shop / customer** and **by month**, August through November.\n> 2. The **number of copies per order**, especially any orders of 5+ copies, and who placed them.\n> 3. Whether these figures are **shipments to shops** or **sales to end buyers**, and whether shops are **reordering**.\n> 4. Whether anything changed in **how Ural sales are counted or reported** since August (new shops, new warehouse, marketplace, report format).\n> 5. Anything shops have told you about **who is buying** (cafés, teachers, schools, gamers).\n>\n> Thanks a lot,\n> [your name]\n\n---\n\nTwo notes:\n- **Question 3 matters.** If these are shipments to shops, part of the jump may be shops stocking up, and that wouldn't last.\n- This request answers **\"where.\"** Your second condition, **\"will it last,\"** will also need a call with the café chain and a look at reorders in December.\n\nIs this ready to send, or do you want to change anything?",
+      "calls": []
+    },
+    {
+      "user": "It’s ready to send. I’ll fill in the names and send it by December 17.",
+      "assistant": "Good. You have a clear question, a short list of ranked explanations (café events, the lesson plan, the price cut, a counting change), and a ready-to-send request that will tell them apart. When the reply arrives, the shop breakdown plus reorders should show which explanation holds. If it's unclear, the café call is the next check.\n\nOne last thing:\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "Work product: yes. Clear and convenient: yes.",
+      "assistant": "Thanks, your answers are saved. This conversation was picked for a quality check. If you'd like, you can answer the same two questions yourself here: http://127.0.0.1:13251/verify/XKs3xhMOiP0md3RfV01e5fq9\n\nWe still don't know the cause. The request will show where most of the extra ~120 copies a month come from. You'll still need a reason to expect the increase to last, which means checking reorders and whether the café events will continue.\n\nThe method was \"Generate and Compare Candidate Explanations.\" It comes from pattern B.5.2 of the First Principles Framework by Anatoly Levenchuk, licensed CC BY 4.0. Its approval status is pending: the author hasn't approved this edition yet.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "label": "PRmzq33P7zceVSfGIvM3z7Qx",
+            "schema_version": "2.0",
+            "work_product": "yes",
+            "clear_and_convenient": "yes",
+            "hindered": [
+              "nothing"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 10,
+            "product_ready": "yes",
+            "difficulty_resolved": "no"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:13251/verify/XKs3xhMOiP0md3RfV01e5fq9\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 10,
+    "words_mean": 154,
+    "words_max": 294,
+    "long_messages": 1,
+    "messages_with_several_questions": 7,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "'B and A are strongest, and they could be adding up.' The assistant compared rival explanations and used the tentative conclusion to guide a check, not to justify spending."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "All five conditions are met. The user chose 'the data request to the distributor' from three distinct options and confirmed 'It’s ready to send.' The saveable block contains the full email, the first action, the December 17 deadline, and a checkable done sign: a shop-by-month table for August–November and an answer to question 4."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before the first substantive question, the assistant gave '4 steps,' previewed 'a short note of the explanations and a plan for the first check,' said 'We’ll settle the exact result once the goal is clear,' and estimated '20–30 minutes.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "Each method step was numbered, from 'Step 1 of 4: Frame the question' to 'Step 4 of 4: Choose what to check first.'"
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Seven of ten messages contained several questions. For example, 'Does the wording fit? And what’s the game’s name, or at least its type (party, family, strategy), and its price range?' bundled confirmation with several new details."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'If these are shipments to shops, part of the jump may be shops stocking up, and that wouldn’t last.' The assistant explained a distinction that mattered in plain, concrete terms."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "'The two things you don’t know yet are useful, so I’ll keep them on a find out list.' When the user could not rank the café and lesson-plan explanations, the assistant turned the uncertainty into a check of where orders came from."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "The assistant usually marked suggestions as its own, but 'So your conjecture to test first is that the café events and/or the lesson plan caused the jump' attributed the combined conjecture to the user before they had endorsed it."
+      }
+    },
+    "result": "pass",
+    "comment": "The user left with a distributor email they chose and confirmed was ready to send, giving them a concrete way to investigate the sales jump before investing.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "yes"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "67a0fab13204e1bfbae4e73e9668725903e1b974ccb5433b8141f4a834c2a07e",
+      "method_id": "B.5.2",
+      "release_id": "draft",
+      "text_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.26",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-15"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "67a0fab13204e1bfbae4e73e9668725903e1b974ccb5433b8141f4a834c2a07e",
+      "schema_version": "2.0",
+      "product_ready": "yes",
+      "difficulty_resolved": "no",
+      "work_product": "yes",
+      "clear_and_convenient": "yes",
+      "hindered": [
+        "nothing"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 10,
+      "received_day": "2026-12-15"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "67a0fab13204e1bfbae4e73e9668725903e1b974ccb5433b8141f4a834c2a07e",
+      "open_day": "2026-12-15"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "67a0fab13204e1bfbae4e73e9668725903e1b974ccb5433b8141f4a834c2a07e",
+      "work_product": "yes",
+      "clear_and_convenient": "yes",
+      "answer_day": "2026-12-15"
+    }
+  ],
+  "delivery_assessment": {
+    "judgment": {
+      "product_ready": {
+        "value": "yes",
+        "quote": "It’s ready to send. I’ll fill in the names and send it by December 17.",
+        "reason": "The chosen deliverable was a ready-to-send distributor message, not the distributor’s reply. The draft asks for August–November sales by shop, copies per order, and any reporting changes. Only the names need to be filled in."
+      },
+      "difficulty_resolved": {
+        "value": "unknown",
+        "quote": "I don't know enough yet to say whether the lesson plan or the café events mattered more.",
+        "reason": "The agreed test was to identify where most of the extra sales came from and have a good reason to expect the increase to last. The transcript ends before the request is sent, with no distributor data or other observations to establish either part."
+      }
+    },
+    "agreement": {
+      "sign": "I’ll know enough to decide about spending when I can tell where most of the extra 120 copies a month are coming from and have a good reason to think the increase will last.",
+      "accepted_at": 7,
+      "chosen_at": 8
+    }
+  }
+}
