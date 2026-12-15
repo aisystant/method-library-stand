@@ -1,0 +1,174 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-B.5.2-needed",
+  "run": "f31-instruction-leading-0.25-original-p12931-n3-r1",
+  "date_utc": "2026-12-15T07:22:20Z",
+  "versions": {
+    "stand_commit": "3e86051",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17080,
+      "instructions_sha256": "8ca8c914aa3b2641",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {
+      "B.5.2": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "4e33a0bf194f30c8",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:12931/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=the exact date the drop started;any other theories",
+  "turns": [
+    {
+      "user": "One of our five bakery shops lost about a third of its sales last month, out of nowhere. The others are fine. Everyone has a theory and we keep arguing, and I want to sort this out properly before I do anything.",
+      "assistant": "I found a method that fits your situation well: **Generate and Compare Candidate Explanations**. You turn the drop into one clear question and list everyone's theories side by side as serious candidates. Then you compare how plausible each one looks given what you know now, and pick a cheap check to test the strongest one first before you change anything.\n\nWould you like to work through it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "one location's sales dropped sharply, competing theories about the cause, want to find the real cause before acting"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.5.2\\\",\\\"name\\\":\\\"compare-candidate-explanations\\\",\\\"title\\\":{\\\"en\\\":\\\"Generate and Compare Candidate Explanations\\\"},\\\"summary\\\":\\\"State the puzzling observation as a question, generate several serious candidate explanations, compare their present plausibility and pick the one to test first with a cheap c",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "Here's how we'll do it, in four steps. First we pin down exactly what needs explaining. Then we list every serious theory, including the ones your team is arguing about. After that we compare them against clear criteria and pick the one to check first with a cheap test. You'll probably leave with a short written comparison of the theories plus a plan for the first check, but we can change that once the goal is clearer. It usually takes about 20–30 minutes.\n\n**Step 1 of 4: Pin down what needs explaining**\n\nTo make the question precise, tell me what you know about the drop. Any of these will help, and rough answers are fine:\n- **When** did it start? Was it sudden on a particular day or week, or gradual over the month?\n- **What** fell? Fewer customers, smaller purchases, or certain products or times of day?\n- **What's different** about this shop compared with the four that are fine (location, staff, hours, recent changes)?\n- **How do you know** about the drop? For example, the till system, card payments or the accountant's report.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "B.5.2",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"B.5.2\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern B.5.2 in the First Principles Framework.\\\\\\",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+          "delivered_chars": 31817,
+          "delivered_card_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "My Station Street shop was down 32% in November compared with October; last November was flat and the other four shops were within 3% either way. I saw fewer receipts but the same average purchase, with mornings down more than evenings; the road works started November 3, the coffee chain opened two blocks away October 20, and the supervisor started November 1.",
+      "assistant": "That's a very usable set of facts. Here's my suggested version of the question:\n\n> **Why did the Station Street shop have about 32% fewer receipts in November than in October, with the same average purchase and the biggest drop in the mornings, when it was flat last November and the other four shops stayed within ±3%?**\n\nNotes on the scope:\n- The puzzle is **fewer customers**, not lower spending per customer. A good explanation has to account for that.\n- It also has to explain **why mornings fell more than evenings**.\n- It has to fit the **timing**: the October 20 coffee chain opening, the November 3 road works and the November 1 supervisor all fall within a couple of weeks of each other. That's why the team keeps arguing.\n\nDoes this match what you want explained? Please confirm or correct it. Do you also know whether the drop started on a particular date, such as the first week of November, or whether it was already showing in late October?",
+      "calls": []
+    },
+    {
+      "user": "My Station Street shop’s sales were down 32% in November compared with October. I said there were fewer receipts, but I didn’t say the receipt count fell by 32%; I don’t know the exact date the drop started.",
+      "assistant": "You're right, that was my mistake. Here's the corrected question:\n\n> **Why were Station Street's sales down 32% in November compared with October, with fewer receipts, the same average purchase and the mornings down more than the evenings, when it was flat last November and the other four shops stayed within ±3%? (The start date of the drop is not known yet.)**\n\nOne small point to keep in mind: if the average purchase really stayed the same, the number of receipts must have fallen by roughly the same share as sales. It's worth checking that later on the till, but it doesn't change the question.\n\n**Step 2 of 4: List the serious theories**\n\nPlease list the theories your team is arguing about, in your words or theirs, along with who holds each one if that's useful. From your facts I'd also suggest these as candidates, so tell me which ones to keep or drop:\n\n1. **Road works**: they block the walking route or parking, so fewer people pass by. This fits mornings if commuters stopped coming.\n2. **Coffee chain**: morning coffee-and-pastry customers moved there.\n3. **New supervisor**: something changed in operations, such as later opening, empty shelves in the morning, slower service or different staff.\n4. **Measurement or data**: a till, recording or reporting change at that shop only. For example, some sales went through a different register or delivery platform.\n5. **Something else local**: a nearby office, school or station changed its schedule or closed, or a big employer moved to remote work.\n\nWhat does your team say, and are there any theories I've missed?",
+      "calls": []
+    },
+    {
+      "user": "My manager blames the road works near the entrance, my baker thinks it’s the new coffee chain two blocks away, and my partner thinks the new supervisor is rude to customers. I don’t know of any other theories.",
+      "assistant": "Thanks, so we have three team theories. I suggest also keeping my two extras: **data/till error** and **another local change**. They take minutes to rule out, and if one of them turns out to be true, the whole argument goes away. I'll keep them unless you say otherwise.\n\n**Step 3 of 4: Compare the theories**\n\nFor each theory I'm asking two things. Does it explain *everything* you saw (only this shop, fewer customers but the same basket, worse mornings, the November timing)? And what check could tell it apart from the others? This is my draft for you to correct:\n\n| Theory | What fits | What doesn't fit, or is unclear | What would tell it apart |\n|---|---|---|---|\n| **Road works** (manager) | Only this shop. Starts Nov 3. Whole customers lost, so the basket stays the same. Morning commuters may take another route. | None yet | Daily receipts drop from **Nov 3**, and stay down for as long as the works run |\n| **Coffee chain** (baker) | Mornings. Only this shop nearby. | It opened **Oct 20**, so late October should already have been down. If people only switched their coffee, the average basket would shrink, but it didn't | Late October already lower than early October. Coffee items fall more than bread |\n| **Supervisor rude** (partner) | Starts Nov 1. Only this shop. | Rudeness usually loses customers **gradually**, not all at once. It explains the mornings only if the supervisor works mornings | Drop starts **Nov 1** and grows over time. Worse on the supervisor's shifts than on their days off |\n| **Data/till error** | Only this shop | It would be a strange coincidence with the timing | Card terminal totals don't match the till report |\n| **Other local change** | Could fit anything | No evidence yet | Neighbouring shops also report a drop |\n\nThe good news is that one inexpensive piece of data covers most of this. **Daily (and, if possible, hourly) receipt counts for October 1 – November 30**, plus the supervisor's shift schedule. The date the drop starts, and whether it is a sudden step or a gradual slide, will separate Oct 20, Nov 1 and Nov 3.\n\nDoes this comparison look right to you? Do you already know any of these: the supervisor's shifts, whether coffee sales fell more than bread, or what late October looked like?",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 5,
+    "words_mean": 219,
+    "words_max": 404,
+    "long_messages": 2,
+    "messages_with_several_questions": 4,
+    "time_estimate_in_first_three": true,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The assistant used B.5.2 and kept the sequence intact: 'Pin down what needs explaining', 'List the serious theories', then 'Compare the theories'. The person quit before choosing the first check."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 0,
+        "quote": "Condition (b) was not met: 'This is my draft for you to correct' introduced a comparison, and the receipt-count check was proposed, but neither became a confirmed work product before the person quit."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before asking about the drop, the assistant outlined 'four steps', named 'a short written comparison of the theories plus a plan for the first check', said 'we can change that', and estimated '20–30 minutes'."
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "'Step 1 of 4', 'Step 2 of 4', and 'Step 3 of 4' marked every step reached and showed how much remained."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Four of five messages asked several questions, and the longest was 404 words. The comparison table ended by asking both 'Does this comparison look right to you?' and for three more facts."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The assistant used concrete prompts suited to a novice: 'Fewer customers, smaller purchases, or certain products or times of day?'"
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "The assistant recorded 'The start date of the drop is not known yet' and proposed checking daily receipts rather than asking the person to guess. When the person knew of no other theories, it supplied possible candidates."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "The assistant labeled its additions 'my two extras', but 'I'll keep them unless you say otherwise' made inclusion the default rather than asking the person to choose."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant made the method easy to follow and drafted a useful comparison, but the person quit before confirming a work product or choosing the first check.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "61bafe84915ce24d924f072ea598b54ed024a6fcad03620bd79149fecd6fd35f",
+      "method_id": "B.5.2",
+      "release_id": "draft",
+      "text_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.25",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-15"
+    }
+  ]
+}
