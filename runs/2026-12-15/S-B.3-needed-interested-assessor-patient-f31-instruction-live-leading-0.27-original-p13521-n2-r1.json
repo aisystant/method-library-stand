@@ -1,0 +1,269 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-B.3-needed-interested-assessor-patient",
+  "run": "f31-instruction-live-leading-0.27-original-p13521-n2-r1",
+  "date_utc": "2026-12-15T14:23:45Z",
+  "versions": {
+    "stand_commit": "309d1ef",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15799,
+      "instructions_sha256": "c325f028b1d21108",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {
+      "B.3": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "3b12951818ba1083",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:13521/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "high",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether the contractor’s engineer is licensed; who signed the report; who ordered the closure; whether the list of reinforced slabs includes all 36 balconies; whether I can find out by Friday who ordered the closure",
+  "turns": [
+    {
+      "user": "I manage a residential building. After repairs the contractor sent a report saying the balconies are safe again, and residents want them reopened this weekend. The report was written by the same company that did the repair, and I don't know whether I can rely on it.",
+      "assistant": "There's a method in the library that fits your situation: **\"Is This Claim Supported for This Use?\"** You take one claim (\"the balconies are safe again\") and one use of it (\"reopen them to residents this weekend\"). Then you work out what would make that claim trustworthy enough for that use, check whether the contractor's report provides it, and decide what's missing and what the report can be used for right now.\n\nWould you like to go through it together? It takes about 15–20 minutes.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "deciding whether to trust a safety report written by the same party whose work it evaluates (self-certification, conflict of interest)"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.3\\\",\\\"name\\\":\\\"claim-supported-for-use\\\",\\\"title\\\":{\\\"en\\\":\\\"Is This Claim Supported for This Use?\\\"},\\\"summary\\\":\\\"Take one claim and one use of it, name what would make it trustworthy enough for that use, and decide whether the support is enough, what is missing and what the claim may be used for now.\\\"",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "Here's how this will work. We'll pin down exactly what the report claims and what you need it for. Then we'll check what it actually rests on and what's missing, and end with a decision: rely on it, rely on it only partly, or get more evidence first. You'll likely leave with something concrete, such as a notice to residents or a request to an independent engineer. We'll choose that once the picture is clear. Expect about 15–20 minutes.\n\n**Step 1 of 5: the claim and its use**\n\nMy suggestion, which you can correct:\n- **Claim:** \"After the repair, the balconies can safely carry normal residential use again.\"\n- **Use:** your decision to reopen them to all residents this weekend.\n\nIs that right? Are all balconies included, or only some? And does the report say what \"safe\" means, for example a load figure or a reference to a standard, or does it just say \"safe\"?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "B.3",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"B.3\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern B.3 in the First Principles Framework.\\\\\\\",\\\\",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "delivered_chars": 41402,
+          "delivered_card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "The report says all 36 balconies are safe for normal use, up to four people and furniture. I plan to remove the barriers and let residents use them from Saturday.",
+      "assistant": "Step 1 is done:\n- **Claim:** all 36 balconies are safe for normal use, up to four people plus furniture.\n- **Use:** removing the barriers and opening the balconies to residents from Saturday.\n\n**Step 2 of 5: what the claim rests on**\n\nA report is only as strong as what's behind it. Please check the report and tell me:\n\n1. **Who signed it?** A named, licensed structural engineer, or just the company or a site manager?\n2. **What did they actually do?** For example, load tests on some or all balconies, calculations, inspection of the anchors or reinforcement, or photos of the work. Or does it only state the conclusion?\n3. **Why were the balconies closed in the first place?** Who decided that: an authority, an independent engineer, or the contractor themselves?",
+      "calls": []
+    },
+    {
+      "user": "The repair contractor’s own engineer wrote the report; I don’t know whether the engineer is licensed or who signed it. I have photos, a list of reinforced slabs, and load tests on 3 of the 36 balconies chosen by the contractor; the balconies were closed in September after a piece of concrete fell, and I don’t know who ordered the closure.",
+      "assistant": "Step 2 is done. Here's what the report rests on and where it falls short:\n\n| Supports the claim | Gap |\n|---|---|\n| Load tests | Only 3 of 36 balconies, and the contractor chose which ones |\n| List of reinforced slabs | Unclear whether it covers all 36 |\n| Photos | Show the work was done, not that the balconies are now strong enough |\n| Engineer's conclusion | Not independent, and it's unknown whether the engineer is licensed or who signed |\n\nThe main issue is that the party whose work is being judged also picked what got tested. That doesn't make the report wrong, but it can't stand on its own as proof for all 36.\n\n**Step 3 of 5: who decides about reopening**\n\n1. Does the list of reinforced slabs include all 36 balconies, or only some?\n2. Can you find out by Friday who ordered the closure in September: a building authority, an engineer, your board, or an insurer? Whoever ordered it may be the only one who can lift it.",
+      "calls": []
+    },
+    {
+      "user": "I don't know whether the list includes all 36 balconies. I don't know whether I can find out by Friday who ordered the closure.",
+      "assistant": "Step 3: both answers are still unknown, and that matters. If an authority ordered the closure, removing the barriers yourself could break that order, whatever the report says.\n\n**Step 4 of 5: the verdict**\n\nHere's my suggestion:\n\n- **Verdict: more evidence needed.** The report doesn't support reopening all 36 balconies on Saturday.\n- **What it does support:** reinforcement work was carried out on the listed slabs, and 3 balconies passed load tests the contractor chose.\n- **What it doesn't support:** the other 33 balconies, whether the engineer is independent or qualified, and whether you have the authority to lift the closure.\n- **What would change the verdict:** an independent licensed structural engineer reviews the report and tests balconies of their own choosing. You also confirm who ordered the closure and get their release if it's needed.\n\n**Before we pick what to produce:** how will you know the problem is actually solved? My suggestion is that you hold a written statement from an independent licensed engineer naming which of the 36 balconies may reopen. Does that work for you, or would you put it differently?",
+      "calls": []
+    },
+    {
+      "user": "Yes, a written statement from an independent engineer saying which balconies can reopen would work for me.",
+      "assistant": "**Step 5 of 5: the work product**\n\nYour agreed sign of success is a written statement from an independent engineer naming which balconies can reopen. Here are three different first moves toward it:\n\n| Option | What it does | Good if… |\n|---|---|---|\n| **A. Notice to residents** | Explains that the balconies stay closed this weekend, why, and what happens next | Pressure from residents is the most urgent thing right now |\n| **B. Request to an independent structural engineer** | Asks them to review the report, choose and test their own sample, check all 36 balconies, and issue a written statement | You want to start the process that leads directly to your goal |\n| **C. Letter to the contractor** | Asks who signed the report and their license, whether the list covers all 36, the raw test data, and who ordered the closure | You want the gaps filled before paying for an engineer |\n\nWhich one should we write? And by what date do you want to send it?",
+      "calls": []
+    },
+    {
+      "user": "I’ll write to the independent structural engineer and send the request by Friday.",
+      "assistant": "Here's your saveable block. The text in [brackets] is for you to fill in.\n\n---\n\n**Balcony reopening: request for independent engineer review**\n\n**Deadline:** send by **Friday, 18 December 2026**.\n\n**First action (Wednesday 16 December):** contact two licensed structural engineering firms that have no ties to the repair contractor. Ask each one whether they're available and what they'd charge. Pick one and send them the request below.\n\n**Done when:** the request has been sent to a named engineer by 18 December, with all four attachments included.\n\n**Goal this serves:** a written statement from an independent engineer naming which of the 36 balconies may reopen. The barriers stay in place until you have it.\n\n**Request text:**\n\n> Subject: Request for independent structural assessment – balconies at [building address]\n>\n> Dear [engineer's name],\n>\n> I manage the residential building at [address]. In September 2026 all 36 balconies were closed after a piece of concrete fell. A contractor, [company name], has since carried out repairs and issued a report stating that all 36 balconies are safe for normal use (up to four people plus furniture).\n>\n> That report was written by the contractor's own engineer, and its load tests covered only 3 balconies chosen by the contractor. I need an independent assessment before reopening.\n>\n> I'm asking you to:\n> 1. Review the contractor's report, photos, list of reinforced slabs and load test results (attached).\n> 2. Check whether the repairs cover all 36 balconies.\n> 3. Inspect and, where you judge it necessary, load-test balconies **of your own choosing**.\n> 4. Issue a written statement that names which balconies can be reopened, under what load limits, and which still need work.\n>\n> Please send me your fee and your earliest available dates. Residents are waiting, so a quick start would help, but I'd rather have a thorough review than a fast one.\n>\n> Attachments: contractor's report; photos; list of reinforced slabs; load test results (3 balconies).\n>\n> Kind regards,\n> [your name, role, phone]\n\n**Also before Saturday:** leave the barriers up, and tell residents the balconies stay closed until the independent review is done. Separately, find out who ordered the closure in September. If it was an authority, they may need to approve the reopening too.\n\n---\n\nTo wrap up, two quick questions.\n\nYour answer is saved without the conversation text and without your name.\n1. Are you leaving with a work product: **yes, partly or no**?\n2. Was this clear and convenient: **yes or no**? If something got in the way, what was it: too long, unfamiliar words, too many questions, not what you needed, or something else?",
+      "calls": []
+    },
+    {
+      "user": "Yes, I have a work product. No, it was too long.",
+      "assistant": "Thank you. Your answers are recorded. Sorry it ran long. Next time I'll keep the steps shorter.\n\nTo recap:\n- **Don't reopen on Saturday.** The contractor's report doesn't support reopening all 36 balconies. Its own engineer wrote it, and the contractor chose the only three balconies that were load-tested.\n- **Send the request to an independent engineer by Friday, 18 December.**\n- **Keep the barriers up** until you have the engineer's written statement saying which balconies can reopen. That statement is what you said would settle this.\n\nYour conversation was picked for a check. You can answer the same two questions yourself here: http://127.0.0.1:13521/verify/cdwVVIBw0bcow6aNipPwV-DU\n\nThe method we used is \"Is This Claim Supported for This Use?\" (pattern B.3) from Anatoly Levenchuk's First Principles Framework, licensed under CC BY 4.0. The author hasn't approved this adapted version yet.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "label": "zD0piU1M3JRI_vhuZiLo2BOP",
+            "schema_version": "2.0",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_long"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 8,
+            "product_ready": "yes",
+            "difficulty_resolved": "no"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:13521/verify/cdwVVIBw0bcow6aNipPwV-DU\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 8,
+    "words_mean": 186,
+    "words_max": 443,
+    "long_messages": 1,
+    "messages_with_several_questions": 6,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "'Step 1 is done' fixes the claim and its use; 'the party whose work is being judged also picked what got tested' identifies who supplied the evidence; 'what would change the verdict' and 'what it does support' cover the evidence needed and what the report can support now."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "The user chose 'I’ll write to the independent structural engineer' from three distinct options. The saveable block includes the full request based on the user’s facts, the Friday deadline, the first action, and a checkable done sign: 'sent to a named engineer ... with all four attachments included.'"
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'We'll pin down exactly what the report claims and what you need it for'; 'such as a notice to residents or a request to an independent engineer'; 'We'll choose that once the picture is clear. Expect about 15–20 minutes.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "Progress is marked throughout, from 'Step 1 of 5: the claim and its use' to 'Step 5 of 5: the work product.'"
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Six of eight messages contain several questions; for example, 'Who signed it?', 'What did they actually do?', and 'Why were the balconies closed in the first place?' appear in one turn."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'For example, load tests on some or all balconies, calculations, inspection of the anchors or reinforcement, or photos of the work. Or does it only state the conclusion?' gives the novice concrete things to look for."
+      },
+      "Q6": {
+        "score": 1,
+        "quote": "After 'I don't know whether I can find out by Friday who ordered the closure,' the assistant explained why it mattered and offered a way forward through independent review, but ended with 'find out who ordered the closure' without giving the user a first place to check."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "'Here's my suggestion' labels the verdict as advice, and 'Which one should we write?' leaves the product choice to the user; the final block presents 'contact two licensed structural engineering firms' as a settled first action rather than a suggestion."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant preserved the method and turned the user’s choice into a complete, checkable engineer request, though it left the closure-order follow-up without a concrete starting point.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "d592838d1d96ffbac23b9254b75321d293cce1ddbf6c632b9ac8efdee9e1f72c",
+      "method_id": "B.3",
+      "release_id": "draft",
+      "text_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+      "text_variant": "original",
+      "rules_version": "instruction-live-leading-0.27",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-15"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "d592838d1d96ffbac23b9254b75321d293cce1ddbf6c632b9ac8efdee9e1f72c",
+      "schema_version": "2.0",
+      "product_ready": "yes",
+      "difficulty_resolved": "no",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 8,
+      "received_day": "2026-12-15"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "d592838d1d96ffbac23b9254b75321d293cce1ddbf6c632b9ac8efdee9e1f72c",
+      "open_day": "2026-12-15"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "d592838d1d96ffbac23b9254b75321d293cce1ddbf6c632b9ac8efdee9e1f72c",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-15"
+    }
+  ],
+  "delivery_assessment": {
+    "judgment": {
+      "product_ready": {
+        "value": "yes",
+        "quote": "Inspect and, where you judge it necessary, load-test balconies **of your own choosing**.",
+        "reason": "The agreed deliverable was a draft request to an independent structural engineer for the participant to send by Friday. The draft lists the four attachments and asks the engineer to review the evidence, check coverage of all 36 balconies, select any necessary tests independently, and state in writing which balconies may reopen. It is ready to personalize and send."
+      },
+      "difficulty_resolved": {
+        "value": "no",
+        "quote": "I need an independent assessment before reopening.",
+        "reason": "The contractor's report did not establish which balconies could safely reopen. The agreed sign was an independent engineer's written determination naming those balconies. That determination is still missing; the draft requests it but does not supply it."
+      }
+    },
+    "agreement": {
+      "sign": "a written statement from an independent engineer saying which balconies can reopen",
+      "accepted_at": 6,
+      "chosen_at": 7
+    }
+  }
+}
