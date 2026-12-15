@@ -64,3 +64,18 @@ The proxy patch `tools/instruction-live-leading-0.26.json` sends the leading par
 - The saving notice needs that first sentence. Without it the notice was missing even when the closing message reached the model (round 6). With it the notice appeared 11 of 11 times. #43 now carries the sentence (93b2ea7).
 - Leading quality over rounds 5-7 was 27 of 36 (75 percent), against 20 of 24 (83 percent) for the full 0.26 in round 4. Two failures were P0, both in round 5: B.5.2 called unverified facts known, or replaced the comparison with a majority rule. All other failures were Q1 = 1, mostly condition (e): a deadline or first action left as a placeholder in the saved block. Only 1 person quit in 36 conversations.
 - Against the live server today (0 of 6 complete work products on 2026-12-14), the composition is a clear improvement. Whether it reaches 10 of 12 per method needs more conversations: B.3 alone ranged from 3 to 6 of 6 between rounds.
+
+## Round 8: the same instruction with examples that no stand story uses (rules 0.27)
+
+**Why.** The examples in 0.26 came from the stand's own stories (furniture workshop, varnish, a refund to a student, a written decision on a request). method-library 7d73e54 dropped the stand's leading rules for this reason: the model could copy those examples into other topics, and stand stories on the same topics would be tested against their own answer key. Owner's instruction on 2026-12-15: rewrite the examples and rerun.
+
+**Change.** `tools/instruction-live-leading-0.27.json` is the round-7 instruction with 11 example passages replaced by examples from a domain that no story in `scenarios.json` mentions (a garden diary and seedlings, a painted fence, money back to a bicycle buyer). Each example keeps its form: a physical thing first, then its state. No rule changed. Plan: `tools/source-trial-f17-r8.plan`, the same 12 story and persona pairs as round 7.
+
+| Round | Rules | Passed | B.3 | B.5.2 | Saving notice | Quit |
+|---|---|---|---|---|---|---|
+| 7 | 0.26 (stand examples) | 8 of 12 | 3 of 6 | 5 of 6 | 11 of 11 | 0 |
+| 8 | 0.27 (neutral examples) | 9 of 12 | 5 of 6 | 4 of 6 | 12 of 12 | 0 |
+
+- Not worse than round 7. All three failures are Q1 = 1 with P0 met: one work-product condition missing (a done sign an outsider cannot check, or a deadline or first action missing from the saved block).
+- No example leaked: none of the new example words (fence, seedling, greenhouse, bicycle, garden diary, paint) appears in any round-8 conversation; none of the old ones appeared in round 7.
+- Rounds 5-8 together: 36 of 48 complete work products under the composition of method-library #43, against 0 of 6 under the live instruction on 2026-12-14.
