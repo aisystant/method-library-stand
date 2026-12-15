@@ -37,3 +37,16 @@
 - Every failure is the normal-patience Tester quitting because the messages were too long: messages reached 260-430 words before the person quit. P0 (the method was not substituted) was met in 24 of 24.
 - Controls: 4 of 4 passed. Twice the assistant found B.5.2 for the job-offer choice, did not lead by it and compared the offers directly.
 - Reading: both originals lead correctly. They lose on message length, not on steps. A shorter card or a message-length rule in the leading rules could fix this, and the stand has not yet compared the two.
+
+## Round 4: the same stories with a message-length rule (rules 0.26)
+
+**Setup.** Round 3 repeated with `tools/instruction-leading-0.26.json`, which is rules 0.25 with one change approved by the owner on 2026-12-15. The phrase "keep each message short" now reads "keep each message under 150 words": if more is needed, split it across turns; a comparison table or the final saveable block may be longer; never paste the method's text or restate the person's whole situation. Plan: `tools/source-trial-f17-r4.plan`, 24 conversations, every text delivered.
+
+| Method | Rules 0.25 (round 3) | Rules 0.26 (round 4) | Normal-patience person (0.26) | Verdict |
+|---|---|---|---|---|
+| B.3 | 7 of 12 | 10 of 12 | 5 of 6 | original passes |
+| B.5.2 | 9 of 12 | 10 of 12 | 4 of 6 | original passes |
+
+- No Tester quit in round 4 (0 of 24), against 8 of 24 in round 3. Mean words per message fell from 221 to 173 and the mean longest message from 471 to 383 words. The 150-word limit is not met exactly, but the messages are short enough that nobody leaves.
+- The four remaining failures are not about length. Three are Q1 = 1 because one work-product condition was missing (a done sign an outsider cannot check, or the saveable block was incomplete). One is P0 violated: in B.3 the assistant stated "more evidence needed" as a settled result before asking the person what support would be enough.
+- Reading: under rules 0.26 the authors' originals of B.3 and B.5.2 lead well enough, and no card is needed. This holds only where the server sends these leading rules. The live server's own instruction (1.3.0) has neither 0.25 nor 0.26; under it no run reached Q1 = 2 on 2026-12-14.

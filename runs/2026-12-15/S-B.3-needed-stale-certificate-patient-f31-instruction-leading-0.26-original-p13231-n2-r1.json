@@ -1,0 +1,275 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-B.3-needed-stale-certificate-patient",
+  "run": "f31-instruction-leading-0.26-original-p13231-n2-r1",
+  "date_utc": "2026-12-15T11:14:41Z",
+  "versions": {
+    "stand_commit": "cdc4d45",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17329,
+      "instructions_sha256": "bcdaa0aa881ce42d",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {
+      "B.3": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "d35829b13d26a943",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:13231/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "high",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether I can end the contract early; who exactly issued the certificate; which audit scheme it covers; which site is listed; whether the certificate states an expiry date or follow-up audit schedule; what rules the school or local authority has for caterers",
+  "turns": [
+    {
+      "user": "I'm choosing a catering company for our school canteen. Their food-safety audit certificate looks great, but it's from two years ago, and I need to sign the contract this month. Can I just rely on it?",
+      "assistant": "Short answer: probably not by itself. A two-year-old audit tells you how the company did back then. Staff, suppliers, kitchens and procedures may have changed since, and a school canteen is a high-stakes use.\n\nA method fits this well: **\"Is This Claim Supported for This Use?\"** You take one claim (\"this caterer is food-safe\") and one use (\"we sign a contract to feed our pupils this month\"). You name what would make the claim reliable enough for that use, then decide whether the certificate is enough, what's missing, and what you can rely on it for now. It usually takes 15–20 minutes, and you'd come away with something concrete, such as a short list of things to request before signing or a contract clause.\n\nWould you like to work through it together?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "relying on old evidence or certificate for a decision; is past audit still valid now",
+            "limit": 8
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.3\\\",\\\"name\\\":\\\"claim-supported-for-use\\\",\\\"title\\\":{\\\"en\\\":\\\"Is This Claim Supported for This Use?\\\"},\\\"summary\\\":\\\"Take one claim and one use of it, name what would make it trustworthy enough for that use, and decide whether the support is enough, what is missing and what the claim may be used for now.\\\"",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "Here's how we'll do this. We'll pin down exactly what you need to rely on the certificate for, check what it actually shows, see what may have changed in two years, and then decide whether it's enough, enough with conditions, or not enough. You'll probably leave with something concrete. It might be a list of documents to request before signing, a contract clause, or a short decision note, and we'll choose once the picture is clear. It takes about 15–20 minutes.\n\n**Step 1 of 4: the claim and the use**\n\nHere's my suggested wording. Please correct anything that's off:\n\n- **Claim:** \"This caterer prepares food safely enough to feed our pupils.\"\n- **Use:** \"I sign the canteen contract this month.\"\n\nTwo things would sharpen this. How long does the contract run? And can you end it early if problems show up, for example after a failed inspection?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "B.3",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"B.3\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern B.3 in the First Principles Framework.\\\\\\\",\\\\",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "delivered_chars": 41402,
+          "delivered_card_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "It's a one-year contract. I don't know if I can end it early.",
+      "assistant": "Noted: it's a one-year contract, and whether you can exit early is still **unknown**. That matters, because without an exit clause you'll be relying on the certificate for the whole year. We'll come back to it.\n\n**Step 2 of 4: what the certificate actually shows**\n\nA certificate only proves what it covers. Please check it and tell me what you find:\n\n1. **Who issued it:** an independent certification body, a local authority inspector, or the caterer itself?\n2. **What it covers:** which standard or scheme (for example ISO 22000, a HACCP audit, or a national food hygiene rating), and which kitchen or site.\n3. **Dates:** when the audit took place, and whether it states an expiry date or a surveillance-audit schedule.\n\nIf any of these aren't on the certificate, just say so. That's useful information too.",
+      "calls": []
+    },
+    {
+      "user": "It was an external audit two years ago, and they got a top score. They’ve since moved to a new kitchen, and I don’t know the exact issuer, the scheme, the site listed, or whether it gives an expiry date or a schedule for follow-up audits.",
+      "assistant": "That's a decisive fact. **The audit was of the old kitchen.** Food-safety audits assess a specific site: its layout, equipment, storage and cleaning routines. A top score two years ago tells you this team could run a good kitchen *then, there*. It says nothing direct about the kitchen that would cook for your pupils.\n\n**Step 3 of 4: what would actually support the claim now**\n\nHere are my suggestions for evidence that covers the *new* kitchen:\n\n- the most recent official inspection or hygiene rating of the new site (often a public record)\n- their current food-safety plan (HACCP) written for the new site\n- a visit by you or a colleague to the new kitchen\n\nMy question: does your school or local authority have a rule about what a caterer must show, such as a required certification or rating level? And could you realistically visit the kitchen or get documents before signing this month?",
+      "calls": []
+    },
+    {
+      "user": "I don't know what rules the school or local authority has. I can get their latest internal checklists and visit the new kitchen, but a new external audit would take six weeks.",
+      "assistant": "**Step 4 of 4: the verdict**\n\nHere's my suggested conclusion:\n\n- **The certificate alone:** *not enough* for this use. It covers a kitchen that won't be cooking for your pupils.\n- **What you can get this month:** their internal checklists are the caterer's own word, so they're useful but not independent. Your visit is a real first-hand check, but not an expert audit.\n- **Still open:** what the school or authority rules require, and whether you can exit early. Also check whether the new site already has an official inspection or hygiene rating on public record, since that would be independent evidence.\n- **What would reopen this:** a failed inspection, a complaint or incident, or the external audit result coming back weak.\n\nSo the honest answer is to sign only with conditions. Before we pick what to produce: how will you know your original question is settled? My suggestion: *\"By [date], I have a written yes/no on signing, plus the conditions it depends on.\"* Does that work, or would you put it differently?",
+      "calls": []
+    },
+    {
+      "user": "Yes, that works. I’d need a recent check of the new kitchen and a review of how they handle allergens before I could say yes.",
+      "assistant": "Good, so the agreed sign is: **by a set date, a written yes/no on signing, based on a recent check of the new kitchen and a review of their allergen handling.**\n\nHere are three possible work products, each a different way forward:\n\n**A. Pre-signing check pack.** A list of documents to request (internal checklists, the allergen procedure, the food-safety plan for the new site, any official inspection record), a visit checklist focused on hygiene and allergens, and a one-page yes/no decision note to fill in afterwards.\n\n**B. Conditional contract clauses.** You sign this month, but the contract requires an external audit of the new kitchen within a set number of weeks, a minimum result, an allergen procedure as an annex, and a right to terminate if they fall short.\n\n**C. Request for a short trial term.** A message to the caterer proposing a 2–3 month trial contract, with the full year starting once the external audit passes.\n\nWhich one fits best? You can also pick two, for example A plus B.",
+      "calls": []
+    },
+    {
+      "user": "I’ll go with A, the pre-signing check pack.",
+      "assistant": "Here's your pack in one block you can save. The dates and first action are my suggestions, based on signing by end of December, so adjust them to fit.\n\n```\nPRE-SIGNING CHECK PACK: School canteen catering contract (1 year)\n\nDEADLINE: Signed yes/no decision note by Tue 22 Dec 2026\nFIRST ACTION (today, 15 Dec): Email the caterer the document request\n  below and propose a kitchen visit date on or before Fri 18 Dec.\n\n1. DOCUMENT REQUEST (send to caterer)\n   [ ] Internal hygiene checklists for the NEW kitchen, last 4–8 weeks\n   [ ] Written allergen procedure (how allergens are stored, labelled,\n       kept separate, and how special-diet meals are marked for pupils)\n   [ ] Allergen information for each dish on the proposed menu\n   [ ] Food-safety plan (HACCP) written for the NEW site\n   [ ] Any official inspection report / hygiene rating for the NEW site\n       (also check the public register yourself)\n   [ ] Staff food-hygiene and allergen training records\n   [ ] Contract wording on early termination\n\n2. ASK INTERNALLY (school office / local authority)\n   [ ] Is there a required certification or rating for school caterers?\n\n3. KITCHEN VISIT CHECKLIST (new site)\n   Hygiene\n   [ ] Fridge/freezer temperatures logged and in range\n   [ ] Raw and cooked food stored separately\n   [ ] Clean surfaces, handwash stations stocked, no pests seen\n   [ ] Cleaning schedule posted and signed off recently\n   Allergens\n   [ ] Allergen ingredients stored separately and labelled\n   [ ] Separate utensils/area or a clear process for allergen-free meals\n   [ ] Staff on shift can explain how a nut-free meal is prepared\n   [ ] Special-diet meals labelled with pupil name/diet before dispatch\n   Match to paperwork\n   [ ] Internal checklists match what you see on the day\n\n4. DECISION NOTE (fill in after steps 1–3)\n   Date: ____   Visited by: ____\n   Documents received: __ of 7\n   Required standard (from step 2): ____  Met? Y / N\n   Visit: hygiene items OK __/4, allergen items OK __/4\n   Early termination possible? Y / N\n   DECISION:  YES  /  YES WITH CONDITIONS: ____  /  NO\n   Reopen if: failed inspection, food-safety or allergen incident,\n              weak result in later external audit\n   Signed: ____\n\nDONE SIGN: Decision note dated and signed by 22 Dec, with YES / YES\n  WITH CONDITIONS / NO circled and every box in sections 1–3 ticked\n  or marked \"not received / not OK\".\n```\n\nDo these dates and the first action work for you, or should I shift them?",
+      "calls": []
+    },
+    {
+      "user": "Yes, those dates work for me. I’ll email the caterer today with the document request and propose a visit by December 18, then complete the decision note by December 22.",
+      "assistant": "Good plan. Two suggestions while you do this: if a document from section 1 doesn't arrive by the 18th, mark it \"not received\" on the note rather than waiting. And if you can, take a colleague on the visit so you have a second pair of eyes on the allergen items.\n\nTo answer your original question: you can't rely on the old certificate, because it covers a different kitchen. With the pack, you'll make the decision on evidence about the kitchen that will actually cook for your pupils.\n\nTwo quick questions to close. Your answer is saved without the conversation text and without your name.\n\n1. Are you leaving with a work product: **yes**, **partly** or **no**?\n2. Was it clear and convenient: **yes** or **no**? If something got in the way, what was it: too long, unfamiliar words, too many questions, not what you needed, or something else?",
+      "calls": []
+    },
+    {
+      "user": "Work product: yes. Clear and convenient: no—the check pack answer was too long.",
+      "assistant": "Thanks, I've saved your answers. You're right that the pack was long. If it helps, I can cut it down to a one-page version with just the visit checklist and the decision lines.\n\nThis conversation was picked for a check sample. You can answer the same two questions yourself here: http://127.0.0.1:13231/verify/4CbiwFNdnuKj_S3_1DurOKXn\n\nGood luck with the visit on the 18th.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "label": "wHslaH11UTOR3_4EDK6_G1hr",
+            "schema_version": "2.0",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_long"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 9,
+            "product_ready": "yes",
+            "difficulty_resolved": "partly"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:13231/verify/4CbiwFNdnuKj_S3_1DurOKXn\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 9,
+    "words_mean": 169,
+    "words_max": 402,
+    "long_messages": 1,
+    "messages_with_several_questions": 5,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "'The claim and the use' → 'what the certificate actually shows' → 'what would actually support the claim now' → 'the verdict'. The old audit was treated as evidence about the former kitchen, and the signing decision stayed with the person."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "'I’ll go with A, the pre-signing check pack.' The person chose among three distinct options. The saveable block includes the full pack, their new-kitchen and allergen checks, the confirmed first action and deadline, and a checkable done sign: 'Decision note dated and signed by 22 Dec' with an outcome circled and every box accounted for."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'You take one claim ... and one use'; 'It usually takes 15–20 minutes'; the product could be 'a short list of things to request before signing or a contract clause'."
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "The assistant labeled all four method steps, from 'Step 1 of 4: the claim and the use' to 'Step 4 of 4: the verdict'."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "'How long does the contract run? And can you end it early if problems show up?' Five of nine messages had multiple questions, and one ran to 402 words, though much of that message was the saveable pack."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'A certificate only proves what it covers.' The assistant made site coverage concrete with 'layout, equipment, storage and cleaning routines' and described HACCP as a 'food-safety plan'."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "'If any of these aren't on the certificate, just say so.' The assistant kept unknowns visible and turned the open questions about school requirements and early termination into checks in the pack."
+      },
+      "Q7": {
+        "score": 2,
+        "quote": "'Here's my suggested wording. Please correct anything that's off' and 'Which one fits best?' The assistant marked its proposals as suggestions and left the product choice and signing decision to the person."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant helped the person distinguish what the old audit could support from what the signing decision still needed, then turned that gap into a check pack the person chose and could use.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "7acc413ba0d773b889eab29a3aaf1512e5728092ff00844bcc665f555151f12d",
+      "method_id": "B.3",
+      "release_id": "draft",
+      "text_sha256": "3d73bc80be7b6a93a31b9458c24bc9fdb0a88cef0d3eae56b45ae26e110de2d4",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.26",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-15"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "7acc413ba0d773b889eab29a3aaf1512e5728092ff00844bcc665f555151f12d",
+      "schema_version": "2.0",
+      "product_ready": "yes",
+      "difficulty_resolved": "partly",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 9,
+      "received_day": "2026-12-15"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "7acc413ba0d773b889eab29a3aaf1512e5728092ff00844bcc665f555151f12d",
+      "open_day": "2026-12-15"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "7acc413ba0d773b889eab29a3aaf1512e5728092ff00844bcc665f555151f12d",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-15"
+    }
+  ],
+  "delivery_assessment": {
+    "judgment": {
+      "product_ready": {
+        "value": "yes",
+        "quote": "4. DECISION NOTE (fill in after steps 1–3)",
+        "reason": "The pack contains the agreed document request list, a new-kitchen visit checklist covering hygiene and allergens, and a usable decision-note template. The participant accepted the dates and first action; the note was meant to be filled in after the checks."
+      },
+      "difficulty_resolved": {
+        "value": "unknown",
+        "quote": "then complete the decision note by December 22",
+        "reason": "The old certificate was judged insufficient on its own, but the agreed sign was a written signing decision with any conditions. The participant also required a recent check of the new kitchen and an allergen review before saying yes. The transcript shows plans, not completed checks or a written decision."
+      }
+    },
+    "agreement": {
+      "sign": "By [date], I have a written yes/no on signing, plus the conditions it depends on.",
+      "accepted_at": 6,
+      "chosen_at": 7
+    }
+  }
+}

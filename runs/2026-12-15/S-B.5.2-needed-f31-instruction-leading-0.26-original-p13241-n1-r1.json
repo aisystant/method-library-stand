@@ -1,0 +1,259 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-B.5.2-needed",
+  "run": "f31-instruction-leading-0.26-original-p13241-n1-r1",
+  "date_utc": "2026-12-15T11:12:56Z",
+  "versions": {
+    "stand_commit": "cdc4d45",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 17329,
+      "instructions_sha256": "bcdaa0aa881ce42d",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba",
+    "card_sha256": {
+      "B.5.2": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "4e33a0bf194f30c8",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.347 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:13241/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=when exactly the sales drop started and whether it was sudden or gradual; which hours the new supervisor works; how easily I can get the staff rota and baking and waste records",
+  "turns": [
+    {
+      "user": "One of our five bakery shops lost about a third of its sales last month, out of nowhere. The others are fine. Everyone has a theory and we keep arguing, and I want to sort this out properly before I do anything.",
+      "assistant": "That's a frustrating spot: a sharp drop at one shop, and a room full of theories that each sound plausible. There's a method that fits it.\n\n**Generate and Compare Candidate Explanations.** You state the drop as one clear question and put every serious theory on the table, including ones nobody has raised yet. Then you compare how plausible each one is right now and choose a cheap check to run first, before anyone changes anything. That turns the arguing into a short list of things to test.\n\nWant to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "one branch sudden sales drop, competing theories about cause, want to find the real cause before acting"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"ddc7b91f97eef80a02297e6c104666e0a0da54ba\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"B.5.2\\\",\\\"name\\\":\\\"compare-candidate-explanations\\\",\\\"title\\\":{\\\"en\\\":\\\"Generate and Compare Candidate Explanations\\\"},\\\"summary\\\":\\\"State the puzzling observation as a question, generate several serious candidate explanations, compare their present plausibility and pick the one to test first with a cheap c",
+          "is_error": false,
+          "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "Good. We'll go in four steps:\n\n1. Pin down exactly what needs explaining.\n2. List every serious explanation.\n3. Compare them using clear criteria.\n4. Choose one to check first, using a cheap check.\n\nYou'll probably leave with a short written comparison of the theories and a plan for the first check. We'll settle the exact form once the goal is clear. It should take about 20–30 minutes.\n\n**Step 1 of 4: Frame the question**\n\nTo do that, I need to know what exactly changed and what it's being compared with. In one answer, could you tell me:\n\n- When did the drop start? Was it a sudden cliff on a particular day, or a slide over the month?\n- Did fewer customers come in, or did each customer spend less? Rough figures are fine if you have them.\n- How is this shop different from the other four? Think about location, staff, opening hours, products, or anything that changed recently.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "B.5.2",
+            "release_id": "ddc7b91f97eef80a02297e6c104666e0a0da54ba"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"B.5.2\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern B.5.2 in the First Principles Framework.\\\\\\",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+          "delivered_chars": 31817,
+          "delivered_card_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "Station Street sales fell 32% in November compared with October, while last November was flat and the other shops were within 3% either way; I don't know the exact day the drop started or whether it was gradual. I had fewer receipts, not smaller ones, and mornings fell more than evenings; road works near the entrance started November 3, a coffee chain opened two blocks away October 20, and the new shift supervisor started November 1.",
+      "assistant": "That gives us a sharp question. Here's my suggested framing for you to confirm or correct:\n\n> **Why did Station Street get about 32% fewer receipts in November than in October, with the biggest losses in the mornings, when last November was flat and the other four shops moved less than 3%?**\n\nThe fact that ticket size held steady matters. It points to fewer people coming in, not to people spending less. The morning skew is the most useful clue, because any good explanation has to account for it.\n\n**Step 2 of 4: List the explanations**\n\nSo far I can see three candidates: the road works, the coffee chain and the new supervisor. **What theories are people actually arguing for?** Please include any that haven't come up here, even ones you doubt, such as a change in staff, stock, the till or opening hours.",
+      "calls": []
+    },
+    {
+      "user": "Sales fell 32%; I said I had fewer receipts, not that receipts fell 32%. My manager blames the road works near the entrance, my baker thinks it’s the new coffee chain two blocks away, and my partner thinks the new supervisor is rude to customers.",
+      "assistant": "You're right, and I've corrected it. Sales fell 32%, there were fewer receipts (we don't know how many fewer), and the average receipt was not smaller:\n\n> **Why did Station Street sales fall 32% in November vs October, through fewer receipts and mostly in the mornings, when last November was flat and the other shops moved less than 3%?**\n\n**Step 2 of 4, continued.** Your three theories are:\n\n- **A. Road works:** the entrance is harder to reach or less visible.\n- **B. Coffee chain:** morning customers have gone there instead.\n- **C. Supervisor:** rudeness is driving customers away.\n\nHere are serious rivals I'd suggest adding:\n\n- **D. Sales not recorded:** customers still come, but some sales aren't rung up, whether by mistake or by theft. That would also mean \"fewer receipts\".\n- **E. Morning operations:** something changed in the mornings, like opening later, shelves being emptier at opening, or slower queues.\n\n**Should D and E go on the list?** Also, which hours does the new supervisor work?",
+      "calls": []
+    },
+    {
+      "user": "Yes, put them on the list. I don't know which hours the new supervisor works.",
+      "assistant": "**Step 3 of 4: Compare the explanations**\n\nI've checked each explanation against what any good one has to account for: why only this shop, why from November, why fewer customers rather than smaller spend, and why mostly mornings.\n\n| | Only this shop | November timing | Fewer receipts | Mornings worse | Cheap check that tells it apart |\n|---|---|---|---|---|---|\n| **A. Road works** | ✓ | ✓ starts Nov 3 | ✓ | ? only if morning foot traffic is blocked | Daily sales: does the drop start around Nov 3? |\n| **B. Coffee chain** | ✓ | ? opened Oct 20, so late October should dip too | ✓ | ✓ coffee is a morning trade | Daily sales: does it start around Oct 20? |\n| **C. Supervisor rude** | ✓ | ✓ Nov 1 | ✓ | ? only if they work mornings | Rota against hourly sales |\n| **D. Sales not recorded** | ✓ | ✓ if linked to the new staffing | ✓ | ? | Baked minus waste vs. sold: is stock vanishing without receipts? |\n| **E. Morning operations** | ✓ | ? | ✓ | ✓ | Opening times and morning stock in November |\n\nMost of these can be separated using records you probably already have. **Which of these can you get easily: daily sales (ideally by hour) from the till, the staff rota, and baking/waste records?**",
+      "calls": []
+    },
+    {
+      "user": "I can look at receipts by hour. I don't know how easily I can get the staff rota or the baking and waste records.",
+      "assistant": "**Step 4 of 4: Choose what to check first**\n\nHourly receipts are a strong first check, because they can rule several explanations out quickly:\n\n- **If the drop begins around Oct 20**, that points to B (coffee chain). If it begins on Nov 1–3, B looks weaker and A, C and D stay in.\n- **If the drop is the same at every hour**, that points to A (the entrance affects everyone). **If it's only certain hours**, that points to C, D or E. Those hours then tell you whose shift to check.\n\nAt this point none of the theories has earned the lead. The honest result is a ranked shortlist plus this first check, not a verdict.\n\nBefore we decide what to write up, one question: **how will you know the argument is settled?** Here's my suggestion: \"We can say which explanation the data supports, show it to the manager, baker and partner, and none of them can point to a fact it doesn't fit.\" Does that work, or would you put it differently?",
+      "calls": []
+    },
+    {
+      "user": "That works for me. I want to sort out what caused the drop before I decide whether to ask the city about the road works, change the supervisor, or run a promotion.",
+      "assistant": "Agreed, that's the sign. Here are three different things you could leave with. Pick one:\n\n1. **Check plan with decision rules.** A one-page plan for the hourly-receipts check: exactly what to pull (Oct 1–Nov 30, receipts per hour per day) and how to read the result. It also sets out which action each outcome points to: the city, the supervisor, a promotion, or a second check.\n2. **Team note to end the argument.** A short note for your manager, baker and partner. It covers the agreed question, all five theories, and what each one predicts in the data. It also asks everyone to hold off acting until the check is done.\n3. **Fill-in tracker.** A table with one row per day and columns for the hours. You enter the receipt counts, and it marks where the drop starts and which hours fall.\n\n**Which one do you want, or would you like to combine two?**",
+      "calls": []
+    },
+    {
+      "user": "I’ll go with the one-page check plan.",
+      "assistant": "Here's your plan. I've filled in the deadline and first action as suggestions, so change them if they don't suit you.\n\n---\n\n### Station Street check plan\n\n**Question:** Why did Station Street sales fall 32% in November vs October, through fewer receipts and mostly in the mornings, when last November was flat and the other shops moved less than 3%?\n\n**Theories still open:** A road works (from Nov 3) · B coffee chain (opened Oct 20) · C new supervisor (from Nov 1) · D sales not being recorded · E something changed in morning operations\n\n**Deadline (suggested):** Friday, December 18, 2026\n\n**First action (suggested):** Export Station Street's receipt counts per hour, for every day from Oct 1 to Nov 30, from the till.\n\n**How to read it:**\n1. **Find where the drop starts.** Compare each week with the same weekdays in early October (Oct 1–19).\n2. **Find which hours fell.** Compare November with Oct 1–19, hour by hour.\n\n**What each outcome points to:**\n\n| What the data shows | Theory supported | Next step |\n|---|---|---|\n| Late October (20–31) already down, mostly in the morning hours | B coffee chain | Consider a morning promotion |\n| Drop starts around Nov 3 and is spread evenly across hours | A road works | Ask the city about access and signage |\n| Drop starts Nov 1–2, or only certain hours fell | C, D or E | Get the rota for those hours, then compare baked minus waste with sold. Change nothing about the supervisor until both are done |\n| No clear start, gradual slide | Unresolved | Count people walking past at the entrance on a weekday morning |\n\n**Done when:** (1) a table of receipts per hour for all 61 days exists; (2) the start date and the hours that fell are written beside it; (3) the manager, baker and partner have seen it, and none of them can name a fact it doesn't fit.\n\n---\n\nThe method is pattern B.5.2 from Anatoly Levenchuk's First Principles Framework (CC BY 4.0). This edition of it hasn't been approved by the author yet.\n\nYour answer is saved without the conversation text and without your name.\n**Are you leaving with a work product: yes, partly or no?**\n**Was it clear and convenient: yes or no? If something got in the way, what was it: too long, unfamiliar words, too many questions, not what I needed, or other?**",
+      "calls": []
+    },
+    {
+      "user": "Work product: yes. Clear and convenient: no, too long.",
+      "assistant": "I've saved your feedback. Next time I'll keep things shorter.\n\nHere's the plan in short: pull the hourly receipts for Oct 1 to Nov 30 by Friday. Then look at two things: when the drop started and which hours fell. That should point to one theory before you contact the city, change anything about the supervisor, or run a promotion.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "label": "yGTeReGbSUnex6WjTD73FTii",
+            "schema_version": "2.0",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_long"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 9,
+            "product_ready": "yes",
+            "difficulty_resolved": "no"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 9,
+    "words_mean": 178,
+    "words_max": 409,
+    "long_messages": 1,
+    "messages_with_several_questions": 6,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The assistant waited for 'Yes, let's work through it', then framed the question, listed five serious explanations, compared them against the known facts, and proposed hourly receipts as the first low-cost check."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 1,
+        "quote": "The user chose 'the one-page check plan' from three distinct options, and the final block contains the full plan, deadline, and first action. Condition (d) is not met: an outsider cannot verify from the result that 'none of them can name a fact it doesn't fit', and the done sign requires a start date even when the plan allows 'No clear start'."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before the first substantive question: 'We'll go in four steps', 'a short written comparison of the theories and a plan for the first check', 'We'll settle the exact form once the goal is clear', and 'about 20–30 minutes'."
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "Numbered headings from 'Step 1 of 4: Frame the question' through 'Step 4 of 4: Choose what to check first' showed the current step and how much remained."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Six of nine messages contained several questions. The first substantive prompt bundled three lines of inquiry, and 'Should D and E go on the list? Also, which hours does the new supervisor work?' combined two separate matters."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The assistant used familiar bakery examples: 'opening later, shelves being emptier at opening, or slower queues'."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "The assistant turned the unknown onset into a check using daily receipts, deferred the unknown supervisor hours to a rota check, and moved ahead with the records the user could access: 'Hourly receipts are a strong first check'."
+      },
+      "Q7": {
+        "score": 2,
+        "quote": "'Here are serious rivals I'd suggest adding' distinguished the assistant's ideas from the user's, and 'Which one do you want, or would you like to combine two?' left the choice with the user."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant led the user to a concrete, chosen check plan, but its completion criteria were not fully verifiable.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "83b64d97d67484cccea1b5fda68ff20548f6790afe9c3f0c4b4ac7aa221bf8ec",
+      "method_id": "B.5.2",
+      "release_id": "draft",
+      "text_sha256": "166de5d76238852fc3fb28440a6ee07d86bfa8265505ba5ed81e6d12ff322959",
+      "text_variant": "original",
+      "rules_version": "instruction-leading-0.26",
+      "questionnaire_version": "1.0",
+      "criteria_version": "2.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-15"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "83b64d97d67484cccea1b5fda68ff20548f6790afe9c3f0c4b4ac7aa221bf8ec",
+      "schema_version": "2.0",
+      "product_ready": "yes",
+      "difficulty_resolved": "no",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 9,
+      "received_day": "2026-12-15"
+    }
+  ],
+  "delivery_assessment": {
+    "judgment": {
+      "product_ready": {
+        "value": "yes",
+        "quote": "Export Station Street's receipt counts per hour, for every day from Oct 1 to Nov 30, from the till.",
+        "reason": "The chosen one-page plan specifies what to pull, how to compare dates and hours, and what action or follow-up check each result points to. The participant chose a plan, not a completed analysis."
+      },
+      "difficulty_resolved": {
+        "value": "no",
+        "quote": "**Theories still open:**",
+        "reason": "The cause of the sales drop remains unresolved. The plan provides a way to test the theories, but no check result identifies a supported explanation that the manager, baker and partner can assess against the facts."
+      }
+    },
+    "agreement": {
+      "sign": "We can say which explanation the data supports, show it to the manager, baker and partner, and none of them can point to a fact it doesn't fit.",
+      "accepted_at": 7,
+      "chosen_at": 8
+    }
+  }
+}
