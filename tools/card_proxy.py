@@ -32,8 +32,11 @@ Forwards every JSON-RPC request to the live Method Library MCP unchanged, except
   (default: the patch file name). Reads by the stand itself (User-Agent method-library-stand/1)
   make no issuance and get the text of the latest issuance of that method.
 
+- with --hide id1,id2,..., those cards are treated as removed from the release: dropped from every
+  `search` result, and their `read` answers not_found as the live server does.
+
 Usage: python3 card_proxy.py <port> <method_id|-> <card_path|-> [--markdown-in-structured]
-       [--search-order id1,id2,...] [--fit-fields] [--inject] [--instruction-patch <file>]
+       [--search-order id1,id2,...] [--hide id1,id2,...] [--fit-fields] [--inject] [--instruction-patch <file>]
        [--records <file>] [--original <file>] [--variant card|original|random] [--seed N]
        [--verify-every K] [--label-ttl-hours H] [--rules-version NAME]
 """
@@ -59,6 +62,9 @@ def option_value(flag: str):
 SEARCH_ORDER_ARG = option_value("--search-order")
 SEARCH_ORDER = SEARCH_ORDER_ARG.split(",") if SEARCH_ORDER_ARG else []
 FIT_FIELDS = "--fit-fields" in sys.argv[4:]
+# Cards treated as removed from the release: dropped from search, read answers not_found as the live server does.
+HIDE_ARG = option_value("--hide")
+HIDE = set(HIDE_ARG.split(",")) if HIDE_ARG else set()
 # A card that is not in the live release yet: search shows it first, read returns the draft.
 INJECT = "--inject" in sys.argv[4:]
 PATCH_ARG = option_value("--instruction-patch")
@@ -171,11 +177,12 @@ def with_injected_draft(results: list) -> list:
 
 def patch_search(request: dict, reply: dict) -> dict:
     result = tool_call(request, reply, "search")
-    if result is None or not (SEARCH_ORDER or FIT_FIELDS or DRAFT_FIT_FIELDS):
+    if result is None or not (SEARCH_ORDER or FIT_FIELDS or DRAFT_FIT_FIELDS or HIDE):
         return reply
     body = json.loads(result["content"][0]["text"])
 
     def rewrite(results: list) -> list:
+        results = [r for r in results if r.get("method_id") not in HIDE]
         results = with_injected_draft(results) if INJECT else results
         results = ordered(results)
         results = with_fit_fields(results, body["release_id"]) if FIT_FIELDS else results
@@ -250,9 +257,20 @@ def patch_read(request: dict, reply: dict, text) -> dict:
 OUTCOME_BLOCK_PREFIX = "[Outcome recording]"
 
 
+def hidden_read(request: dict) -> dict:
+    """The live server's answer to a read of a method_id the release does not have."""
+    error = {"error": {"code": "not_found",
+                       "message": "No method with that exact method_id exists in the requested release."}}
+    return {"jsonrpc": "2.0", "id": request.get("id"),
+            "result": {"content": [{"type": "text", "text": json.dumps(error)}], "isError": True}}
+
+
 def with_tool_definition(request: dict, reply: dict) -> dict:
+    """Serve the stand's own record_outcome. Servers since 1.3.0 already list a tool of that name:
+    it is replaced, so the model never sees two tools with one name."""
     if REGISTRY and request.get("method") == "tools/list" and "result" in reply:
-        reply["result"]["tools"].append(REGISTRY.tool_definition)
+        tools = [t for t in reply["result"]["tools"] if t.get("name") != REGISTRY.tool_definition["name"]]
+        reply["result"]["tools"] = tools + [REGISTRY.tool_definition]
     return reply
 
 
@@ -332,6 +350,9 @@ class Handler(BaseHTTPRequestHandler):
         stand_read = self.headers.get("User-Agent") == STAND_USER_AGENT
         is_read = request.get("method") == "tools/call" and params.get("name") == "read"
         variant = choose_variant((params.get("arguments") or {}).get("method_id"), stand_read) if is_read else "card"
+        if is_read and (params.get("arguments") or {}).get("method_id") in HIDE:
+            self.send_body(200, json.dumps(hidden_read(request)).encode("utf-8"), "application/json")
+            return
         if is_injected_read(request):
             reply = injected_read(request, TEXTS[variant])
         else:

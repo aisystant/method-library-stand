@@ -21,8 +21,14 @@ mkdir -p "${OUT}"
 start_proxy() {  # <stream> <port> <patch> <card> <variant> <verify>
   local log="${OUT}/proxy-$1-$2.log" pid tick
   : > "${log}"
-  python3 "${STAND}/tools/card_proxy.py" "$2" "$4" "${CARDS_DIR}/$4/METHOD.md" --inject \
-    --original "${CARDS_DIR}/$4/ORIGINAL.md" --variant "$5" --seed "$2" --verify-every "$6" \
+  # Card "-": no card is substituted, the live release serves every card (used with PROXY_HIDE).
+  local card_args=("$4" "${CARDS_DIR}/$4/METHOD.md" --inject --original "${CARDS_DIR}/$4/ORIGINAL.md")
+  [ "$4" = "-" ] && card_args=(- -)
+  # PROXY_HIDE=id1,id2: those cards are treated as removed from the release.
+  local hide_args=()
+  [ -n "${PROXY_HIDE:-}" ] && hide_args=(--hide "${PROXY_HIDE}")
+  python3 "${STAND}/tools/card_proxy.py" "$2" "${card_args[@]}" ${hide_args[@]+"${hide_args[@]}"} \
+    --variant "$5" --seed "$2" --verify-every "$6" \
     --instruction-patch "${STAND}/tools/$3" --records "${OUT}/outcomes-$1.jsonl" \
     < /dev/null >> "${log}" 2>&1 &
   pid=$!

@@ -29,7 +29,8 @@ def leading_first(versions):
 
 def rescore(path, scenarios, evaluator_prompt, passes):
     rec = json.loads(Path(path).read_text())
-    scenario = scenarios[rec["scenario"]]
+    # Variant scenarios ("variant_of") are resolved exactly as at run time.
+    scenario = rs.resolve_scenario(scenarios[rec["scenario"]], scenarios)
     # The persona the Tester actually played (None for plain-Tester records), not the default.
     persona = rec["versions"].get("persona")
     new = [rs.evaluate(scenario, rec["turns"], rec["tester_end"], evaluator_prompt, leading_first(rec["versions"]),
