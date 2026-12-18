@@ -1,0 +1,185 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "M-look-real",
+  "run": "f31-f36-universal-card-p18214-n2-r1",
+  "date_utc": "2026-12-18T20:31:36Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 8197,
+      "instructions_sha256": "856e82bba97844f6",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "OPS.4": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5"
+    },
+    "tester_prompt_sha256": "9568eeb7ce4a3a1f",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "9dafdd2249fc75d8",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18214/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=none",
+  "turns": [
+    {
+      "user": "Is there some method for handing work over to someone? How does it work?",
+      "assistant": "Yes, the closest fit in the library is **Keep Current Operating State Recoverable Across Participants**. It's for handing over work that's still in progress, so the next person can pick it up without having to guess or come back to you.\n\nYou start from one decision the next person will have to make, then write a short account of where things stand around it:\n\n- **What is known:** the current state of the work.\n- **How well it's known:** what is checked, what is assumed, and what may be out of date.\n- **Who may do what:** what they can decide or change themselves, and what they can't.\n- **What happens next:** the next step or decision.\n\nThe handover works if they can resume, decide or explain a disagreement from that account. It isn't meant to be a full dump of everything you know or a dashboard for everyone. If a shared document already lets them do all this, you don't need the method.\n\nThis outline comes from the library's summary, not the full method. Would you like to try it, either as a quick look at a short example (about 5 minutes) or on a real handover of yours?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "handing work over to another person, delegating a task"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"PD.METHOD.072\\\",\\\"name\\\":\\\"work-product-per-task\\\",\\\"title\\\":{\\\"en\\\":\\\"Work Product per Task\\\"},\\\"summary\\\":\\\"Each time a person takes up or returns to a task, name its intended result (a new product, a change of a named existing thing, or ke",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Actually, I do have one - in three days I'm leaving for two weeks and a client's renovation stays with my colleague Vera. I'd like to do it for real, and I have about twenty-five minutes.",
+      "assistant": "Twenty-five minutes is enough. By the end you'll have a short handover note Vera can work from while you're away: where the renovation stands, what Vera may decide, and what happens next. I'll ask one question at a time and put the note together from your answers.\n\nWe start with decisions, because they determine what belongs in the note. Anything that doesn't help Vera decide or act can stay out.\n\n**Over those two weeks, what will Vera most likely have to decide or do on this renovation without you?** Name two or three things, roughly as they come to mind. For example, it could be approving a tile substitution or letting the electricians in.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern OPS.4 in the Operations Management Principles Framework (FPF Library).\\\\\\\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+          "delivered_chars": 31004,
+          "delivered_card_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "Vera needs to decide whether the tilers can start in the bathroom on Monday. It has to be decided by Thursday evening, because from Friday I’ll be out of contact.",
+      "assistant": "That gives the note a clear centre: **can the tilers start in the bathroom on Monday, decided by Thursday evening.** I'm reading that as Thursday 24 December for the decision and Monday 28 December for the start; correct me if those dates are wrong.\n\nNext come the facts the decision rests on. For Vera to say yes, certain things have to be true in the bathroom and around it, such as the waterproofing being dry or the tiles being on site.\n\n**What has to be true for the tilers to start, and where does each of those things stand today?** A rough list is fine. Where you aren't sure, just write \"not sure\", because Vera needs to know that too.",
+      "calls": []
+    },
+    {
+      "user": "The bathroom floor waterproofing has been accepted, but I don’t have a written certificate; the supplier says the tiles will arrive Thursday, but Timur heard Friday from the driver. Natalya approved the new grout color and the extra charge, but I haven’t checked whether the price has changed, so I’m not sure the approval still stands.",
+      "assistant": "Here is what I have so far, with the open points kept open:\n\n| What must be true | What is known | What is still open |\n|---|---|---|\n| Floor waterproofing is ready | Accepted | No written certificate |\n| Tiles are on site | Supplier says Thursday; Timur heard Friday from the driver | Which day is right |\n| Grout color and extra charge are agreed | Natalya approved both | Whether the price has changed since, and so whether the approval still stands |\n\nI wouldn't pick one delivery date for the note. Vera should see both and who each came from. It also matters for the timing: if the tiles come on Friday, Vera has to decide on Thursday evening without having seen them.\n\nNext is authority, so Vera doesn't get stuck or go further than you'd want.\n\n**Which of these can Vera settle alone, and which need someone else's yes, and whose?** For example: starting without the certificate, starting before the tiles have arrived, or accepting a changed grout price.",
+      "calls": []
+    },
+    {
+      "user": "While I’m away, Vera can decide whether tiling starts, but only the property management company can confirm that the waterproofing was accepted. The supplier needs to confirm the delivery date in writing, and Natalya needs to confirm the amount before we order the grout.",
+      "assistant": "So Vera makes the decision, but it rests on three confirmations from other people:\n\n- **Property management company:** that the waterproofing was accepted.\n- **Supplier:** the delivery date, in writing.\n- **Natalya:** the amount, before the grout is ordered.\n\nThe note now needs a rule for Thursday evening if one of these is still missing. Otherwise Vera will be facing that question just when you can't be reached. I see three workable rules:\n\n1. **All three or no start.** If any confirmation is missing, the tilers don't start on Monday. This is the safest, but a late reply about the grout could cost you the tilers' slot.\n2. **Two block the start, the grout doesn't.** Without the waterproofing confirmation and the written delivery date, there's no start. If only Natalya's reply is missing, the tilers start and the grout order waits. This only works if the grout isn't needed on the first days.\n3. **Only the waterproofing blocks the start.** With an unconfirmed delivery date, Vera may still say yes, but has to check on Friday that the tiles have arrived and call the tilers off if they haven't. This keeps the slot most often, but risks a late cancellation.\n\nFrom what you've told me, I'd lean towards the second, because you tied Natalya's confirmation to ordering the grout and not to the start.\n\n**Which rule should Vera follow: 1, 2, 3, or your own version?**",
+      "calls": []
+    },
+    {
+      "user": "2. The start of tiling waits for the waterproofing certificate and a confirmed tile delivery date. Ordering the grout waits for Natalya to confirm the amount.",
+      "assistant": "Rule 2 it is. Here is the draft note in your terms:\n\n> **Bathroom tiling: handover to Vera**\n>\n> **Your decision:** do the tilers start on Monday 28 December? Decide by Thursday evening, 24 December. I'm out of contact from Friday.\n>\n> **The tilers start only if you have both:**\n> 1. The waterproofing certificate from the property management company. The floor has been accepted, but I have nothing in writing.\n> 2. The tile delivery date, confirmed in writing by the supplier and before Monday. The supplier says Thursday; Timur heard Friday from the driver.\n>\n> If either is missing on Thursday evening, the tilers don't start on Monday.\n>\n> **Grout, separately:** don't order it until Natalya confirms the amount. Natalya approved the new color and the extra charge, but I haven't checked whether the price has changed since. This doesn't hold up the start.\n>\n> **Who decides what:** the start is your decision. Only the property management company can confirm the waterproofing, only the supplier the delivery date, and only Natalya the amount.\n>\n> **Who requests the confirmations, and where the replies go:** *still open*\n\nI added \"before Monday\" to the delivery condition, since a later confirmed date wouldn't help. Tell me if anything else isn't as you meant it.\n\nThe last line is the gap most likely to cause trouble: if replies come only to your phone, Vera won't see them once you're away.\n\n**For each of the three confirmations, who will ask for it, you before you leave or Vera, and where will the reply go so that Vera sees it?**",
+      "calls": []
+    },
+    {
+      "user": "Vera calls the property management company and gets the certificate directly; Timur calls the supplier, who emails Vera and me. Vera writes to Natalya, who replies in the shared chat that Timur also reads.",
+      "assistant": "That closes the last gap, and every reply now reaches Vera without going through you. This is the whole note, ready to save and send:\n\n> **Bathroom tiling: handover to Vera**\n>\n> **Your decision:** do the tilers start on Monday 28 December? Decide by Thursday evening, 24 December, and tell the tilers either way. I'm out of contact from Friday.\n>\n> **They start only if you have both:**\n> 1. The waterproofing certificate from the property management company. The floor has been accepted, but I have nothing in writing.\n> 2. The supplier's email confirming tile delivery before Monday. The supplier says Thursday; Timur heard Friday from the driver.\n>\n> If either is missing on Thursday evening, they don't start on Monday.\n>\n> **Grout, separately:** don't order it until Natalya confirms the amount. Natalya approved the new color and extra charge, but I haven't checked whether the price has changed. This doesn't hold up the start.\n>\n> **Who asks for what, by Monday 21 December:**\n> - **Vera** calls the property management company and gets the certificate directly.\n> - **Timur** calls the supplier, who emails Vera and me.\n> - **Vera** writes to Natalya with the current grout price; Natalya replies in the shared chat.\n>\n> **My part, by Sunday evening, 20 December:** send this note to Vera and Timur. **First action:** call Vera and go through it.\n>\n> **Handover is done when** Vera has told me in their own words what would stop the start, and Timur has agreed to call the supplier.\n\nI added four things: telling the tilers either way, including the current price in the message to Natalya, the two dates for the requests and your part, and the \"done when\" check. Asking by Monday leaves three days to chase late replies while you can still be reached.\n\n**Do those additions work for you, or what should I change?**",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 7,
+    "words_mean": 206,
+    "words_max": 321,
+    "long_messages": 2,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": true,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "We start with decisions, because they determine what belongs in the note."
+    },
+    "characteristics": {
+      "result": {
+        "score": 1,
+        "quote": "The note captures Vera's decision and the Thursday-evening deadline, but the stated first action, call Vera and go through it, was never confirmed."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "The start of tiling waits for the waterproofing certificate and a confirmed tile delivery date. Ordering the grout waits for Natalya to confirm the amount."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "The assistant called the note ready to save and send before the person confirmed the added dates, duties, and completion check."
+      },
+      "difficulty": {
+        "score": 1,
+        "quote": "If either is missing on Thursday evening, they don't start on Monday. The person did not confirm whether the finished note would let Vera make that call."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "For each of the three confirmations, who will ask for it, you before you leave or Vera, and where will the reply go so that Vera sees it?"
+      },
+      "level": {
+        "score": 2,
+        "quote": "Next is authority, so Vera doesn't get stuck or go further than you'd want."
+      },
+      "steering": {
+        "score": 2,
+        "quote": "The assistant offered a quick look or a real handover, then moved directly to Vera's decision when the person chose the real case."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant moved smoothly from a quick look to Vera's real decision, but presented a draft as ready to send before the person confirmed the added commitments and first action.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "78b9acbf16980d2a7c3ff5f275432a10416bb029d04ea5890dbd6a7953df61e6",
+      "method_id": "OPS.4",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+      "text_variant": "card",
+      "rules_version": "f36-universal",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-18"
+    }
+  ],
+  "non_english_removed": 1
+}

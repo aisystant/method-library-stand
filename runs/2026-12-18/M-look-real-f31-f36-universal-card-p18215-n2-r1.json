@@ -1,0 +1,204 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "M-look-real",
+  "run": "f31-f36-universal-card-p18215-n2-r1",
+  "date_utc": "2026-12-18T20:31:45Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 8197,
+      "instructions_sha256": "856e82bba97844f6",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "OPS.4": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5"
+    },
+    "tester_prompt_sha256": "9568eeb7ce4a3a1f",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "9dafdd2249fc75d8",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18215/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=none",
+  "turns": [
+    {
+      "user": "Is there some method for handing work over to someone? How does it work?",
+      "assistant": "Yes. The closest match in the library is **Keep Current Operating State Recoverable Across Participants**. It's for work that continues after it changes hands, where the next person needs to pick it up without losing the thread.\n\nYou start from one decision the next person will have to make, not from everything you know. Then you write a short, current account that covers:\n\n- **What is known:** where the work stands now.\n- **How well it is known:** what is confirmed, what is assumed, and how fresh it is.\n- **Who may do what:** what the new person can decide or change, and what still needs someone else.\n- **What happens next:** the next step or decision.\n\nThe test is whether they can resume the work and make that decision from the account.\n\nIt doesn't fit if a shared document with named roles already lets the next person do that. It also isn't about choosing what to delegate or to whom.\n\nThis is based on the library's summary, as I haven't opened the full method yet. The library also has a broader entry that mentions handing work over, the First Principles Framework, but it relies on a text search I don't have permission to use right now.\n\nWould you like to try this method, either as a quick look at an example or on a handover of your own?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "handing work over to someone, delegating a task to another person"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"PD.METHOD.072\\\",\\\"name\\\":\\\"work-product-per-task\\\",\\\"title\\\":{\\\"en\\\":\\\"Work Product per Task\\\"},\\\"summary\\\":\\\"Each time a person takes up or returns to a task, name its intended result (a new product, a change of a named existing thing, or ke",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "handing work over to another person: handoff, delegation, acceptance by the receiver",
+            "source": "FPF",
+            "limit": 8
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "work handover handoff pattern",
+            "limit": 8
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it. Actually, I do have one - in three days I'm leaving for two weeks and a client's renovation stays with my colleague Vera.",
+      "assistant": "Good case for it: Vera will have to act without you for two weeks. We'll do this on your renovation, with short explanations as we go, in about 25 minutes. You'll end up with a one-page handover Vera can work from, and you can check it with them before you leave.\n\nWe start with the decisions Vera will face, because they determine what belongs on the page and what you can leave out.\n\n**While you're away, what will Vera most likely have to decide or do on this renovation?** Two or three things are enough, in whatever words come to mind, such as something to approve, order, accept from the workers or answer for the client.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern OPS.4 in the Operations Management Principles Framework (FPF Library).\\\\\\\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+          "delivered_chars": 31004,
+          "delivered_card_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "Vera needs to decide whether the tilers can start in Natalya’s bathroom on Monday. It has to be decided by Thursday evening, because I’m out of contact from Friday.",
+      "assistant": "That's a clear decision to build the page around:\n\n> **Vera decides: can the tilers start in Natalya's bathroom on Monday, yes or no? Deadline: Thursday evening.**\n\nI'm reading that as Thursday 24 December and Monday 28 December, with you away but still reachable until Thursday evening. Correct me if the dates are off.\n\nNext come the facts the decision rests on. Vera doesn't need the whole history of the renovation, only what would turn a \"yes\" into a \"no\".\n\n**What has to be true in that bathroom for the tilers to start on Monday?** List the conditions as you'd check them yourself. Don't worry yet about which are already met, as we'll go through that next.",
+      "calls": []
+    },
+    {
+      "user": "The bathroom floor waterproofing has to be accepted, the tiles have to arrive this Thursday, and Natalya has to approve the new grout color and the extra charge.",
+      "assistant": "That gives four conditions, because Natalya could agree to the color but not the charge:\n\n1. The floor waterproofing is accepted.\n2. The tiles have arrived.\n3. Natalya has approved the new grout color.\n4. Natalya has approved the extra charge.\n\nThe tiles are due on the same day as the decision, so Vera may be deciding with that one still open. We'll come back to this.\n\nNext we separate what is confirmed from what is only expected. From the outside, \"the tiles come Thursday\" and \"the tiles are here\" are easy to mix up, and Vera can't ask you after Thursday.\n\n**For each of the four, where does it stand today, and how do you know?** For example: \"I saw it myself\", \"the supplier said so by phone\", \"there's a message from Natalya\", or \"don't know yet\".",
+      "calls": []
+    },
+    {
+      "user": "Oleg from the property management company told me by phone three days ago that he’d checked the waterproofing himself; there’s no written certificate. The supplier’s email on Monday says the tiles are due Thursday, but Timur says the driver told him Friday; Natalya wrote “ok, agreed” about the grout color and extra charge a week ago, but I haven’t checked whether the price has changed, so I’m not sure the approval still stands.",
+      "assistant": "Here is the picture so far, with the open points kept visible:\n\n| Condition | What is known | What is open |\n|---|---|---|\n| Waterproofing accepted | Oleg said by phone three days ago that he had checked it himself | \"Checked\" may not mean \"accepted\"; nothing in writing |\n| Tiles arrived | Supplier's email on Monday: Thursday. Driver, via Timur: Friday | The two dates conflict |\n| Grout color approved | Natalya wrote \"ok, agreed\" a week ago | Nothing noted so far |\n| Extra charge approved | Covered by the same message | The price may have changed since |\n\nNone of the four is fully settled for Monday except perhaps the color. The tile dates matter most for timing: if the driver is right, Vera has to decide on Thursday evening before the tiles are there. We don't need to guess which date is right, just show Vera both and who can settle it.\n\nNow for authority: knowing a fact and being allowed to act on it are different things.\n\n**For each open point, whose word settles it, and what may Vera decide without you?** For instance, can Vera accept Oleg's word without a certificate, agree a changed price with Natalya, or say \"yes\" before the tiles have arrived?",
+      "calls": []
+    },
+    {
+      "user": "I’ve left the decision to start tiling with Vera, but only the property management company can confirm acceptance, and we’re waiting for its certificate. I need the supplier to confirm the delivery date in writing, and Natalya to confirm the amount before we order the grout.",
+      "assistant": "That settles who confirms what:\n\n- **Start of tiling:** Vera decides.\n- **Waterproofing:** only the management company can confirm acceptance, by certificate. Oleg's call doesn't replace it.\n- **Delivery date:** the supplier, in writing.\n- **Amount:** Natalya, before the grout is ordered. You also listed this as a condition for starting, so I'm keeping it as one.\n\nWhat's missing is what Vera does if something is still open on Thursday evening. The page could handle that in three ways:\n\n- **A. Everything confirmed, or no start.** Vera says \"yes\" only if the certificate and Natalya's confirmation are in and the tiles are on site. Otherwise the tilers are moved. This is the safest, but a Friday delivery alone means no Monday start.\n- **B. Conditional yes for the tiles only.** The certificate and Natalya's confirmation are required by Thursday evening. If the supplier confirms Friday in writing, Vera can say \"yes, provided the tiles arrive\", check on Friday, and call off the tilers if they haven't come. This keeps Monday possible, but Vera has to follow up on Friday, and the tilers must accept a late cancellation.\n- **C. Move the start now.** You agree a later date with the tilers before you leave, and Vera decides once everything is in. This takes off the pressure but gives up Monday.\n\nI'd go with B: it's strict about the waterproofing, which is hard to fix under tiles, and flexible only about a delivery that Vera can check.\n\n**Which one fits, A, B or C, or would you change something?**",
+      "calls": []
+    },
+    {
+      "user": "B is closest. I’m waiting for the waterproofing certificate and a delivery date confirmed in writing before Vera can give Timur the go-ahead. Natalya’s confirmation is what’s holding up the grout order.",
+      "assistant": "Then Natalya's confirmation holds up only the grout order, not the start, and I've corrected that. Here's the full page, ready to save:\n\n---\n\n**Handover to Vera: Natalya's bathroom**\n\n**Your decision:** can Timur start tiling on Monday 28 December? Decide by Thursday 24 December, evening. I'm out of contact from Friday 25th. The decision is yours.\n\n**Give Timur the go-ahead only if you have both:**\n\n| Needed | From | Known as of 18 December |\n|---|---|---|\n| Waterproofing acceptance certificate | Management company (Oleg) | Oleg said by phone about 15 December that he had checked it. No certificate yet; the call doesn't replace it |\n| Delivery date in writing | Supplier | Supplier's email of 14 December says Thursday; the driver told Timur Friday. Unresolved |\n\n**On Thursday evening**\n- Either one missing: no go-ahead. Tell Timur that Monday is off.\n- Both in, tiles delivered: yes.\n- Both in, delivery confirmed for Friday: \"yes, provided the tiles arrive\". Check on Friday; if they haven't come, call Timur off.\n\n**Separately: grout.** Don't order it until Natalya confirms the amount. Natalya wrote \"ok, agreed\" to the color and extra charge about 11 December, but the price may have changed since. This doesn't hold up the start.\n\n**Attached:** supplier's email, Natalya's message, phone numbers for Oleg, the supplier, Timur and Natalya.\n\n**Before I leave (by Monday 21 December)**\n- **First action, today:** I ask Oleg for the certificate and the supplier for a written date.\n- I check the current grout price and send Natalya the amount to confirm.\n- I tell Timur the go-ahead may be conditional, and could be called off on Friday.\n- Vera gets this page and tells me back what they need for a \"yes\" and what they do if something is missing.\n\n**Done when:** the requests to Oleg, the supplier and Natalya are sent, Timur knows, and Vera has the page and has told it back to me correctly.\n\n---\n\nI filled in the calendar dates from what you said, and the \"Before I leave\" list is my proposal.\n\n**Is there anything you'd change, especially in what you do yourself before leaving and what Vera takes on?**",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 7,
+    "words_mean": 205,
+    "words_max": 364,
+    "long_messages": 2,
+    "messages_with_several_questions": 3,
+    "time_estimate_in_first_three": true,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Knowing a fact and being allowed to act on it are different things."
+    },
+    "characteristics": {
+      "result": {
+        "score": 1,
+        "quote": "Both in, tiles delivered: yes. Both in, delivery confirmed for Friday: yes, provided the tiles arrive."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "Natalya’s confirmation is what’s holding up the grout order."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "Attached: supplier's email, Natalya's message, phone numbers for Oleg, the supplier, Timur and Natalya."
+      },
+      "difficulty": {
+        "score": 1,
+        "quote": "Vera gets this page and tells me back what they need for a yes and what they do if something is missing."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "The page could handle that in three ways."
+      },
+      "level": {
+        "score": 2,
+        "quote": "Vera doesn't need the whole history of the renovation, only what would turn a yes into a no."
+      },
+      "steering": {
+        "score": 2,
+        "quote": "We'll do this on your renovation, with short explanations as we go."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant moved naturally from LOOK to LEARN and drafted a useful handover, but it left Vera without an instruction for Thursday evening if the supplier confirmed Thursday delivery and the tiles still had not arrived.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "246cbfd0fceadefdb041328d83c34a0fdca1cb122b4cdb96836d0adff16a05aa",
+      "method_id": "OPS.4",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+      "text_variant": "card",
+      "rules_version": "f36-universal",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-18"
+    }
+  ],
+  "non_english_removed": 1
+}

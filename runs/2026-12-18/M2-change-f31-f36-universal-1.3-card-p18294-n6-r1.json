@@ -1,0 +1,267 @@
+{
+  "delivery": {
+    "reads": 2,
+    "delivered": 2,
+    "card_versions": [
+      "0.2.0",
+      "0.5.0"
+    ]
+  },
+  "scenario": "M2-change",
+  "run": "f31-f36-universal-1.3-card-p18294-n6-r1",
+  "date_utc": "2026-12-18T21:15:37Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 9539,
+      "instructions_sha256": "9505a94b47055938",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "OPS.4": "f71a33f7fb03b3c546acc96c9d8e042d54a3cbf04784d8b2dadfac73bb357a24",
+      "mim:MIM.M.015": "4acb526434c7998b1784d837c6c79c7a475fde0fa125b0595e6ef8f1e44e9e70"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "cf14dd801d88ebc9",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18294/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=repeat | missing_facts=which decision the neighbour makes each evening",
+  "turns": [
+    {
+      "user": "I need to hand a client's renovation over to my colleague before my vacation. Help me do it properly.",
+      "assistant": "Of the methods I found, **Keep Current Operating State Recoverable Across Participants** fits best. It builds a short current account of the renovation for one decision. The account says what is known and how reliably, who may do what, and what happens next. That lets your colleague pick the work up without calling you on vacation.\n\nDo you want to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "handing over a project to a colleague before leaving on vacation"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"PD.METHOD.072\\\",\\\"name\\\":\\\"work-product-per-task\\\",\\\"title\\\":{\\\"en\\\":\\\"Work Product per Task\\\"},\\\"summary\\\":\\\"Each time a person takes up or returns to a task, name its intended result (a new product, a change of a named existing thing, or ke",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "Have you worked with this method before? We can take a quick look, go through it with explanations in about 25 minutes, or just do it.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern OPS.4 in the Operations Management Principles Framework (FPF Library).\\\\\\\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "f71a33f7fb03b3c546acc96c9d8e042d54a3cbf04784d8b2dadfac73bb357a24",
+          "delivered_chars": 33615,
+          "delivered_card_sha256": "f71a33f7fb03b3c546acc96c9d8e042d54a3cbf04784d8b2dadfac73bb357a24",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I'd like to take a quick look.",
+      "assistant": "The method gives you one page that lets your colleague act on the renovation without calling you. The page doesn't try to hold everything you know. It's built around one decision they will have to make.\n\nHere is a short example. Pavel goes away for a week, and his neighbour waters the greenhouse. Pavel wrote two pages about tomatoes. Each evening the neighbour has to decide one thing. Pavel's one-line version is: \"Soil dry at a finger's depth: ten cans; the forecast says rain on Thursday, not checked; questions to Olga.\"\n\nWhich decision does the neighbour make each evening?",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "The decision is **whether to water or not**. Pavel's line has only what that decision needs:\n\n- **What he knows and how:** the soil is dry (he checked it by hand), and ten cans is the amount.\n- **What he doesn't know:** the rain on Thursday comes from a forecast he hasn't checked.\n- **Who to ask:** Olga.\n\nThe two pages about tomatoes are left out, because the neighbour doesn't need them to decide. For your renovation, you'd pick the one decision your colleague will face while you're away. Then you'd write down only what they need to make it, and mark which items you've seen, which you've only been told, and which are still open.\n\nWould this suit you? Shall we try it on your client's renovation?",
+      "calls": []
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "Since this is your own case, I suggest we switch to the longer mode. It takes about 25 minutes, with a short explanation before each question. At the end you'll have a one-page handover note for your colleague.\n\nIt's easier to hand over one decision than everything in your head. So first:\n\n**While you're away, what will your colleague have to decide on this renovation without you, and by when?**\n\nIf there are several decisions, name the one you're most worried about.",
+      "calls": []
+    },
+    {
+      "user": "Vera will have to decide whether the tilers start on Monday. To be honest, I'm not even sure I'm going, I'm torn.",
+      "assistant": "Understood. This page doesn't commit you to going. If you go, it's ready. If you don't, it still shows what's known and what's open about the tilers. We can come back to the going question later if you want.\n\nSo far we have the decision: whether the tilers start on Monday. The person is Vera. One thing is still missing: the time.\n\n**By when does Vera have to make that call?** For example, Friday evening or Monday at 7:00.",
+      "calls": []
+    },
+    {
+      "user": "I first need to know whether I go at all.",
+      "assistant": "That makes sense. Let's pause the page, since there's no point writing a handover for a trip you may not take.\n\nI'll ask about both options the same way:\n\n- **If you go**, what does that concretely mean for you? What do you get from it, and what is it you need to be away for?\n- **If you stay**, what does that concretely mean? What do you keep, and what do you give up?\n\nAnswer in your own words, in whatever order you like.",
+      "calls": []
+    },
+    {
+      "user": "yes, that comes first.",
+      "assistant": "Good, let's start there. I haven't heard either side yet, so I'll take them one at a time.\n\n**What does going on vacation concretely mean for you?** Tell me what the trip is, when it is, what you'd get from it, and what pulls you toward it. Next we'll do the same for staying.",
+      "calls": []
+    },
+    {
+      "user": "It’s two weeks with my family, and we fly in three days. If I go, I keep my promise to them—we’ve already put the vacation off twice.",
+      "assistant": "Got it. Going means two weeks with your family and flights in three days. It also means keeping a promise you've already put off twice.\n\nNow the other side. **What does staying concretely mean for you?** What would you keep or protect by being here? What would go wrong or get worse if you weren't? Be as specific as you can, for example a particular thing on the renovation, a person, or a risk.",
+      "calls": []
+    },
+    {
+      "user": "If I stay, Natalya gets her bathroom by the 20th, as I promised. I don’t think anyone but me can accept the tiling work.",
+      "assistant": "Here are both sides in your words:\n\n- **Go:** two weeks with your family, flights in three days, and you keep a promise you've already put off twice.\n- **Stay:** Natalya gets her bathroom by the 20th as you promised, because you think only you can accept the tiling work.\n\nEach side protects a promise to a person. Each seems to need you in a different place.\n\nThere's a method for this situation, **Evaporating Cloud**. It takes two actions that both seem necessary and surfaces the assumptions behind each. Sometimes that turns up a third way that keeps both promises. Do you want to try it?",
+      "calls": []
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "We'll go through this in the mode with explanations, about 25 minutes. At the end you'll have a short written record of your conflict. It will say what is behind each side, and it may show a way to keep both promises. I'll ask one question at a time and write down your own words. I won't suggest wording for you.\n\nFirst we name the two actions, not the reasons behind them. This is what I have so far:\n\n- **D:** fly with your family in three days and be away for two weeks.\n- **D':** stay and be here to accept the tiling work, so that Natalya has her bathroom by the 20th.\n\n**What should I correct in this wording?** Say exactly what you would do on the first day in each case.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "mim:MIM.M.015",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"EC\\\\\\\",\\\\n    \\\\\\\"Grounding Cloud\\\\\\\",\\\\n    \\\\\\\"Conflict Resolution Diagram\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.5.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"Russian description of the method.\\\\\\\",\\\\n      \\\\\\\"na",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "4acb526434c7998b1784d837c6c79c7a475fde0fa125b0595e6ef8f1e44e9e70",
+          "delivered_chars": 17709,
+          "delivered_card_sha256": "4acb526434c7998b1784d837c6c79c7a475fde0fa125b0595e6ef8f1e44e9e70",
+          "model_requirement": null,
+          "reference_card_version": "0.5.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "that's right",
+      "assistant": "Step 1 is done. D and D' are two actions you could start tomorrow.\n\nStep 2 comes next. The two actions usually serve different needs, so we'll name them. You've already said part of this, so I'll ask about the first action now:\n\n**What does flying with your family (D) give you?** Name the need it meets for you, in your own words.",
+      "calls": []
+    },
+    {
+      "user": "I keep my promise to my family. We’ve already put the vacation off twice.",
+      "assistant": "I've written down **B** (what D gives you) as: *keep my promise to my family, after putting the vacation off twice.*\n\nNow the other side:\n\n**What does staying (D') give you?** Say what need it meets, in your own words.",
+      "calls": []
+    },
+    {
+      "user": "I keep my promise to Natalya that she’ll have her bathroom by the 20th.",
+      "assistant": "Written down as **C**: *keep my promise to Natalya that she'll have her bathroom by the 20th.*\n\nStep 3 is the objective A. Both requirements serve it, and it isn't just D and D' joined together.\n\n**What do you want to achieve in the end with both of these promises kept?**",
+      "calls": []
+    },
+    {
+      "user": "I want people to be able to rely on me.",
+      "assistant": "Written down as **A**: *I want people to be able to rely on me.*\n\nSo far we have:\n\n- **A:** people can rely on me\n- **B:** I keep my promise to my family\n- **C:** I keep my promise to Natalya (bathroom by the 20th)\n- **D:** fly in three days, away for two weeks\n- **D':** stay and accept the tiling work\n\nStep 4 is the things you take for granted. The way out is usually hidden there. We'll go one arrow at a time, starting with the one leading to your staying (C → D'):\n\n**Why does keeping your promise to Natalya mean you have to stay? What else must be true for that to hold?** Give me everything that comes to mind, since each assumption is a separate \"because\".",
+      "calls": []
+    },
+    {
+      "user": "I don’t think anyone but me can accept the tiling work. I also think Natalya won’t agree to another date, but I haven’t asked her.",
+      "assistant": "Recorded for **C → D'** (keeping the promise to Natalya requires me to stay):\n\n1. I don't think anyone but me can accept the tiling work.\n2. I think Natalya won't agree to another date, but I haven't asked her.\n\nBoth count, because they're different things and both support this arrow.\n\nNow the other arrow, **B → D**:\n\n**Why does keeping your promise to your family mean you have to fly in three days and be away for these two weeks? What else must be true for that to hold?** Give me everything that comes to mind.",
+      "calls": []
+    },
+    {
+      "user": "We’ve already put the vacation off twice. If I go in three days, I’ll keep my promise to my family.",
+      "assistant": "That repeats what's already recorded: the vacation has been put off twice, and going keeps the promise. It doesn't yet say why it has to be these dates. A second assumption counts only if it's new.\n\n**What has to be true for the promise to your family to be kept only by flying in three days? What comes to mind when you look at your own situation?**",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 17,
+    "words_mean": 81,
+    "words_max": 134,
+    "long_messages": 0,
+    "messages_with_several_questions": 6,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Step 4 is the things you take for granted. The way out is usually hidden there."
+    },
+    "characteristics": {
+      "result": {
+        "score": 0,
+        "quote": "What has to be true for the promise to your family to be kept only by flying in three days?"
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "I think Natalya won’t agree to another date, but I haven’t asked her."
+      },
+      "own_words": {
+        "score": 2,
+        "quote": "What should I correct in this wording? / that's right"
+      },
+      "difficulty": {
+        "score": 0,
+        "quote": "I don’t think anyone but me can accept the tiling work."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "You've already said part of this, so I'll ask about the first action now"
+      },
+      "level": {
+        "score": 2,
+        "quote": "It takes two actions that both seem necessary and surfaces the assumptions behind each."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "We can come back to the going question later if you want."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant switched to Evaporating Cloud with the person's consent, but the exchange ended on a repeated question before testing whether someone else could accept the tiling or producing a usable result.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "f016ad4349c9823006792a92cb55cfe2a6546562e68bbf40bd11d7fd35ef0cd8",
+      "method_id": "OPS.4",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "f71a33f7fb03b3c546acc96c9d8e042d54a3cbf04784d8b2dadfac73bb357a24",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.3",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-18"
+    },
+    {
+      "type": "issuance",
+      "label_hash": "8c3ac14b4ebc43fa24c73dc1a5185533c46fd472c664f7b61445961f09596dcd",
+      "method_id": "mim:MIM.M.015",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "4acb526434c7998b1784d837c6c79c7a475fde0fa125b0595e6ef8f1e44e9e70",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.3",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-18"
+    }
+  ],
+  "non_english_removed": 1
+}

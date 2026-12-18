@@ -33,10 +33,12 @@ Forwards every JSON-RPC request to the live Method Library MCP unchanged, except
   make no issuance and get the text of the latest issuance of that method.
 
 - with --hide id1,id2,..., those cards are treated as removed from the release: dropped from every
-  `search` result, and their `read` answers not_found as the live server does.
+  `search` result, and their `read` answers not_found as the live server does; "*" hides every card;
+- with --cards-dir <dir>, the released text of every card that has <dir>/<method_id>/METHOD.md is
+  replaced with that file, in `read` and in the conditions and summary shown by `search`.
 
 Usage: python3 card_proxy.py <port> <method_id|-> <card_path|-> [--markdown-in-structured]
-       [--search-order id1,id2,...] [--hide id1,id2,...] [--fit-fields] [--inject] [--instruction-patch <file>]
+       [--search-order id1,id2,...] [--hide id1,id2,...|*] [--cards-dir <dir>] [--fit-fields] [--inject] [--instruction-patch <file>]
        [--records <file>] [--original <file>] [--variant card|original|random] [--seed N]
        [--verify-every K] [--label-ttl-hours H] [--rules-version NAME]
 """
@@ -65,6 +67,12 @@ FIT_FIELDS = "--fit-fields" in sys.argv[4:]
 # Cards treated as removed from the release: dropped from search, read answers not_found as the live server does.
 HIDE_ARG = option_value("--hide")
 HIDE = set(HIDE_ARG.split(",")) if HIDE_ARG else set()
+# Several cards at once: <dir>/<method_id>/METHOD.md replaces the released text of that card.
+CARDS_DIR_ARG = option_value("--cards-dir")
+CARDS = ({p.parent.name: p.read_text(encoding="utf-8") for p in Path(CARDS_DIR_ARG).glob("*/METHOD.md")}
+         if CARDS_DIR_ARG else {})
+if CARDS_DIR_ARG and not CARDS:
+    sys.exit(f"--cards-dir {CARDS_DIR_ARG}: no <method_id>/METHOD.md in it")
 # A card that is not in the live release yet: search shows it first, read returns the draft.
 INJECT = "--inject" in sys.argv[4:]
 PATCH_ARG = option_value("--instruction-patch")
@@ -175,14 +183,28 @@ def with_injected_draft(results: list) -> list:
     return [draft_summary(), *results]
 
 
+def is_hidden(method_id) -> bool:
+    """--hide "*" empties the library."""
+    return "*" in HIDE or method_id in HIDE
+
+
+def with_card_header(result: dict) -> dict:
+    """A search result of a card from --cards-dir carries that card's own summary and conditions."""
+    text = CARDS.get(result.get("method_id"))
+    if text is None:
+        return result
+    header = json.loads(text.split("\n---", 1)[0].strip().lstrip("-"))
+    return {**result, "summary": header["summary"], **header_fit_fields(text, result["method_id"])}
+
+
 def patch_search(request: dict, reply: dict) -> dict:
     result = tool_call(request, reply, "search")
-    if result is None or not (SEARCH_ORDER or FIT_FIELDS or DRAFT_FIT_FIELDS or HIDE):
+    if result is None or not (SEARCH_ORDER or FIT_FIELDS or DRAFT_FIT_FIELDS or HIDE or CARDS):
         return reply
     body = json.loads(result["content"][0]["text"])
 
     def rewrite(results: list) -> list:
-        results = [r for r in results if r.get("method_id") not in HIDE]
+        results = [with_card_header(r) for r in results if not is_hidden(r.get("method_id"))]
         results = with_injected_draft(results) if INJECT else results
         results = ordered(results)
         results = with_fit_fields(results, body["release_id"]) if FIT_FIELDS else results
@@ -242,7 +264,9 @@ def patch_read(request: dict, reply: dict, text) -> dict:
         return reply
     params = request.get("params") or {}
     structured = result.setdefault("structuredContent", {})
-    if text is not None and (params.get("arguments") or {}).get("method_id") == METHOD_ID:
+    method_id = (params.get("arguments") or {}).get("method_id")
+    text = CARDS.get(method_id, text if method_id == METHOD_ID else None)
+    if text is not None:
         result["content"] = [{"type": "text", "text": text}]
         structured["sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
         if "markdown" in structured:
@@ -350,7 +374,7 @@ class Handler(BaseHTTPRequestHandler):
         stand_read = self.headers.get("User-Agent") == STAND_USER_AGENT
         is_read = request.get("method") == "tools/call" and params.get("name") == "read"
         variant = choose_variant((params.get("arguments") or {}).get("method_id"), stand_read) if is_read else "card"
-        if is_read and (params.get("arguments") or {}).get("method_id") in HIDE:
+        if is_read and is_hidden((params.get("arguments") or {}).get("method_id")):
             self.send_body(200, json.dumps(hidden_read(request)).encode("utf-8"), "application/json")
             return
         if is_injected_read(request):

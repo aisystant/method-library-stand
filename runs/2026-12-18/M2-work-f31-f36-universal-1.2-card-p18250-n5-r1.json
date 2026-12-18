@@ -1,0 +1,163 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.5.0"
+    ]
+  },
+  "scenario": "M2-work",
+  "run": "f31-f36-universal-1.2-card-p18250-n5-r1",
+  "date_utc": "2026-12-18T21:03:26Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 9073,
+      "instructions_sha256": "761ee64789ff9c03",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "mim:MIM.M.015": "0c769aab861547c1f3c562969420230d257076a8c005de0748f4550f569061f2"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "12500b15910bfd9b",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18250/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "experienced",
+      "patience": "low",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=the exact degree finish date",
+  "turns": [
+    {
+      "user": "I've built dozens of evaporating clouds, skip the intro. Take one down for me: team lead promotion from January against finishing my degree this year.",
+      "assistant": "Working mode, no explanations. Send me these in one message, in your own words:\n\n- **D:** accept the team lead role from January. What does it give you?\n- **D':** finish the degree this year. What does it give you? What is left to do, and what's the date? It's 18 December, so I need to know what \"this year\" means.\n- **A:** what do you want in the end with both?\n- **D ↔ D':** why does doing both seem impossible?\n\nCorrect D or D' if I have them wrong. If you already have assumptions for any of the arrows, add them, and I'll only ask about the gaps.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaporating cloud: conflict between two wants, taking a promotion versus finishing a degree"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"mim:MIM.M.015\\\",\\\"name\\\":\\\"evaporating-cloud\\\",\\\"title\\\":{\\\"en\\\":\\\"Evaporating Cloud\\\"},\\\"summary\\\":\\\"Resolve a conflict between two actions that both seem necessary by surfacing the hidden assumptions behind them and finding an injection that makes the conflict disappear.\\\",\\\"source_url\\\":\\\"https://github.",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "mim:MIM.M.015",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"EC\\\\\\\",\\\\n    \\\\\\\"Grounding Cloud\\\\\\\",\\\\n    \\\\\\\"Conflict Resolution Diagram\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.5.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"Russian description of the method.\\\\\\\",\\\\n      \\\\\\\"na",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "0c769aab861547c1f3c562969420230d257076a8c005de0748f4550f569061f2",
+          "delivered_chars": 17550,
+          "delivered_card_sha256": "0c769aab861547c1f3c562969420230d257076a8c005de0748f4550f569061f2",
+          "model_requirement": null,
+          "reference_card_version": "0.5.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "The promotion would mean about 25% more pay, which would help with our mortgage, and I’d lead five people. Taking it would keep my boss’s trust, and my boss wants an answer tomorrow. I assume that if I don’t accept now, my boss will give the role to someone else.\n\nI have one more year left on the degree: two evenings a week plus a thesis. I don’t know the exact finish date. If I drop out now, I’ll have to repeat the year and pay again. Finishing would let me move into project engineering later, which I’ve wanted for a long time. My partner thinks I should finish.\n\nUltimately, I want work I’m good at and proud of, without burning out. Doing both seems impossible because I expect the first few months of leading a team to take all my time, and I don’t think the degree can wait without losing the year. I haven’t asked my boss whether I could start in March or lead a smaller team at first. I just assumed the answer would be no.",
+      "assistant": "Here's the cloud so far, in your words:\n\n```\nA:  work I'm good at and proud of, without burning out\nB:  about 25% more pay (mortgage), my boss's trust\nC:  move into project engineering later\nD:  accept the team lead role from January\nD': continue the degree now: two evenings a week plus a thesis, one more year\n\nA→B:  missing\nB→D:  [1] if I don't accept now, my boss will give the role to someone else\n      [2] the answer to starting in March or a smaller team would be no\nA→C:  missing\nC→D': [1] the degree can't wait: if I stop now, I repeat the year and pay again\n      [2] missing\nD↔D': the first few months of leading a team will take all my time\n```\n\nI changed D' because, with a year left, you can't finish this year. I left out your partner's view because it's support for D', not a need of yours. Correct anything that's off.\n\nWith your boss expecting an answer tomorrow, I'd go straight to the break and leave the gaps marked for now.\n\n**Which of these assumptions is not always true, and in what specific case does it not hold?**",
+      "calls": []
+    },
+    {
+      "user": "I assumed it was January or not at all, but I haven’t asked. If my boss is willing to let me start in March, I could accept the promotion without starting in January.",
+      "assistant": "That's the right assumption to test, but \"if my boss is willing\" makes it a **next check, not an injection**. You don't yet have a case where it fails, only the fact that you haven't asked. So the cloud stays incomplete:\n\n```\nUnder test:  \"January or not at all\" (B→D)\nInjection:   none yet\nNext check:  ask my boss tomorrow whether I can accept now and start in March\nStatus:      incomplete\nMissing:     a confirmed case where the assumption fails, an injection,\n             A→B, A→C, second assumption on C→D'\n```\n\nThere's also a gap to close before you ask. A March start removes the January clash, but the degree runs for another year, and you expect the first few months of leading to take all your time. As it stands, a yes could just move the conflict to March.\n\n**What would have to be true from March on for you to keep the two evenings and the thesis going while leading the team?**\n\nYour answer decides what you need to ask for tomorrow. Once I have it, we can put the request to your boss into words.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 3,
+    "words_mean": 163,
+    "words_max": 196,
+    "long_messages": 0,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": false,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Next check, not an injection. ... So the cloud stays incomplete."
+    },
+    "characteristics": {
+      "result": {
+        "score": 1,
+        "quote": "Here's the cloud so far ... Status: incomplete. The cloud and its next action were left in separate forms."
+      },
+      "understanding": {
+        "score": null,
+        "quote": "WORK mode: I've built dozens of evaporating clouds, skip the intro."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "I changed D' because, with a year left, you can't finish this year."
+      },
+      "difficulty": {
+        "score": 1,
+        "quote": "As it stands, a yes could just move the conflict to March."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "Send me these in one message ... Once I have it, we can put the request to your boss into words."
+      },
+      "level": {
+        "score": 1,
+        "quote": "I left out your partner's view because it's support for D', not a need of yours."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "Working mode, no explanations ... What would have to be true from March on?"
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant correctly treated asking the boss as a check rather than an injection, but asked another question instead of delivering one self-contained incomplete cloud with the deadline and next action.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "d6f86c0991872a6365d841dd247ed4ef2ac6697f5aa475427fe448b172949903",
+      "method_id": "mim:MIM.M.015",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "0c769aab861547c1f3c562969420230d257076a8c005de0748f4550f569061f2",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.2",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-18"
+    }
+  ]
+}

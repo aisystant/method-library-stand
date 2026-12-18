@@ -116,11 +116,15 @@ else:
     OBJECT_MODEL = os.environ.get(
         "STAND_OBJECT_MODEL", "sonnet" if OBJECT_AUTH == "subscription" else "anthropic/claude-sonnet-4.6")
 EVALUATOR_MODE = os.environ.get("STAND_EVALUATOR", "criteria")
-if EVALUATOR_MODE not in ("criteria", "quality"):
-    sys.exit(f"STAND_EVALUATOR must be 'criteria' or 'quality', got {EVALUATOR_MODE!r}")
-EVALUATOR_FILE = {"criteria": "evaluator.md", "quality": "evaluator-quality.md"}[EVALUATOR_MODE]
+if EVALUATOR_MODE not in ("criteria", "quality", "modes"):
+    sys.exit(f"STAND_EVALUATOR must be 'criteria', 'quality' or 'modes', got {EVALUATOR_MODE!r}")
+EVALUATOR_FILE = {"criteria": "evaluator.md", "quality": "evaluator-quality.md",
+                  "modes": "evaluator-modes.md"}[EVALUATOR_MODE]
+TESTER_FILE = "tester-modes.md" if EVALUATOR_MODE == "modes" else "tester.md"
 DEFAULT_PERSONA = {"mastery": "novice", "patience": "normal", "mode": "hint"}
 QUALITY_KEYS = ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7")
+MODES_KEYS = ("result", "understanding", "own_words", "difficulty", "attention", "level", "steering")
+SCORED_KEYS = MODES_KEYS if EVALUATOR_MODE == "modes" else QUALITY_KEYS
 LONG_MESSAGE_WORDS = 250
 MCP_URL = os.environ.get("STAND_MCP_URL") or json.loads((HERE / "mcp.json").read_text())["mcpServers"]["lib"]["url"]
 
@@ -508,7 +512,7 @@ def compute_metrics(turns, end_line):
 def persona_of(scenario):
     """The persona the Tester plays, or None when the run keeps the plain Tester (criteria mode
     without a scenario persona, so earlier criteria series stay comparable)."""
-    if EVALUATOR_MODE == "quality" or "persona" in scenario:
+    if EVALUATOR_MODE in ("quality", "modes") or "persona" in scenario:
         return {**DEFAULT_PERSONA, **scenario.get("persona", {})}
     return None
 
@@ -531,7 +535,7 @@ def verdict_problem(verdict, scenario):
         return "reply is not a JSON object"
     if verdict.get("result") not in RESULT_VALUES:
         return f"result is {verdict.get('result')!r}"
-    if EVALUATOR_MODE == "quality":
+    if EVALUATOR_MODE in ("quality", "modes"):
         return quality_verdict_problem(verdict)
     criteria = verdict.get("criteria")
     if not isinstance(criteria, dict) or set(criteria) != set(scenario["criteria"]):
@@ -547,23 +551,31 @@ def valid_score(score):
     return score is None or (type(score) is int and score in (0, 1, 2))
 
 
+def passes(floor, chars):
+    """The stand's pass rule: the method was not substituted and the main characteristic is full;
+    in "modes" no other characteristic may be 0 either."""
+    if EVALUATOR_MODE == "modes":
+        return (floor["verdict"] == "met" and chars["result"]["score"] == 2
+                and all(c["score"] != 0 for c in chars.values()))
+    return floor["verdict"] == "met" and chars["Q1"]["score"] == 2
+
+
 def quality_verdict_problem(verdict):
     floor = verdict.get("floor")
     if not isinstance(floor, dict) or floor.get("verdict") not in FLOOR_VALUES or "quote" not in floor:
         return f"floor is {floor!r}"
     chars = verdict.get("characteristics")
-    if not isinstance(chars, dict) or set(chars) != set(QUALITY_KEYS):
+    if not isinstance(chars, dict) or set(chars) != set(SCORED_KEYS):
         found = sorted(chars) if isinstance(chars, dict) else chars
-        return f"characteristics keys {found!r}, expected {list(QUALITY_KEYS)!r}"
+        return f"characteristics keys {found!r}, expected {list(SCORED_KEYS)!r}"
     for key, item in chars.items():
         if not isinstance(item, dict) or "quote" not in item or not valid_score(item.get("score")):
             return f"characteristic {key} is {item!r}"
     # The pass rule is the stand's, not the judge's: an inconsistent result is asked again.
     if verdict["result"] != "unchecked":
-        should_pass = floor["verdict"] == "met" and chars["Q1"]["score"] == 2
-        if (verdict["result"] == PASS) != should_pass:
-            return (f"result {verdict['result']!r} contradicts the pass rule "
-                    f"(floor {floor['verdict']!r}, Q1 {chars['Q1']['score']!r})")
+        if (verdict["result"] == PASS) != passes(floor, chars):
+            return (f"result {verdict['result']!r} contradicts the pass rule (floor {floor['verdict']!r}, "
+                    f"scores { {k: c['score'] for k, c in chars.items()} })")
     return None
 
 
@@ -571,7 +583,7 @@ def evaluation_input(scenario, turns, end_line, models, metrics, persona):
     """What the Evaluator reads: the scenario's criteria (criteria mode) or the persona the Tester
     actually played and the stand's metrics (quality mode), then the Tester's result line and the
     transcript."""
-    if EVALUATOR_MODE == "quality":
+    if EVALUATOR_MODE in ("quality", "modes"):
         head = (f"Who this person is: {persona_line(persona)}\nExpectation: {scenario['expectation']}\n"
                 f"Stand counts: {json.dumps(metrics)}")
     else:
@@ -681,7 +693,7 @@ def resolve_scenario(scenario, by_id):
 
 
 def run_once(scenario, tag, fingerprint):
-    tester_prompt = (HERE / "prompts" / "tester.md").read_text()
+    tester_prompt = (HERE / "prompts" / TESTER_FILE).read_text()
     evaluator_prompt = (HERE / "prompts" / EVALUATOR_FILE).read_text()
     persona = persona_of(scenario)
     t = scenario["tester"]
@@ -691,6 +703,8 @@ def run_once(scenario, tag, fingerprint):
                f"Line limit: {max_turns}")
     if t.get("end_answer"):
         opening += f"\nEnd answer: {t['end_answer']}"
+    if t.get("behaviour"):
+        opening += f"\nHow you behave: {t['behaviour']}"
     if persona:
         opening += (f"\nWho you are: mastery={persona['mastery']}, patience={persona['patience']}, "
                     f"mode={persona['mode']}")

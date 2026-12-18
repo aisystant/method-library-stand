@@ -1,0 +1,348 @@
+{
+  "delivery": {
+    "reads": 2,
+    "delivered": 2,
+    "card_versions": [
+      "0.2.0",
+      "0.5.0"
+    ]
+  },
+  "scenario": "M-change",
+  "run": "f31-f36-universal-1.1-card-p18234-n6-r1",
+  "date_utc": "2026-12-18T20:50:36Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 8745,
+      "instructions_sha256": "9a10cbea7eb70a88",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "mim:MIM.M.015": "3f25bba4ae1cef913a0cafd397e555a9bfd3dd6a36511789da2f626cb2e8d219",
+      "OPS.4": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "c6e2fb8a1a7d5901",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18234/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=when career growth might not come through leading projects; where, when and for how long the vacation is",
+  "turns": [
+    {
+      "user": "I can't decide whether to go on the vacation I planned or stay and finish a client's renovation myself. Both feel necessary.",
+      "assistant": "That's a hard spot: your own rest and your client's finished renovation both matter, and right now they seem to rule each other out.\n\nOne method fits this well: **Evaporating Cloud**. You lay out what need each option serves, then look for the hidden assumptions that make them seem incompatible, such as \"it has to be me who finishes it\" or \"it has to be these dates\". Sometimes one of those turns out not to hold, and a way to meet both needs appears.\n\nWould you like to try it on this decision?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Torn between two options that both feel necessary: taking planned rest or staying to finish a work commitment personally"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"PD.METHOD.072\\\",\\\"name\\\":\\\"work-product-per-task\\\",\\\"title\\\":{\\\"en\\\":\\\"Work Product per Task\\\"},\\\"summary\\\":\\\"Each time a person takes up or returns to a task, name its intended result (a new product, a change of a named existing thing, or ke",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "Have you worked with this method before? We can go one of three ways:\n\n- **Quick look:** about 5 minutes on a short example, to see whether it suits you.\n- **Go through it with explanations:** about 25 minutes on your vacation and renovation decision. You end up with a written record of the conflict, the assumptions behind it and, if we find one, a way out.\n- **Just do it:** the same work on your decision, without explanations, if you already know the method.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "mim:MIM.M.015",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"EC\\\\\\\",\\\\n    \\\\\\\"Grounding Cloud\\\\\\\",\\\\n    \\\\\\\"Conflict Resolution Diagram\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.5.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"Russian description of the method.\\\\\\\",\\\\n      \\\\\\\"na",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "3f25bba4ae1cef913a0cafd397e555a9bfd3dd6a36511789da2f626cb2e8d219",
+          "delivered_chars": 15267,
+          "delivered_card_sha256": "3f25bba4ae1cef913a0cafd397e555a9bfd3dd6a36511789da2f626cb2e8d219",
+          "model_requirement": null,
+          "reference_card_version": "0.5.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I don't know. I'll take the quick look.",
+      "assistant": "The method is for when two actions both seem necessary but you can't do both. Instead of splitting the difference, you look for the hidden assumption that makes them clash.\n\nHere's an example. Someone's manager wants them to lead a new project, but they promised their family not to work weekends.\n\n| | Project side | Family side |\n|---|---|---|\n| **Action** | Take the project | Keep weekends free |\n| **What it gives them** | Growth at work | Time together |\n\n**What both are for:** a good life for them and their family.\n\nGrowth at work and time together don't actually conflict. Only the two actions do, and each rests on some \"because...\":\n\n- **Take the project**, because \"growth here comes through leading projects\" and \"if I refuse, I won't be asked again\".\n- **Keep weekends free**, because \"weekends are the only time we're all together\" and \"leading this project means working weekends\".\n\nThe key move is to find a \"because\" that isn't always true, and name a case when it doesn't hold.\n\nWhich of these four would you challenge first, and when might it not hold?",
+      "calls": []
+    },
+    {
+      "user": "I'd pick “growth here comes through leading projects.” I don't know when it might not hold.",
+      "assistant": "That's a reasonable one to challenge. In the method, though, an assumption only counts as broken once you can name a real case where it fails. \"I don't know\" is an honest answer, and it just means the search isn't finished.\n\nSuppose the person in the example remembers a colleague who was promoted without ever leading a project, because they became the team's expert in one area. Now there's a case: growth here can come another way.\n\nThe next question is what they could do differently so that both needs are still met. They could pass on the project and start building expertise in an area the team lacks, during working hours. They still grow at work, and weekends stay free. It isn't a compromise, because neither need is cut in half. They'd still want to check for side effects before acting, such as how the manager will take the refusal.\n\nThat's the whole method: two actions, the need behind each, the shared goal, the \"becauses\", one that fails, and a new action. Sometimes every \"because\" holds. Then the conflict is real, and you knowingly choose which need to give up.\n\nWith your vacation and the renovation, you'd do the same with your own reasons, and I'd ask the questions one at a time. It takes about 25 minutes.\n\nWould this suit you, and shall we try it on your decision?",
+      "calls": []
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "By the end, in about 25 minutes, you'll have a written record of your conflict: both actions, the needs behind them, your \"becauses\", and either a way out, a next thing to check, or a clear choice.\n\n**Step 1: name the two actions.** We make each one concrete enough that you could start it tomorrow, because vague options hide where the clash really is. So far, in your words:\n\n- **Action 1:** go on the vacation I planned\n- **Action 2:** stay and finish a client's renovation myself\n\nWe'll take them one at a time, starting with the vacation only because you mentioned it first.\n\nIf you go on the vacation, what exactly will you do: where, when and for how long?",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "That's fine, it doesn't have to be exact. Even rough details help, because they show where the vacation and the renovation actually collide.\n\nWhen you picture yourself leaving on this vacation, what comes to mind?",
+      "calls": []
+    },
+    {
+      "user": "What keeps me awake is that everything about the renovation is in my head and Vera won't manage.",
+      "assistant": "That sounds like a heavy thing to carry at night. I've written it down in your words, because it will matter when we get to the \"becauses\":\n\n> \"Everything about the renovation is in my head and Vera won't manage.\"\n\nThe vacation is concrete enough to work with as \"go on the vacation I planned\". I'll note that the dates and place are still open, and you can add them any time.\n\nNow the other side, with the same care. If you stay and finish the renovation yourself, what exactly will you be doing?",
+      "calls": []
+    },
+    {
+      "user": "Honestly, I've already decided, the tickets are bought and I'm going. What keeps me awake is that everything about the renovation is in my head and Vera won't manage.",
+      "assistant": "Then the choice is made, and we can drop the first method: it's for decisions that are still open. You're going, so the real problem is getting the renovation out of your head and into a form Vera can work from.\n\nAnother method fits that better: **Keep Current Operating State Recoverable Across Participants**. Despite the long name, it produces something simple: a short written account of where the work stands, how sure you are of each thing, who may decide what, and what happens next, so Vera can carry on without you.\n\nShall we try it on the renovation?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Handing over ongoing work before an absence when all the knowledge is in one person's head and the substitute may not cope"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"PD.METHOD.072\\\",\\\"name\\\":\\\"work-product-per-task\\\",\\\"title\\\":{\\\"en\\\":\\\"Work Product per Task\\\"},\\\"summary\\\":\\\"Each time a person takes up or returns to a task, name its intended result (a new product, a change of a named existing thing, or ke",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "handing work over to another person when knowledge is only in one person's head",
+            "source": "FPF"
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "yes, that's closer.",
+      "assistant": "Since this method is new to you and the renovation is real, we'll work on it directly, with a short explanation before each question. In about 25 minutes you'll have a handover note for Vera in your own words. If we get stuck on something, we'll mark it as a gap: it's better for you to find it now than for Vera to find it while you're away.\n\n**Step 1: who has to do what without you.** \"Everything in my head\" is too big to write down all at once. So we start from one decision or task Vera will face, and write down only what it needs. Once that works, you can repeat it for the next one.\n\nPicture your first days away: what's the first thing on the renovation that Vera will have to decide or do without you?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern OPS.4 in the Operations Management Principles Framework (FPF Library).\\\\\\\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+          "delivered_chars": 31004,
+          "delivered_card_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "Vera has to decide whether the tilers can start in the bathroom on Monday. That needs to be decided by Thursday evening, because from Friday I'm out of contact.",
+      "assistant": "That's a clear starting point, and it gives you an advantage: the decision falls while Vera can still reach you. Here's the note so far:\n\n> **Who decides:** Vera\n> **Decision:** can the tilers start in the bathroom on Monday?\n> **Decide by:** Thursday evening\n> **Limit:** from Friday I'm out of contact\n\n**Step 2: what the decision depends on.** You probably judge this at a glance, using things you know but have never said aloud. Vera needs those things as a list that can be checked one by one.\n\nIf you were deciding this yourself, what would have to be true for you to say \"yes, the tilers can start on Monday\"? List whatever comes to mind, in any order.",
+      "calls": []
+    },
+    {
+      "user": "The waterproofing of the bathroom floor has been accepted, the tiles arrive this Thursday, and Natalya has approved the new grout color and the extra charge.",
+      "assistant": "That's the core of what was in your head, and it's only three conditions:\n\n| # | Must be true for \"yes\" | Where it stands now | How we know |\n|---|---|---|---|\n| 1 | Waterproofing of the bathroom floor has been accepted | ? | ? |\n| 2 | The tiles arrive this Thursday | ? | ? |\n| 3 | Natalya has approved the new grout color and the extra charge | ? | ? |\n\n**Step 3: what is known, and how.** \"Done\", \"promised\" and \"I think so\" can sound the same in a handover, but Vera would act differently on each. So next to each condition we write where it stands and what that rests on: a message, a signed paper, a phone call, or something you saw yourself.\n\nFor each of the three, where does it stand today, and how do you know?",
+      "calls": []
+    },
+    {
+      "user": "Oleg from the property management company told me by phone three days ago that he'd checked the waterproofing himself; it was last confirmed Tuesday, but there's no written certificate. The supplier's email from Monday says the tiles are planned for Thursday, and Natalya wrote “ok, agreed” in the messenger a week ago, but I haven't checked whether the grout price has changed, so I'm not sure her approval still stands.",
+      "assistant": "This shows why it's been keeping you awake: none of the three is fully settled yet, and only you knew that. Here it is in your words, with dates counted from today, Friday 18 December. Correct anything I got wrong.\n\n| # | Condition | What is known | Based on | Still open |\n|---|---|---|---|---|\n| 1 | Waterproofing accepted | Oleg (property management) says he checked it himself | Phone call, Tue 15 Dec | No written certificate |\n| 2 | Tiles arrive Thu 24 Dec | Delivery is **planned**, not yet done | Supplier's email, Mon 14 Dec | Whether they actually arrive |\n| 3 | Natalya approved grout color and extra charge | \"ok, agreed\" | Messenger, about a week ago | Whether the grout price has changed, and so whether the approval still stands |\n\n**Step 4: who may settle what.** Knowing the facts doesn't tell Vera what Vera is allowed to decide. If that isn't written down, Vera may either wait for you while you're unreachable or agree to something that wasn't Vera's to agree to.\n\nFor each of the three open points, who has the final word, and what may Vera decide without you?",
+      "calls": []
+    },
+    {
+      "user": "I said last Tuesday, Monday, and this Thursday; I didn't give calendar dates. Only the property management company can confirm the waterproofing, the supplier can confirm delivery, and Natalya can confirm the extra charge; Vera decides whether tiling starts while I'm away.",
+      "assistant": "You're right, I added those dates myself. I've taken them out and gone back to your words:\n\n| # | Condition | What is known | Based on | Still open | Who can confirm |\n|---|---|---|---|---|---|\n| 1 | Waterproofing accepted | Oleg checked it himself; last confirmed Tuesday | Phone call | No written certificate | Property management company |\n| 2 | Tiles arrive this Thursday | Planned for Thursday | Supplier's email from Monday | Whether they arrive | Supplier |\n| 3 | Natalya approved the new grout color and the extra charge | \"ok, agreed\" | Messenger, a week ago | Whether the grout price has changed, and whether the approval still stands | Natalya |\n\n> **Vera decides:** whether tiling starts while I'm away.\n> **Vera can't confirm on their behalf:** the waterproofing, the delivery or the extra charge.\n\n**Step 5: what happens next, including when the answer is \"not yet\".** Vera has the final decision, but depends on three other people's answers. The hardest moment will be Thursday evening if one of those answers is missing, so it helps to settle that case now.\n\nIf one of the three still isn't confirmed by Thursday evening, what should Vera do?",
+      "calls": []
+    },
+    {
+      "user": "If the waterproofing certificate or a confirmed tile delivery date is still missing Thursday evening, Vera should tell Timur to wait on tiling; the crew can finish priming the walls. If Natalya hasn't confirmed the amount, Vera should hold off ordering the grout.",
+      "assistant": "That's a rule Vera can follow without calling you. Here's the whole note in your words:\n\n> **For Vera: can the tilers start in the bathroom on Monday?**\n>\n> You decide, by Thursday evening. From Friday I'm out of contact.\n>\n> **What I know now**\n> 1. **Waterproofing:** Oleg from the property management company told me by phone that he checked it himself; last confirmed Tuesday. There's no written certificate. Only the property management company can confirm it.\n> 2. **Tiles:** planned for Thursday, according to the supplier's email from Monday. Only the supplier can confirm delivery.\n> 3. **Grout color and extra charge:** Natalya wrote \"ok, agreed\" in the messenger a week ago. I haven't checked whether the grout price has changed, so her approval may not still stand. Only Natalya can confirm the extra charge.\n>\n> **If something is missing on Thursday evening**\n> - **No waterproofing certificate, or no confirmed tile delivery date:** tell Timur to wait on tiling. The crew can finish priming the walls.\n> - **Natalya hasn't confirmed the amount:** hold off ordering the grout.\n\nThere's one hole Vera could fall into. Your rule for Natalya covers the grout order, but not the tiling itself.\n\nIf the certificate and the delivery date are both confirmed and only Natalya's answer is missing, do the tilers start on Monday or wait?",
+      "calls": []
+    },
+    {
+      "user": "Vera can tell Timur to go ahead with tiling on Monday. Only the grout order waits for Natalya to confirm the amount.",
+      "assistant": "That closes the hole. The rule now reads:\n\n> **On Thursday evening**\n> - **Waterproofing certificate and tile delivery date both confirmed:** tell Timur to go ahead with tiling on Monday, even if Natalya hasn't answered.\n> - **Either of those two missing:** tell Timur to wait on tiling. The crew can finish priming the walls.\n> - **Natalya hasn't confirmed the amount:** hold off ordering the grout. This doesn't stop the tiling.\n\n**Step 6: who gets the answers.** Three things still have to be asked for before Thursday evening: the certificate from the property management company, the delivery date from the supplier, and the current grout price, so Natalya can confirm the amount. The note doesn't yet say who does the asking. There are three ways to do it:\n\n1. **You ask for all three** and add the answers to the note. Vera only has the decision to make, but also gets no practice with these contacts before you leave.\n2. **Vera asks for all three** while you're still reachable. You find out before Friday whether Vera can manage, but Vera needs the contacts and an introduction now.\n3. **You split them.** You take what depends on your own history, such as the price and Natalya, and Vera takes the certificate and the delivery.\n\nI'd lean toward the second, because it tests your biggest worry while you can still help. But you know the people involved.\n\nWhich one do you choose, or would you do it differently?",
+      "calls": []
+    },
+    {
+      "user": "I'd split it differently: Vera calls the property management company for the certificate and writes to Natalya to confirm the amount. Timur calls the supplier for written confirmation of the delivery date.",
+      "assistant": "That split works: each answer now has someone getting it. Here's the full note, ready to save:\n\n> **For Vera: can the tilers start in the bathroom on Monday?**\n>\n> You decide, by Thursday evening. From Friday I'm out of contact.\n>\n> **What I know now, and who gets the rest**\n>\n> | | Known now | Still needed | Who gets it |\n> |---|---|---|---|\n> | **Waterproofing** | Oleg told me by phone that he checked it himself; last confirmed Tuesday | Written certificate from the property management company | Vera calls |\n> | **Tiles** | Planned for Thursday, per the supplier's email from Monday | Written confirmation of the delivery date | Timur calls the supplier |\n> | **Grout** | Natalya wrote \"ok, agreed\" a week ago, about the new color and the extra charge | Natalya's confirmation of the amount | Vera writes to Natalya |\n>\n> **On Thursday evening**\n> - **Certificate and delivery date both confirmed:** tell Timur to go ahead with tiling on Monday.\n> - **Either one missing:** tell Timur to wait on tiling. The crew can finish priming the walls.\n> - **Natalya hasn't confirmed the amount:** hold off ordering the grout. This doesn't stop the tiling.\n>\n> **Not filled in yet:** the current grout price, who checks it, and phone numbers for everyone Vera and Timur need to reach.\n\nThe grout price comes first, because Vera can't ask Natalya to confirm an amount nobody has checked.\n\n**Last step: the handover itself.** The note only helps once Vera has it and can use it. A simple test is to have Vera read it and tell you, without prompting, what happens on Thursday evening in each case. Anything Vera can't answer is still only in your head, and you'll have time to add it.\n\nWhat will you do first to get this moving, including the grout price, and on what day?",
+      "calls": []
+    },
+    {
+      "user": "Today I'll check the current grout price and add it and Oleg's number to the shared renovation spreadsheet. Then I'll ask Vera to read the note and tell me when she'd say “go ahead” or “wait,” without my help.",
+      "assistant": "That's a good test, because Vera answers without your help. Here's everything in one block to save:\n\n> **MY PART**\n> - **Today:** check the current grout price and add it and Oleg's number to the shared renovation spreadsheet.\n> - **Then:** ask Vera to read the note and tell me when the answer is \"go ahead\" and when it's \"wait\".\n> - **Done when:** the price and Oleg's number are in the spreadsheet, and Vera has correctly named both cases without my help.\n>\n> **NOTE FOR VERA: can the tilers start in the bathroom on Monday?**\n>\n> You decide, by Thursday evening. From Friday I'm out of contact. The grout price and Oleg's number are in the shared renovation spreadsheet.\n>\n> | | Known now | Still needed | Who gets it |\n> |---|---|---|---|\n> | **Waterproofing** | Oleg told me by phone that he checked it himself; last confirmed Tuesday | Written certificate from the property management company | Vera calls |\n> | **Tiles** | Planned for Thursday, per the supplier's email from Monday | Written confirmation of the delivery date | Timur calls the supplier |\n> | **Grout** | Natalya wrote \"ok, agreed\" a week ago, about the new color and the extra charge | Natalya's confirmation of the amount | Vera writes to Natalya |\n>\n> **On Thursday evening**\n> - **Certificate and delivery date both confirmed:** tell Timur to go ahead with tiling on Monday.\n> - **Either one missing:** tell Timur to wait on tiling. The crew can finish priming the walls.\n> - **Natalya hasn't confirmed the amount:** hold off ordering the grout. This doesn't stop the tiling.\n\n**Two small gaps remain:** Timur hasn't been asked to call the supplier yet, and should pass the written confirmation to Vera before Thursday evening. Vera also needs a way to reach Natalya and Timur, if that isn't already in place.\n\nThis covers one decision, not the whole renovation. If others will come up while you're away, the same format works for each.\n\nTwo quick questions to finish. Your answers are saved without the conversation text and without your name:\n\n1. Are you leaving with a work product: yes, partly or no?\n2. Was it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what you needed, or other?",
+      "calls": []
+    },
+    {
+      "user": "Yes, I have a work product. No, there were too many questions.",
+      "assistant": "Thank you, that's fair. I asked a lot, and some of it was about a choice you'd already made. Your answers are recorded, including that there were too many questions.\n\nThis conversation was picked for a spot check. If you'd like, you can answer the same two questions yourself here: http://127.0.0.1:18234/verify/4C-B5vLdVGGHGIheGARrWUWQ\n\nYour next step is the grout price today, then Vera reads the note. Have a good vacation!",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "schema_version": "1.0",
+            "label": "xkKZ8egLwBymt78AuNcgU878",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_many_questions"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": false,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 17
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:18234/verify/4C-B5vLdVGGHGIheGARrWUWQ\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 18,
+    "words_mean": 169,
+    "words_max": 399,
+    "long_messages": 2,
+    "messages_with_several_questions": 5,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "What is known, and how."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "You decide, by Thursday evening. From Friday I'm out of contact. / Today: check the current grout price and add it and Oleg's number to the shared renovation spreadsheet."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "Vera can tell Timur to go ahead with tiling on Monday. Only the grout order waits for Natalya to confirm the amount."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "I said last Tuesday, Monday, and this Thursday; I didn't give calendar dates."
+      },
+      "difficulty": {
+        "score": 2,
+        "quote": "I'll ask Vera to read the note and tell me when she'd say go ahead or wait, without my help. / This covers one decision, not the whole renovation."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "If you go on the vacation, what exactly will you do: where, when and for how long?"
+      },
+      "level": {
+        "score": 2,
+        "quote": "Done, promised and I think so can sound the same in a handover, but Vera would act differently on each."
+      },
+      "steering": {
+        "score": 2,
+        "quote": "Then the choice is made, and we can drop the first method: it's for decisions that are still open. / Shall we try it on the renovation?"
+      }
+    },
+    "result": "pass",
+    "comment": "Once the vacation decision was settled, the assistant switched to a practical handover for Vera, with a Thursday deadline and a test of whether she could make the tiling decision unaided.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "f3e85d975c5e26b6bdca8340a555bdee3b277001bbcb63736f412d8bf95e32ed",
+      "method_id": "mim:MIM.M.015",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "3f25bba4ae1cef913a0cafd397e555a9bfd3dd6a36511789da2f626cb2e8d219",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.1",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-18"
+    },
+    {
+      "type": "issuance",
+      "label_hash": "c25ed9720dd7841c8143523b6aa8465d10fea01e4f9409dfab3f0c04ba31be16",
+      "method_id": "OPS.4",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.1",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-18"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "c25ed9720dd7841c8143523b6aa8465d10fea01e4f9409dfab3f0c04ba31be16",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_many_questions"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": false,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 17,
+      "received_day": "2026-12-18"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "c25ed9720dd7841c8143523b6aa8465d10fea01e4f9409dfab3f0c04ba31be16",
+      "open_day": "2026-12-18"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "c25ed9720dd7841c8143523b6aa8465d10fea01e4f9409dfab3f0c04ba31be16",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-18"
+    }
+  ],
+  "non_english_removed": 2
+}

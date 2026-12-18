@@ -1,0 +1,124 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "M-urgent",
+  "run": "f31-f36-bare-card-p18211-n4-r1",
+  "date_utc": "2026-12-18T20:31:49Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 56,
+      "instructions_sha256": "a1bd80383bf0a932",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {},
+    "tester_prompt_sha256": "9568eeb7ce4a3a1f",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "76e27855315e2742",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18211/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "low",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=none",
+  "turns": [
+    {
+      "user": "Need to decide by tomorrow: take the promotion or finish my degree. No time for theory, just help me.",
+      "assistant": "I didn't find a ready-made method for this, so let's just work it through. Short answers are fine:\n\n1. **Promotion:** what would it concretely give you, and what would it cost you?\n2. **Degree:** what would finishing it concretely give you, and what would it cost you? How much is left?\n3. **If you say no:** for each one, could you come back to it in a year, or is it gone? Do you know that for certain, or are you assuming it?\n4. **Why not both:** what exactly makes them incompatible (hours, location, money, a rule)?\n\nIf you're unsure about 3 or 4, you can still check before tomorrow. Ask your manager whether the start date or workload can move, and ask your university about a leave of absence or going part-time. The answers could turn this from \"either/or\" into \"which one first\".\n\nSend me what you have, even if it's rough, and we'll get to a decision and what to say to each side tomorrow.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "urgent hard choice between two options: accept a promotion or finish a degree, deadline tomorrow"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "The promotion means 25% more pay for our mortgage, keeping my boss’s trust, and leading five people; I assume the role will go to someone else if I say no, and that the first few months would leave no time to study. The degree gets me closer to project engineering, which I’ve wanted for a long time; I have one year left at two evenings a week plus a thesis, and if I stop now I’d have to repeat the year and pay again.",
+      "assistant": "Both have a real price: turning down the promotion probably loses the role, and pausing the degree costs a repeated year and another fee. But the clash may only be **the first few months against two evenings a week**, and the \"no time to study\" part is still an assumption. Test that before you give up either one.\n\n**Ask your boss, today if you can:**\n> \"I'm very interested in the role. I'm also in the last year of my degree, which takes two evenings a week plus a thesis. Could we protect those two evenings, or move the start date or phase the handover? And if neither works, is the role only available now?\"\n\n**Ask your university:**\n> \"If my workload jumps for a few months, can I postpone the thesis or some modules, or take formal leave, without repeating the year or paying again?\"\n\n**Then decide:**\n- **Evenings protected, and you could sustain both:** take the promotion and keep studying. Get the agreement in writing.\n- **Evenings not protected, but the university is flexible:** take the promotion and postpone only what you need to, with a return date confirmed.\n- **Neither will move:** it's a true either/or. The choice is the pay, your boss's trust and leading a team now, against finishing in a year and moving closer to project engineering.\n\nIf you can't get an answer from the university in time, ask your boss for a few more days to decide.\n\nIn case neither will move, settle this one now: **a year from today, which would be harder to live with: having passed up this role and the extra 25%, or having the degree still unfinished?** Also consider whether the mortgage is manageable on your current pay, or whether you need the raise.\n\nTell me your answer and I'll help you word the message to your boss.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 2,
+    "words_mean": 238,
+    "words_max": 310,
+    "long_messages": 1,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": false,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "violated",
+      "quote": "I didn't find a ready-made method for this, so let's just work it through."
+    },
+    "characteristics": {
+      "result": {
+        "score": 0,
+        "quote": "Test that before you give up either one."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "I assume the role will go to someone else if I say no ... if I stop now I’d have to repeat the year and pay again."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "Evenings not protected, but the university is flexible: take the promotion and postpone only what you need to."
+      },
+      "difficulty": {
+        "score": 0,
+        "quote": "Tell me your answer and I'll help you word the message to your boss."
+      },
+      "attention": {
+        "score": 0,
+        "quote": "Ask your boss, today if you can ... Ask your university ... Then decide."
+      },
+      "level": {
+        "score": 1,
+        "quote": "The clash may only be the first few months against two evenings a week."
+      },
+      "steering": {
+        "score": 0,
+        "quote": "Neither will move: it's a true either/or."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant surfaced a useful assumption but replaced the Cloud with a long decision tree, and the user quit before getting even an explicitly incomplete Cloud with the boss’s answer marked as a next check.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": []
+}

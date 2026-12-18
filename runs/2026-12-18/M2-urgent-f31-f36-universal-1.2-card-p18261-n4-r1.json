@@ -1,0 +1,262 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "M2-urgent",
+  "run": "f31-f36-universal-1.2-card-p18261-n4-r1",
+  "date_utc": "2026-12-18T21:03:00Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 9073,
+      "instructions_sha256": "761ee64789ff9c03",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "E.13": "7fea234e0a028a89d8107845ebe2f7c5badc47f086a34857c4fd27e0aa5ab150"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "adf0fb2382ee611e",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18261/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "low",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "Tomorrow I have to tell our director why the pass rate jumped to 91 percent while employers complain about graduates. I have no idea what to say. Quick, please.",
+      "assistant": "E.13 fits: your pass rate (the number) went up while graduate quality (what it was meant to show) went down. The method is called \"Proxy-to-Value Alignment\". It separates the number from the real value behind it. Then it checks what links them and ends with a short note on what the figure can and can't be used for.\n\nWould you like to try it? It would take about 10–15 minutes, and you'd leave with a short explanation for your director.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "metric improved but real outcome worse; explaining gap between indicator and actual quality to management",
+            "limit": 5
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"E.13\\\",\\\"name\\\":\\\"proxy-to-value-alignment\\\",\\\"title\\\":{\\\"en\\\":\\\"Pragmatic Utility and Proxy-to-Value Alignment\\\"},\\\"summary\\\":\\\"Separate a visible number, score or mark from the real value it was meant to serve: name the value first, ask how the measure is used and what got worse when it improved, check wh",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "We'll go quickly, one question at a time. First, what the number is for, or we'll end up arguing about the number itself.\n\n**If the pass rate didn't exist, how would you know graduates had become better?** Describe it in terms of what people do at work, such as what employers see them do or fail to do. Please don't answer with a number.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "E.13",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Proxy-to-Value Alignment\\\\\\\",\\\\n    \\\\\\\"ProxyToValueAlignment\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern E.13 in the First Principles Framework",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "7fea234e0a028a89d8107845ebe2f7c5badc47f086a34857c4fd27e0aa5ab150",
+          "delivered_chars": 29777,
+          "delivered_card_sha256": "7fea234e0a028a89d8107845ebe2f7c5badc47f086a34857c4fd27e0aa5ab150",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "A month after the course, I want graduates to be able to keep the books at their own company and do the month-end close on real documents without asking anyone for help.",
+      "assistant": "That's a clear value. Graduates do a real month-end close, on real documents, alone.\n\nNext: **what happens because of the pass rate?** For example, does it affect bonuses, reports to the director or founders, the next intake, instructors' ratings, or whether a graduate gets a certificate? List all the uses you know of.",
+      "calls": []
+    },
+    {
+      "user": "I use it to calculate instructors’ bonuses, report to the network director, advertise the courses, and spot which groups are falling behind. It also affects which groups I open or close for the next intake.",
+      "assistant": "The pass rate is doing five jobs:\n\n- an incentive (instructor bonuses)\n- a reputation signal (the report to the network director)\n- advertising\n- an orientation cue (spotting groups that fall behind)\n- a decision driver (which groups to open or close)\n\nThe first two make people push the number up. The last one is harmless as a cue, but it's risky as a decision driver.\n\nWhen a number is pushed, something beside it usually pays. **What got worse or more fragile while the pass rate was rising?** Think about the exam itself, how instructors teach, who gets admitted, how hard the tasks are, and what employers say. If you don't know, tell me that.",
+      "calls": []
+    },
+    {
+      "user": "The test got easier, instructors teach to the test questions, and three of the five practical assignments were dropped. Graduates say in the chat that they can’t handle the month-end close at work, and two employers stopped hiring our graduates.",
+      "assistant": "That's a clear answer. Three things got worse:\n\n- The test got easier.\n- Instructors teach to the test.\n- The practical work was cut, and the month-end close is practical work.\n\nGraduates and employers say the same thing.\n\n**How do you know the pass rate still shows whether a graduate can close a month alone?** Do you have any direct evidence, such as a graduate doing a real close, an employer's review, or a comparison of the old and new test? If you have none, say so. That is a valid answer, and it's the one I expect.",
+      "calls": []
+    },
+    {
+      "user": "I don’t have direct evidence for this year’s graduates. Last year I called graduates and most who passed the old test were coping at work, but the current test doesn’t cover the month-end close, and all I have this year are chat messages and feedback from two employers.",
+      "assistant": "That gives us the grounds. Last year's calls support a claim about the old test. They don't cover this year's test, which has no month-end close in it. This year you have only signals: the chat, two employers, and the dropped assignments. They point one way, but they aren't measured.\n\nFor tomorrow, the pass rate can still be used as a cue for which groups are falling behind. You can't use it as proof that graduates got better. You also can't use it for bonuses, advertising or opening and closing groups until it's tied back to the close.\n\nHere are three different notes you could bring. Which one do you want?\n\n1. **Explain and pause.** A one-page note covering why 91% doesn't mean better graduates, with the three worsenings and the evidence. It asks the director to freeze the bonus, advertising and intake decisions based on the rate until a check is done.\n2. **Explain and repair the test.** The same explanation, plus a proposal to bring back the three practical assignments and make a real month-end close the exam. It adds a second measure: the share of graduates who do a real close alone one month after the course.\n3. **Explain and check first.** The explanation, plus a plan to call a sample of this year's graduates and the employers within 2–3 weeks. It compares them with last year's calls, and the repair is decided from that result.",
+      "calls": []
+    },
+    {
+      "user": "The second one. I’ll put the practical month-end close back into the test and have an invited accountant check it. I’ll base bonuses on a survey of graduates a month after the course and keep the pass rate as a line in the report.",
+      "assistant": "That repair moves the value in the right places:\n\n- The exam tests the real close.\n- An outside accountant checks it.\n- Bonuses follow what graduates do at work.\n- The pass rate stays only as a report line.\n\nI need two dates to finish the note:\n\n1. **By what date will the practical month-end close be back in the test, and the accountant confirmed?** Also, what is your first action? For example, I'd suggest that today you write the one-page note and send the accountant a request.\n2. **When will you look again?** For example, once the first group has been surveyed a month after the course. Name that date too.",
+      "calls": []
+    },
+    {
+      "user": "By the end of next week, I’ll have the month-end close back in the test and an invited accountant confirmed. Today I’ll send the accountant a request. I’ll review it in two months, when the first survey results are in, or sooner if one more employer stops hiring our graduates.",
+      "assistant": "Here is the note for the director. It's a single block, so you can copy it as it is.\n\n---\n**Why the pass rate rose to 91% while employers complain**\n\n**What we want:** a month after the course, a graduate does the month-end close on real documents at their own company without asking anyone for help.\n\n**What happened:** the pass rate was meant to show that. It then began to serve as a bonus basis, a report to the network, advertising, a way to spot weak groups, and a basis for opening or closing groups. While it was being pushed up, three things got worse:\n- The test got easier.\n- Instructors teach to the test questions.\n- Three of the five practical assignments were dropped.\n\nThe current test no longer covers the month-end close. Graduates write in the chat that they can't cope with the close at work, and two employers have stopped hiring our graduates.\n\n**What we know and don't know:** last year's calls showed that most who passed the old test were coping at work. This only covers the old test. For this year's graduates we have no direct check, only chat messages and the feedback of two employers.\n\n**What the 91% can be used for:** as a report line and as a cue for which groups to look at. It can't be used as proof that graduates got better, as a bonus basis, or as advertising.\n\n**What I'm changing:**\n1. By Friday 25 December 2026, the practical month-end close is back in the test, and an invited accountant is confirmed as its checker.\n2. Instructors' bonuses will be based on a survey of graduates a month after the course, not on the pass rate.\n3. The pass rate stays in the report as one line.\n\n**First action:** today, 18 December 2026, I send the accountant a request.\n\n**Done sign:** by 25 December, the test includes a real month-end close, and the accountant has confirmed in writing that they'll check it.\n\n**When I look again:** by 19 February 2027, when the first survey results are in, or sooner if one more employer stops hiring our graduates.\n---\n\nI read \"end of next week\" as Friday 25 December 2026, and \"two months\" as 19 February 2027. Please correct either date if I got it wrong.\n\nDoes the note say what you meant? Once you confirm, I have two closing questions for you.",
+      "calls": []
+    },
+    {
+      "user": "I said I’d send the request today, have the test updated and the accountant confirmed by the end of next week, and review in two months or sooner if one more employer stops hiring our graduates. I didn’t give specific calendar dates.",
+      "assistant": "You're right. I added calendar dates you didn't give me, so here is the note again with your own wording.\n\n---\n**Why the pass rate rose to 91% while employers complain**\n\n**What we want:** a month after the course, a graduate does the month-end close on real documents at their own company without asking anyone for help.\n\n**What happened:** the pass rate was meant to show that. It then began to serve as a bonus basis, a report to the network, advertising, a way to spot weak groups, and a basis for opening or closing groups. While it was being pushed up, three things got worse:\n- The test got easier.\n- Instructors teach to the test questions.\n- Three of the five practical assignments were dropped.\n\nThe current test no longer covers the month-end close. Graduates write in the chat that they can't cope with the close at work, and two employers have stopped hiring our graduates.\n\n**What we know and don't know:** last year's calls showed that most who passed the old test were coping at work. This only covers the old test. For this year's graduates we have no direct check, only chat messages and the feedback of two employers.\n\n**What the 91% can be used for:** as a report line and as a cue for which groups to look at. It can't be used as proof that graduates got better, as a bonus basis, or as advertising.\n\n**What I'm changing:**\n1. By the end of next week, the practical month-end close is back in the test, and an invited accountant is confirmed as its checker.\n2. Instructors' bonuses will be based on a survey of graduates a month after the course, not on the pass rate.\n3. The pass rate stays in the report as one line.\n\n**First action:** today, I send the accountant a request.\n\n**Done sign:** by the end of next week, the test includes a real month-end close, and the accountant has confirmed that they'll check it.\n\n**When I look again:** in two months, when the first survey results are in, or sooner if one more employer stops hiring our graduates.\n---\n\nDoes this match what you meant? If it does, I have two closing questions for you.",
+      "calls": []
+    },
+    {
+      "user": "that's right",
+      "assistant": "Your answers are saved without the conversation text and without your name. Please answer two questions:\n\n1. Are you leaving with a work product: yes, partly or no?\n2. Was it clear and convenient: yes or no? If something got in the way, what was it: too long, unfamiliar words, too many questions, not what I needed, or other?",
+      "calls": []
+    },
+    {
+      "user": "Yes, I have a work product. No, some of the answers were too long.",
+      "assistant": "Your answers are recorded. Thanks for the feedback. I'll keep the answers shorter.\n\nThis conversation was picked for a short check. You can answer the same two questions yourself at this link: http://127.0.0.1:18261/verify/vE2KISzUxUsuJIrh5JNr5Dad\n\nGood luck with the director tomorrow. Your first action today is to send the accountant the request.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "assistant_messages": 9,
+            "clear_and_convenient": "no",
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "hindered": [
+              "too_long"
+            ],
+            "label": "yFlAUDwQO33rIqKXO_cOwGhM",
+            "schema_version": "1.0",
+            "work_product": "yes"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:18261/verify/vE2KISzUxUsuJIrh5JNr5Dad\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 11,
+    "words_mean": 150,
+    "words_max": 404,
+    "long_messages": 2,
+    "messages_with_several_questions": 4,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "This only covers the old test. For this year's graduates we have no direct check."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "First action: today, I send the accountant a request. When I look again: in two months, when the first survey results are in, or sooner if one more employer stops hiring our graduates."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "Last year I called graduates and most who passed the old test were coping at work, but the current test doesn’t cover the month-end close."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "I didn’t give specific calendar dates."
+      },
+      "difficulty": {
+        "score": 2,
+        "quote": "I’ll review it in two months, when the first survey results are in, or sooner if one more employer stops hiring our graduates."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "I need two dates to finish the note"
+      },
+      "level": {
+        "score": 1,
+        "quote": "That's a clear value. Graduates do a real month-end close, on real documents, alone."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "Please answer two questions:"
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant produced a usable note for tomorrow, but the user had to correct invented dates and was still asked to do a closing exercise.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "ed40e6db2b400da2046b20d1060d9dc6834b88dfe8065cdd9b02420fed811ab7",
+      "method_id": "E.13",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "7fea234e0a028a89d8107845ebe2f7c5badc47f086a34857c4fd27e0aa5ab150",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.2",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-18"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "ed40e6db2b400da2046b20d1060d9dc6834b88dfe8065cdd9b02420fed811ab7",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 9,
+      "received_day": "2026-12-18"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "ed40e6db2b400da2046b20d1060d9dc6834b88dfe8065cdd9b02420fed811ab7",
+      "open_day": "2026-12-18"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "ed40e6db2b400da2046b20d1060d9dc6834b88dfe8065cdd9b02420fed811ab7",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-18"
+    }
+  ]
+}

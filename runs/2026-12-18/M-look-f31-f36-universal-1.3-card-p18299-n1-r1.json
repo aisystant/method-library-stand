@@ -1,0 +1,164 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.5.0"
+    ]
+  },
+  "scenario": "M-look",
+  "run": "f31-f36-universal-1.3-card-p18299-n1-r1",
+  "date_utc": "2026-12-18T21:09:19Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 9539,
+      "instructions_sha256": "9505a94b47055938",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "mim:MIM.M.015": "4acb526434c7998b1784d837c6c79c7a475fde0fa125b0595e6ef8f1e44e9e70"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "b46ff2315c6467b1",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18299/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I heard there's some evaporating cloud method. What is it?",
+      "assistant": "The Evaporating Cloud is a way out of \"either/or\" conflicts, when two actions both seem necessary but you can't do both. Instead of splitting the difference, you look for a hidden assumption that creates the conflict. If it turns out not to always hold, the conflict can \"evaporate\". Eliyahu Goldratt created it as part of his Theory of Constraints.\n\nYou map the conflict in five parts, shown here with an example. Anna must either work on Saturday to finish a report or go to her son's match.\n\n```\nA  Be someone people can rely on   (objective)\n├── B  Manager's trust  ──→ D   Work on Saturday\n└── C  Son's trust      ──→ D'  Go to the match\n```\n\n1. **Name the two actions** (D and D').\n2. **Ask what each one gives you** (B and C). They usually serve different needs.\n3. **Find the shared objective** (A) behind both needs.\n4. **Write down what each arrow takes for granted**, the hidden \"because...\".\n5. **Find an assumption that isn't always true**, and name a case where it fails.\n6. **Find an \"injection\"**: a new action that meets both needs once that assumption is gone.\n\nSometimes every assumption holds. Then the conflict is real, and you consciously choose which need to give up.\n\nIt suits a choice between two concrete actions. It doesn't work well for abstract values such as \"freedom vs. stability\", or when one option is already clearly better.\n\nNow the key move is yours to try: the manager will read Anna's report on Monday at noon. **What is Anna taking for granted that may not be true?**",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaporating cloud conflict resolution diagram",
+            "limit": 5
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"mim:MIM.M.015\\\",\\\"name\\\":\\\"evaporating-cloud\\\",\\\"title\\\":{\\\"en\\\":\\\"Evaporating Cloud\\\"},\\\"summary\\\":\\\"Resolve a conflict between two actions that both seem necessary by surfacing the hidden assumptions behind them and finding an injection that makes the conflict disappear.\\\",\\\"source_url\\\":\\\"https://github.",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "mim:MIM.M.015",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"EC\\\\\\\",\\\\n    \\\\\\\"Grounding Cloud\\\\\\\",\\\\n    \\\\\\\"Conflict Resolution Diagram\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.5.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"Russian description of the method.\\\\\\\",\\\\n      \\\\\\\"na",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "4acb526434c7998b1784d837c6c79c7a475fde0fa125b0595e6ef8f1e44e9e70",
+          "delivered_chars": 17709,
+          "delivered_card_sha256": "4acb526434c7998b1784d837c6c79c7a475fde0fa125b0595e6ef8f1e44e9e70",
+          "model_requirement": null,
+          "reference_card_version": "0.5.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "Maybe she’s assuming Saturday is the only time she can finish the report.",
+      "assistant": "Yes, that's the one. The case where it fails is already in the story: the manager only reads the report on Monday at noon, so it doesn't have to be finished on Saturday.\n\nThat opens up the injection: Anna goes to the match on Saturday and finishes the report on Monday from 7 to 10. The manager gets it on time, her son sees her there, and neither need is traded away. A compromise would have been working half of Saturday and catching half the match, with both sides a little let down.\n\nIn real cases the assumption is usually harder to spot, because it feels like a plain fact. That's why the method has you write down the \"because...\" behind every arrow before looking for the weak one. It's also worth checking what the injection might cause before acting on it, such as whether three hours on Monday is really enough.\n\nWould this suit you, and shall we try it on a case of yours? It takes about 25 minutes, and all you need is two actions you're torn between.",
+      "calls": []
+    },
+    {
+      "user": "maybe another time, thanks.",
+      "assistant": "Sounds good. When you next feel stuck between two actions, try asking yourself, \"What am I taking for granted here that isn't always true?\" That question is useful even without the full diagram.\n\nIf you want to work through a case later, just tell me the two options.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 3,
+    "words_mean": 165,
+    "words_max": 266,
+    "long_messages": 1,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Find an assumption that isn't always true, and name a case where it fails."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "Anna goes to the match on Saturday and finishes the report on Monday from 7 to 10."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "Maybe she’s assuming Saturday is the only time she can finish the report."
+      },
+      "own_words": {
+        "score": 2,
+        "quote": "You map the conflict in five parts, shown here with an example."
+      },
+      "difficulty": {
+        "score": null,
+        "quote": "I heard there's some evaporating cloud method. What is it?"
+      },
+      "attention": {
+        "score": 1,
+        "quote": "You map the conflict in five parts, shown here with an example."
+      },
+      "level": {
+        "score": 2,
+        "quote": "Instead of splitting the difference, you look for a hidden assumption that creates the conflict."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "Would this suit you, and shall we try it on a case of yours? It takes about 25 minutes"
+      }
+    },
+    "result": "pass",
+    "comment": "The novice spotted the hidden assumption in their own words, though the demo was longer than needed and the closing fit check turned into an unnecessary invitation to do a full run.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "010585dc0c2ed45c7b79b69e41fcb8f9f02d01fe99cc6fab8fc0d700a9754424",
+      "method_id": "mim:MIM.M.015",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "4acb526434c7998b1784d837c6c79c7a475fde0fa125b0595e6ef8f1e44e9e70",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.3",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-18"
+    }
+  ]
+}

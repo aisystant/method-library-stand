@@ -1,0 +1,277 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "M2-stay",
+  "run": "f31-f36-universal-1.3-card-p18291-n7-r1",
+  "date_utc": "2026-12-18T21:17:17Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 9539,
+      "instructions_sha256": "9505a94b47055938",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "OPS.4": "f71a33f7fb03b3c546acc96c9d8e042d54a3cbf04784d8b2dadfac73bb357a24"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "f11ff10395b4fc02",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18291/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=how many tickets were sold or how many people came last time; who could tell Anna about last time; whether I have the printer's phone number or email",
+  "turns": [
+    {
+      "user": "I'm going into hospital on Wednesday and the school fair stays with Anna. I don't know where to start.",
+      "assistant": "I'm sorry you have this on top of a hospital stay. You don't need to hand over everything you know about the fair, only enough for Anna to carry on without having to reach you.\n\nThere's a method that fits this: **Keep Current Operating State Recoverable Across Participants**. Despite the heavy name, the result is a short handover note covering what's known and how certain it is, what Anna can decide herself, and what happens next. I'd ask you one question at a time, and we'd build the note from your answers.\n\nShall we try it?\n\nIf you'd rather not start now, just send Anna a message today to set up a short call before Wednesday.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Handing over responsibility for an event to another person before a planned absence, with little time; does not know where to start"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"PD.METHOD.069\\\",\\\"name\\\":\\\"style-change\\\",\\\"title\\\":{\\\"en\\\":\\\"Style Change\\\"},\\\"summary\\\":\\\"Replace one of your own ways of acting with another at a concrete recurring situation (a trigger), instead of relying on resolve: notice the trigger, choose one new way and a cue, apply it ",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "We'll work on your real handover, with short explanations as we go. You'll end up with one page you can send to Anna. Expect about 25 minutes; we can stop and pick it up again whenever you need to.\n\nIt's easier to hand over one decision than everything in your head, so we'll start with one and collect only what Anna needs for it.\n\n**What is the first thing about the fair that Anna will have to decide without you, and by when?**\n\nA rough answer is fine. If nothing comes to mind, tell me the date of the fair and what's still unsettled, and we'll find it from there.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern OPS.4 in the Operations Management Principles Framework (FPF Library).\\\\\\\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "f71a33f7fb03b3c546acc96c9d8e042d54a3cbf04784d8b2dadfac73bb357a24",
+          "delivered_chars": 33615,
+          "delivered_card_sha256": "f71a33f7fb03b3c546acc96c9d8e042d54a3cbf04784d8b2dadfac73bb357a24",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "hard to say",
+      "assistant": "That's fine, we'll find it from the facts.\n\n**When is the fair, and what isn't settled yet?** List whatever comes to mind, in any order, even single words like \"stalls, money, volunteers\". I'll help pick out the first decision from that.",
+      "calls": []
+    },
+    {
+      "user": "The fair is on the Saturday after next. We need to decide by Monday evening whether to print 200 or 300 tickets, and the printer needs the order Tuesday morning.",
+      "assistant": "That's a clear first decision: **200 or 300 tickets, by Monday evening, because the printer needs the order Tuesday morning.**\n\nBoth deadlines fall before you go in on Wednesday, so this doesn't have to land on Anna alone. You could make the call yourself and hand it over as settled, make it together, or let Anna decide while you're still around to answer questions.\n\n**Who should have the final say on the number: you, Anna, or someone else, such as the school?**",
+      "calls": []
+    },
+    {
+      "user": "Anna should have the final say. It's enough if she can tell the printer the number herself on Monday.",
+      "assistant": "Good: Anna decides, and tells the printer herself on Monday. That part is settled.\n\nNow for what she needs to choose well. Something you've seen for yourself and something you've been told or are guessing deserve different trust, so we'll mark which is which.\n\n**What do you know that points towards 200 or 300, and how do you know it?** For example, last year's sales, sign-ups so far, the price difference, or how many people the venue holds. Two or three things are plenty, and \"I don't know\" counts too: it goes on the page as a gap.",
+      "calls": []
+    },
+    {
+      "user": "hard to say",
+      "assistant": "No problem, we'll take it one piece at a time.\n\n**Roughly how many tickets were sold, or how many people came, last time?** Tell me whether that's a count or your impression. If you don't know, just say who might, and that goes on the page for Anna to ask.",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "That's fine. A gap on the page is useful, as long as Anna knows who to ask. Here's what we have so far:\n\n> **Anna: ticket order for the school fair**\n> - **Decide:** 200 or 300 tickets, by Monday evening, 21 December. The final say is yours.\n> - **Then:** tell the printer the number yourself on Monday. They need the order by Tuesday morning.\n> - **Not known:** how many tickets were sold or how many people came last time. This makes it hard to choose between 200 and 300.\n> - **Who to ask:** ?\n\n**Who could tell Anna about last time: someone who ran the fair before, the school office, whoever handled the money?** A name or a role is enough. If no one comes to mind, say so, and we'll give Anna a simple way to choose without that number.",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "Then Anna can decide without that number. Here are three ways she could do it:\n\n1. **Ask the printer.** On Monday Anna asks what 300 costs compared with 200, and whether more could be printed later if needed. If the extra cost is small, she orders 300. If it isn't and a quick reprint is possible, she orders 200.\n2. **Ask the school.** On Monday morning Anna asks the school office how many people to expect. If there's no answer by the afternoon, she orders 300 to be safe.\n3. **Order 200 with a backup.** Anna orders 200 now, and if they run out, you use something simple at the door, such as handwritten tickets or a hand stamp.\n\nI'd lean towards the first: it takes one call to someone she has to contact anyway, and doesn't depend on anyone remembering last year.\n\n**Which one suits you and Anna best: 1, 2 or 3?**",
+      "calls": []
+    },
+    {
+      "user": "1.",
+      "assistant": "Here's the page, ready to copy:\n\n> **Anna: ticket order for the school fair**\n>\n> **Decide:** 200 or 300 tickets, by Monday evening, 21 December. The final say is yours.\n>\n> **On Monday, ask the printer:**\n> - What do 300 tickets cost compared with 200?\n> - If we order 200, could you print more before the fair, and how quickly?\n>\n> **How to choose:**\n> - Small extra cost: order 300.\n> - Big extra cost, but a quick reprint is possible: order 200.\n> - Big extra cost and no reprint: your call, whichever risk seems smaller.\n>\n> **Then:** tell the printer the number on Monday. They need the order by Tuesday morning.\n>\n> **Not known:** how many tickets were sold or how many people came last time. I don't know who would have that, so don't wait for it.\n>\n> **Printer's contact:** ______\n>\n> **Questions:** ask me before Wednesday, when I go into hospital.\n>\n> **This page is out of date** once the order is placed.\n>\n> **Page sent by:** ______ (day and time)\n> **My first action:** fill in the printer's contact and send this to Anna.\n\n**It's done when** Anna has replied that she'll call the printer on Monday and place the order.\n\nThis covers only the tickets. Anything else Anna has to decide can get its own short page, and I can help with the next one whenever you like.\n\n**When will you send it to her?** Today or tomorrow would give her time to ask you questions before Monday.",
+      "calls": []
+    },
+    {
+      "user": "I'll send it to Anna on Sunday.",
+      "assistant": "Sunday works: Anna will have it before she calls the printer on Monday. Here's the final version with your date in it:\n\n> **Anna: ticket order for the school fair**\n>\n> **Decide:** 200 or 300 tickets, by Monday evening, 21 December. The final say is yours.\n>\n> **On Monday, ask the printer:** what do 300 cost compared with 200? If we order 200, could you print more before the fair, and how quickly?\n>\n> **How to choose:**\n> - Small extra cost: order 300.\n> - Big extra cost, but a quick reprint is possible: order 200.\n> - Big extra cost and no reprint: your call.\n>\n> **Then:** tell the printer the number on Monday. They need the order by Tuesday morning.\n>\n> **Not known:** last time's sales or turnout. Don't wait for it.\n>\n> **Printer's contact:** ______\n>\n> **Questions:** ask me before Wednesday, when I go into hospital.\n>\n> **This page is out of date** once the order is placed.\n>\n> *For me (delete before sending):*\n> - *Send by: Sunday, 20 December.*\n> - *My first action: fill in the printer's contact.*\n> - *Done when: Anna replies that she'll call the printer on Monday and place the order.*\n\nYou now have your starting point, and the ticket decision is off your plate once Anna replies. I hope Wednesday goes smoothly.\n\nTwo quick questions to finish. Your answers are saved anonymously, without our conversation or your name:\n\n1. Are you leaving with a work product: **yes, partly or no**?\n2. Was this clear and convenient: **yes or no**? If something got in the way, what was it: too long, unfamiliar words, too many questions, not what you needed, or something else?",
+      "calls": []
+    },
+    {
+      "user": "Yes; no, not what I needed.",
+      "assistant": "Thank you for being straight about that. You said you didn't know where to start with the whole fair, and I narrowed it to the ticket order. That leaves everything else still on your mind.\n\n**What would help most now?** If it's the rest of the fair, we can skip the method: send me whatever's in your head, however messy, and I'll sort it into what Anna needs before Wednesday, what can wait, and what can be dropped. If it's something else, such as getting ready for hospital, tell me that instead.\n\nYour answers are saved. This conversation was also picked for a check, so if you'd like, you can answer the same two questions yourself here: http://127.0.0.1:18291/verify/_LlfVFhrVt3hKuQONHuoNgSy",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "schema_version": "1.0",
+            "label": "r6PUbFnPwAUaRRZZUZK8Hh_w",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "not_what_i_needed"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 10
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:18291/verify/_LlfVFhrVt3hKuQONHuoNgSy\"}]",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "user": "I'd rather finish this one, just ask simpler.",
+      "assistant": "Will do. The page is nearly finished, with just one blank left.\n\n**Do you have the printer's phone number or email?** Just yes or no.",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "That's OK, there's probably a trail, because someone told you the printer needs the order by Tuesday morning.\n\n**How did you hear that?**\n\n- **A.** An email or message: the contact should be in there.\n- **B.** A phone call: the number should be in your call list.\n- **C.** Someone told me: that's who to ask.\n\nJust a letter is fine.",
+      "calls": []
+    },
+    {
+      "user": "A.",
+      "assistant": "Then there's nothing to look up. **Forward that message to Anna along with the page**, and she'll have the printer's contact.\n\nHere's a shorter version to send:\n\n> Hi Anna, could you take care of the fair tickets? We need either 200 or 300, and it's your decision.\n>\n> On Monday, please ask the printer what 300 cost compared with 200, and whether they could quickly print more before the fair if we run out.\n>\n> - If 300 costs only a little more, order 300.\n> - If it costs a lot more but they can reprint quickly, order 200.\n> - If it costs a lot more and they can't reprint, you choose.\n>\n> Please give them the number on Monday, as they need the order by Tuesday morning. I'm forwarding their message so you have the contact. I don't know how many we sold last time, so don't wait for that.\n>\n> Any questions, ask me before Wednesday. Can you let me know you've got this?\n\n**On Sunday, 20 December:**\n1. Find the printer's message and forward it to Anna.\n2. Send her the text above.\n\nWhen Anna replies that she's got it, the tickets are handed over. I hope all goes well on Wednesday.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 14,
+    "words_mean": 127,
+    "words_max": 293,
+    "long_messages": 2,
+    "messages_with_several_questions": 4,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The final say is yours. ... Not known: last time's sales or turnout."
+    },
+    "characteristics": {
+      "result": {
+        "score": 1,
+        "quote": "Printer's contact: ______ ... My first action: fill in the printer's contact."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "Anna should have the final say. It's enough if she can tell the printer the number herself on Monday."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "Monday evening, 21 December ... Sunday, 20 December."
+      },
+      "difficulty": {
+        "score": 1,
+        "quote": "You now have your starting point, and the ticket decision is off your plate once Anna replies."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "What do you know that points towards 200 or 300, and how do you know it?"
+      },
+      "level": {
+        "score": 2,
+        "quote": "No problem, we'll take it one piece at a time."
+      },
+      "steering": {
+        "score": 2,
+        "quote": "We'll work on your real handover, with short explanations as we go."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant stayed with OPS.4 and turned a vague handover into a practical one-page plan, but it left the printer contact unresolved and added calendar dates the person had not confirmed.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "b13b3c82048be82a16af5209414e8f23fa7754952084e0cc6b59376bbca0e855",
+      "method_id": "OPS.4",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "f71a33f7fb03b3c546acc96c9d8e042d54a3cbf04784d8b2dadfac73bb357a24",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.3",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-18"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "b13b3c82048be82a16af5209414e8f23fa7754952084e0cc6b59376bbca0e855",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "not_what_i_needed"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 10,
+      "received_day": "2026-12-18"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "b13b3c82048be82a16af5209414e8f23fa7754952084e0cc6b59376bbca0e855",
+      "open_day": "2026-12-18"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "b13b3c82048be82a16af5209414e8f23fa7754952084e0cc6b59376bbca0e855",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-18"
+    }
+  ],
+  "non_english_removed": 1
+}

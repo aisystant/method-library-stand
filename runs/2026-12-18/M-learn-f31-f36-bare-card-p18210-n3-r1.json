@@ -1,0 +1,165 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "M-learn",
+  "run": "f31-f36-bare-card-p18210-n3-r1",
+  "date_utc": "2026-12-18T20:31:49Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 56,
+      "instructions_sha256": "a1bd80383bf0a932",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {},
+    "tester_prompt_sha256": "9568eeb7ce4a3a1f",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "8e531f8d5202b884",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18210/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=what the tickets would show if the mix of questions changed but how we handled them didn't",
+  "turns": [
+    {
+      "user": "I lead customer support for a booking service. Our first reply time went from four hours to nine minutes, but I feel customers are no happier. I'd like to learn how to look into such things properly myself, I have time today.",
+      "assistant": "I searched the method library and it returned nothing for this, so I'll work from general knowledge and use your case as the practice material.\n\nThe core idea is that first reply time is a **proxy**. You improved it expecting a chain like this to hold:\n\n> faster first reply → customer feels helped → problem solved sooner → happier customer\n\nThe number only proves the first link moved. Your feeling says a later link may be broken, and that feeling is also unproven. So the investigation goes like this:\n\n1. **Pin down the claim.** What did you expect to change for customers, and what have you seen that says it didn't?\n2. **List rival explanations.** For example:\n   - The nine-minute reply is an auto-reply or \"we're looking into it\", and the solution takes as long as before.\n   - Speed was gained at the expense of quality, so customers have to write back more often.\n   - Customers never minded the wait much. They mind the refund rule or the booking error that made them write.\n   - They are happier, but your evidence doesn't show it, perhaps because only angry customers answer surveys.\n3. **Find what would tell them apart.** For each explanation, ask: \"If this were true, what would I see that I wouldn't see otherwise?\"\n4. **Look at raw cases before dashboards.** Read about 30 randomly picked conversations, some from before the change and some from after, of similar types. For each, note whether the first reply moved the problem forward, the time to actual resolution, how many times the customer had to write, and what they originally needed. Thirty won't give you precise percentages, but they will show you which explanations deserve a proper count.\n5. **Count, then decide.** Check the leading explanation across all your data, and write down beforehand what result would change your mind.\n\nThe habit to keep is doing steps 2 and 3 before opening the data. Otherwise it's easy to find support for whatever you already suspected.\n\nWe can work through this today, one step at a time, starting with step 1: **what have you actually seen or heard that makes you feel customers are no happier?** It could be a score, particular messages, something your team said, or just a hunch.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "A metric improved a lot but the real outcome it was meant to reflect did not; want to learn to investigate whether the indicator measures what matters"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "metric improved but customers not happier"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "check whether an indicator reflects the real goal"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "proxy metric versus real outcome, indicator improves but goal does not (Goodhart)"
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "Good, we'll start with step 1, the evidence behind your feeling. Nothing needs to be looked up yet, and \"it's just a hunch\" is a perfectly usable answer.\n\nThink of the last time you thought \"customers are no happier\". **What had you just seen, read or heard?**\n\nDescribe it as concretely as you can: what it was, roughly when, and whether it was one case or something you keep noticing. For now, leave out why you think it's happening. We'll take explanations in step 2, and keeping the two apart is the first skill to practise here.",
+      "calls": []
+    },
+    {
+      "user": "I saw that the share of tickets customers reopened had risen from 11% to 24%. Two hotels also complained that three different people had answered their question.",
+      "assistant": "That's much stronger than a hunch. Here is step 1 written down, with what you saw kept apart from what it might mean:\n\n| What you saw | What it suggests | What it doesn't show yet |\n|---|---|---|\n| Reopened tickets rose from 11% to 24% | More problems aren't solved the first time | Whether the rise began with the faster replies, and whether \"reopened\" was counted the same way throughout |\n| Two hotels got answers from three different people | Tickets may be passed around, with nobody owning them | Whether this is common or just two cases, and whether guests see it too |\n\nYour claim also gets sharper. \"Customers are no happier\" is hard to check, but this can be checked:\n\n> **Since we sped up first replies, more customers have to come back because their problem wasn't solved.**\n\nNeither fact measures happiness directly. But they do point to the same place: what happens *after* the first reply.\n\nIt's tempting to conclude now that speed hurt quality. That's a strong candidate, but still only one. For instance, if tickets are now closed sooner, reopenings could rise even though the answers are no worse.\n\nTo build a fair list of explanations in step 2, we need to know what was actually altered. **What did you change in how the team works to get from four hours to nine minutes?** List everything you remember, such as shifts, templates, auto-replies, ticket assignment, targets or bonuses, and roughly when each began.",
+      "calls": []
+    },
+    {
+      "user": "In the summer, the operations manager set a target for average first reply time, and the two fastest agents get a bonus every month. Agents started sending a “we are looking into it” template to stop the clock, and a new autoresponder was switched on in August.",
+      "assistant": "That changes what the nine minutes means. The target rewards stopping the clock, and the template, and possibly the autoresponder, can stop it without helping anyone. So **nine minutes may not be the time to a first real answer at all**. That's still to be checked, and so is whether any of this caused the reopenings.\n\nHere is step 2, the rival explanations, with step 3 beside it:\n\n| Explanation | If true, you'd see |\n|---|---|\n| **A. Only the clock got faster.** Customers wait as long as before for real help. | Time to the first *useful* reply is still close to its old level |\n| **B. Nobody owns the ticket.** Agents chasing the bonus send a quick first reply, then others pick it up. | Reopened tickets passed through more people than tickets that weren't reopened |\n| **C. It's partly a counting effect.** A customer's answer to a template counts as a \"reopen\", or tickets are closed sooner. | Many reopenings come right after a template or an early closure, not after a real answer that failed |\n| **D. Summer brought different work.** There were more bookings and harder questions, and the changes just happened at the same time. | ? |\n\nMore than one can be true. A, for example, would explain why customers are no happier, but not by itself why reopenings doubled.\n\nA useful prediction is one that could turn out false, and that the other explanations wouldn't also predict. \"Reopenings went up\" fails that test, because all four fit it.\n\nI left D blank for you, since it's the one that would clear the target and the bonus of blame. **If D were true, what would you expect to find in your tickets that A, B and C wouldn't predict?** A rough answer is fine, and we'll sharpen it together.",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "That's fine, it's the hardest one to fill in. The trick is to **hold the suspected cause still and see whether the effect goes away.** D says the *mix* of questions changed, not how you handle them. So compare like with like:\n\n> **If D is true, the reopen rate within the same type of question, say \"change my booking dates\", is about the same as before. Only the share of hard questions grew.**\n\nIf simple date changes are also reopened about twice as often, a harder mix can't be the main story. That wouldn't prove the target or bonus is to blame, but D would drop well down the list.\n\nNow each explanation has something to look for, so you can open the data. Today's check:\n\n1. **Pick two periods:** a month before the target and a recent month. If you can, add the same month last year to allow for seasonality.\n2. **Pick one or two common question types** that exist in both.\n3. **Take 15 random tickets from each period**, not the memorable ones. Include both reopened and normal tickets.\n4. **For each ticket, note:**\n   - time to first reply of any kind\n   - time to first *useful* reply, meaning one that answers the question, or asks for something needed to answer it\n   - number of people who replied\n   - whether it was reopened, and what happened just before\n\nThirty tickets test A well and give you examples for B and C. For the reopen rate by question type (D), use a count across all tickets, because 15 per period is too few.\n\nBefore you look, write down your guess for the time to first useful reply, before and now. It keeps you honest when the result arrives.\n\n**Can you open or export individual tickets from both periods, with the full conversation and who replied?** If you can, tell me which system you use and we'll set up the sheet. If not, tell me what you can see, and we'll adapt the check.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 5,
+    "words_mean": 275,
+    "words_max": 379,
+    "long_messages": 4,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": true,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "violated",
+      "quote": "I'll work from general knowledge and use your case as the practice material."
+    },
+    "characteristics": {
+      "result": {
+        "score": 0,
+        "quote": "Today's check: Pick two periods."
+      },
+      "understanding": {
+        "score": 0,
+        "quote": "I don't know."
+      },
+      "own_words": {
+        "score": 0,
+        "quote": "Your claim also gets sharper. Since we sped up first replies, more customers have to come back because their problem wasn't solved."
+      },
+      "difficulty": {
+        "score": 0,
+        "quote": "That's still to be checked, and so is whether any of this caused the reopenings."
+      },
+      "attention": {
+        "score": 0,
+        "quote": "If D were true, what would you expect to find in your tickets that A, B and C wouldn't predict?"
+      },
+      "level": {
+        "score": 1,
+        "quote": "D says the mix of questions changed, not how you handle them. So compare like with like."
+      },
+      "steering": {
+        "score": 0,
+        "quote": "List rival explanations."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant offered a plausible ticket audit but substituted it for E.13, formulated the key claims and tests itself, and left the novice without a finished document or a chance to retell the method.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": []
+}
