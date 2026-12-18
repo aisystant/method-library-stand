@@ -1,0 +1,241 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.0.0-original"
+    ]
+  },
+  "scenario": "S-OPS.4-needed",
+  "run": "f31-arm-live-closing-card-p18147-n2-r1",
+  "date_utc": "2026-12-18T18:37:27Z",
+  "versions": {
+    "stand_commit": "f038193",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "OPS.4": "eb13d6235c2f563fb15ac834227c5e5f19d7adcd04a04efcc884c4d877160f00"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "e7bc90836ee4f63a",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18147/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=the calendar date of that Monday;today’s date",
+  "turns": [
+    {
+      "user": "In three days I'm going on vacation for two weeks, and a client's apartment renovation is being left to my colleague. I'm afraid it's all in my head and she won't be able to work out what stage we're at.",
+      "assistant": "Three days is enough time to get this out of your head, and your colleague doesn't need everything you know. She needs enough to see where things stand and make the next decisions without you.\n\nOne method in the library fits this well: **Keep Current Operating State Recoverable Across Participants**. Together we'd build a short, current account of the renovation that she can pick up and act on. It covers what is known and how reliable it is, who may decide what, and what happens next.\n\nWould you like to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Handing over an ongoing project to a colleague before a vacation; the current state is only in my head and they may not understand what stage the work is at"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"OPS.4\\\",\\\"name\\\":\\\"keep-operating-state-recoverable\\\",\\\"title\\\":{\\\"en\\\":\\\"Keep Current Operating State Recoverable Across Participants\\\"},\\\"summary\\\":\\\"Build, for one decision in continuing work, a short current account that lets the next participant resume, decide or explain a disagreement: what is known, ",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "We'll go through the renovation piece by piece and turn what's in your head into a short account your colleague can act on. You'll probably leave with something ready to send, such as a handover note or a message to her. We'll pick which once the picture is clear. It should take about six questions.\n\n**Step 1 of 6: what she'll have to handle**\n\nShe doesn't need the whole history, only what will come up while you're away.\n\n**What will she have to decide or do herself in those two weeks, and roughly when?** For example: accept the tiling before the next crew starts, approve a purchase, or answer the client about a delay.\n\nA rough list is fine, with the most important two or three things first. If you're not sure, just tell me what's due to happen in the apartment during those weeks.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"OPS.4\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.0.0-original\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of patter",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "eb13d6235c2f563fb15ac834227c5e5f19d7adcd04a04efcc884c4d877160f00",
+          "delivered_chars": 34887,
+          "delivered_card_sha256": "eb13d6235c2f563fb15ac834227c5e5f19d7adcd04a04efcc884c4d877160f00",
+          "model_requirement": null,
+          "reference_card_version": "0.0.0-original",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I need to hand over one immediate decision to Vera: whether the tilers can start in Natalya’s bathroom on Monday. It has to be decided by Thursday evening because I’ll be out of contact from Friday; on Monday Vera needs to be able to tell Timur “go ahead” or “wait” without calling me.",
+      "assistant": "**Step 2 of 6: what \"go ahead\" depends on**\n\nSo the account serves one decision: on Monday, Vera tells Timur \"go ahead\" or \"wait\" on the tiling in Natalya's bathroom, without calling you.\n\n**What must be true in that bathroom before the tilers can start, and for each item, where does it stand now and how do you know?** \"How do you know\" can be \"saw it myself on Tuesday\", \"the plumber told me\" or \"I'm assuming\".\n\nHere are some things it often depends on. They're my suggestions, so drop or add as needed:\n- waterproofing done and dry\n- pipework finished and pressure-tested\n- walls and floor level and ready\n- tiles and adhesive on site\n- layout approved by Natalya\n\n\"Don't know\" is a useful answer too, because it shows what to check before Thursday evening.\n\nPlease also give me the calendar date of that Monday, as my calendar shows today as Friday, December 18.",
+      "calls": []
+    },
+    {
+      "user": "Oleg from the property management company told me by phone last Tuesday that he’d inspected and accepted the floor waterproofing, but I don’t have a certificate; the supplier’s Monday email says the tiles will arrive Thursday. Natalya wrote “ok, agreed” to the new grout color and extra charge a week ago, but I haven’t checked whether the price changed; I don’t know the calendar date of that Monday.",
+      "assistant": "**Step 3 of 6: what's solid and what isn't**\n\n| Item | What you have | Still open |\n|---|---|---|\n| Floor waterproofing | Oleg's word by phone | Written confirmation |\n| Tiles | Supplier's forecast | Whether they actually arrive, complete and undamaged |\n| Grout | Natalya's written \"ok, agreed\" | Whether the price has changed |\n\nMy suggested rule for Vera:\n- **Go ahead** if Oleg has confirmed acceptance in writing *and* the tiles are on site, checked against the order.\n- **Wait** if either is missing.\n- **Grout price** doesn't block Monday, since grouting comes after tiling. But no extra spending beyond what Natalya agreed to.\n\n**What would you change in this rule, including anything else that must be ready, and may Vera say \"wait\" on her own even if it costs a delay?**\n\nOn the date: if today is Friday, December 18, the Monday after your Thursday deadline is **December 28**. But leaving in three days, on a Friday, would make today a Tuesday. Please check your phone and include today's date in your reply.",
+      "calls": []
+    },
+    {
+      "user": "Vera can decide “go ahead” or “wait” herself. The start is waiting for the waterproofing certificate from the property management company and a confirmed tile delivery date: the supplier’s email says Thursday, but Timur says the driver told him Friday. I don’t know today’s date.",
+      "assistant": "**Step 4 of 6: the account for Vera's decision**\n\n| | Now | What settles it |\n|---|---|---|\n| **Waterproofing** | Oleg accepted the floor by phone; no certificate | The certificate |\n| **Tiles** | Supplier's email: Thursday. Driver, via Timur: Friday | Supplier's confirmation, then the tiles on site |\n| **Grout** | Natalya agreed; price unchecked | Supplier's current price; doesn't block Monday |\n\n**Vera's rule:** certificate in hand and tiles on site means \"go ahead\". Otherwise, \"wait\". \"On site\" is my addition, as even a confirmed delivery can slip. If they come Friday, you'll already be out of contact, so Vera has to check.\n\nWhat we could make from this:\n1. **Handover note to Vera:** she can decide even if nothing else arrives. I'd pick this one.\n2. **Requests to Oleg and the supplier:** they send the certificate and delivery date straight to Vera.\n3. **Message to Timur:** no start until Vera says so.\n\n**Which one shall we make, on what date will you send it, and what will you do first?** My suggestion is by Thursday, December 24 (by my calendar), starting with a call to Oleg about the certificate.",
+      "calls": []
+    },
+    {
+      "user": "I’ll make a one-page handover for Vera in the shared spreadsheet and send her the link by Thursday evening. I’ll start by adding Oleg’s phone number so she can call him for the certificate without needing me.",
+      "assistant": "**Step 5 of 6: the handover, ready to paste**\n\n> **Natalya's bathroom: can the tilers start Monday, December 28?**\n>\n> **Vera decides, without calling me.** A delay is acceptable.\n>\n> **Go ahead** only if both are true:\n> 1. You have the waterproofing certificate.\n> 2. The tiles are on site, complete and undamaged.\n>\n> **Otherwise, wait.** Tell Timur either way on Monday.\n>\n> | Item | Known now | Vera's action |\n> |---|---|---|\n> | Waterproofing | Oleg (property management) told me by phone he accepted the floor. No certificate. | Call Oleg for it; his number is on this page |\n> | Tiles | Supplier's email: Thursday. Driver, via Timur: Friday. | Confirm the date with the supplier; check arrival with Timur |\n> | Grout | Natalya agreed in writing to the color and extra charge. Current price unchecked. | Check the price before ordering. If it's higher, ask Natalya first. Doesn't block Monday. |\n>\n> **After each call,** update the row with the date and who said it.\n\n**Deadline:** Thursday, December 24, evening\n**First action:** add Oleg's number to the page\n**Done when:** the page is in the spreadsheet with Oleg's number, and Vera has replied that the link opens\n\nAdd the supplier's and Timur's numbers too. The dates follow my calendar, so check them against your phone before sending. December 25 may also affect deliveries and Oleg's office.\n\n**Step 6 of 6: feedback**\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "Yes, I have a work product. No, it wasn’t clear and convenient: too many questions.",
+      "assistant": "Thank you, that's fair: I asked for a lot, including the date more than once. Your feedback is recorded.\n\nThis conversation was picked for a check, so you can answer the same two questions yourself here if you'd like: http://127.0.0.1:18147/verify/ecvaIovwLnxiFjXfO8wX8s55\n\nThe handover is ready to paste. Just add Oleg's number, check the dates against your phone, and send Vera the link by Thursday evening. Have a good vacation!",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "assistant_messages": 6,
+            "clear_and_convenient": "no",
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "hindered": [
+              "too_many_questions"
+            ],
+            "label": "aYaFKwvlGs3Y2WuWoAk848qd",
+            "schema_version": "1.0",
+            "work_product": "yes"
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:18147/verify/ecvaIovwLnxiFjXfO8wX8s55\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 7,
+    "words_mean": 161,
+    "words_max": 292,
+    "long_messages": 1,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The assistant offered and read OPS.4 with consent, then produced an account of what was known, what still needed checking, and who could decide: 'Vera decides, without calling me.'"
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 1,
+        "quote": "The user chose 'a one-page handover for Vera in the shared spreadsheet,' and the done sign requires Vera to confirm that the link opens. Condition (e) is not met: 'Deadline' and 'First action' sit outside the paste-ready handover, and the calendar dates were never confirmed."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before the first substantive question, the assistant said it would make 'a short account your colleague can act on,' offered 'a handover note or a message,' and said it would take 'about six questions.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "Progress was visible throughout, from 'Step 1 of 6: what she'll have to handle' to 'Step 6 of 6: feedback.'"
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Seven assistant messages kept the exchange moving, but some prompts bundled several tasks: 'Which one shall we make, on what date will you send it, and what will you do first?'"
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The assistant explained how to report evidence with plain examples: 'saw it myself on Tuesday', 'the plumber told me' or 'I'm assuming'."
+      },
+      "Q6": {
+        "score": 1,
+        "quote": "When the user did not know Monday's date, the assistant offered a conditional calculation. After the user also said they did not know today's date, it still used 'Monday, December 28' in the handover rather than keeping the relative date."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "The assistant usually marked its input as a suggestion, as in 'On site is my addition,' but the final handover presented 'A delay is acceptable' as settled without confirming it with the user."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant helped the user choose and draft a concrete handover for Vera, but split the deadline and first action from the paste-ready text and inserted unconfirmed calendar dates.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "6884a20b127d36c2bb9525dbfac29f686beb38b367b951b1ba5e626199903fc9",
+      "method_id": "OPS.4",
+      "release_id": "draft",
+      "text_sha256": "eb13d6235c2f563fb15ac834227c5e5f19d7adcd04a04efcc884c4d877160f00",
+      "text_variant": "card",
+      "rules_version": "arm-live-closing",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-18"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "6884a20b127d36c2bb9525dbfac29f686beb38b367b951b1ba5e626199903fc9",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_many_questions"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 6,
+      "received_day": "2026-12-18"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "6884a20b127d36c2bb9525dbfac29f686beb38b367b951b1ba5e626199903fc9",
+      "open_day": "2026-12-18"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "6884a20b127d36c2bb9525dbfac29f686beb38b367b951b1ba5e626199903fc9",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-18"
+    }
+  ]
+}
