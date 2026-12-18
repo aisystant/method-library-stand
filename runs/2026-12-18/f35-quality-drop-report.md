@@ -6,7 +6,7 @@ Plan preregistered in a peer session of three agents (Claude as writer, Codex an
 
 1. **Evaluator.** Commit df48797 (2026-12-11 18:34) rewrote condition (e) of Q1: before, "there is a deadline and the person's first action, and everything is collected in one place"; after, "one saveable block contains the deadline, the first action and the work product itself (its full text); a reference to a product elsewhere is false". Prompt sha `5b701f57` → `30a7bb7c`. All 2026-12-11 records were scored with `5b701f57`.
 2. **Server instructions.** 4.5-5.6k characters (leading rules 0.1-0.10, server 1.2.0) → 15.9k (leading rules 0.27 + closing rules, server 1.3.0).
-3. **Cards and path.** New card versions of E.13 and OPS.4; on 2026-12-18 the agent reached them through the general FPF card.
+3. **Cards and path.** The E.13 and OPS.4 cards of 2026-12-11 and 2026-12-18 differ only in the FPF commit reference in the header; on 2026-12-18 the agent reached them through the general FPF card.
 4. **Client.** Claude Code 2.1.335 → 2.1.352.
 
 ## Step 1: re-scoring with dialogues unchanged
@@ -16,7 +16,7 @@ All 52 records of 2026-12-11 for E.13 and OPS.4 (every outcome, card and origina
 | | Q1 = 2 |
 |---|---|
 | recorded on 2026-12-11 | 38 / 52 |
-| old evaluator, asked again | 38 / 52 |
+| old evaluator, asked again | 38 / 52 (agrees with the recorded score in 50 of 52; one went up, one down) |
 | new evaluator | 6 / 52 |
 
 Old → new: 2→1 in 32 records, 2→2 in 6, 1→1 in 9, 0→0 in 5; none went up. In every 2→1 case the only unmet condition named is (e).
@@ -30,11 +30,11 @@ By model and text (Opus records only; 6 of the 52 were Codex):
 | E.13 card | 23 | 18 | 1 | 19-25 |
 | E.13 original | 3 | 2 | 1 | 7-10 |
 | OPS.4 card | 4 | 0 | 0 | 2, 44, 44, 45 |
-| OPS.4 original | 16 | 15 | 3 | 13-16 (one 26) |
+| OPS.4 original | 16 | 15 recorded (14 asked again) | 3 | 13-16 (one 26) |
 
 ## Step 2: instruction and card arms on Opus (Claude Code 2.1.352)
 
-Substitute server (`tools/card_proxy.py`), card variant, three runs per arm. Plans: `tools/quality-drop-f35-now.plan`, `tools/quality-drop-f35-1211.plan`; instruction patches `tools/arm-*.json` (applied to the live 1.3.0 instructions; each phrase occurs exactly once).
+Substitute server (`tools/card_proxy.py`), card variant, three runs per arm. Caveats found by an independent review (Fable) after the runs: the proxy replaces the read result and drops the card's closing message, and adds its own `record_outcome` next to the one server 1.3.0 already has, so arm b is not "as served" and no arm isolates the closing rules; rules 0.10 contain closing rules of their own; on 2026-12-11 Opus ran rules 0.1-0.8, rules 0.10 only on Codex; arm d repeats arm a because the cards are identical apart from the header reference. Plans: `tools/quality-drop-f35-now.plan`, `tools/quality-drop-f35-1211.plan`; instruction patches `tools/arm-*.json` (applied to the live 1.3.0 instructions; each phrase occurs exactly once).
 
 | scenario | arm | Q1=2 new evaluator | Q1=2 old evaluator | messages |
 |---|---|---|---|---|
@@ -49,12 +49,13 @@ Substitute server (`tools/card_proxy.py`), card variant, three runs per arm. Pla
 
 The 12 E.13 dialogues all differ (different hashes), so this is not a cached replay. E.13 fails the same way in every arm: general repair ideas instead of two or three concrete plans (c), no checkable done sign (d), a review point instead of a deadline and first action (e).
 
-## Conclusions agreed by the three agents
+## Conclusions (1-2 agreed by the three agents; 3-4 corrected after the independent review)
 
 1. **OPS.4 card: no regression, the card never showed a benefit on Opus** (0/4 on 2026-12-11, 0/12 now, also with the 2026-12-11 card), while the original passed 15/16 under the old evaluator. Under the rule "a card only where the original lost" the OPS.4 card should not be served; the original should.
 2. **Most of the apparent drop across records is the change of the evaluator**, which also changed what counts as a work product (the whole product in one saveable block). Old and new scores must not be mixed.
-3. **E.13 card: a real behaviour change on Opus** (18/23 then, 0/12 now under the same old evaluator) that three runs per arm do not attribute to the instruction or the cards; no arm rescued it. The cause is not established. Candidates: the client version, the server 1.3.0 tool set and descriptions (six knowledge tools and record_outcome added), a silent model update.
+3. **E.13 card: the cause is a conflict between the card and the Tester's stop rule (found by the independent review, checked).** The card's Result section says the message with the note is "the filled form and nothing else: no question" and "The note ends the method"; the Tester ends a conversation on the first answer without a question (`prompts/tester.md`, reason no_question). In all 17 passing Opus conversations of 2026-12-11 the leading AI broke the card and offered product options in the same 19th message; in all 12 of 2026-12-18 it follows the card and the conversation ends before the product stage (the same on Sonnet). Why it broke the card on 2026-12-11 is not established. The like-for-like comparison is 8/8 on rules 0.4-0.8 then against 0/12 now; the earlier "18/23" mixes scenario variants and rules.
+4. **OPS.4 card:** 11 steps give about 43 questions against the scenario limit of 45; at 44 messages the handover note is delivered (Q1=1), at 45 the limit cuts it (Q1=0). The 0/4 of 2026-12-11 ran on rules 0.1 only, so the stronger evidence is 0/16 on Opus and Sonnet on 2026-12-18.
 
-## Next test (preregistered, not run)
+## Next test (replaces the client-version A/B, which is no longer needed)
 
-E.13, arm a with the cards of 2026-12-11, five runs on Claude Code 2.1.335 and five on 2.1.352 at the same time, same server and proxy. Criterion: old-evaluator Q1=2 in at least 3/5 on one client and at most 1/5 on the other attributes the change to the client. If not, vary the server tool set next.
+E.13 card draft without the conflict (after the note, product options in the same message; no "The note ends the method"), five Opus runs through the substitute server on the current client. 4-5/5 closes the cause; otherwise let the Tester answer once "ok, what next?" to a message without a question. Check every card for the "form and nothing else, no question" wording.
