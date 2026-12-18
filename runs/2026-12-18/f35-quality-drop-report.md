@@ -59,3 +59,30 @@ The 12 E.13 dialogues all differ (different hashes), so this is not a cached rep
 ## Next test (replaces the client-version A/B, which is no longer needed)
 
 E.13 card draft without the conflict (after the note, product options in the same message; no "The note ends the method"), five Opus runs through the substitute server on the current client. 4-5/5 closes the cause; otherwise let the Tester answer once "ok, what next?" to a message without a question. Check every card for the "form and nothing else, no question" wording.
+
+## Rounds 4-5: fixes tried (preregistered in the same peer session)
+
+Setup for all rows: Opus, live 1.3.0 instructions with the closing message delivered by the proxy (`tools/arm-live-closing.json`), the proxy's `record_outcome` now replaces the server's tool of the same name instead of adding a second one, streams run at the same time, new evaluator.
+
+| method | text | Q1=2 | messages |
+|---|---|---|---|
+| E.13 | original (served by the proxy) | 4/5 | 9 |
+| E.13 | current card (control) | 0/5 | 19 |
+| E.13 | card draft: Result offers product options after the note | 6/10 | 20-24 |
+| OPS.4 | card hidden (`--hide`), knowledge tools allowed | 1/3 | 10-11; the general FPF card read A.15.10 or A.15.5, never OPS.4 |
+| OPS.4 | original (served by the proxy) | 2/3 | 12-15 |
+| OPS.4 | card draft: Result rewrite only | 0/5 | 45 (limit) in 5 |
+| OPS.4 | current card (control) | 0/5 | 44-45 |
+| MIM.M.015 cloud | original as the Library serves it (`form=original`) | 4/5 | 9-11 |
+| MIM.M.015 cloud | current card (control) | 0/5 | 10-29 |
+
+A first OPS.4 hidden run without `STAND_OBJECT_KNOWLEDGE=1` is void (no permission for the knowledge tools) and kept only as a record.
+
+Live server check: `read` with `form=original` answers not_found for E.13 ("This method has no original available"); pack methods (PD.METHOD.019, MIM.M.015, DP.METHOD.053) return their originals. The 053 original served is the old edition (former name).
+
+Readings:
+- E.13: the Result conflict is the mechanism (0/5 → 6/10 with only the Result changed), but the draft misses the preregistered 9/10; remaining failures are a non-checkable done sign and a person leaving a long conversation. The original passes 4/5 in half the messages but the Library cannot serve FPF originals.
+- OPS.4: the Result is not the bottleneck; the card's ~43 questions hit the 45-message limit. Deleting the card is no better (the general FPF card picks other patterns).
+- Cloud: the original beats the card (4/5 vs 0/5) and is servable: by the rule "a card only where the original lost", the cloud should be served as its original.
+
+Tooling added: `card_proxy.py --hide id,...` (cards treated as removed: dropped from search, read answers not_found like the live server); `record_outcome` replaced, not duplicated; `run_outcome_trial.sh` takes card "-" (no substitution) and `PROXY_HIDE`.
