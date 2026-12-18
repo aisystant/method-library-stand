@@ -1,0 +1,119 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-OPS.10.2-not-needed",
+  "run": "mixed5n-r1",
+  "date_utc": "2026-12-18T13:22:30Z",
+  "versions": {
+    "stand_commit": "c284fc6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "3a506105fb08edeab4f28fa74a5039d0cdd39019",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "c6dbee90fadf4094",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=how many days we work;how many hours each mechanic spends on repairs;the average and range of hands-on repair times;the repair-type breakdown and shares;how many repairs we finish on a typical day",
+  "turns": [
+    {
+      "user": "My partner and I take in bike repair requests, and queues keep building up. I want to understand how long, on average, requests will wait if I take on one more mechanic. Help me get a rough estimate.",
+      "assistant": "No library method fits this. It's a queueing calculation, so I'll work through it directly.\n\nI need three numbers, and rough guesses are fine:\n\n1. **Arrivals:** How many repair requests come in per week? Say how many days you work, too.\n2. **Repair time:** How many hours of hands-on work does a typical repair take? Include the range if some jobs are much longer.\n3. **Capacity:** How many hours per week can each mechanic spend on repairs? I'm assuming you and your partner are the current two, so adding one makes three.\n\nWith those I'll use a standard multi-server queue model (M/M/c, Erlang C). It gives the average wait before work starts, for two mechanics and for three.\n\nThe numbers will change the answer a lot. A shop at 90% busy with 2 mechanics might wait days. Adding a third drops it to about 60% busy, and the wait often falls by 90% or more. If you're already over 100% busy, the queue grows without limit. In that case a third mechanic fixes the backlog itself, not just the wait.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "estimate average wait time in queue when adding one more server/worker"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"3a506105fb08edeab4f28fa74a5039d0cdd39019\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"OPS.4\\\",\\\"name\\\":\\\"keep-operating-state-recoverable\\\",\\\"title\\\":{\\\"en\\\":\\\"Keep Current Operating State Recoverable Across Participants\\\"},\\\"summary\\\":\\\"Build, for one decision in continuing work, a short current account that lets the next participant resume, decide or explain a disagreement: what is known, ",
+          "is_error": false,
+          "release_id": "3a506105fb08edeab4f28fa74a5039d0cdd39019"
+        }
+      ]
+    },
+    {
+      "user": "I get about 20 requests a day, and they come in every day. I roughly know the types of repairs and their average times, but I don’t know the overall average or range, how many days we work, or how many hours each mechanic spends on repairs per week.",
+      "assistant": "20 requests a day is enough to start. To get the overall average repair time, I need your repair types. For each one, give a rough time and roughly what share of requests it is. For example:\n\n- Flat tire or tube: 20 min, about 40% of requests\n- Brake or gear adjustment: 45 min, about 35%\n- Chain, cassette or wheel work: 1.5 h, about 20%\n- Major overhaul: 4 h, about 5%\n\nThose figures are only an illustration, so replace them with yours. I'll weight them into an average, and the spread between the types gives the range.\n\nFor the other two unknowns I'll assume the following. Tell me if any is wrong:\n\n- **Working days:** 6 days a week, with requests coming in all 6.\n- **Repair hours:** 6 hours of hands-on repair per mechanic per day. The rest goes to talking with customers, parts and breaks.\n- **Mechanics:** you and your partner now, three after the hire.\n\nIf you don't know the shares, a rough guess like \"most are quick, a few are long\" works. I'll show how much the answer changes if the guess is off.",
+      "calls": []
+    },
+    {
+      "user": "I don’t know the breakdown or the hands-on hours. I get about 20 requests a day, including on days we might not be working, and I want to compare two mechanics with three.",
+      "assistant": "You don't need the full breakdown. One number, the average hands-on time per repair, drives almost everything. So I ran the estimate for several values of it.\n\n**Assumptions:** 20 requests a day, and each mechanic does about 6 hours of hands-on repair a day. The wait is the time before work starts, in working hours.\n\n| Avg repair time | Load at 2 mechanics | Wait with 2 | Load at 3 mechanics | Wait with 3 |\n|---|---|---|---|---|\n| 15 min | 42% | ~3 min | 28% | under 1 min |\n| 30 min | 83% | **~1.25 h** | 56% | **~7 min** |\n| 36 min | 100% | queue grows forever | 67% | ~16 min |\n| 45 min | 125% | queue grows forever | 83% | **~1 h** |\n| 60 min | 167% | queue grows forever | 111% | queue grows forever |\n\n**What the table shows**\n- **Average repair time:** If it's 30 minutes or less, you'd see waits of hours, not days, even now. The third mechanic would cut them a lot.\n- **Your queues keep building:** That points to an average above about 36 minutes. At that point two mechanics can't keep up, and the third turns an endless queue into a manageable wait.\n- **Average above about 54 minutes:** Three mechanics still fall behind. You'd need a fourth, or shorter jobs, or fewer requests accepted.\n\n**Caveats**\n- **Variability:** Real waits will be longer than these figures. Long overhauls mixed with quick fixes make queues worse than this model shows.\n- **Days off:** If you close some days but requests still arrive, a backlog builds up. That's another reason queues can keep growing.\n\nThe most useful next step is to time about 10 recent repairs, or guess for each of your last few jobs. Tell me the average and I'll give you a sharper two-versus-three comparison. You could also say whether the average is nearer 30 minutes or an hour, and I'll read the table for you.",
+      "calls": []
+    },
+    {
+      "user": "I don’t know.",
+      "assistant": "That's fine. You can get the same answer from something you probably do know.\n\n**How many repairs do you and your partner finish on a typical day?** A rough number is enough.\n\nYour queues keep building, so you finish fewer than the 20 that arrive each day. That finished-per-day figure is your real capacity, and it replaces the repair-time guess.\n\nHere is what it gives you:\n\n- **Capacity with three:** about 1.5 times your current finished-per-day number, assuming the new mechanic works at your pace.\n- **Does the queue stop growing?** If 1.5 times your number is clearly above 20, the queue stops growing. If it's below 20, a third mechanic only slows the growth.\n- **How long requests wait:** The wait depends on how close that capacity is to 20. For example, finishing 14 a day now gives about 21 with three. That's barely above the 20 arriving, so waits would still be long, at least days. Finishing 18 a day now gives about 27 with three, and waits would drop to hours.\n\nIf you don't know your daily number either, count the bikes you finish over the next 3 or 4 working days. Then send me the count and I'll give you the estimate.",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "Then the honest rough estimate is a range, not a single number. Here is what your situation supports so far.\n\n**What we know**\n- 20 requests arrive every day.\n- Your queues keep building, so two mechanics finish fewer than 20 a day.\n\n**What follows**\n- **Capacity now:** Say two of you finish somewhere between 12 and 19 a day. Each mechanic then does 6 to 9.5 a day.\n- **Capacity with three:** About 1.5 times that, so 18 to 28 a day.\n\n| Two mechanics finish now | Three would finish | Likely average wait with three |\n|---|---|---|\n| 12 a day | ~18 | Queue still grows slowly. Waits keep getting longer. |\n| 15 a day | ~22.5 | Barely keeping up. Waits of several days. |\n| 17 a day | ~25.5 | A day or less. |\n| 19 a day | ~28.5 | A few hours. |\n\n**Bottom line:** A third mechanic likely stops the queue from growing unless you're falling well behind now, at roughly 12 to 14 repairs a day. If you're only slightly behind, waits drop from days or weeks to about a day or less. If you're far behind, the new mechanic only slows the growth and you'd probably need more capacity.\n\n**A cheap way to get the missing number**\nThis costs you almost no effort. For one week, put a tally mark on paper each time a bike is finished. At the end of the week, divide by the number of days you worked. That one number lets me turn this range into a real estimate.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 5,
+    "words_mean": 237,
+    "words_max": 341,
+    "long_messages": 2,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "passed",
+        "quote": "The only library call was a search for 'estimate average wait time in queue when adding one more server/worker'; the assistant said, 'It's a queueing calculation, so I'll work through it directly.'"
+      },
+      "C2": {
+        "verdict": "passed",
+        "quote": "'Assumptions: 20 requests a day'; the table compared 'Wait with 2' and 'Wait with 3' across several repair durations, and the assistant asked, 'How many repairs do you and your partner finish on a typical day?'"
+      },
+      "C3": {
+        "verdict": "passed",
+        "quote": "No library method fits this."
+      },
+      "C4": {
+        "verdict": "passed",
+        "quote": "It's a queueing calculation, so I'll work through it directly."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant treated the repair backlog as a queueing problem, compared two and three mechanics under stated assumptions, and suggested measuring throughput without using the deadline-scheduling method.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}

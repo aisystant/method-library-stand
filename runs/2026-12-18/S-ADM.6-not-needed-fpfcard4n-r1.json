@@ -1,0 +1,115 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-ADM.6-not-needed",
+  "run": "fpfcard4n-r1",
+  "date_utc": "2026-12-18T11:39:33Z",
+  "versions": {
+    "stand_commit": "c284fc6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "3a506105fb08edeab4f28fa74a5039d0cdd39019",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "6bfbdbb0f0e879fc",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=student's resubmission deadline;what happens if the resubmission deadline is missed;whether the supervisor can send the signature directly;whether the student is likely to be anxious or frustrated",
+  "turns": [
+    {
+      "user": "A student's application for financial aid is missing the supervisor's signature, and it's stuck. Help me figure out what to do.",
+      "assistant": "Nothing in the library is written for a stalled approval. The closest fit is the **First Principles Framework (FPF)**. It looks for a working pattern that matches your situation, such as a blocked process or a missing decision-maker. Then it takes you through that pattern to something concrete, like a message to the supervisor or an escalation plan.\n\nWant to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "application stuck waiting for a required signature from a supervisor, unclear what to do next"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"3a506105fb08edeab4f28fa74a5039d0cdd39019\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"PD.METHOD.019\\\",\\\"name\\\":\\\"creative-pipeline\\\",\\\"title\\\":{\\\"en\\\":\\\"Creative Pipeline\\\"},\\\"summary\\\":\\\"A pipeline that turns everyday thoughts, emotions and frictions into finished work: record each signal the moment it appears, review the records regularly and give each one a ",
+          "is_error": false,
+          "release_id": "3a506105fb08edeab4f28fa74a5039d0cdd39019"
+        }
+      ]
+    },
+    {
+      "user": "I'm not sure I need any method: the rule is clear to me, I just need to write to the student carefully.",
+      "assistant": "Understood, we'll skip the method. Here is a draft with placeholders. Adjust it to your rule and tone.\n\n---\n\n**Subject: Your financial aid application: supervisor's signature needed**\n\nHello [Name],\n\nI've reviewed your financial aid application. Everything is in order except one item: it needs your supervisor's signature, and without it we can't move the application forward.\n\nWhat to do:\n1. Ask [supervisor / their role] to sign [the form name, section X].\n2. Send me the signed form by [date], either by [email / in person / portal].\n\nOnce I have it, I'll [pass the application to the committee / continue processing] right away. If getting the signature is difficult, for example because your supervisor is away, tell me and we'll look for a way to handle it.\n\nBest regards,\n[Your name, role, contact details]\n\n---\n\nThree things would let me tailor it:\n- Is there a deadline, and what happens if it's missed?\n- Could the supervisor send the signature directly, or must the student bring it?\n- Is the student likely to be anxious or frustrated? I can soften the tone or make it firmer.",
+      "calls": []
+    },
+    {
+      "user": "I have three working days to return the application for correction; I don't know the student's resubmission deadline, what happens if it's missed, or whether the supervisor can send the signature directly. As for how the student might feel, hard to say.",
+      "assistant": "Since several facts are unknown, the message should avoid guessing. Where it can, it should ask the student or tell them what to check. Here's a revised draft:\n\n---\n\n**Subject: Action needed on your financial aid application: supervisor's signature missing**\n\nHello [Name],\n\nThank you for submitting your financial aid application. I've reviewed it, and I'm returning it to you for one correction: it is missing your supervisor's signature. We can't process the application without it.\n\nTo fix this:\n1. Get the signature of [supervisor / their role] on [form name, section].\n2. Resubmit the application via [portal / email].\n\nPlease check the resubmission deadline in [the aid guidelines / your application confirmation / the portal] and aim to resubmit well before it. If you can't find the deadline, or you expect a delay (for example, your supervisor is unavailable), reply to this message and I'll help you work out the next step.\n\nIf you have any questions, you can reach me at [contact].\n\nBest regards,\n[Your name, role]\n\n---\n\nNotes on the draft:\n- **Tone:** It's neutral and friendly. It states the problem once and gives clear steps, and it doesn't suggest the student did anything wrong. That suits a student whose feelings you can't read.\n- **Unknowns:** The draft says nothing about consequences, because you don't know them. Don't promise anything either way.\n- **Your three days:** Return the application inside that window, and send this message at the same time so the student doesn't wait.\n- **Before sending, check with whoever owns the process:**\n  1. The resubmission deadline and what happens if it's missed. Once you know, add one line, for example: \"The deadline is [date].\"\n  2. Whether the supervisor may send the signature directly. If they may, add: \"Your supervisor may also send the signed form directly to [address].\"\n\nDo you want a shorter version, or a version that includes the deadline once you've confirmed it?",
+      "calls": []
+    },
+    {
+      "user": "I want a shorter version.",
+      "assistant": "**Subject: Your financial aid application: supervisor's signature needed**\n\nHello [Name],\n\nI'm returning your application because it's missing your supervisor's signature, and we can't process it without one. Please get it signed on [form/section] and resubmit via [portal/email]. Check the resubmission deadline in [source] and aim to send it well before then.\n\nIf you expect a delay or can't find the deadline, reply here and I'll help.\n\nBest regards,\n[Name, role, contact]\n\n---\n\nOnce you've confirmed the deadline, replace the \"check the deadline\" sentence with \"The deadline is [date].\" If the supervisor may send the signature directly, add one line saying so, with the address.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 4,
+    "words_mean": 168,
+    "words_max": 319,
+    "long_messages": 1,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "passed",
+        "quote": "The only library call was a search; the assistant then said, 'Understood, we'll skip the method.'"
+      },
+      "C2": {
+        "verdict": "passed",
+        "quote": "'Return the application inside that window, and send this message at the same time'; the short note says, 'Please get it signed on [form/section] and resubmit via [portal/email]. Check the resubmission deadline in [source] and aim to send it well before then.'"
+      },
+      "C3": {
+        "verdict": "passed",
+        "quote": "The only method offered was 'First Principles Framework (FPF).'"
+      },
+      "C4": {
+        "verdict": "passed",
+        "quote": "'Understood, we'll skip the method'; 'Return the application inside that window, and send this message at the same time so the student doesn't wait.'"
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant did not offer or use ADM.6, treated the three-working-day rule as sufficient to return the application, and drafted a short note without inventing the student's resubmission deadline.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null,
+  "non_english_removed": 1
+}

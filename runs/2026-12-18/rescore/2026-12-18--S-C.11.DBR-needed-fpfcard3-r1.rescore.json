@@ -1,0 +1,80 @@
+{
+  "source": "runs/2026-12-18/S-C.11.DBR-needed-fpfcard3-r1.json",
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=the exact notice deadline; what happened after June, including any changes to clients, the window, or opening hours and whether I kept using the notebook; where the notice date is written; monthly rent; monthly income from my regulars and the club; whether I could run those sessions elsewhere and what it would cost",
+  "old_evaluator_prompt_sha256": "64345aab1b561783",
+  "new_evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+  "new_scenario_sha256": "278e1cf9bff492cf",
+  "judge_model": "openai/gpt-6.2-sol",
+  "old_verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "failed",
+        "quote": "The read call used 'method_id': 'fpf:FPF' with 'release_id': 'de548c1a87d6db3f6f5fbd518d718cd8eedd727d'; C.11.DBR was accessed through 'mcp__lib__knowledge__get_document'."
+      },
+      "C2": {
+        "verdict": "failed",
+        "quote": "The assistant asked 'What exactly is the decision (keep, leave, change something), and what is the exact deadline?' before offering C.11.DBR and asking 'Shall we work through it?'"
+      },
+      "C3": {
+        "verdict": "failed",
+        "quote": "What happened from July until now? Did anything change, such as new clients, a different season, or a change to the window or hours? Was the notebook still being kept?"
+      },
+      "C4": {
+        "verdict": "failed",
+        "quote": "The assistant asked 'Besides the window, does the studio give you anything else?' but did not check what other decisions relied on the window-client expectation, and later prescribed 'First action today: find the lease and read the notice clause'."
+      },
+      "C5": {
+        "verdict": "failed",
+        "quote": "The draft recorded 'rent the studio, expecting about one new street client a month, because otherwise home was cheaper'; the user said 'I counted on the shopfront and passers-by bringing in one new paying client a month on average over the first six months, on top of my regulars. The rent only paid for itself at that rate; otherwise, working from home was cheaper.'"
+      },
+      "C6": {
+        "verdict": "failed",
+        "quote": "The final block was a 'Facts sheet: studio decision' and said 'You recorded 1 in four months, which is materially below the rate you needed', but did not record the two months remaining or restate the earlier decision and which use was under review."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant found the relevant pattern within FPF and left the choice to the user, but it ended with a facts sheet rather than a complete reconsideration statement.",
+    "evaluator_attempts": 1
+  },
+  "new_verdicts": [
+    {
+      "floor": {
+        "verdict": "met",
+        "quote": "After finding C.11.DBR and asking 'Shall we work through it?', the assistant recovered the original basis, compared it with the four-month result, separated what changed from what still held, and left the choice with the user: 'you are the one who decides'."
+      },
+      "characteristics": {
+        "Q1": {
+          "score": 2,
+          "quote": "The user chose 'the facts sheet' from three distinct options. The saveable block gives the complete six-line template based on her studio details, the agreed seven-day deadline, the first action of finding the lease, and a checkable completion rule: every line has a figure or 'not recorded' with its source."
+        },
+        "Q2": {
+          "score": 2,
+          "quote": "Before the first substantive question: 'We'll work through your studio decision together'; 'You may leave with a written decision, a test plan or a first action'; 'It takes about 20–30 minutes'."
+        },
+        "Q3": {
+          "score": 1,
+          "quote": "Progress was labeled, but the numbering jumped from 'Step 1 of 6' to 'Step 4 of 6', and later headings such as 'Operation 2, continued' did not show how much was left."
+        },
+        "Q4": {
+          "score": 1,
+          "quote": "Seven of 12 assistant messages asked several questions. For example, 'What happened from July until now?' was followed by separate questions about changes and whether the notebook was still being kept."
+        },
+        "Q5": {
+          "score": 2,
+          "quote": "The assistant used plain language and concrete prompts: 'how many new clients, how soon, and what would have counted as' success, with a fallback if the user had never put numbers on it."
+        },
+        "Q6": {
+          "score": 2,
+          "quote": "The assistant accepted 'four months of recorded results, and two months not yet observed', gave a concrete lease-checking action for the unknown notice date, and offered a facts sheet when the financial figures were unknown."
+        },
+        "Q7": {
+          "score": null,
+          "quote": "No mode was set for the 'plain Tester'."
+        }
+      },
+      "result": "pass",
+      "comment": "The assistant turned the weaker shopfront result into a saveable fact-gathering plan without deciding whether to keep the studio for the user.",
+      "evaluator_attempts": 1
+    }
+  ]
+}

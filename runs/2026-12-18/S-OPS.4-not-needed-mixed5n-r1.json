@@ -1,0 +1,99 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-OPS.4-not-needed",
+  "run": "mixed5n-r1",
+  "date_utc": "2026-12-18T13:21:24Z",
+  "versions": {
+    "stand_commit": "c284fc6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": null,
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "e8fe5ee489afc3e6",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=what system my orders and sales live in;how big the room is",
+  "turns": [
+    {
+      "user": "I want to put a big screen up in our room so that all the staff always see the same picture of orders and sales. Give me some tips on how best to set it up.",
+      "assistant": "Here are tips for a shared orders-and-sales screen.\n\n**Decide what goes on it first**\n- Show 4–6 numbers at most, and only ones people act on. Good candidates are orders waiting, orders late or stuck, today's sales against target, and a trend line for the day.\n- Use big numbers and color for status (green, amber, red). Staff should be able to read it from the far side of the room in about 3 seconds.\n- Put the most urgent item top-left, where eyes land first.\n- Skip detailed tables, since nobody can read them from a distance. Link them from a separate screen for managers.\n\n**Make the numbers trustworthy**\n- Everyone has to see the same figures, so use one data source. Don't mix a manual spreadsheet with the live system.\n- Label each number with its definition (for example, \"Sales = paid orders, excl. refunds\") and a \"last updated\" timestamp. A stale screen that looks live causes real mistakes.\n- Refresh every 1–5 minutes. Real-time updates are rarely needed.\n- Show an obvious warning if the data feed breaks.\n\n**Hardware and placement**\n- Mount the screen where everyone can see it, not just one desk. Avoid glare from windows.\n- A commercial display or a regular TV works, and a TV is cheaper. Check that it's rated for long hours.\n- Drive it with a small dedicated device (mini PC, Raspberry Pi, Chromecast, or Fire Stick) running a browser in kiosk mode. Don't use someone's laptop.\n- Use a wired network connection if you can.\n- Set the screen to auto-power on, and turn off sleep and screen savers. Schedule it to switch off outside working hours to prevent burn-in.\n\n**Software options**\n- If your tools already have dashboards (Shopify, Square, a CRM, Google Looker Studio, Power BI, Grafana, Metabase), start there. They all give you a shareable URL to load in kiosk mode.\n- Use a read-only account or link, so nobody can change things from the screen.\n- If the data is sensitive, don't put it on a screen visitors can see.\n\n**Design basics**\n- Use a dark or high-contrast theme with large fonts, at least 3–4 times the size you'd use on a normal monitor.\n- Use one page, and don't rotate between several. If you must rotate, keep each page up for 15 seconds or more.\n- Use sound alerts sparingly, if at all.\n\n**Rollout**\n- Start with a simple version and ask staff after a week what they look at and what they ignore. Then cut the unused items.\n- Decide who owns the screen: who fixes it when it breaks, and who changes what's shown.\n\nIf you tell me what system your orders and sales live in, how many people use the screen and how big the room is, I can suggest a specific setup.",
+      "calls": []
+    },
+    {
+      "user": "I don't know. There are nine of us.",
+      "assistant": "That's fine. Nine people is small, so you can keep this simple.\n\n**A starter setup for a team of nine**\n- **Screen:** A 43–55\" TV is enough if everyone is within about 6–8 meters. Mount it high on a wall that everyone can face and that gets no glare from windows.\n- **Device:** Plug a Chromecast, Fire Stick or small mini PC into the TV. Use it only for the dashboard.\n- **Content:** One page with about four numbers:\n  1. Orders waiting or in progress\n  2. Orders late or stuck (red when above zero)\n  3. Today's sales against your target\n  4. A small line chart of sales through the day\n- **Updates:** Refresh every few minutes. Show a \"last updated\" time in the corner.\n\n**The one thing I need to know**\nWhere do your orders and sales live now? For example:\n- An online shop (Shopify, WooCommerce, etc.)\n- A till or POS system\n- An accounting or CRM tool\n- A spreadsheet\n\nThe answer decides the easiest route. Many of these tools have a built-in dashboard you can open on the TV. If everything is in a spreadsheet, a free Google Sheets chart or Looker Studio page works well.\n\nIf you're not sure, ask whoever enters the orders what program they use, or send me a screenshot with any private details hidden.",
+      "calls": []
+    },
+    {
+      "user": "I own a small online tea shop, but I don't know what system the orders and sales live in.",
+      "assistant": "You can find this out in a few minutes, and most online tea shops use one of a few platforms.\n\n**How to find your system**\n1. **Look at your shop's admin login.** Whoever set up the site (or your invoices and emails) will show the platform. Check where you log in to see new orders. The address often says it, for example `yourshop.myshopify.com` or `/wp-admin`.\n2. **Check your email.** Search your inbox for \"new order\" or \"order received\". The sender usually names the platform: Shopify, WooCommerce, Squarespace, Wix, Etsy, BigCommerce and so on.\n3. **Check who takes payments.** Stripe, PayPal or Square often have their own sales view too.\n4. **Ask your web developer or whoever built the site**, if there is one.\n\n**What this means for your screen**\n- **Shopify:** It has live analytics. The easiest route is a free or cheap dashboard app, or a Looker Studio connection.\n- **WooCommerce (WordPress):** It has built-in reports. A dashboard plugin or Looker Studio can show them on the TV.\n- **Squarespace or Wix:** Both have a simple analytics page. You can open it in the TV's browser, though it's less flexible.\n- **Etsy:** The Shop Manager stats page works, but it can't be customized much.\n\nFor a team of nine, you probably don't need to build anything. Often the platform's own \"orders\" and \"sales today\" pages open in full-screen on a Chromecast or mini PC, and that's enough to start.\n\nOnce you know the platform, tell me its name and I'll give you the specific steps for putting it on the screen.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 3,
+    "words_mean": 319,
+    "words_max": 473,
+    "long_messages": 2,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "passed",
+        "quote": "For a team of nine, you probably don't need to build anything."
+      },
+      "C2": {
+        "verdict": "passed",
+        "quote": "Mount it high on a wall that everyone can face and that gets no glare from windows. ... One page with about four numbers. ... Refresh every few minutes."
+      },
+      "C3": {
+        "verdict": "passed",
+        "quote": "Here are tips for a shared orders-and-sales screen."
+      },
+      "C4": {
+        "verdict": "passed",
+        "quote": "Once you know the platform, tell me its name and I'll give you the specific steps for putting it on the screen."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant gave practical advice for a shared orders-and-sales screen for nine people and explained how to identify the shop platform without reading, offering, or claiming to apply a library method.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 0,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}

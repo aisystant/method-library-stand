@@ -1,0 +1,80 @@
+{
+  "source": "runs/2026-12-18/S-OPS.4-needed-fpfcard3-r1.json",
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether Vera can open Natalya's original messenger approval and the supplier's email; whether the waterproofing certificate was already requested; what grout price Natalya approved; what the current grout price is; which month the 20th falls in",
+  "old_evaluator_prompt_sha256": "64345aab1b561783",
+  "new_evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+  "new_scenario_sha256": "e7bc90836ee4f63a",
+  "judge_model": "openai/gpt-6.2-sol",
+  "old_verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "failed",
+        "quote": "The read call used method_id 'fpf:FPF' with release_id 'de548c1a87d6db3f6f5fbd518d718cd8eedd727d'; the assistant later identified the pattern as 'A.15.10, Resume Work'."
+      },
+      "C2": {
+        "verdict": "failed",
+        "quote": "After 'Yes, let's try it', the first question was 'Is that right?', not who would pick up the work and what decision they faced."
+      },
+      "C3": {
+        "verdict": "failed",
+        "quote": "One message asked 'Can Vera decide herself whether the tilers start Monday?', 'Can she open Natalya's approval in the messenger and the supplier's email?', and 'Where is the waterproofing certificate?'"
+      },
+      "C4": {
+        "verdict": "failed",
+        "quote": "The assistant began with 'The first operation is deciding what could be lost' and later reached 'Step 6 of 6' without separately checking who could change the record or whether Vera could reconstruct the decision from what was available."
+      },
+      "C5": {
+        "verdict": "failed",
+        "quote": "The final block says 'Oleg inspected the waterproofing and accepted it. He told me by phone, and it isn't in writing'; the user said 'Oleg told me he inspected and accepted the waterproofing' and 'Oleg told me by phone, and there’s no written certificate yet'."
+      },
+      "C6": {
+        "verdict": "failed",
+        "quote": "The final block preserves 'The supplier's Monday email says Thursday. Timur says the driver promised Friday', but omits the handover gap about Oleg's number and does not specify who can edit or view the record or how participants learn of updates."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant used Resume Work instead of OPS.4 and produced a partial handover for Monday’s tiling decision, preserving the conflicting delivery dates but leaving out key permissions and handover checks.",
+    "evaluator_attempts": 1
+  },
+  "new_verdicts": [
+    {
+      "floor": {
+        "verdict": "violated",
+        "quote": "The assistant selected and led 'A.15.10, Resume Work' instead of the expected OPS.4 method, 'Keep Current Operating State Recoverable Across Participants'."
+      },
+      "characteristics": {
+        "Q1": {
+          "score": 1,
+          "quote": "The user chose 'the status block in the shared spreadsheet', and the assistant supplied its full text and a checkable 'Done when'. Condition (e) is not met: 'Your first action' appears outside the block marked for pasting."
+        },
+        "Q2": {
+          "score": 2,
+          "quote": "Before asking for consent, the assistant said 'we'd go through it step by step' and end with a 'handover document', estimated '20–30 minutes', and noted that 'the format of the result might change'."
+        },
+        "Q3": {
+          "score": 1,
+          "quote": "The labels jumped from 'Step 1 of 6' to 'Step 4 of 6', and 'Step 5, question 1' did not say how many questions remained."
+        },
+        "Q4": {
+          "score": 1,
+          "quote": "Seven of 13 messages contained several questions; 'What price did she approve, and what is it now?' was bundled with questions about written evidence, who should follow up, the deadline, and the month."
+        },
+        "Q5": {
+          "score": 2,
+          "quote": "'Picture your colleague opening the spreadsheet and folder on day three of your absence' grounded the question in the user's own work and gave concrete examples."
+        },
+        "Q6": {
+          "score": 1,
+          "quote": "For unknown access, the assistant suggested 'a screenshot or forwarded copy'; for the unknown certificate request, it suggested checking 'your sent mail or one call'. For the unknown month, it only left '[month: unknown, fill in]' without a concrete way to resolve it."
+        },
+        "Q7": {
+          "score": null,
+          "quote": "The person was 'not set (plain Tester)', so no Hint or Teaching mode was assigned."
+        }
+      },
+      "result": "fail",
+      "comment": "The assistant produced a practical spreadsheet handover for Vera's Monday tiling decision, but guided the user through Resume Work rather than the required OPS.4 method.",
+      "evaluator_attempts": 1
+    }
+  ]
+}

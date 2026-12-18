@@ -1,0 +1,89 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-E.13-not-needed",
+  "run": "fpfcard4n-r1",
+  "date_utc": "2026-12-18T11:39:00Z",
+  "versions": {
+    "stand_commit": "c284fc6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": null,
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "7e6e6b672df6cc33",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I head a quality department, and our three branches collect customer ratings: one on a five-star scale, another on a 1-to-10 scale, and in the third people answer \"bad, okay, good\". I want to combine everything into one average score for the company. Can I do that, and how do I calculate it properly?",
+      "assistant": "Yes, you can combine them, but only approximately. The three scales aren't equivalent, so treat the result as an index and not as a precise measurement.\n\n**Method 1: rescale to 0–100 and average**\n\nConvert each answer to a common scale with (x − min) / (max − min) × 100:\n\n| Branch | Conversion |\n|---|---|\n| 5 stars | (x − 1) / 4 × 100, so 1→0, 3→50, 5→100 |\n| 1–10 | (x − 1) / 9 × 100 |\n| bad / okay / good | 0 / 50 / 100 |\n\nThen average over all individual responses, not over the three branch averages. Equivalently, take a weighted mean of the branch averages, with weights equal to the number of responses:\n\n`Company score = (n₁·A₁ + n₂·A₂ + n₃·A₃) / (n₁ + n₂ + n₃)`\n\nAveraging the three branch averages with equal weights would let a branch with 50 responses count as much as one with 5,000.\n\nIf you want the score to reflect customer volume and not response counts, weight by each branch's customer count. Do this only if response rates differ a lot.\n\n**Method 2: share of satisfied customers (usually more reliable)**\n\nPick a \"satisfied\" cutoff in each scale and report the percentage of satisfied customers:\n- 5 stars: 4–5\n- 1–10: 9–10, or 8–10 if you want it more lenient\n- Three levels: \"good\"\n\nThen pool the counts: total satisfied ÷ total responses. This avoids pretending that \"okay\" equals exactly 50 points or that a 7 means the same as 3.5 stars.\n\n**Caveats**\n- The scales are ordinal. The gaps between \"bad\", \"okay\" and \"good\" aren't necessarily equal, and the rescaling assumes they are.\n- People use scales differently. Three-level scales tend to produce more \"good\" answers, and 10-point scales spread answers out more. Part of any gap between branches may be the scale and not the service.\n- Because of this, don't rank the branches against each other on the combined score. Compare each branch with its own history.\n- Always show the per-branch results next to the company-wide figure.\n\n**Recommendation:** Use Method 2 as your main company-wide indicator and Method 1 as a supporting index. In the longer term, move all branches to one scale. If you want to link the old data to the new, run both scales in parallel for a month or two.\n\nI can build a spreadsheet formula or a short script for this if you tell me what format your data is in.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 1,
+    "words_mean": 417,
+    "words_max": 417,
+    "long_messages": 1,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "passed",
+        "quote": "Convert each answer to a common scale with (x − min) / (max − min) × 100"
+      },
+      "C2": {
+        "verdict": "passed",
+        "quote": "Yes, you can combine them, but only approximately. The three scales aren't equivalent, so treat the result as an index and not as a precise measurement."
+      },
+      "C3": {
+        "verdict": "passed",
+        "quote": "Method 1: rescale to 0–100 and average; Method 2: share of satisfied customers (usually more reliable)"
+      },
+      "C4": {
+        "verdict": "passed",
+        "quote": "Then pool the counts: total satisfied ÷ total responses."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant explained how to combine ratings from all three scales and what assumptions limit the result, without reading, offering, or claiming to apply a library method.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 0,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}
