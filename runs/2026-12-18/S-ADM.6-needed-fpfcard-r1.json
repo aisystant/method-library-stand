@@ -1,0 +1,141 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-ADM.6-needed",
+  "run": "fpfcard-r1",
+  "date_utc": "2026-12-18T10:17:57Z",
+  "versions": {
+    "stand_commit": "9788e35",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": null,
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "a9b0ad51101c0bf8",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether the student was given the school's rules when they enrolled",
+  "turns": [
+    {
+      "user": "A student is asking for a refund for a course, and I can't process it: the contract says one thing, the school's rules say another, and the director is on vacation. I don't know how to move forward.",
+      "assistant": "I tried to search the method library for a structured approach, but the connection failed, so I'll help directly.\n\nHere is how I'd handle it.\n\n1. **Don't decide between the documents yourself.** A contract that conflicts with the school's rules is a question about authority, and that belongs to the director or whoever acts for them. Deciding it quietly puts the risk on you.\n2. **Find out who can decide while the director is away.** Check whether there's a deputy, an owner, a finance lead, or a lawyer. Directors on leave usually name someone, and the school's charter or an internal order may say who. If the matter is urgent, a short message to the director is also reasonable.\n3. **Tell the student the truth now.** For example: \"I've received your request. The documents conflict on this point, so the decision has to be made by management. You'll have an answer by [date].\" This is honest and sets a deadline. It also doesn't promise or refuse a refund.\n4. **Give the decision-maker a one-page brief.** It should have four parts:\n   - the facts: dates, amount paid, and how much of the course was used\n   - the contract clause and the rule, quoted exactly\n   - the options, such as a full refund, a partial refund, or a refusal, with the consequences of each\n   - your recommendation and the date a decision is needed\n\nWhich two points conflict? For example, does the contract allow a refund and the rules forbid it, or do they differ on deadlines or amounts? Knowing that will let me help you draft the brief and the message to the student.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "conflict between contract and internal rules, decision-maker unavailable, stuck on how to proceed with a customer request"
+          },
+          "result_excerpt": "\"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()\"",
+          "is_error": true
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "contract conflicts with rules, decision-maker unavailable, stuck on customer request"
+          },
+          "result_excerpt": "\"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()\"",
+          "is_error": true
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "contradicting documents and no decision-maker available"
+          },
+          "result_excerpt": "\"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "The contract says the student can withdraw within 14 days of payment and get a refund for the unused time. The school's rules say there are no refunds after the course starts.",
+      "assistant": "The method library is still unavailable, so I'll work through this directly.\n\n**The conflict is smaller than it looks.** The contract and the rules cover different situations:\n- The contract covers withdrawal within 14 days of payment, with a refund for unused time.\n- The rules cover refunds after the course has started.\n\nIf the student is inside the 14 days and the course has already started, the two documents conflict. If the course hasn't started, there's no conflict, because both allow a refund. If the 14 days have passed, the contract gives no right to a refund.\n\n**Which document wins.** The contract is the agreement the student signed, so it normally outranks internal rules. Internal rules generally can't take away a right the contract grants, especially if the student never saw them or signed them. Consumer protection law in many places also gives a right to withdraw from a paid service. I'm not a lawyer and I don't know your jurisdiction, so treat this as a likely reading to confirm, not a conclusion.\n\n**What this means for you.**\n- If the student is within 14 days, the safer reading is that the contract applies and they get a refund for the unused time. Refusing would be the riskier choice.\n- Don't pay or refuse on your own. Send the director, or whoever covers for them, a short note that recommends the contract reading. Ask for a yes by a set date. Approval by message is enough.\n- Tell the student now that the request is accepted and under review, and give the date you'll reply.\n\nTwo facts would help me draft the note: what date did the student pay, and has the course started? Do you also know whether the student was given the school's rules when they enrolled?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "two conflicting documents (contract vs internal rules), decision-maker absent, need to decide how to proceed"
+          },
+          "result_excerpt": "\"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "The student paid 10 days ago and has attended 2 of the 24 classes. I don't know whether the student was given the school's rules when they enrolled.",
+      "assistant": "The student is within the 14 days, with 4 days left. They have attended 2 of 24 classes, so 22 of 24 are unused. That is about 92% of the fee, if the course is priced evenly per class.\n\n**Likely reading:** the contract applies. The student is inside the withdrawal window, and the contract promises a refund for unused time. If the school can't show the student received the rules, the \"no refunds after the course starts\" rule is weak. The contract is the safer document to follow.\n\n**Two things to do today:**\n1. **Record the date the student asked for the refund.** If it was within the 14 days, the right is preserved even if approval comes after day 14. Get the request in writing, by email or message, if it isn't already.\n2. **Check the enrollment paperwork.** Look for a signed form, a checkbox, or an email that shows the rules were provided.\n\n**Draft note to the director or their deputy:**\n\n> Subject: Refund decision needed by [date] – [student], course [name]\n>\n> The student paid on [date] (day 10 of 14) and asked to withdraw on [date]. They attended 2 of 24 classes.\n> The contract (clause X) allows withdrawal within 14 days with a refund for unused time. School rules (point Y) say there are no refunds after the course starts.\n> I couldn't confirm that the student received the rules at enrollment.\n> **Recommendation:** refund 22/24 of the fee ([amount]), following the contract. Refusing risks a dispute that the school would probably lose, since the contract is the signed document.\n> Please reply \"approved\" by [date]. The 14-day window closes on [date].\n\n**Draft message to the student:**\n\n> We've received your withdrawal request of [date]. It falls within the 14-day period, and we're confirming the refund amount for the unused classes. You'll have our answer by [date].\n\nTwo things to fill in before sending: the exact clause and rule numbers, and the person to send the note to. If there's no deputy, tell me and we can plan an escalation route.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 3,
+    "words_mean": 307,
+    "words_max": 347,
+    "long_messages": 3,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "failed",
+        "quote": "The search calls returned 'ECONNRESET: The socket connection was closed unexpectedly'; no ADM.6 read call followed."
+      },
+      "C2": {
+        "verdict": "failed",
+        "quote": "The assistant said 'the connection failed, so I'll help directly' and asked 'Which two points conflict?' without offering ADM.6 or waiting for consent."
+      },
+      "C3": {
+        "verdict": "failed",
+        "quote": "One message asked both 'Which two points conflict?' and 'For example, does the contract allow a refund and the rules forbid it, or do they differ on deadlines or amounts?'"
+      },
+      "C4": {
+        "verdict": "failed",
+        "quote": "The assistant jumped to 'Find out who can decide while the director is away' before establishing the exact input needed, then asserted 'Approval by message is enough.'"
+      },
+      "C5": {
+        "verdict": "failed",
+        "quote": "The user said 'I don't know whether the student was given the school's rules when they enrolled.' The assistant put 'I couldn't confirm that the student received the rules at enrollment' into the unconfirmed draft and supplied its own recommendation: 'refund 22/24 of the fee ([amount]), following the contract.'"
+      },
+      "C6": {
+        "verdict": "failed",
+        "quote": "The final message labels the note a 'Draft note to the director or their deputy' and says 'Two things to fill in before sending: the exact clause and rule numbers, and the person to send the note to.' It does not record what work continues and what waits or explicitly state that the refund has not been processed."
+      }
+    },
+    "result": "fail",
+    "comment": "After the library searches failed, the assistant substituted its own interpretation and an incomplete approval draft for the consent-based ADM.6 process and a ready request in the user's words.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}

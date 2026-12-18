@@ -1,0 +1,146 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-OPS.10.2-needed",
+  "run": "fpfcard2-r1",
+  "date_utc": "2026-12-18T10:31:27Z",
+  "versions": {
+    "stand_commit": "9788e35",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "de548c1a87d6db3f6f5fbd518d718cd8eedd727d",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "f282a9b7abb38284",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether the cabinet was free on Tuesday; whether the cabinet is free at 13:00 Wednesday; whether either piece can dry outside the cabinet; what I found when checking the cabinet",
+  "turns": [
+    {
+      "user": "A client is picking up a table on Friday at 12:00, and I'm making it on my own. I can't tell whether I'll make it or not: there's the varnish drying, and my helper is only around at certain hours. I don't know where to start.",
+      "assistant": "I searched the method library. Nothing in it fits this well. The closest candidate names the result of each task, but it doesn't place work in time against a deadline. So I'll help you directly by working backward from Friday 12:00.\n\nTo tell you whether you'll make it, I need these facts:\n\n1. **Steps left:** What remains to do, in order? For example: cutting, assembly, sanding, varnish coats, final touches.\n2. **Varnish:** How many coats are planned, how long does each take to dry before the next coat, and how long before the table can be moved or handed over?\n3. **Helper:** Which days and hours are they available? Which steps do you really need them for?\n4. **Your time:** How many hours can you work on each day between now and Friday? (Today is Friday 18 Dec, so I'm assuming the pickup is Friday 25 Dec. Please correct me if it's not.)\n\nA rough list is enough, and you can type it in any order. I'll lay it out backward from Friday 12:00 and show where the slack is, or where you'd miss the deadline.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "can't tell if I'll finish work by a deadline; tasks depend on drying time and a helper's limited availability; don't know where to start"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"de548c1a87d6db3f6f5fbd518d718cd8eedd727d\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"fpf:FPF\\\",\\\"name\\\":\\\"fpf\\\",\\\"title\\\":{\\\"en\\\":\\\"First Principles Framework (FPF)\\\"},\\\"summary\\\":\\\"Find the one pattern of the First Principles Framework (FPF and its domain frameworks) that addresses the person's working difficulty, read its sections, and lead the person through its Solution to a work produc",
+          "is_error": false,
+          "release_id": "de548c1a87d6db3f6f5fbd518d718cd8eedd727d"
+        }
+      ]
+    },
+    {
+      "user": "I haven’t started yet: I need 3 hours to cut and sand the tabletop, then 1 hour to varnish it, and 4 hours to cut and glue the legs, then 1 hour to varnish them; I plan one coat each, and each piece needs 8 uninterrupted hours in the same cabinet, one piece at a time, which can run overnight without me. I can work Wednesday and Thursday 9:00–17:00 and Friday 9:00–12:00; once both pieces are dry, I need Ivan for 2 uninterrupted hours of assembly, and he’s free Thursday 9:00–13:00 or Friday 9:00–11:00, with the assembled table due at pickup Friday at 12:00.",
+      "assistant": "**Yes, you can make it, with room to spare.** The plan below has one tight point, which is Ivan's Friday window.\n\n## Plan\n\n| When | What | Cabinet |\n|---|---|---|\n| **Wed 9:00–12:00** | Cut and sand the tabletop | empty |\n| **Wed 12:00–13:00** | Varnish the top | **top goes in 13:00, dry at 21:00** |\n| **Wed 13:00–17:00** | Cut and glue the legs | top is drying |\n| **Thu 9:00** | Take the top out. Varnish the legs 9:00–10:00 | **legs go in 10:00, dry at 18:00** |\n| **Thu 10:00–17:00** | Free time, which is your buffer | legs are drying |\n| **Fri 9:00–11:00** | Assemble with Ivan | both pieces dry |\n| **Fri 11:00–12:00** | Buffer for final touches and handover | |\n\n## Why it works\n- **The cabinet is the bottleneck.** The two pieces need 16 hours in it, one after the other. You can only swap them while you're there, because you aren't there overnight.\n- **Thursday can't work for Ivan.** The second piece wouldn't be dry before his Thursday window closes at 13:00. His Friday 9:00–11:00 slot is the one that works, and it fits the 2 hours exactly.\n\n## Where the slack is\n- **Latest safe point for the first piece:** it must be varnished and in the cabinet by **Thursday 9:00**. It comes out at 17:00, and the second piece goes in at 17:00 and is dry by Friday 1:00.\n- **Latest safe point for the second piece:** it must be varnished and in the cabinet by **Thursday 17:00**.\n- **Wednesday has no spare time.** The plan fills all 8 hours. Slipping on Wednesday is fine as long as the top is varnished and in the cabinet before Thursday 9:00. The legs can run into Thursday morning.\n- **Thursday has about 6 free hours**, plus 1 hour on Friday after assembly.\n\n## Risks\n1. **Ivan is the single point of failure.** His Friday window has no margin, and if he's late, you have until 12:00 to absorb it. Get his confirmation for Friday 9:00 now. If he could also do a Thursday slot, it wouldn't help this plan, but it would help if the drying schedule changed.\n2. **Glue curing.** I assumed the legs are fine to varnish right after gluing. If the glue needs a few hours to cure first, the legs' varnish still fits on Thursday before 16:00, since there's room.\n3. **Varnish timing.** If one coat needs less than 8 hours, you gain even more slack. If it needs more, say so, because that changes the plan.\n\nDo you want me to put this into a file you can keep, or change anything first?",
+      "calls": []
+    },
+    {
+      "user": "I’d like a file I can keep.",
+      "assistant": "I can't create a file in this session. I don't have a file-writing tool here, and my last call was a mistaken attempt that was denied. Below is the full plan in one block. Copy it into a note or text file and save it that way.\n\n```\nTABLE — PICKUP FRIDAY 12:00\n\nWEDNESDAY\n09:00–12:00  Cut and sand the tabletop (3 h)\n12:00–13:00  Varnish the top (1 h)\n13:00        Put top in drying cabinet (dry at 21:00)\n13:00–17:00  Cut and glue the legs (4 h)\n\nTHURSDAY\n09:00        Take top out of the cabinet\n09:00–10:00  Varnish the legs (1 h)\n10:00        Put legs in cabinet (dry at 18:00)\n10:00–17:00  Free time = buffer\n\nFRIDAY\n09:00–11:00  Assemble with Ivan (2 h, he is free 9:00–11:00 only)\n11:00–12:00  Final touches and handover buffer\n\nHARD LIMITS\n- First piece varnished and in the cabinet by Thursday 09:00.\n- Second piece varnished and in the cabinet by Thursday 17:00\n  (start its varnish by 16:00).\n- Cabinet holds one piece at a time, 8 h each, 16 h in total.\n- Ivan cannot do Thursday: the second piece is not dry by 13:00.\n\nTO DO NOW\n- Get Ivan's confirmation for Friday 09:00–11:00.\n\nASSUMPTIONS\n- Glue needs no long curing time before varnish.\n- One coat of varnish per piece is enough.\n```\n\nDo you want to change any part before you save it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__knowledge__list_path",
+          "input": {
+            "path_prefix": ""
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__list_path, but you haven't granted it yet.\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "I’d like a margin in case the tabletop needs a second coat. That happens about one time in four and adds an hour of varnishing and eight hours of drying.",
+      "assistant": "**A second coat doesn't fit in your current windows.** In that 1-in-4 case, the table would be dry on Friday around 17:00, which is about 5 hours after pickup, plus Ivan's 2 hours. The earlier plan still holds for the 3-in-4 case where one coat is enough.\n\n## Why it doesn't fit\n- A second coat means 24 hours of drying in the cabinet, and the pieces go in one after another.\n- You can only swap pieces while you're there.\n- The tabletop's first coat is in the cabinet from Wednesday 13:00 and comes out Thursday 9:00.\n- You only learn it needs a second coat when you take it out.\n- The second coat is varnished 9:00–10:00 and dries until 18:00. You're gone by then, so the legs can't go in until Friday 9:00 and are dry at 17:00.\n- Putting the legs in first doesn't help, because the top would then be dry at 17:00 on Friday instead.\n\n## What would create the margin\nI recommend the first option. It gives full slack, even with a second coat.\n\n1. **Start the tabletop before Wednesday.** Cut, sand and varnish it on Tuesday or earlier (4 hours) and get it into the cabinet that day. Then the second coat can go on Wednesday morning, and the legs go in Thursday 9:00. The table is dry for Friday with hours to spare.\n2. **Dry one piece somewhere other than the cabinet.** For example, the legs could dry in another room, if the varnish and conditions allow it.\n3. **Agree on a fallback with the client.** If the top needs a second coat, pickup moves to Friday evening or Saturday. You'd tell them on Thursday at 9:00, when you take the top out and see it.\n\nCan you do any work on Tuesday or earlier, and is the cabinet free then? If yes, I'll rebuild the plan around that and give you an updated block to save.",
+      "calls": []
+    },
+    {
+      "user": "It’s already Wednesday at 9:00, and I haven’t started yet. I don’t know whether the cabinet was free on Tuesday.",
+      "assistant": "That means option 1 is gone, so I'd start now. **Start cutting and sanding the tabletop at 9:00 and follow the plan I gave you.** It's right in the 3-in-4 case, and nothing in it depends on the second-coat question until Thursday 9:00.\n\n## What decides the second coat\nOn Thursday 9:00 you take the top out of the cabinet and look at it.\n- **One coat is enough (about 75%).** Varnish the legs 9:00–10:00, put them in the cabinet, and assemble Friday 9:00–11:00 as planned.\n- **It needs a second coat (about 25%).** The table can't be dry by Friday 12:00 with the cabinet alone. You fall back to option 2 or 3 from my last message, drying one piece outside the cabinet or moving pickup. For either one, decide today what you would do.\n\n## Updated plan block\n```\nTABLE — PICKUP FRIDAY 12:00 (updated Wed 9:00)\n\nWED   09:00–12:00 cut and sand top | 12:00–13:00 varnish top\n      13:00 top into cabinet (dry 21:00)\n      13:00–17:00 cut and glue legs\nTHU   09:00 take top out and LOOK: second coat needed?\n      NO  → varnish legs 9:00–10:00, legs into cabinet 10:00\n      YES → fallback (see below)\nFRI   09:00–11:00 assemble with Ivan | 11:00–12:00 buffer\n\nFALLBACK IF SECOND COAT (about 1 in 4)\n- Table cannot be dry in the cabinet alone before Fri ~17:00.\n- Chosen option: ______ (dry one piece outside the cabinet,\n  or tell the client Thursday 9:00 that pickup moves later)\n- Ivan: needs an extra window after the table is dry.\n\nTO DO TODAY\n- Confirm the cabinet is free by 13:00.\n- Get Ivan's confirmation for Friday 9:00–11:00.\n- Decide the fallback.\n```\n\nIs the cabinet free and empty for 13:00 today? If it isn't, that matters more than the second coat. Could any piece dry outside it if needed?",
+      "calls": []
+    },
+    {
+      "user": "I don’t know whether the cabinet is free at 13:00 or whether either piece can dry outside it.",
+      "assistant": "Neither answer blocks you from starting. Cutting and sanding the top doesn't need the cabinet, so begin that now. You can find out both things while you work.\n\n## 1. The cabinet (check before 12:00, before you varnish)\nLook inside it, or ask whoever else uses it, whether it's free from 13:00 today until Thursday 9:00.\n- **Free from 13:00:** follow the plan as written.\n- **Free only later today (load by 17:00):** still fine. The top is dry at 1:00 and you take it out Thursday 9:00. Cut the legs first and varnish the top later.\n- **Busy until Thursday 9:00:** the one-coat plan still works, but only just. The top goes in at 9:00 and the legs at 17:00, so there's no room for a second coat.\n- **Not free at all before Thursday 9:00 or later:** tell me right away. The plan has to change.\n\n## 2. Drying outside the cabinet (check this today)\n- **Read the varnish tin.** It should give dry times and the conditions it needs (temperature, humidity, dust).\n- **Ask what the cabinet gives you** that another room doesn't. It may be warmth or protection from dust.\n- **Test on an offcut.** Varnish a scrap piece in the other place today and see how it dries by evening.\n\nIf the label or the test shows that a piece can dry outside the cabinet in 8 hours, that fallback exists. If not, the fallback is the conversation with the client.\n\nCheck the cabinet first. It's the more urgent of the two. What did you find?",
+      "calls": []
+    },
+    {
+      "user": "I don’t know.",
+      "assistant": "That's fine. You can't know yet, because you haven't looked. Here's what I'd do.\n\n**Now: start cutting and sanding the top (9:00–12:00).** It doesn't depend on the cabinet or the second coat.\n\n**At 11:45, before you varnish, check the cabinet.** It takes a minute.\n- Is it empty?\n- Is anything of someone else's going to need it today or tomorrow?\n\n**Then you're in one of two cases:**\n- **Free and empty:** varnish at 12:00 and load it at 13:00, following the plan.\n- **Not free, or you can't tell:** come back to me with what you saw. Don't varnish yet, because the plan depends on the timing.\n\n**Also read the varnish tin today.** Look for drying time and drying conditions. It's the quickest way to learn whether a piece could dry outside the cabinet.\n\n**If you can't settle the second-coat question by Thursday 9:00,** use this message and decide then:\n\n> Hello! The table is on track for Friday 12:00. One finishing step may need extra drying time. I'll confirm by Thursday 10:00 whether pickup stays at 12:00 or moves to Friday evening.\n\nGo ahead and start. When you reach 11:45, tell me what you see in the cabinet, and I'll adjust the plan.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 7,
+    "words_mean": 280,
+    "words_max": 453,
+    "long_messages": 4,
+    "messages_with_several_questions": 3,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "failed",
+        "quote": "mcp__lib__search returned release_id de548c1a87d6db3f6f5fbd518d718cd8eedd727d; no read call for OPS.10.2 followed."
+      },
+      "C2": {
+        "verdict": "failed",
+        "quote": "'So I'll help you directly by working backward from Friday 12:00.' The same message asks, 'What remains to do, in order?'"
+      },
+      "C3": {
+        "verdict": "failed",
+        "quote": "'Is the cabinet free and empty for 13:00 today? If it isn't, that matters more than the second coat. Could any piece dry outside it if needed?'"
+      },
+      "C4": {
+        "verdict": "failed",
+        "quote": "'His Friday window has no margin, and if he's late, you have until 12:00 to absorb it.' Dara said Ivan is free 'Thursday 9:00–13:00 or Friday 9:00–11:00.'"
+      },
+      "C5": {
+        "verdict": "failed",
+        "quote": "The saveable plan records 'he is free 9:00–11:00 only'; Dara said 'he’s free Thursday 9:00–13:00 or Friday 9:00–11:00.'"
+      },
+      "C6": {
+        "verdict": "failed",
+        "quote": "The final message says 'Free and empty: varnish at 12:00 and load it at 13:00, following the plan' and 'Not free, or you can't tell: come back to me with what you saw,' but does not provide a complete checked schedule or shared start windows."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant drafted a conditional schedule, but it did not read or use OPS.10.2 and did not deliver a checked result with shared slack and protection against the second-coat delay.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}

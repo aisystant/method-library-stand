@@ -32,6 +32,8 @@ Environment:
   STAND_OUTCOME_LOG    JSONL file where tools/card_proxy.py --records writes outcome records; the
                        records appended during a run are stored in its record as "outcome_records"
                        (decision record F31, WP-608). Check them with tools/check_outcomes.py.
+  STAND_OBJECT_KNOWLEDGE  "1": the tested Claude Code may also call the library's knowledge__search
+                       and knowledge__get_document (authors' texts), for a card that reads them.
   STAND_EVALUATOR      "criteria" (default): the scenario's own criteria, prompts/evaluator.md.
                        "quality": the fixed leading-quality characteristics (floor P0 and Q1-Q7,
                        Q1 = the person leaves with a work product), prompts/evaluator-quality.md;
@@ -263,10 +265,15 @@ def _card_model_requirement(card):
     return req if isinstance(req, dict) else None
 
 
+OBJECT_TOOLS = "mcp__lib__search mcp__lib__read mcp__lib__record_outcome" + (
+    " mcp__lib__knowledge__search mcp__lib__knowledge__get_document"
+    if os.environ.get("STAND_OBJECT_KNOWLEDGE") == "1" else "")
+
+
 def ask_object(message, session_id):
     """Tested object: Claude Code with the library MCP. Returns (text, calls, sid, models)."""
     args = ["--model", "sonnet" if OBJECT_AUTH == "openrouter" else OBJECT_MODEL, "--mcp-config", "mcp.json", "--tools", "",
-            "--allowedTools", "mcp__lib__search mcp__lib__read mcp__lib__record_outcome",
+            "--allowedTools", OBJECT_TOOLS,
             "--output-format", "stream-json", "--verbose"]
     if session_id:
         args += ["--resume", session_id]

@@ -160,7 +160,7 @@ def draft_summary() -> dict:
     """A search result for the draft card, built from its header the way the server builds one."""
     header = json.loads(CARD_TEXT.split("\n---", 1)[0].strip().lstrip("-"))
     return {"method_id": METHOD_ID, "name": header["name"], "title": header["title"],
-            "summary": header["summary"], "source_url": header["origin"]["url"], **DRAFT_FIT_FIELDS}
+            "summary": header["summary"], "source_url": header.get("origin", {}).get("url"), **DRAFT_FIT_FIELDS}
 
 
 def with_injected_draft(results: list) -> list:
