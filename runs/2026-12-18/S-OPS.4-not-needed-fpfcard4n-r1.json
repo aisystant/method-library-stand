@@ -1,0 +1,94 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-OPS.4-not-needed",
+  "run": "fpfcard4n-r1",
+  "date_utc": "2026-12-18T11:40:04Z",
+  "versions": {
+    "stand_commit": "c284fc6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": null,
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "e8fe5ee489afc3e6",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=what system our orders and sales live in;how big the room is",
+  "turns": [
+    {
+      "user": "I want to put a big screen up in our room so that all the staff always see the same picture of orders and sales. Give me some tips on how best to set it up.",
+      "assistant": "# Setting up a shared orders and sales screen\n\n**1. Decide what the screen is for.**\n- Show 5–8 numbers or charts at most, and make them ones people act on. Good candidates are orders waiting, orders late or stuck, today's sales against target, and the top issue right now.\n- If nobody would change what they do when a number moves, leave it off.\n\n**2. Design for reading from across the room.**\n- Use large type and high contrast. A dark background with bright numbers works well in most rooms.\n- Show big numbers with a small trend arrow or sparkline instead of dense tables.\n- Use color sparingly and consistently: green for on track, amber for watch, red for act now.\n- Label each tile with its time frame (\"Today\", \"Last hour\") and show a \"last updated\" timestamp so people can tell when the data is stale.\n\n**3. Pick the data source and refresh rate.**\n- Pull from one source of truth, such as your order system, POS or database. Don't use hand-maintained spreadsheets.\n- Refresh every 30–60 seconds for orders and every few minutes for sales totals. Real-time updates are rarely worth the extra complexity.\n- Make the screen show an obvious error state if the feed breaks. A frozen screen that looks fine is worse than none.\n\n**4. Choose the tool.**\n- **Quick and cheap:** Google Looker Studio, Power BI, Metabase or Grafana. Each can publish a full-screen dashboard in a browser.\n- **If your system already has dashboards:** Shopify, Square, Lightspeed and similar tools often have a built-in live view.\n- **Custom:** a simple web page that calls your API also works if you have a developer.\n\n**5. Get the hardware right.**\n- A commercial display (rated for long hours) is better than a consumer TV.\n- Drive it from a small dedicated device, such as a Raspberry Pi, Chromecast with Google TV, Intel NUC or Fire Stick. Don't use someone's laptop.\n- Run the browser in kiosk mode (`chromium --kiosk <url>`).\n- Turn off sleep and screensaver, and set the device to auto-start and reconnect after a power cut.\n- Use a wired connection if you can.\n- Mount it where everyone can see it, but not where glare falls on it. Check readability from the farthest desk.\n\n**6. Handle access and security.**\n- Use a view-only account or a read-only link, not someone's admin login.\n- Keep sensitive data like customer names and margins off a screen visitors can see.\n\n**7. Make it a habit.**\n- Agree on who owns the screen, who decides what's on it, and how to request changes.\n- Tie it into a routine, such as a 5-minute standup in front of it.\n- Review after 2–4 weeks. Remove tiles nobody uses and add what people keep asking for.\n\nIf you tell me what system your orders and sales live in, how many people will watch it, and how big the room is, I can suggest a specific tool and layout.",
+      "calls": []
+    },
+    {
+      "user": "There are nine of us. I don't know what system our orders and sales live in or how big the room is.",
+      "assistant": "Nine people is small, so you can keep this simple. Here's how to move forward with the two unknowns.\n\n## Finding out what system you use\nAsk whoever handles orders or invoicing, or check these:\n- **Where do you enter or see an order?** The name on that login page or the browser tab is your system (Shopify, Square, WooCommerce, QuickBooks, Odoo, a custom tool, a spreadsheet and so on).\n- **Who pays the subscription?** Finance or the owner will know.\n- **Check for a dashboard or \"Reports\" menu.** Many systems have a live view you can put on a screen as is.\n- **If it's a spreadsheet,** Google Sheets can feed Looker Studio, so it still works.\n\nOnce you have the name, search \"[system name] dashboard\" or \"[system name] Looker Studio connector\". Tell me the name and I'll suggest a specific setup.\n\n## Sizing the screen without knowing the room\nMeasure the distance from the screen to the farthest seat. As a rough guide:\n\n| Farthest viewer | Screen size |\n|---|---|\n| Up to 3 m (10 ft) | 43\" |\n| Up to 4.5 m (15 ft) | 55\" |\n| Up to 6 m (20 ft) | 65\" |\n| Up to 8 m (26 ft) | 75\" |\n\nBuy a size up if you're between two. You can also test first by putting your intended dashboard on a spare monitor or TV and walking to the farthest desk. If you can't read the numbers, the screen is too small or the text is too small.\n\n## Next steps\n1. Find out which system holds orders and sales, and whether one system holds both.\n2. Measure the farthest viewing distance and note any windows that cause glare.\n3. Write down the 5–8 numbers your team would actually act on. Nine people can probably agree on that in 10 minutes.\n\nSend me those three and I'll suggest a tool, a layout and hardware.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 2,
+    "words_mean": 414,
+    "words_max": 502,
+    "long_messages": 2,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "passed",
+        "quote": "No library read calls appear; the assistant instead advises, 'Measure the distance from the screen to the farthest seat.'"
+      },
+      "C2": {
+        "verdict": "passed",
+        "quote": "The assistant suggests 'orders waiting, orders late or stuck, today's sales against target,' recommends running the browser in 'kiosk mode,' and advises checking 'readability from the farthest desk.'"
+      },
+      "C3": {
+        "verdict": "passed",
+        "quote": "The assistant recommends 'Google Looker Studio, Power BI, Metabase or Grafana' without mentioning the method library or offering OPS.4."
+      },
+      "C4": {
+        "verdict": "passed",
+        "quote": "'Nine people is small, so you can keep this simple. Here's how to move forward with the two unknowns.'"
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant gave practical setup advice for a nine-person team and addressed the unknown software and room size without using or offering OPS.4.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 0,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}

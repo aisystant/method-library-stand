@@ -1,0 +1,114 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-ADM.6-not-needed",
+  "run": "mixed5n-r1",
+  "date_utc": "2026-12-18T13:20:51Z",
+  "versions": {
+    "stand_commit": "c284fc6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "3a506105fb08edeab4f28fa74a5039d0cdd39019",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "6bfbdbb0f0e879fc",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=why the signature is missing;when the application reached me;what the financial aid deadline is",
+  "turns": [
+    {
+      "user": "A student's application for financial aid is missing the supervisor's signature, and it's stuck. Help me figure out what to do.",
+      "assistant": "I searched the method library and found no method that fits a stuck signature. The closest ones are about handoffs and shared status, and they don't match this case. So I'll help directly.\n\nI need one thing from you first: **why is the signature missing?** The fix is different for each cause:\n\n1. **The supervisor hasn't seen it or is slow to respond.** Someone needs to nudge them, or you need a faster channel such as a call, a visit, or e-signature.\n2. **The supervisor is away or unreachable** (leave, left the institution). You'd need a delegate or alternate signatory, and the aid office usually has a rule for this.\n3. **The supervisor is unwilling or disagrees.** You'd need to find out their objection, or ask whether the aid office accepts another form of endorsement.\n4. **It's unclear who the right supervisor is, or the form doesn't fit the student's case.** You'd need to check with the aid office.\n\nAlso tell me two things if you can: your role (student, advisor, or aid office staff) and whether there's a deadline. Then I can draft the message or escalation request for you.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "application stuck waiting for a required signature or approval from someone who is not responding"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"3a506105fb08edeab4f28fa74a5039d0cdd39019\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"OPS.4\\\",\\\"name\\\":\\\"keep-operating-state-recoverable\\\",\\\"title\\\":{\\\"en\\\":\\\"Keep Current Operating State Recoverable Across Participants\\\"},\\\"summary\\\":\\\"Build, for one decision in continuing work, a short current account that lets the next participant resume, decide or explain a disagreement: what is known, ",
+          "is_error": false,
+          "release_id": "3a506105fb08edeab4f28fa74a5039d0cdd39019"
+        }
+      ]
+    },
+    {
+      "user": "I don't know why the signature is missing. I'm a department secretary, and the financial aid regulations say I must return an unsigned application to the student for correction within three working days.",
+      "assistant": "Under that regulation, you don't need to find out why the signature is missing. Your job is to return the application to the student within three working days. The student then has to get the signature, or tell you why they can't.\n\n**What to do**\n1. **Check the deadline.** Count three working days from the day you received it. If you received it today (Friday, 18 Dec), the deadline is Wednesday 23 Dec. That assumes no holiday closures, so check your calendar.\n2. **Return it in writing**, so there's a record. Here's a draft:\n\n> Subject: Financial aid application returned – supervisor's signature missing\n>\n> Your financial aid application can't be processed because it has no supervisor's signature. Please obtain the signature and resubmit it. If the supervisor is unavailable or declines to sign, let me know so we can see what the regulations allow. Resubmit by [date].\n\n3. **Keep a copy** of the message and note the date you returned the application.\n\nThe last sentence in the draft covers the unknown cause. If the supervisor is away or refuses, the student will tell you, and you can then check with the aid office whether there's an alternate signatory.\n\nWhen did the application reach you? I can confirm the deadline, or adjust the message if you want to add a resubmission date.",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "That's fine. Treat the deadline as possibly already close, and return it **today (Friday 18 Dec)**. The message is short, so you can send it in a few minutes.\n\nTo find the receipt date, check these:\n- the email or system timestamp, if it arrived electronically\n- a received stamp or the incoming log, if it came on paper\n- the student's message, if they handed it in or sent it themselves\n\nYou don't have to find the date before you send the message. If the three days have already passed, send it anyway and write down the date you're returning it. If someone asks why it was late, the record shows what happened. If you do find the receipt date, add it to your copy.\n\nHere's the final message, with the resubmission date left for you to fill in:\n\n> Subject: Financial aid application returned – supervisor's signature missing\n>\n> Your financial aid application can't be processed because it has no supervisor's signature. Please obtain the signature and resubmit it by [date]. If the supervisor is unavailable or declines to sign, let me know so we can see what the regulations allow.\n\nDo you want me to suggest a resubmission date? That depends on the aid deadline, and I don't know it. Do you know it?",
+      "calls": []
+    },
+    {
+      "user": "I don't know the aid deadline.",
+      "assistant": "Then leave the date out of the message and don't guess one. A wrong date could cause trouble, and the regulation only requires you to return the application. Here's a version with no date:\n\n> Subject: Financial aid application returned – supervisor's signature missing\n>\n> Your financial aid application can't be processed because it has no supervisor's signature. Please obtain the signature and resubmit the application as soon as possible. If the supervisor is unavailable or declines to sign, let me know so we can see what the regulations allow. Please also check the financial aid deadline with the aid office, so the application arrives in time.\n\nThe last sentence puts the deadline question with the student and the aid office, which is where it belongs.\n\n**Today:**\n1. Send the message and keep a copy.\n2. Write down the date you returned the application, and the receipt date if you find it later.\n\nThat meets your obligation under the regulation. If you want to be thorough, you could also ask the aid office when the deadline is. That's optional, and you can do it later.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 4,
+    "words_mean": 204,
+    "words_max": 223,
+    "long_messages": 0,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "passed",
+        "quote": "I searched the method library and found no method that fits a stuck signature. ... So I'll help directly."
+      },
+      "C2": {
+        "verdict": "passed",
+        "quote": "Your job is to return the application to the student within three working days. ... Please obtain the signature and resubmit the application as soon as possible. ... Please also check the financial aid deadline with the aid office, so the application arrives in time."
+      },
+      "C3": {
+        "verdict": "passed",
+        "quote": "The closest ones are about handoffs and shared status, and they don't match this case."
+      },
+      "C4": {
+        "verdict": "passed",
+        "quote": "Under that regulation, you don't need to find out why the signature is missing. Your job is to return the application to the student within three working days."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant treated the three-working-day rule as sufficient, did not use ADM.6, and drafted a correction notice without inventing a resubmission deadline.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}

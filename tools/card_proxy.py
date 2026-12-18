@@ -39,6 +39,7 @@ Usage: python3 card_proxy.py <port> <method_id|-> <card_path|-> [--markdown-in-s
 """
 import hashlib
 import json
+import os
 import random
 import sys
 import urllib.parse
@@ -48,7 +49,8 @@ from pathlib import Path
 
 from outcome_registry import SCHEMA, TOOL_NAME, Registry, page_form
 
-UPSTREAM = "https://open.aisystant.com/mcp"
+# CARD_PROXY_UPSTREAM chains proxies: each one injects its own draft card, so several drafts can be tried together.
+UPSTREAM = os.environ.get("CARD_PROXY_UPSTREAM", "https://open.aisystant.com/mcp")
 PORT, METHOD_ID, CARD_ARG = int(sys.argv[1]), sys.argv[2], sys.argv[3]
 MARKDOWN_IN_STRUCTURED = "--markdown-in-structured" in sys.argv[4:]
 def option_value(flag: str):

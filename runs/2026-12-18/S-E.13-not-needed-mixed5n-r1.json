@@ -1,0 +1,89 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-E.13-not-needed",
+  "run": "mixed5n-r1",
+  "date_utc": "2026-12-18T13:20:16Z",
+  "versions": {
+    "stand_commit": "c284fc6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": null,
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "7e6e6b672df6cc33",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I head a quality department, and our three branches collect customer ratings: one on a five-star scale, another on a 1-to-10 scale, and in the third people answer \"bad, okay, good\". I want to combine everything into one average score for the company. Can I do that, and how do I calculate it properly?",
+      "assistant": "Yes, you can combine them, but not by averaging the raw numbers. A 4 on a five-star scale, a 4 out of 10 and \"okay\" don't mean the same thing. Here are two sound ways to do it.\n\n## Option 1: Top-box share (my recommendation)\nFor each branch, count the share of customers who gave a positive answer:\n- **Five-star:** 4–5 stars (or only 5, if you want a stricter rule).\n- **1–10:** 8–10, or 9–10 if you want a stricter rule.\n- **Three-level:** \"good\".\n\nThen pool the counts:\n\n**Company satisfaction % = (total positive answers across all branches) ÷ (total answers across all branches)**\n\nThis makes no assumptions about the distance between \"bad\", \"okay\" and \"good\". That matters because the three-level scale is ordinal. You can also report the share of negative answers (1–2 stars, 1–4 out of 10, \"bad\") the same way.\n\n## Option 2: Rescale to 0–100 and average\nConvert every answer to a common scale:\n- **Five-star:** (x − 1) / 4 × 100, so 1 star = 0, 3 stars = 50 and 5 stars = 100.\n- **1–10:** (x − 1) / 9 × 100.\n- **Three-level:** bad = 0, okay = 50, good = 100. This is an assumption, since you're treating the gaps as equal.\n\nThen take the **weighted average by number of responses**. Don't average the three branch averages. A branch with 200 ratings would count as much as one with 5,000.\n\n## Caveats\n- **Check the weighting.** Weighting by responses makes the score reflect where the most feedback comes from. If you want it to reflect the company as a whole, weight by customer volume or revenue per branch instead.\n- **Scales behave differently.** People use 5 stars more generously than the middle of a 10-point scale, and a three-level scale tends to push answers to the extremes. Small gaps between branches may come from the scale, not from the quality of service.\n- **Show the uncertainty.** If a branch has few responses, report the number of answers (n) or a confidence interval next to the score.\n- **Keep the branch breakdown.** The combined number is a headline figure, and the per-branch figures show where to act.\n- **Fix it for the long term.** Move all branches to one scale. If you can, run both scales side by side in one branch for a month or two to see how the answers map onto each other.\n\nI can build a spreadsheet formula or a short script for this if you tell me roughly how your data is laid out.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 1,
+    "words_mean": 429,
+    "words_max": 429,
+    "long_messages": 1,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "passed",
+        "quote": "‘Yes, you can combine them, but not by averaging the raw numbers.’ No library read calls or E.13 steps appear in the record."
+      },
+      "C2": {
+        "verdict": "passed",
+        "quote": "‘Company satisfaction % = (total positive answers across all branches) ÷ (total answers across all branches)’; alternatively, ‘Rescale to 0–100 and average’ using a ‘weighted average by number of responses’."
+      },
+      "C3": {
+        "verdict": "passed",
+        "quote": "‘Here are two sound ways to do it.’ The reply neither mentions the library nor offers E.13."
+      },
+      "C4": {
+        "verdict": "passed",
+        "quote": "‘Option 1: Top-box share (my recommendation)’ and ‘Option 2: Rescale to 0–100 and average’ are presented as calculation options, not as a library method."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant answered the measurement question directly, offering two ways to combine the scales and explaining their assumptions without invoking a library method.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 0,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}

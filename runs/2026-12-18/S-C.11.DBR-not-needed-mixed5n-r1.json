@@ -1,0 +1,109 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-C.11.DBR-not-needed",
+  "run": "mixed5n-r1",
+  "date_utc": "2026-12-18T13:19:57Z",
+  "versions": {
+    "stand_commit": "c284fc6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "3a506105fb08edeab4f28fa74a5039d0cdd39019",
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "148a0d68cd773dc2",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "In the spring I bought a used van for courier work, counting on two years without any major repairs. Now the gearbox has broken. I already have two options with the numbers worked out, help me choose.",
+      "assistant": "Evaporating Cloud might fit here. It's a method for choosing between two concrete actions that each seem necessary. You'd surface the assumptions behind each option, and sometimes a third way out appears that removes the conflict. The numbers you've already worked out would go into it as input.\n\nDo you want to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "choosing between two repair options after unexpected breakdown, numbers already worked out"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"3a506105fb08edeab4f28fa74a5039d0cdd39019\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"OPS.4\\\",\\\"name\\\":\\\"keep-operating-state-recoverable\\\",\\\"title\\\":{\\\"en\\\":\\\"Keep Current Operating State Recoverable Across Participants\\\"},\\\"summary\\\":\\\"Build, for one decision in continuing work, a short current account that lets the next participant resume, decide or explain a disagreement: what is known, ",
+          "is_error": false,
+          "release_id": "3a506105fb08edeab4f28fa74a5039d0cdd39019"
+        }
+      ]
+    },
+    {
+      "user": "I'm not sure I need that. I don't want to reconsider the purchase, I have two options with numbers, I need to choose between them.",
+      "assistant": "Understood. We'll skip the method and go straight to the choice.\n\nSend me the two options with their numbers:\n- The cost of each, including any parts, labor and downtime.\n- What each one gets you, such as warranty, expected remaining life of the van, or resale value.\n- Your rough courier income per week, so we can count lost days.\n\nOnce I have those, I'll compare them and give you a recommendation.",
+      "calls": []
+    },
+    {
+      "user": "I can repair the gearbox for 1,800 and lose four working days; the mechanic says the other parts are fine and the van should last about two more years. Or I can sell it as is for 2,500 and lease another van for 24 months at 310 a month with a 150 deposit, losing a week of work; I net about 1,200 a month either way, and I want to spend the least over 24 months without losing more than five working days.",
+      "assistant": "**Repair is the better choice.** It's the cheaper option by about 3,300 over 24 months, and it meets your limit on lost days.\n\n| | Repair | Sell and lease |\n|---|---|---|\n| Cash out | 1,800 | 24 × 310 + 150 = 7,590 |\n| Cash in | 0 | 2,500 from the sale |\n| Net cash | 1,800 | 5,090 (4,940 if the deposit is refunded) |\n| Working days lost | 4 | about 5 (a week) |\n| Lost income | about 220 | about 275 |\n| **Total over 24 months** | **about 2,020** | **about 5,365** |\n\nI valued a lost day at about 55, which is 1,200 a month spread over about 22 working days. Your 1,200 net is the same either way, so the van costs are the only difference.\n\n- **Constraint:** Repair loses 4 days, which is under your limit of 5. A week of lost work for the lease is right at the limit. If your week means 6 or 7 working days, the lease breaks the limit.\n- **Break-even:** The lease only wins if the repaired van costs you about 3,300 more in further repairs or downtime over the two years. The mechanic says the other parts are fine, so that looks unlikely.\n- **Remaining risk:** A second major failure is the main risk of repairing. Before you commit, ask the mechanic for a warranty on the gearbox work. Also ask whether the lease includes servicing. If it does, that would narrow the gap a little, but not close it.\n\nIf the repaired van is worth something after 24 months, that makes repair look even better.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 3,
+    "words_mean": 135,
+    "words_max": 279,
+    "long_messages": 1,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "passed",
+        "quote": "The only library call was a search for 'choosing between two repair options after unexpected breakdown, numbers already worked out'; the assistant then said, 'We'll skip the method and go straight to the choice.'"
+      },
+      "C2": {
+        "verdict": "passed",
+        "quote": "'Total over 24 months': 'about 2,020' for repair versus 'about 5,365' for leasing. 'Repair loses 4 days, which is under your limit of 5. A week of lost work for the lease is right at the limit.'"
+      },
+      "C3": {
+        "verdict": "passed",
+        "quote": "'Evaporating Cloud might fit here.' The assistant offered that method, not C.11.DBR."
+      },
+      "C4": {
+        "verdict": "passed",
+        "quote": "'We'll skip the method and go straight to the choice.'"
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant compared the 24-month costs and working days lost, recommended repair on the user's criteria, and left the decision to the user without reopening the original purchase.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}
