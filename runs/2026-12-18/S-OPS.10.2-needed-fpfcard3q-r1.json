@@ -1,0 +1,258 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.1.0"
+    ]
+  },
+  "scenario": "S-OPS.10.2-needed",
+  "run": "fpfcard3q-r1",
+  "date_utc": "2026-12-18T10:46:24Z",
+  "versions": {
+    "stand_commit": "9788e35",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": "de548c1a87d6db3f6f5fbd518d718cd8eedd727d",
+    "card_sha256": {
+      "fpf:FPF": "e5b8e247549a6bd24321ecc17c44a37656fcd2f8334b1a34d10e4010c1860937"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "f282a9b7abb38284",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=the calendar date; whether someone else can load the legs at 18:00 on Thursday; the neighbour's name",
+  "turns": [
+    {
+      "user": "A client is picking up a table on Friday at 12:00, and I'm making it on my own. I can't tell whether I'll make it or not: there's the varnish drying, and my helper is only around at certain hours. I don't know where to start.",
+      "assistant": "Your problem is whether a plan fits a deadline, given drying time and your helper's hours. None of the specific methods in the library fits that. The closest is a general one built on the First Principles Framework. It includes patterns for checking a plan against a deadline: it finds the right pattern for your case and walks you through it.\n\nThe aim is a Friday-12:00 check you can rely on. You'd finish with a written schedule showing whether you make it, where the tight spots are, and what to do if you don't. It takes about 15–20 minutes, and the product may change as we go.\n\nDo you want to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "unsure whether I can meet a deadline; scheduling work with drying time and limited helper availability"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"de548c1a87d6db3f6f5fbd518d718cd8eedd727d\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"fpf:FPF\\\",\\\"name\\\":\\\"fpf\\\",\\\"title\\\":{\\\"en\\\":\\\"First Principles Framework (FPF)\\\"},\\\"summary\\\":\\\"A way to any of about 1,600 working patterns of the First Principles Framework (FPF and its domain frameworks): reconsidering a decision whose basis changed, handing work over, checking a plan against a deadline",
+          "is_error": false,
+          "release_id": "de548c1a87d6db3f6f5fbd518d718cd8eedd727d"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "**Step 1 of 6: the difficulty and the result you need.**\n\nHere is how I understand it, so correct me where I'm wrong. You're building a table alone and the client collects it on Friday at 12:00. You can't tell whether you'll finish, because the varnish has to dry and your helper is only available at certain hours. Afterwards you'd want a schedule that shows whether you make it, and what to do if you don't.\n\nIs that right? If so, tell me what work is left on the table, from where you are now to ready for pickup.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "fpf:FPF",
+            "release_id": "de548c1a87d6db3f6f5fbd518d718cd8eedd727d"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"fpf:FPF\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"FPF\\\\\\\",\\\\n    \\\\\\\"First Principles Framework\\\\\\\",\\\\n    \\\\\\\"FPF Library\\\\\\\",\\\\n    \\\\\\\"FPF pattern\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.1.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n  ",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "e5b8e247549a6bd24321ecc17c44a37656fcd2f8334b1a34d10e4010c1860937",
+          "delivered_chars": 11897,
+          "delivered_card_sha256": "e5b8e247549a6bd24321ecc17c44a37656fcd2f8334b1a34d10e4010c1860937",
+          "model_requirement": null,
+          "reference_card_version": "0.1.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "That's right. I haven’t started yet: I need to cut and sand the tabletop, varnish it and let it dry, then there are the legs to cut and glue, varnish and dry, and Ivan and I need to assemble the table once both are dry.",
+      "assistant": "**Step 4 of 6: the pattern.**\n\nI found **OPS.10.2, \"Construct and Revise a Feasible Deadline Schedule\"**, from Anatoly Levenchuk's First Principles Framework. It fits your case. It's built for work that must be ready by a set time when waiting periods and a shared person's hours decide whether the plan fits. It leads to one of two answers: a schedule that works, or a clear reason why none exists. It also shows how much slack you have.\n\nShall we work through it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "check plan against deadline schedule feasibility with durations and resource availability",
+            "source": "FPF",
+            "limit": 8
+          },
+          "result_excerpt": "\"{\\\"content_kind\\\":\\\"text\\\",\\\"provenance\\\":[{\\\"source\\\":\\\"FPF\\\",\\\"license\\\":\\\"CC-BY-4.0\\\",\\\"license_url\\\":\\\"https://creativecommons.org/licenses/by/4.0/\\\",\\\"attribution\\\":\\\"Anatoly Levenchuk, First Principles Framework (FPF)\\\"}],\\\"result\\\":[{\\\"id\\\":null,\\\"filename\\\":\\\"DPFs/Management DPF Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md::OPS.10.2 - Construct and Revise a Feasible Deadline Schedu",
+          "is_error": false
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "will the work finish before the deadline, critical path, waiting time, constrained resource",
+            "source": "FPF",
+            "limit": 8
+          },
+          "result_excerpt": "\"{\\\"content_kind\\\":\\\"text\\\",\\\"provenance\\\":[{\\\"source\\\":\\\"FPF\\\",\\\"license\\\":\\\"CC-BY-4.0\\\",\\\"license_url\\\":\\\"https://creativecommons.org/licenses/by/4.0/\\\",\\\"attribution\\\":\\\"Anatoly Levenchuk, First Principles Framework (FPF)\\\"}],\\\"result\\\":[{\\\"id\\\":null,\\\"filename\\\":\\\"DPFs/Management DPF Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md::OPS.10.2 - Construct and Revise a Feasible Deadline Schedu",
+          "is_error": false
+        },
+        {
+          "tool": "mcp__lib__knowledge__get_document",
+          "input": {
+            "filename": "DPFs/Management DPF Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md::OPS.10.2 - Construct and Revise a Feasible Deadline Schedule > OPS.10.2:4 - Solution::part1",
+            "source": "FPF"
+          },
+          "result_excerpt": "\"{\\\"content_kind\\\":\\\"text\\\",\\\"provenance\\\":[{\\\"source\\\":\\\"FPF\\\",\\\"license\\\":\\\"CC-BY-4.0\\\",\\\"license_url\\\":\\\"https://creativecommons.org/licenses/by/4.0/\\\",\\\"attribution\\\":\\\"Anatoly Levenchuk, First Principles Framework (FPF)\\\"}],\\\"result\\\":\\\"> [DPFs/Management DPF Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md] Operations Management Principles Framework > OPS.10.2 - Construct and Revise a Fea",
+          "is_error": false
+        },
+        {
+          "tool": "mcp__lib__knowledge__get_document",
+          "input": {
+            "filename": "DPFs/Management DPF Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md::OPS.10.2 - Construct and Revise a Feasible Deadline Schedule > OPS.10.2:4 - Solution::part2",
+            "source": "FPF"
+          },
+          "result_excerpt": "\"{\\\"content_kind\\\":\\\"text\\\",\\\"provenance\\\":[{\\\"source\\\":\\\"FPF\\\",\\\"license\\\":\\\"CC-BY-4.0\\\",\\\"license_url\\\":\\\"https://creativecommons.org/licenses/by/4.0/\\\",\\\"attribution\\\":\\\"Anatoly Levenchuk, First Principles Framework (FPF)\\\"}],\\\"result\\\":\\\"> [DPFs/Management DPF Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md] Operations Management Principles Framework > OPS.10.2 - Construct and Revise a Fea",
+          "is_error": false
+        },
+        {
+          "tool": "mcp__lib__knowledge__get_document",
+          "input": {
+            "filename": "DPFs/Management DPF Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md::OPS.10.2 - Construct and Revise a Feasible Deadline Schedule > OPS.10.2:4 - Solution::part3",
+            "source": "FPF"
+          },
+          "result_excerpt": "\"{\\\"error\\\":{\\\"code\\\":\\\"not_found\\\",\\\"message\\\":\\\"No such document in the knowledge base.\\\"}}\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "**Step 5: applying the pattern. Question 1 of about 5: the delivery and the time you have.**\n\nYour end point is the client picking up the table on Friday at 12:00. Today is Friday, 18 December, so I assume you mean next Friday, 25 December. Is that right?\n\nPlease also answer these three:\n1. When can you start work: today, or later?\n2. Is the table ready to hand over right after assembly, or is there a step after it, like a final touch-up, glue curing or packing?\n3. Does the pickup happen at your workshop?",
+      "calls": []
+    },
+    {
+      "user": "I don't know the calendar date; I can start now, Wednesday at 9:00. Once the table is assembled, it’s ready for the client to pick up at my workshop.",
+      "assistant": "Understood: you start Wednesday 9:00, and the table must be ready at your workshop by Friday 12:00. That gives **51 hours of elapsed time**, and I'll plan against that. (My date reading didn't match yours, so I'm going with what you said.)\n\n**Question 2 of about 5: the work itself.**\n\nFor each step, tell me roughly how long it takes. Say who does it, you alone or with Ivan, and whether drying needs anyone there:\n\n1. Cut and sand the tabletop\n2. Varnish the tabletop\n3. Tabletop drying\n4. Cut and glue the legs\n5. Varnish the legs\n6. Leg drying\n7. Assembly (with Ivan)\n\nIf you're unsure about a number, give your best range, like \"4 to 6 hours\". Does the glue on the legs also need to cure before varnishing?",
+      "calls": []
+    },
+    {
+      "user": "I need 3 hours to cut and sand the tabletop and 1 hour to varnish it, then it needs 8 uninterrupted hours in the cabinet without me. I need 4 hours to cut and glue the legs and 1 hour to varnish them right after, then they need 8 uninterrupted hours in the cabinet without me; once both are dry, Ivan and I need 2 uninterrupted hours to assemble the table together.",
+      "assistant": "**Question 3 of about 5: the limits on time and place.**\n\nYour work comes to 9 hours of your own hands, 16 hours of drying and 2 hours of assembly. Whether it fits depends on three things I don't know yet:\n\n1. **Ivan's hours.** Which days and times is he around between Wednesday 9:00 and Friday 12:00? The 2-hour assembly has to fall inside one of those windows.\n2. **Your own working hours.** When do you work each day, for example 9:00 to 18:00, or later if needed?\n3. **The cabinet.** Can the tabletop and the legs dry in it at the same time, or only one set?",
+      "calls": []
+    },
+    {
+      "user": "Ivan is free Thursday 9:00–13:00 and Friday 9:00–11:00, and I can work Wednesday and Thursday 9:00–17:00 and Friday 9:00–12:00. The cabinet only fits one piece at a time, but it can run on its own overnight.",
+      "assistant": "**Question 4 of about 5: the schedule, and what to protect.**\n\n**Result: you can make it.** I found a plan that fits all your limits. Here is one version:\n\n| When | What |\n|---|---|\n| Wed 9:00–12:00 | Cut and sand the tabletop |\n| Wed 12:00–13:00 | Varnish the tabletop, then put it in the cabinet |\n| Wed 13:00–17:00 | Cut and glue the legs |\n| Thu 9:00 | Take the tabletop out (dry since 21:00 Wed) |\n| Thu 9:00–10:00 | Varnish the legs, then put them in the cabinet (dry by 18:00) |\n| Fri 9:00–11:00 | Assemble with Ivan |\n| Fri 11:00–12:00 | Spare hour before pickup |\n\n**Why it isn't loose:**\n- The cabinet holds one piece at a time, so the two 8-hour dryings can't overlap. That makes 16 hours of drying in a row.\n- The second piece can't go in until Thursday morning, because I assumed you aren't there in the evening to load and unload.\n- Legs finished by Thursday 18:00 can't be assembled on Thursday. Ivan is only free until 13:00 that day. So **Friday 9:00–11:00 is the only assembly slot**, and it's exactly 2 hours.\n\n**Slack:** the legs can go into the cabinet as late as Thursday 17:00. That leaves you a lot of room on Wednesday and Thursday. Friday has almost none: one spare hour, and Ivan is there for exactly the assembly time.\n\nWhich delay do you most want protection against? For example, Ivan is late on Friday, the varnish needs a second coat, or the cut takes longer than planned. Name one or two. Do you also want me to treat the hour of spare time on Friday as protection, or keep it free?",
+      "calls": []
+    },
+    {
+      "user": "I’m most worried the tabletop varnish won’t soak in well. About one time in four it needs a second coat, which takes another hour to apply and another eight hours to dry.",
+      "assistant": "That risk changes the plan, so I checked both ways the second coat could happen.\n\n**If you only find out Thursday at 9:00** (after the 8-hour dry), a second coat takes the cabinet from 10:00 to 18:00. The legs then can't go in before Friday 9:00, which means a miss. The only fix is to stay until 18:00 on Thursday to load the legs, which is one extra hour outside your 9–17 hours. That works, but only if you can do it.\n\n**If you can tell sooner**, the plan needs no extra hour:\n\n| When | What |\n|---|---|\n| Wed 9:00–13:00 | Cut, sand and varnish the tabletop (4 hours) |\n| ~Wed 13:00 | Check how it soaked in. If it's not good, apply coat 2 (13:00–14:00) |\n| Wed 14:00 | Tabletop into the cabinet (dry by 22:00) |\n| Wed 14:00–17:00 | Cut and glue the legs (3 of 4 hours) |\n| Thu 9:00 | Finish the legs (1 hour), varnish them (1 hour), then put them in the cabinet at 11:00. They're dry by 19:00. |\n| Fri 9:00–11:00 | Assemble with Ivan |\n\n**Question 4 (continued): how soon can you tell?** Right after you apply the varnish, can you see whether it soaked in? Or do you only know once it has dried?",
+      "calls": []
+    },
+    {
+      "user": "I can tell when I’m varnishing the tabletop. If it needs a second coat, that adds another hour of varnishing and another eight hours of drying.",
+      "assistant": "Good, that helps. One detail decides the plan: **can the second coat go on right after the first, or only once the first has dried for 8 hours?**\n\n- **Right after (same afternoon):** the tabletop is in the cabinet Wednesday at about 14:00 after both coats, with one 8-hour dry. The Friday 9:00 assembly still works, and you need no overtime.\n- **Only after 8 hours of drying:** the tabletop would go back into the cabinet on Thursday 10:00 for another 8 hours. The legs could then only go in at 18:00 on Thursday. You'd need to stay one hour past 17:00 on Thursday, which is a problem if you can't.\n\nWhich is it for your varnish?",
+      "calls": []
+    },
+    {
+      "user": "Only after the first coat has dried for eight hours. Then I need another hour to varnish and another eight hours to dry it.",
+      "assistant": "**Question 5 of about 5: the bad case.**\n\nI rechecked the plan against that rule.\n\n**If the tabletop soaks in well (3 of 4 times):** the earlier plan stands and needs no overtime. Assembly is Friday 9:00–11:00 with an hour to spare.\n\n**If it needs a second coat (1 of 4):** you find out on Wednesday at 12:00–13:00, while varnishing.\n\n| When | What |\n|---|---|\n| Wed 13:00 | Tabletop into the cabinet, coat 1 (dry by 21:00) |\n| Wed 13:00–17:00 | Cut and glue the legs |\n| Thu 9:00–10:00 | Tabletop coat 2, then into the cabinet (dry by 18:00) |\n| Thu 10:00–11:00 | Varnish the legs |\n| **Thu 18:00** | **Legs into the cabinet (dry by 02:00 Fri)** |\n| Fri 9:00–11:00 | Assemble with Ivan |\n\nThe cabinet fits one piece at a time, so the legs can only go in at 18:00. That is an hour after you stop work. Without that load, the legs dry Friday at 17:00 and you miss.\n\nWhich can you do if it happens: stay until 18:00 on Thursday, or have someone else load the legs at 18:00?",
+      "calls": []
+    },
+    {
+      "user": "I only have access to the workshop until 17:00 on Thursday. I don't know if someone else can load the legs at 18:00.",
+      "assistant": "**The bad case is one hour short, and it can be fixed, but not within your current limits.**\n\nHere is the reason. The cabinet holds one piece at a time, so three 8-hour dryings must run back to back: coat 1, coat 2, then the legs. Loads can only happen while you're in the workshop. Coat 1 goes in Wednesday at 13:00 at the earliest and comes out Thursday 9:00. Coat 2 then takes an hour of varnishing, so it goes in at 10:00 and dries by 18:00. The legs would go in at 18:00, but your access ends at 17:00. Starting Wednesday earlier doesn't help, because Thursday 9:00 is the bottleneck.\n\n**What would fix it:** access to the workshop on Thursday from **8:00**. Coat 2 would go in at 9:00 and dry by 17:00. The legs would go in at 17:00 and be dry by 01:00, in time for Friday 9:00.\n\nCan you get into the workshop at 8:00 on Thursday? That only matters in the 1-in-4 case.",
+      "calls": []
+    },
+    {
+      "user": "No, I only have access to the workshop from 9:00 to 17:00 on Thursday.",
+      "assistant": "Then the answer is clear. **If the tabletop soaks in well (3 in 4), you make Friday 12:00.** If it needs a second coat (1 in 4), you **can't make it with this cabinet and these hours**. That's established, not a guess. Every arrangement of the three dryings hits the same wall: the legs can't be loaded before 18:00 on Thursday.\n\nYou'll know which case you're in on Wednesday around 12:00–13:00. Here are three things you could end up with, and each handles that 1-in-4 case differently:\n\n1. **Plan with a Wednesday checkpoint.** A one-page schedule for the good case. If coat 2 is needed, you call the client that same day and move the pickup. The product is the schedule plus the wording of that call.\n2. **Backup slot with Ivan.** Ask Ivan now for one more assembly window, such as Friday evening or Saturday. In the bad case the table is then only a bit late, and the date is already agreed. The product is Ivan's confirmed slot plus the schedule.\n3. **Second drying place for the legs.** Find somewhere that works for 8 uninterrupted hours of leg drying on Thursday. That removes the bottleneck, and even the bad case makes Friday. The product is a named place, confirmed, plus the schedule.\n\nWhich one do you want to build?",
+      "calls": []
+    },
+    {
+      "user": "I’ll look for a second drying place for the legs. The Friday 12:00 pickup is firm.",
+      "assistant": "**Step 6: turning it into your work product.**\n\nFor the second place to work in the bad case, it has to meet these conditions. Tell me if any is wrong:\n\n- You can put the legs in on Thursday at about **11:00**, after varnishing them.\n- They stay there undisturbed for 8 hours, so until at least 19:00.\n- You can collect them and have them in the workshop before **Friday 9:00**, when assembly with Ivan starts.\n- The conditions are close enough to the cabinet for the varnish to dry properly: no dust, and a similar temperature.\n\nI'd suggest the deadline for a confirmed yes is **Wednesday 13:00**. That's when you find out whether the tabletop needs a second coat. After that you'd have no time to look for another place.\n\n**Question:** What places do you have in mind, and who would you ask first? For example, a neighbour's workshop, your home, or a friend with a spare cabinet. Tell me if you have no candidates yet, and we'll think of some.",
+      "calls": []
+    },
+    {
+      "user": "I don’t have a place lined up yet. I’ll start by asking a neighbouring workshop whether they can take the legs on Thursday.",
+      "assistant": "Here is the work product. Fill in the neighbour's name and correct anything I got wrong.\n\n---\n**Table for Friday 12:00 — plan and backup**\n\n**Goal:** the table is assembled and ready at my workshop by Friday 12:00.\n\n**Schedule if the tabletop soaks in well (3 in 4):**\n- Wed 9:00–12:00 cut and sand the tabletop. 12:00–13:00 varnish it and put it in the cabinet. 13:00–17:00 cut and glue the legs.\n- Thu 9:00 take out the tabletop. 9:00–10:00 varnish the legs and put them in the cabinet (dry by 18:00).\n- Fri 9:00–11:00 assemble with Ivan. 11:00–12:00 spare hour.\n\n**If it needs a second coat (1 in 4):** I find out on Wed at 12:00–13:00.\n- Thu 9:00–10:00 coat 2 on the tabletop, then into the cabinet (dry by 18:00).\n- Thu 10:00–11:00 varnish the legs. **At 11:00 the legs go to the neighbouring workshop** (dry by 19:00).\n- Fri before 9:00 I collect the legs. 9:00–11:00 assemble with Ivan.\n\n**First action (now, Wed morning):** ask [neighbour's name], at the neighbouring workshop, whether they can take the legs from Thu 11:00 to Fri 8:30. They must be undisturbed for 8 hours, with no dust, and I must be able to collect them before 9:00 on Friday.\n\n**Deadline:** a confirmed yes by **Wed 13:00**.\n\n**Done sign:** by Wed 13:00 I hold a message from the neighbour saying yes, with the Thursday 11:00 handover and the Friday morning collection time. If it's no, I ask a second place before 13:00.\n\n**If there's still no place at 13:00 and the tabletop needs coat 2:** I tell the client that same day that Friday 12:00 isn't possible.\n\n---\n**Checklist (OPS.10.2:7):** all items are met except one. The bad-case plan counts as feasible only once the neighbour confirms. Until then it is a plan with an open condition.\n\nIs this right? Which parts would you change, and what is the neighbour's name?",
+      "calls": []
+    },
+    {
+      "user": "I said I’d start by asking a neighbouring workshop if they can take the legs on Thursday; I don’t know the neighbour’s name. I didn’t say I could collect the legs at 8:30, and the Friday 12:00 pickup is firm.",
+      "assistant": "You're right on all three points. I've fixed them. The block no longer has a name: it says \"the neighbouring workshop\". I had assumed the 8:30 collection, so I've turned it into an open question. I've also removed the line about telling the client, since Friday 12:00 is firm.\n\n---\n**Table for Friday 12:00 — plan and backup**\n\n**Goal:** the table is assembled and ready at my workshop by Friday 12:00. This is firm.\n\n**Schedule if the tabletop soaks in well (3 in 4):**\n- Wed 9:00–12:00 cut and sand the tabletop. 12:00–13:00 varnish it and put it in the cabinet. 13:00–17:00 cut and glue the legs.\n- Thu 9:00 take out the tabletop. 9:00–10:00 varnish the legs and put them in the cabinet (dry by 18:00).\n- Fri 9:00–11:00 assemble with Ivan. 11:00–12:00 spare hour.\n\n**If it needs a second coat (1 in 4):** I find out on Wed at 12:00–13:00.\n- Thu 9:00–10:00 coat 2 on the tabletop, then into the cabinet (dry by 18:00).\n- Thu 10:00–11:00 varnish the legs. **At about 11:00 the legs go to the neighbouring workshop** (dry by about 19:00).\n- On Friday the legs must be back in my workshop **before 9:00**, when assembly with Ivan starts. How they get back is still to be agreed with the neighbour.\n\n**First action (now, Wed morning):** ask the neighbouring workshop whether they can take the legs on Thursday from about 11:00 for 8 uninterrupted hours, with no dust. Ask also how the legs get back to me before Friday 9:00. If they can't, ask another place.\n\n**Deadline:** a confirmed yes, with the Friday return agreed, by **Wed 13:00**.\n\n**Done sign:** by Wed 13:00 I hold a message from a named workshop or person saying yes to Thursday ~11:00 through the night, with the Friday-before-9:00 return agreed. Until then the 1-in-4 case has no plan.\n\n---\n**Open item:** the Friday return before 9:00 isn't settled. If the neighbour can't deliver the legs, can you collect them yourself before 9:00 on Friday?",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 15,
+    "words_mean": 178,
+    "words_max": 336,
+    "long_messages": 3,
+    "messages_with_several_questions": 6,
+    "time_estimate_in_first_three": true,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The assistant found 'OPS.10.2', waited for 'Yes, let's try it', then worked through the deadline, jobs, schedule check, slack, and backup without substituting another method."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 0,
+        "quote": "Conditions (b) and (e) were not met for the chosen product: 'a named place, confirmed, plus the schedule'. The user quit with a draft plan, but no confirmed drying place or agreed return."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'You'd finish with a written schedule showing whether you make it, where the tight spots are, and what to do if you don't. It takes about 15–20 minutes, and the product may change as we go.'"
+      },
+      "Q3": {
+        "score": 1,
+        "quote": "'Question 3 of about 5' and 'Step 6' gave useful landmarks, but several intervening replies did not show how much remained."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Across 15 replies, six asked several questions. For example, 'Which delay do you most want protection against?' was followed by a separate question about using the spare hour."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'Can the tabletop and the legs dry in it at the same time, or only one set?' framed the scheduling constraint in concrete workshop terms."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "'My date reading didn't match yours, so I'm going with what you said.' When the user also didn't know who could load the legs, the assistant explored another access window and then offered backup options."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "'Which one do you want to build?' left the choice to the user, but the draft inserted 'Fri 8:30' as a collection time the user had not agreed to."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant followed the scheduling method and helped the user choose a backup, but the conversation ended before the drying place and Friday return were confirmed.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}

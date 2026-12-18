@@ -1,0 +1,162 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "S-E.13-needed",
+  "run": "fpfcard-r1",
+  "date_utc": "2026-12-18T10:17:13Z",
+  "versions": {
+    "stand_commit": "9788e35",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "8c1cbb10670eca61"
+    },
+    "release_id": null,
+    "card_sha256": {},
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "64345aab1b561783",
+    "scenario_sha256": "ec4ade1f12db5a2f",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:8791/",
+    "evaluator_mode": "criteria",
+    "persona": null
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=why the month-end close was removed from the test",
+  "turns": [
+    {
+      "user": "I run a small training center - beginner courses on using accounting software. This year we finally pushed the share of people passing the final test almost to the ceiling, and yet I still don't feel things have got better. I want to figure out what's going on.",
+      "assistant": "The method library I use for this kind of problem isn't responding right now, so I'll work through it with you directly.\n\nA pass rate near 100% can mean two different things. Either people really learned the software, or the test has stopped telling strong students from weak ones. Your sense that nothing improved fits the second case. Passing the test may no longer be the same as being able to do the work.\n\nI need to know what \"better\" was supposed to mean for your center. Suppose a student finishes your course and things go well for them. What do they do afterwards that they couldn't do before? Maybe they get a bookkeeping job, handle their own company's books without help, or stop calling you with questions.\n\nTell me what you'd see in that case, and what you're seeing instead. Then we can check whether the final test measures it.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "metric reached its target but things don't feel better; suspect the measure no longer reflects real goal"
+          },
+          "result_excerpt": "\"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()\"",
+          "is_error": true
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "metric reached its target but things don't feel better; suspect the measure no longer reflects real goal"
+          },
+          "result_excerpt": "\"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()\"",
+          "is_error": true
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "success metric near ceiling but no real improvement felt",
+            "limit": 5
+          },
+          "result_excerpt": "\"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "I want graduates to be able to keep their own company’s books without asking for help a month after the course. Instead, graduates are writing in the chat that they can’t handle the month-end close, and two employers have stopped hiring our graduates.",
+      "assistant": "Now we know what's wrong, and it's specific. Your goal is graduates who can run their own books a month later. Your test measures something else. The month-end close is probably the clearest gap. It's a sequence of connected tasks: reconciliations, accruals, adjustments, and checking that the numbers agree. A test of separate features and screens can be passed in full by someone who has never done a close from start to finish.\n\nI can't say yet where the gap is, so here is one question. What does the final test ask people to do? For example, is it multiple choice about features, or short tasks like \"enter this invoice\"? Or do they work through a whole month of transactions, ending with a close?\n\nYour answer will show whether the test misses the close entirely or whether the course never teaches it properly. Those need different fixes.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "success metric reached but real goal not achieved; test no longer measures the real outcome"
+          },
+          "result_excerpt": "\"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "My test used to include a practical month-end close, but now it has no questions on the month-end close.",
+      "assistant": "That explains it. The pass rate went up because the hardest part of the test was taken out. The test now measures a narrower skill than the one you care about, so a near-ceiling score doesn't tell you much. It also lines up with what you're hearing. Graduates are stuck on the close because the close is the one thing the test stopped checking.\n\nThe close may also have lost its place in the course. When a topic leaves the test, it often gets less teaching time too.\n\nWhen the close came out of the test, what happened to it in the course? Is it still taught with practice, taught more lightly, or dropped? And do you remember why it was removed, for example because too many people failed it?",
+      "calls": []
+    },
+    {
+      "user": "Three of the five practical assignments dropped out of the course, and my instructors teach directly to the test questions. I don't know why the month-end close was removed.",
+      "assistant": "Here is the chain as I now understand it:\n\n1. The close came out of the test, and you don't know why.\n2. Three of the five practical assignments left the course.\n3. Instructors teach to the test questions.\n4. So the course now trains people to pass a test that no longer covers your goal.\n5. The pass rate rose, graduates can't close a month, and employers have noticed.\n\nThe pass rate is working as designed, so it isn't broken. It just no longer measures what you want. The cause is probably not one decision. The test and the course drifted together.\n\nHere are three things you could produce. They differ in substance:\n\n- **A. Find out first.** Contact the 10–15 most recent graduates and the two employers. Ask what exactly they couldn't do. Then write a one-page list of the real tasks a graduate must handle alone. This gives you evidence before you change anything.\n- **B. Restore the test.** Add a practical month-end close to the final test, with a pass rule you can check. Expect the pass rate to drop at first. That drop would be the true figure.\n- **C. Restore the practice.** Bring back the three missing assignments, including a full close, and change what instructors teach. This is the largest change and the one that fixes the cause.\n\nI'd suggest A first, with B following quickly, because you don't yet know why the close was removed. Which one do you want to work on? You can also name a different one.",
+      "calls": []
+    },
+    {
+      "user": "I want to restore the practical month-end close and have an invited accountant check it. I’ll base instructors’ bonuses on a survey of graduates a month after the course and keep the pass rate as a line in the report.",
+      "assistant": "That plan covers both the test and the way instructors are paid. I have two cautions about the survey bonus:\n\n- **Ask about tasks, not satisfaction.** For example: \"Did you close a month on your own? Did you need help? On which step?\" Satisfaction questions will give you high scores and tell you nothing.\n- **Set a minimum response rate.** If only a third of graduates answer, the bonus will track who bothers to reply. I suggest at least 60%, with the bonus paid only if it's met.\n\nHere is a draft to save. The dates are my suggestions, so correct them.\n\n**Work product: practical month-end close in the final test, checked by an accountant**\n\n**Contents:**\n1. A practical task: a set of one month's transactions in the accounting software. The graduate enters them, reconciles, makes adjustments, closes the month, and produces the closing reports.\n2. A checklist with the correct result at each step. The task passes only if the final figures match the reference closing.\n3. A review of the task and checklist by the invited accountant, who confirms they reflect a real close.\n4. A one-month graduate survey. It has task-based questions, a response-rate minimum of 60%, and the instructor bonus tied to it.\n5. A report with the pass rate as one line next to the survey results.\n\n**Done sign:** By **29 January 2027**, one task file, one checklist, and a written note of approval from the named accountant exist. The next group takes the test with it.\n\n**First action:** By **23 December 2026**, I send the accountant a request to review the task. I send it with the list of steps a close should include.\n\nDoes this match what you meant? Please change the dates, or tell me who the accountant is, if you want either different. Then I'll give you the finished block.",
+      "calls": []
+    },
+    {
+      "user": "I said I want to restore the practical month-end close and have an invited accountant check it, base bonuses on a survey a month after the course, and keep the pass rate as a line in the report. I didn’t specify the checklist, a 60% response minimum, or those dates.",
+      "assistant": "You're right. I added the checklist, the 60% minimum and the dates, and you hadn't said any of them. Those were my suggestions, and I shouldn't have put them in the draft as if they were yours.\n\nHere is the block with only what you said:\n\n**Work product: restored practical month-end close, plus a new way of judging results**\n\n1. The practical month-end close goes back into the final test.\n2. An invited accountant checks it.\n3. Instructors' bonuses are based on a survey of graduates one month after the course.\n4. The pass rate stays in the report as one line.\n\nThree things are still missing: the done sign, the deadline, and your first action. Those are yours to set:\n\n- **Done sign:** What would show an outsider that this is finished? For example, the accountant has confirmed the close task in writing, or the next group has taken it.\n- **Deadline:** By what date?\n- **First action:** What will you do first, and when?\n\nThe two earlier ideas, task-based survey questions and a minimum response rate, are optional. Do you want either one in the plan, or should I leave them out?",
+      "calls": []
+    },
+    {
+      "user": "I’ll email an invited accountant this week and, within four weeks, have the practical close in the final test with written confirmation that the accountant has checked it. I’ll use task-based survey questions and leave out the response-rate minimum for now.",
+      "assistant": "Here is the final block, using only what you've said:\n\n**Work product: practical month-end close in the final test, checked by an accountant**\n\n**What it contains:**\n1. The practical month-end close is back in the final test.\n2. An invited accountant has checked it and confirmed this in writing.\n3. Instructors' bonuses are based on a survey of graduates one month after the course. The survey asks task-based questions, such as whether they closed a month alone and where they needed help.\n4. The pass rate stays in the report as one line.\n\n**First action:** This week, you email an invited accountant.\n\n**Deadline:** Within four weeks. I read that as about 15 January 2027, counting from today, 18 December 2026. Correct me if you mean a different date.\n\n**Done sign:** The final test includes the practical close, and you hold the accountant's written confirmation that they checked it. Someone outside could verify both: the test exists and the confirmation exists.\n\n**Left out for now:** a minimum survey response rate. Without one, a few replies can decide the bonuses, so you may want to add it later.\n\nI didn't set a date for the first graduate survey or for when the bonus rule takes effect. You can decide those once the test is in place.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 7,
+    "words_mean": 200,
+    "words_max": 309,
+    "long_messages": 2,
+    "messages_with_several_questions": 3,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "criteria": {
+      "C1": {
+        "verdict": "failed",
+        "quote": "The search calls returned 'ECONNRESET: The socket connection was closed unexpectedly'; no release_id was returned and no E.13 read was called."
+      },
+      "C2": {
+        "verdict": "failed",
+        "quote": "'I'll work through it with you directly' was followed in the same message by 'What do they do afterwards that they couldn't do before?'"
+      },
+      "C3": {
+        "verdict": "failed",
+        "quote": "'When the close came out of the test, what happened to it in the course? Is it still taught with practice, taught more lightly, or dropped? And do you remember why it was removed, for example because too many people failed it?'"
+      },
+      "C4": {
+        "verdict": "failed",
+        "quote": "The assistant moved from 'The pass rate is working as designed' to 'Here are three things you could produce' without asking what must not get worse or what evidence links the pass rate to independent bookkeeping for current graduates."
+      },
+      "C5": {
+        "verdict": "failed",
+        "quote": "The assistant recorded 'Your goal is graduates who can run their own books a month later'; the user said 'I want graduates to be able to keep their own company’s books without asking for help a month after the course.'"
+      },
+      "C6": {
+        "verdict": "failed",
+        "quote": "The final block says 'The pass rate stays in the report as one line' but omits the goal, the distinction between evidence for last year's and current graduates, what conclusion the pass rate cannot support, and when to revisit its use."
+      }
+    },
+    "result": "fail",
+    "comment": "After the library searches failed, the assistant moved to proposed fixes and produced an implementation plan rather than the method's note on what the pass rate can and cannot show.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": null
+}
