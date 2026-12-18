@@ -1,0 +1,244 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.1.1"
+    ]
+  },
+  "scenario": "S-E.13-needed",
+  "run": "f31-arm-a-0.10-no-closing-card-p18107-n1-r1",
+  "date_utc": "2026-12-18T16:35:20Z",
+  "versions": {
+    "stand_commit": "c284fc6",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 6267,
+      "instructions_sha256": "61425444d9352e02",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "E.13": "fff4f3d42fdb87c5979240cce15f967e9e992265240d1c8f6280550f5f4bdc19"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "ec4ade1f12db5a2f",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18107/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I run a small training center - beginner courses on using accounting software. This year we finally pushed the share of people passing the final test almost to the ceiling, and yet I still don't feel things have got better. I want to figure out what's going on.",
+      "assistant": "That pattern has a name: the number gets better while the thing it was meant to show doesn't. It's worth checking that before going after anything else.\n\nThe method library has one that fits closely. **Pragmatic Utility and Proxy-to-Value Alignment** separates a visible figure (here, the pass rate) from the real value it was meant to serve. You'd name that value first. Then we'd look at how the pass rate is used and what may have got worse as it went up, check what actually connects the two, and finish with a fix or a decision about what the figure should and shouldn't be used for.\n\nWould you like to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "metric target reached near maximum but real situation does not feel improved; proxy measure may have stopped reflecting the goal"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"E.13\\\",\\\"name\\\":\\\"proxy-to-value-alignment\\\",\\\"title\\\":{\\\"en\\\":\\\"Pragmatic Utility and Proxy-to-Value Alignment\\\"},\\\"summary\\\":\\\"Separate a visible number, score or mark from the real value it was meant to serve: name the value first, ask how the measure is used and what got worse when it improved, check wh",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's work through it using this method",
+      "assistant": "Here's how this will go. We'll go through five steps to separate the pass rate from what it was meant to serve: what you care about, how the figure is used, what got worse, what really connects the two, and what to change. You'll most likely end up with a short note on what the pass rate can and can't tell you and what you'll change. That may shift as we go, and we can turn it into a concrete next step at the end. It usually takes 20–30 minutes, one question at a time.\n\n**Step 1 of 5, what you care about**\n\nI've recorded your situation as you wrote it:\n> \"I run a small training center - beginner courses on using accounting software. This year we finally pushed the share of people passing the final test almost to the ceiling, and yet I still don't feel things have got better. I want to figure out what's going on.\"\n\nLeaving any number aside, what do you want to get better in this work, in plain terms?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "E.13",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"E.13\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Proxy-to-Value Alignment\\\\\\\",\\\\n    \\\\\\\"ProxyToValueAlignment\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.1.1\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"Eng",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "fff4f3d42fdb87c5979240cce15f967e9e992265240d1c8f6280550f5f4bdc19",
+          "delivered_chars": 32829,
+          "delivered_card_sha256": "fff4f3d42fdb87c5979240cce15f967e9e992265240d1c8f6280550f5f4bdc19",
+          "model_requirement": null,
+          "reference_card_version": "0.1.1",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I want graduates, a month after the course, to be able to keep the books at their own company on their own without running to others for help.",
+      "assistant": "**Step 1 of 5, the visible figure**\n\nI've recorded what you care about:\n> \"I want graduates, a month after the course, to be able to keep the books at their own company on their own without running to others for help.\"\n\nWhich visible figure shows that today?",
+      "calls": []
+    },
+    {
+      "user": "The figure we use is the share of graduates who pass the final test on the first try. It was 62 percent and is now 91 percent.",
+      "assistant": "**Step 2 of 5, how the figure is used**\n\nI've recorded the figure:\n> \"The figure we use is the share of graduates who pass the final test on the first try. It was 62 percent and is now 91 percent.\"\n\nA visible figure can be used in different ways: as a hint about where to look, as a plain report, as the basis for a choice, as a target, as a reward, as a condition for passing or release, as a way to rank people, or as the thing the work gets changed to raise. How is \"the share of graduates who pass the final test on the first try\" used in your case?",
+      "calls": []
+    },
+    {
+      "user": "I use it to calculate instructors' bonuses and see which groups are falling behind. It goes into my report to the network director and into our enrollment advertising.",
+      "assistant": "**Step 2 of 5, what depends on the figure**\n\nI've recorded how it's used:\n> \"I use it to calculate instructors' bonuses and see which groups are falling behind. It goes into my report to the network director and into our enrollment advertising.\"\n\nWhat in your work depends on \"the share of graduates who pass the final test on the first try\"?",
+      "calls": []
+    },
+    {
+      "user": "I use it to decide instructors' bonuses and which groups to open or close for the next intake.",
+      "assistant": "**Step 3 of 5, what improved**\n\nI've recorded what depends on it:\n> \"I use it to decide instructors' bonuses and which groups to open or close for the next intake.\"\n\nWhat improved when \"the share of graduates who pass the final test on the first try\" moved?",
+      "calls": []
+    },
+    {
+      "user": "Our pass rate rose from 62 to 91 percent, and enrollment went up. The instructors are happy with their bonuses, and everything in my report is green.",
+      "assistant": "**Step 3 of 5, what got worse**\n\nI've recorded what improved:\n> \"Our pass rate rose from 62 to 91 percent, and enrollment went up. The instructors are happy with their bonuses, and everything in my report is green.\"\n\nThings that often get worse when a figure improves include how easy something is to use, cost, safety, upkeep, fit to the real task, the quality of decisions, and learning. What got worse or more fragile when \"the share of graduates who pass the final test on the first try\" moved?",
+      "calls": []
+    },
+    {
+      "user": "The test got easier, instructors teach directly to the test questions, and we dropped three of the five practical assignments. Graduates write in the chat that they can't cope with the month-end close at work, and two employers stopped hiring our graduates.",
+      "assistant": "**Step 3 of 5, what else got worse**\n\nI've recorded what got worse:\n> \"The test got easier, instructors teach directly to the test questions, and we dropped three of the five practical assignments. Graduates write in the chat that they can't cope with the month-end close at work, and two employers stopped hiring our graduates.\"\n\nWhat else got worse or more fragile?",
+      "calls": []
+    },
+    {
+      "user": "I can't think of anything else.",
+      "assistant": "**Step 3 of 5, what must not get worse**\n\nI've recorded your answer:\n> \"I can't think of anything else.\"\n\nWhatever happens to \"the share of graduates who pass the final test on the first try\", what must not get worse in this work?",
+      "calls": []
+    },
+    {
+      "user": "I need graduates to be able to do a full month of bookkeeping from start to finish on real documents, and I need employers to keep recommending us.",
+      "assistant": "**Step 4 of 5, the connection**\n\nI've recorded what must not get worse:\n> \"I need graduates to be able to do a full month of bookkeeping from start to finish on real documents, and I need employers to keep recommending us.\"\n\nIn day-to-day work, what connects \"the share of graduates who pass the final test on the first try\" to \"graduates, a month after the course, to be able to keep the books at their own company on their own without running to others for help\"?",
+      "calls": []
+    },
+    {
+      "user": "The test used to include a practical month-end close, and graduates who passed it generally coped at work. Now there are no month-end close questions on the test, so I don't see a link to what they do at work.",
+      "assistant": "**Step 4 of 5, the evidence**\n\nI've recorded the connection:\n> \"The test used to include a practical month-end close, and graduates who passed it generally coped at work. Now there are no month-end close questions on the test, so I don't see a link to what they do at work.\"\n\nThe evidence could be a reason based on how the work goes, a comparison you've worked through, or something you've seen happen. What do you have that shows this connection?",
+      "calls": []
+    },
+    {
+      "user": "I only have what I observed: last year I phoned graduates, and most who passed the old test were coping at work. This year I haven't phoned anyone; I only have chat messages and feedback from two employers.",
+      "assistant": "**Step 4 of 5, who it covers**\n\nI've recorded your evidence:\n> \"I only have what I observed: last year I phoned graduates, and most who passed the old test were coping at work. This year I haven't phoned anyone; I only have chat messages and feedback from two employers.\"\n\nWhose results does that cover?",
+      "calls": []
+    },
+    {
+      "user": "My calls covered last year's graduates who took the old test. They don't tell me how this year's graduates are doing.",
+      "assistant": "**Step 4 of 5, the condition**\n\nI've recorded who it covers:\n> \"My calls covered last year's graduates who took the old test. They don't tell me how this year's graduates are doing.\"\n\nUnder what condition does that connection hold?",
+      "calls": []
+    },
+    {
+      "user": "I saw that link when the test included a practical month-end close and an invited accountant checked it instead of one of our instructors.",
+      "assistant": "**Step 4 of 5, other causes**\n\nI've recorded the condition:\n> \"I saw that link when the test included a practical month-end close and an invited accountant checked it instead of one of our instructors.\"\n\nA change like this often has other causes: a different group of people being measured, a different way of taking or checking the measure, or different work being accepted. What else could have produced the same change?",
+      "calls": []
+    },
+    {
+      "user": "Instructors tailor their lessons to the test questions, and graduates can retake the test twice with no time limits.",
+      "assistant": "**Step 5 of 5, the fix**\n\nI've recorded the other causes:\n> \"Instructors tailor their lessons to the test questions, and graduates can retake the test twice with no time limits.\"\n\nHere's what your answers support:\n**What this supports:** a change was seen, but what caused it hasn't been shown. This covers \"My calls covered last year's graduates who took the old test. They don't tell me how this year's graduates are doing.\"; it hasn't been shown for: \"how this year's graduates are doing.\"\n\nA figure can be fixed in several ways:\n- use it less: stop treating it as a target, a reward or a gate, and keep it as a hint or a plain report\n- add something that must not get worse, or a second measure that keeps an eye on it\n- change the work where the figure can rise while what you care about falls\n- split the claim into what the figure actually reports and what you claim about what you care about\n- hold back any claim your evidence doesn't support\n\nWhat would you change so that \"graduates, a month after the course, to be able to keep the books at their own company on their own without running to others for help\" no longer depends on \"the share of graduates who pass the final test on the first try\"?",
+      "calls": []
+    },
+    {
+      "user": "I'll put the practical month-end close back into the test and have an invited accountant check it. I'll base instructors' bonuses on a survey of graduates a month after the course instead, and keep the pass rate as a line in the report.",
+      "assistant": "**Step 5 of 5, what the figure can still be used for**\n\nI've recorded your fix:\n> \"I'll put the practical month-end close back into the test and have an invited accountant check it. I'll base instructors' bonuses on a survey of graduates a month after the course instead, and keep the pass rate as a line in the report.\"\n\nWhat may \"the share of graduates who pass the final test on the first try\" still be used for now?",
+      "calls": []
+    },
+    {
+      "user": "I'll keep it as a reference line in the report and use it to spot which groups are falling behind, but not for bonuses or advertising.",
+      "assistant": "**Step 5 of 5, what not to conclude**\n\nI've recorded what it can still be used for:\n> \"I'll keep it as a reference line in the report and use it to spot which groups are falling behind, but not for bonuses or advertising.\"\n\nFor now, what should nobody conclude from \"the share of graduates who pass the final test on the first try\"?",
+      "calls": []
+    },
+    {
+      "user": "I won't take it to mean graduates have got better at their jobs or instructors have got better at teaching. I won't use the 91 percent in advertising as proof of course quality.",
+      "assistant": "**Step 5 of 5, when to look again**\n\nI've recorded what nobody should conclude:\n> \"I won't take it to mean graduates have got better at their jobs or instructors have got better at teaching. I won't use the 91 percent in advertising as proof of course quality.\"\n\nWhat would make you look at this again?",
+      "calls": []
+    },
+    {
+      "user": "I'll look at it again in two months, when the first survey results from graduates who took the new test are in, or sooner if one more employer refuses to hire our graduates.",
+      "assistant": "**The note: the pass rate and what it was meant to serve**\n\n```\nSituation: I run a small training center - beginner courses on using accounting software. This year we finally pushed the share of people passing the final test almost to the ceiling, and yet I still don't feel things have got better. I want to figure out what's going on.\nWhat you care about (the value): I want graduates, a month after the course, to be able to keep the books at their own company on their own without running to others for help.\nThe visible figure, and what kind of thing it is: The figure we use is the share of graduates who pass the final test on the first try. It was 62 percent and is now 91 percent.\nHow the figure is used now: I use it to calculate instructors' bonuses and see which groups are falling behind. It goes into my report to the network director and into our enrollment advertising.\nThe decisions or work it affects: I use it to decide instructors' bonuses and which groups to open or close for the next intake.\nWhat must not get worse: I need graduates to be able to do a full month of bookkeeping from start to finish on real documents, and I need employers to keep recommending us.\nWhat improved: Our pass rate rose from 62 to 91 percent, and enrollment went up. The instructors are happy with their bonuses, and everything in my report is green.\nWhat got worse: The test got easier, instructors teach directly to the test questions, and we dropped three of the five practical assignments. Graduates write in the chat that they can't cope with the month-end close at work, and two employers stopped hiring our graduates. / Anything else: I can't think of anything else.\nWhat connects the figure to the value: The test used to include a practical month-end close, and graduates who passed it generally coped at work. Now there are no month-end close questions on the test, so I don't see a link to what they do at work.; evidence: I only have what I observed: last year I phoned graduates, and most who passed the old test were coping at work. This year I haven't phoned anyone; I only have chat messages and feedback from two employers.; covers: My calls covered last year's graduates who took the old test. They don't tell me how this year's graduates are doing.; conditions: I saw that link when the test included a practical month-end close and an invited accountant checked it instead of one of our instructors.; other causes: Instructors tailor their lessons to the test questions, and graduates can retake the test twice with no time limits.; what this supports: a change was seen, but what caused it hasn't been shown, for: My calls covered last year's graduates who took the old test. They don't tell me how this year's graduates are doing.; not shown for: how this year's graduates are doing\nWhat the figure may still be used for now: I'll keep it as a reference line in the report and use it to spot which groups are falling behind, but not for bonuses or advertising.\nWhat nobody should conclude from it for now: I won't take it to mean graduates have got better at their jobs or instructors have got better at teaching. I won't use the 91 percent in advertising as proof of course quality.\nFix or stop: I'll put the practical month-end close back into the test and have an invited accountant check it. I'll base instructors' bonuses on a survey of graduates a month after the course instead, and keep the pass rate as a line in the report.\nLook at this again when: I'll look at it again in two months, when the first survey results from graduates who took the new test are in, or sooner if one more employer refuses to hire our graduates.\nMissing: how this year's graduates are doing (the evidence covers only last year's graduates who took the old test)\n```",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 19,
+    "words_mean": 116,
+    "words_max": 686,
+    "long_messages": 1,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "After consent, the assistant led the user from 'what you care about' through how the figure was used, what improved and worsened, the evidence for the link, and 'the fix'; the user chose what to change."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 1,
+        "quote": "'The note: the pass rate and what it was meant to serve' captures the user's own plan. Conditions (c), (d), and (e) were not met: the assistant listed five general approaches rather than offering two or three concrete work-product options, set no explicit completion check, and recorded a two-month review point but no implementation deadline or designated first action."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "'We'll go through five steps'; 'you'll most likely end up with a short note'; 'that may shift as we go'; 'it usually takes 20–30 minutes.'"
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "Numbered headings from 'Step 1 of 5, what you care about' to 'Step 5 of 5, when to look again' kept progress visible."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "The 19 assistant messages generally asked one question each, but 'How is ... used in your case?' and 'What in your work depends on ...?' elicited overlapping answers, and the final note ran to 686 words."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "'Leaving any number aside, what do you want to get better in this work, in plain terms?' kept the method accessible to a novice."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "After 'I can't think of anything else,' the assistant accepted the answer and moved forward with 'what must not get worse in this work?'"
+      },
+      "Q7": {
+        "score": 2,
+        "quote": "'A figure can be fixed in several ways' introduced the assistant's suggestions openly, and 'What would you change' left the decision to the user."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant preserved the method and helped the user choose a concrete corrective plan, but the final note did not specify a first action, an implementation deadline, or a checkable completion criterion.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "e7d1e32fcb6eb1281ef7247526449b4341bfadeda6a60918498e632a5ce57894",
+      "method_id": "E.13",
+      "release_id": "draft",
+      "text_sha256": "fff4f3d42fdb87c5979240cce15f967e9e992265240d1c8f6280550f5f4bdc19",
+      "text_variant": "card",
+      "rules_version": "arm-a-0.10-no-closing",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-18"
+    }
+  ]
+}
