@@ -86,3 +86,19 @@ Readings:
 - Cloud: the original beats the card (4/5 vs 0/5) and is servable: by the rule "a card only where the original lost", the cloud should be served as its original.
 
 Tooling added: `card_proxy.py --hide id,...` (cards treated as removed: dropped from search, read answers not_found like the live server); `record_outcome` replaced, not duplicated; `run_outcome_trial.sh` takes card "-" (no substitution) and `PROXY_HIDE`.
+
+## Rounds 6-12: thin cards
+
+A thin card is the card header, a short section "How to use this card" (pace, no facts written for the person, the work product stage) and the author's text. For E.13 and OPS.4 the author's text is verbatim FPF (CC BY 4.0); for MIM.M.015 it is an English translation of the author's description. New stories with the suffix `-b` were written for this check and never used for tuning.
+
+What did not work: the server ordering rule with the current E.13 card, 0/5 (the AI follows the card, not the general instruction); the long E.13 card with a pace rule, 4/10 (its question rules contradict the pace); the long E.13 card with date and first action asked early, 7/10.
+
+Release candidates (round 12, `tools/f35-release-candidates.plan`, Opus, live 1.3.0 instructions, card files as in the method-library request):
+
+| card | tuning story, Q1=2 | run result pass | second story, Q1=2 | messages | previous card (control, same day) |
+|---|---|---|---|---|---|
+| E.13 0.2.0 | 11/12 | 10/12 | 4/5 | 9-11 | 0/5, 19 messages |
+| OPS.4 0.2.0 | 12/12 | 12/12 | 5/5 | 7-11 | 0/5, 44-45 messages |
+| MIM.M.015 0.5.0 | 12/12 | 12/12 | 4/5 | 7-10 | 0/5, 10-29 messages |
+
+Limits: the Tester and the Evaluator are one model; Q1 measures a finished work product in one block, not whether the difficulty is solved; one persona and one object model; the second stories are close relatives of the first. The Tester left early in 7 of 12 E.13 and 4 of 12 OPS.4 conversations; whether before or after the product was not checked. Attention (Q4) is below the top score in every run: the guide still bundles questions at the product stage. Search with the new card texts is not measured: the index still holds the previous ones.

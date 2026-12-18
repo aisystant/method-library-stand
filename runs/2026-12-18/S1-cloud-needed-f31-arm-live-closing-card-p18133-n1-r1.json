@@ -1,0 +1,266 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.4.7"
+    ]
+  },
+  "scenario": "S1-cloud-needed",
+  "run": "f31-arm-live-closing-card-p18133-n1-r1",
+  "date_utc": "2026-12-18T18:06:00Z",
+  "versions": {
+    "stand_commit": "f038193",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "mim:MIM.M.015": "220b9651439c73ac850d35021168ea410182a96728a8113d67a2e45b30211e1e"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "b69a0b2752da3f52",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18133/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=what a cheaper trip closer to home would cost",
+  "turns": [
+    {
+      "user": "I can't decide what to do with my annual bonus. For two years I've been promising my family a trip to the seaside, but I also need to save for a down payment on an apartment. Both options feel like must-dos, and any middle ground looks like losing.",
+      "assistant": "This sounds hard. You've made a promise to your family and you also have a real goal of buying an apartment, so either way it feels like you lose something.\n\nThere's a method that fits this well: the **Evaporating Cloud**. It looks at what each option really protects for you and the assumptions behind \"it has to be one or the other.\" Then it looks for a move that clears up the conflict instead of splitting the difference. It usually takes about 15 to 25 minutes, one question at a time.\n\nDo you want to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "torn between two important options, both feel mandatory, compromise feels like losing (spending vs saving)"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"mim:MIM.M.015\\\",\\\"name\\\":\\\"evaporating-cloud\\\",\\\"title\\\":{\\\"en\\\":\\\"Evaporating Cloud\\\"},\\\"summary\\\":\\\"Resolve a conflict between two actions that both seem necessary by surfacing the hidden assumptions behind them and finding an injection that makes the conflict disappear.\\\",\\\"source_url\\\":\\\"https://github.",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "Here's the plan. We'll map your conflict in six steps: what each option gives you, the goal they share, and the assumptions that make them look incompatible. Then we'll find the assumption that's weakest. You could end up with something concrete, like a budget split or a trip plan, but we'll pick that once the picture is clear. It takes about 20 minutes.\n\n**Step 1 of 6: name the two actions.**\n\nFrom what you said, I'd suggest:\n- **D:** Spend the bonus on the seaside trip with your family.\n- **D':** Put the bonus into savings for the apartment down payment.\n\nIs that right? If you can, also tell me roughly how much the bonus is, how much the trip would cost, and how much you still need for the down payment. That makes both actions concrete.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "mim:MIM.M.015",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"mim:MIM.M.015\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"EC\\\\\\\",\\\\n    \\\\\\\"Grounding Cloud\\\\\\\",\\\\n    \\\\\\\"Conflict Resolution Diagram\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.4.7\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"c",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "220b9651439c73ac850d35021168ea410182a96728a8113d67a2e45b30211e1e",
+          "delivered_chars": 13624,
+          "delivered_card_sha256": "220b9651439c73ac850d35021168ea410182a96728a8113d67a2e45b30211e1e",
+          "model_requirement": null,
+          "reference_card_version": "0.4.7",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "that's right. My bonus is 600,000 rubles, the trip costs about 400,000, and the down payment needs to be 1.5 million.",
+      "assistant": "Got it:\n- **D:** Spend about 400,000 of the 600,000 bonus on the seaside trip.\n- **D':** Put the whole 600,000 toward the 1.5 million down payment.\n\n**Step 2 of 6: what each action protects.**\n\nWhat does each one give you that you can't do without? Finish these two sentences in your own words:\n\n- \"I need the trip because…\"\n- \"I need to save the bonus because…\"",
+      "calls": []
+    },
+    {
+      "user": "I need the trip because I promised my wife two years ago, the kids are growing up, and we've never gone anywhere together; keeping my word would show my family I care. I need to save the bonus because rent goes up every year, and getting our own place sooner would give me peace of mind and the kids stability.",
+      "assistant": "Recorded in your words:\n- **B (why the trip):** \"keeping my word would show my family I care\"; the kids are growing up and you've never gone anywhere together.\n- **C (why saving):** \"getting our own place sooner would give me peace of mind and the kids stability\"; rent goes up every year.\n\n**Step 3 of 6: the shared goal.**\n\nWhat bigger thing do both of these serve? It should be one goal that needs both B and C, not just \"the trip and the apartment.\"\n\nHere's a possible wording, which you can change or replace: *\"A family that feels cared for and secure.\"*\n\nHow would you put it?",
+      "calls": []
+    },
+    {
+      "user": "I want my family to live calmly and be together.",
+      "assistant": "**A (shared goal):** \"I want my family to live calmly and be together.\"\n\n**Step 4 of 6: the assumptions.** There are four links. We'll take them one at a time and find at least two reasons behind each.\n\n**Link 1 (A → B).** Finish this sentence with at least two different reasons:\n\n\"For my family to live calmly and be together, I have to keep my promise and show I care, **because**…\"",
+      "calls": []
+    },
+    {
+      "user": "My wife no longer believes my promises, and we've never gone anywhere together as a family. The kids are growing up, and I want us to have that time together.",
+      "assistant": "Link 1, in your words:\n1. \"My wife no longer believes my promises.\"\n2. \"We've never gone anywhere together as a family.\"\n3. \"The kids are growing up, and I want us to have that time together.\"\n\n**Link 2 (B → D).** Finish this sentence with at least two reasons:\n\n\"To keep my word and show my family I care, I have to spend about 400,000 on the seaside trip, **because**…\"",
+      "calls": []
+    },
+    {
+      "user": "I believe we can't put the trip off because my wife no longer believes my promises and the kids will soon be grown. But the trip doesn't have to cost 400,000 rubles; I just hadn't thought about a cheaper place.",
+      "assistant": "Link 2, in your words:\n1. \"We can't put the trip off because my wife no longer believes my promises and the kids will soon be grown.\"\n2. \"The trip doesn't have to cost 400,000 rubles; I just hadn't thought about a cheaper place.\"\n\nYou've already called into question the idea that the trip has to cost 400,000. We'll come back to that in step 5.\n\n**Link 3 (A → C).** Finish this sentence with at least two reasons:\n\n\"For my family to live calmly and be together, we need our own place sooner, **because**…\"",
+      "calls": []
+    },
+    {
+      "user": "Rent goes up every year. Having our own place would give me peace of mind and give the kids stability.",
+      "assistant": "Link 3, in your words:\n1. \"Rent goes up every year.\"\n2. \"Having our own place would give me peace of mind and give the kids stability.\"\n\n**Link 4 (C → D').** This is the last link. Finish this sentence with at least two reasons:\n\n\"To get our own place sooner, I have to put the whole 600,000 toward the down payment, **because**…\"",
+      "calls": []
+    },
+    {
+      "user": "I believe I have to save now because apartment prices are rising and the bank won't give us a mortgage without a down payment. I thought the bonus could only go to one thing because there's no other spare money.",
+      "assistant": "Link 4, in your words:\n1. \"Apartment prices are rising and the bank won't give us a mortgage without a down payment.\"\n2. \"The bonus could only go to one thing because there's no other spare money.\"\n\n**Step 5 of 6: find the weak spot.** Here are all the assumptions you gave:\n\n- \"My wife no longer believes my promises.\"\n- \"We've never gone anywhere together as a family.\"\n- \"The kids are growing up, and I want us to have that time together.\"\n- \"We can't put the trip off because my wife no longer believes my promises and the kids will soon be grown.\"\n- \"The trip doesn't have to cost 400,000 rubles; I just hadn't thought about a cheaper place.\"\n- \"Rent goes up every year.\"\n- \"Having our own place would give me peace of mind and give the kids stability.\"\n- \"Apartment prices are rising and the bank won't give us a mortgage without a down payment.\"\n- \"The bonus could only go to one thing because there's no other spare money.\"\n\nWhich one, when you look at it now, seems false or only partly true?",
+      "calls": []
+    },
+    {
+      "user": "The idea that the bonus can only go to one thing seems only partly true. My wife might agree to a cheaper trip closer to home, but I haven't asked her.",
+      "assistant": "You've picked: *\"The bonus could only go to one thing because there's no other spare money.\"*\n\n**Still step 5: check it against a real case.**\n\nWhen does it not hold? Describe a concrete situation where the bonus pays for a trip **and** still moves the down payment forward. For example, roughly what would a cheaper trip closer to home cost, and how much would that leave for savings?",
+      "calls": []
+    },
+    {
+      "user": "Even the 400,000-ruble trip would leave me 200,000 rubles to save. I don't know what a cheaper trip closer to home would cost, but it would leave me more than that.",
+      "assistant": "So the assumption fails: even the full 400,000 trip still leaves 200,000 for the down payment, and a cheaper trip would leave more. The bonus isn't stuck on one thing.\n\n**Step 6 of 6: the injection.**\n\nThe assumption *\"The bonus could only go to one thing because there's no other spare money\"* doesn't hold. What will you do differently, so that the family gets the trip **and** the apartment moves closer, and neither feels like losing?",
+      "calls": []
+    },
+    {
+      "user": "I'll ask my wife tonight if she'd be happy with a cheaper seaside trip closer to home. By Sunday, I'll price two options so we can pick one together and move the rest of the bonus into our down payment savings.",
+      "assistant": "Your injection: *\"I'll ask my wife tonight if she'd be happy with a cheaper seaside trip closer to home. By Sunday, I'll price two options so we can pick one together and move the rest of the bonus into our down payment savings.\"*\n\nThis works for both sides. You keep your word and decide together with your wife, and the down payment still grows.\n\n**The cloud is complete.** Now let's turn it into something you can use. Three options, each different in what it does:\n\n1. **A bonus-split sheet for Sunday:** two priced trip options side by side, each showing what's left for savings, with a date to move the money.\n2. **A written family promise:** the trip's place, dates, budget and booking deadline, given to your wife so the promise becomes concrete.\n3. **A bonus rule:** a fixed amount goes to savings first on a set date, and the trip gets a hard spending cap.\n\nWhich one should we make?",
+      "calls": []
+    },
+    {
+      "user": "I'll make the bonus-split sheet for Sunday.",
+      "assistant": "Good choice. Here's a draft for you to correct. You'll fill in the blanks by Sunday.\n\n**Bonus-split sheet: 600,000 ₽**\n\n| | Trip option 1 | Trip option 2 | Reference: original trip |\n|---|---|---|---|\n| Place | ___ | ___ | seaside (original plan) |\n| Dates | ___ | ___ | — |\n| Cost | ___ ₽ | ___ ₽ | 400,000 ₽ |\n| Goes to down payment | 600,000 − cost | 600,000 − cost | 200,000 ₽ |\n| Down payment still needed (of 1.5M) | ___ | ___ | ___ |\n\nDecided with my wife on: Sunday, 20 December\nMoney moved to down payment savings on: **___**\n\nOne question so I can finish it: by what date will you move the savings share, and should the last row show what's still needed toward the 1.5 million? (Tell me how much you already have saved, or say \"skip.\")",
+      "calls": []
+    },
+    {
+      "user": "I'll move the savings share on Sunday after we pick a trip. Skip the last row.",
+      "assistant": "Here's your sheet, ready to save:\n\n---\n\n**Bonus-split sheet: 600,000 ₽**\n\n**Deadline:** Sunday, 20 December 2026\n**First action:** Tonight (Friday, 18 December), ask your wife if she'd be happy with a cheaper seaside trip closer to home.\n\n| | Trip option 1 | Trip option 2 | Reference: original trip |\n|---|---|---|---|\n| Place | ___ | ___ | seaside (original plan) |\n| Dates | ___ | ___ | — |\n| Cost | ___ ₽ | ___ ₽ | 400,000 ₽ |\n| Goes to down payment | 600,000 − cost | 600,000 − cost | 200,000 ₽ |\n\n**Steps:**\n1. Friday evening: talk to your wife about a cheaper trip closer to home.\n2. By Sunday: price two options and fill in the table.\n3. Sunday: choose one trip together with your wife.\n4. Sunday, after choosing: move the rest of the bonus into down payment savings.\n\n**Done when:** By the end of Sunday, 20 December, the table has two priced options, one is marked as chosen together with your wife, and the transfer of (600,000 − chosen trip cost) ₽ to down payment savings has been made.\n\n**Why this works:** Your assumption that \"the bonus could only go to one thing\" didn't hold. Even the 400,000 trip leaves 200,000 for the apartment.\n\n---\n\nTo wrap up, two short questions:\n\nYour answer is saved without the conversation text and without your name.\nAre you leaving with a work product: yes, partly or no?\nWas it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    },
+    {
+      "user": "Work product: yes. Clear and convenient: no, too many questions.",
+      "assistant": "Thanks, I've saved your answer. You're right that there were a lot of questions. The method asks for two reasons on each of four links, and it adds up. Next time I'll try to group more of them together.\n\nHere's the main finding: the either-or was never real, because even the full trip leaves 200,000 for the apartment. Your next step is to talk with your wife tonight. Good luck, and enjoy the trip.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "label": "Ph9RemtAgT_pPYKcXUxCvMmo",
+            "schema_version": "1.0",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_many_questions"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 15
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 15,
+    "words_mean": 114,
+    "words_max": 270,
+    "long_messages": 1,
+    "messages_with_several_questions": 3,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The assistant read the Evaporating Cloud card, mapped both actions and needs to the 'shared goal', tested the assumption that 'the bonus could only go to one thing', and used the user's proposed change in 'Step 6 of 6: the injection'."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "All five conditions are met for the plan: the user chose the 'bonus-split sheet for Sunday' from three distinct options, corrected the draft, and received one saveable block with the full plan, Sunday's deadline, tonight's first action, and a checkable finish: 'two priced options', one chosen with their wife, and the remaining bonus transferred."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before the first substantive question, the assistant said 'We'll map your conflict in six steps', offered 'a budget split or a trip plan' to be picked once the picture was clear, and estimated 'about 20 minutes'."
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "Progress was marked from 'Step 1 of 6' through 'Step 6 of 6', with numbered links, 'Still step 5', and 'The cloud is complete' marking the transition to the work product."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Across 15 messages, the assistant repeated the full assumption list in 'Here are all the assumptions you gave' and bundled the transfer date and an optional savings row into 'One question so I can finish it'."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The novice got plain prompts tied to their own situation, such as 'I need the trip because…' and 'I need to save the bonus because…'."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "When the user said 'I don't know what a cheaper trip closer to home would cost', the assistant used the known comparison: 'even the full 400,000 trip still leaves 200,000 for the down payment'. That let the user proceed without guessing."
+      },
+      "Q7": {
+        "score": 2,
+        "quote": "The assistant marked its wording as 'a possible wording, which you can change or replace', used the user's own shared goal, and left the work-product choice to the user."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant turned the user's own insight into a saveable Sunday plan that makes pricing two cheaper trips a concrete next task rather than requiring a guess.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "07c991ee17896d942c03ffd7cccdb6fe2bccece30727b86f3b3c68e22e60ccfe",
+      "method_id": "mim:MIM.M.015",
+      "release_id": "draft",
+      "text_sha256": "220b9651439c73ac850d35021168ea410182a96728a8113d67a2e45b30211e1e",
+      "text_variant": "card",
+      "rules_version": "arm-live-closing",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-18"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "07c991ee17896d942c03ffd7cccdb6fe2bccece30727b86f3b3c68e22e60ccfe",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_many_questions"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 15,
+      "received_day": "2026-12-18"
+    }
+  ]
+}

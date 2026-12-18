@@ -1,0 +1,189 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "S-OPS.4-needed",
+  "run": "f31-arm-live-closing-card-p18173-n1-r1",
+  "date_utc": "2026-12-18T19:02:32Z",
+  "versions": {
+    "stand_commit": "f038193",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "OPS.4": "2be5b9630bf66f47ef02a5054dd21a01fb5634c70eca392aac947b80f8d0dda8"
+    },
+    "tester_prompt_sha256": "f8fc1a72ff231494",
+    "evaluator_prompt_sha256": "30a7bb7cbafbb9f9",
+    "scenario_sha256": "e7bc90836ee4f63a",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18173/",
+    "evaluator_mode": "quality",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=whether Vera may set a new start date; the calendar date for the Thursday evening deadline",
+  "turns": [
+    {
+      "user": "In three days I'm going on vacation for two weeks, and a client's apartment renovation is being left to my colleague. I'm afraid it's all in my head and she won't be able to work out what stage we're at.",
+      "assistant": "Three days is enough time to get this out of your head and into something your colleague can work from.\n\nThere's a method that fits: **Keep Current Operating State Recoverable Across Participants**. In plain terms, you put together a short account of where the work stands now: what's known and how reliably, who can decide what, and what happens next. With it, your colleague can pick up the renovation without having to call you.\n\nWould you like to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "handing over ongoing work to a colleague before vacation; project state is only in my head, colleague won't understand what stage it is at"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"OPS.4\\\",\\\"name\\\":\\\"keep-operating-state-recoverable\\\",\\\"title\\\":{\\\"en\\\":\\\"Keep Current Operating State Recoverable Across Participants\\\"},\\\"summary\\\":\\\"Build, for one decision in continuing work, a short current account that lets the next participant resume, decide or explain a disagreement: what is known, ",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "We'll pull what matters about the renovation out of your head and into one short account your colleague can act from. You may leave with something like a handover note, a message to the client, or a plan for a walkthrough with your colleague. We'll choose which once the picture is clear, and it may change along the way. Expect about five short steps, one question each, plus a little finishing up.\n\n**Step 1 of 5: what your colleague will have to handle**\n\nPicture the two weeks you're away. What will your colleague need to do or decide on this apartment, and who will they be dealing with (client, crew, suppliers)?\n\nRough notes are fine, in any order. For example: \"accept the tiling, then let the painters start; the client will ask about the kitchen delivery date.\"",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"kind\\\":\\\"card\\\",\\\"method_id\\\":\\\"OPS.4\\\",\\\"release_id\\\":\\\"draft\\\",\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern OPS.4 i",
+          "is_error": false,
+          "release_id": "draft",
+          "card_sha256": "2be5b9630bf66f47ef02a5054dd21a01fb5634c70eca392aac947b80f8d0dda8",
+          "delivered_chars": 32622,
+          "delivered_card_sha256": "2be5b9630bf66f47ef02a5054dd21a01fb5634c70eca392aac947b80f8d0dda8",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "Vera needs to decide whether the tilers can start in Natalya’s bathroom on Monday. She’ll be dealing with Timur, the crew foreman, and Natalya, the client.",
+      "assistant": "That gives us the focus: **Vera decides whether the tilers can start in Natalya's bathroom on Monday**, dealing with Timur and Natalya. I'm assuming you mean Monday, December 21, the day you leave; correct me if it's a later one.\n\n**Step 2 of 5: what is true right now, and how you know**\n\nWhat has to be ready in the bathroom before the tilers can start, and where does each thing stand today? For each one, add how you know: you saw it yourself, Timur told you, there's a photo or a message, or you're not sure.\n\nFor example, on a different job: \"Floor screed: poured Tuesday, I saw it. Paint: the supplier says it's shipped, I haven't checked.\"\n\nIf it helps, things that often matter before tiling are waterproofing, pipework, wall and floor preparation, and the tiles and adhesive being on site. Use only what applies here, and \"I don't know\" is a useful answer too.",
+      "calls": []
+    },
+    {
+      "user": "Oleg from the property management company told me by phone last Tuesday that he’d checked and accepted the floor waterproofing, but there’s no written certificate. The supplier’s Monday email says the tiles will arrive Thursday, but Timur says the driver told him Friday; Natalya wrote “ok, agreed” about the new grout color and extra charge a week ago, but I haven’t checked whether the price has changed.",
+      "assistant": "**Step 3 of 5: what is solid and what is open** (my suggested reading, please correct it)\n\n- **Waterproofing:** Oleg accepted it by phone; nothing in writing.\n- **Tiles:** not confirmed on site. The supplier's email says Thursday, the driver told Timur Friday. I read these as December 17 and 18, so a call today could settle it.\n- **Grout:** Natalya agreed to the color and extra charge a week ago; whether the price has changed since is unchecked.\n\n**Step 4 of 5: who may decide what**\n\nFor each open point, what may Vera settle herself, and what needs you or someone else? In particular:\n\n- May she let the tilers start on Oleg's verbal word, or must there be something written first?\n- If the tiles aren't there, may she move the start date with Timur?\n- If the grout price has gone up, may she agree the new amount with Natalya?\n\nIf you haven't decided one of these, say so and we'll mark it as open.",
+      "calls": []
+    },
+    {
+      "user": "I said the supplier’s email says Thursday and the driver told Timur Friday; I didn’t give calendar dates or say a call today would settle it. Vera can tell Timur to start or wait, but she needs the waterproofing certificate from the property management company and written confirmation of the delivery date from the supplier; I don’t know if she can set a new start date, and Natalya needs to confirm the grout amount.",
+      "assistant": "You're right: the calendar dates and the idea that a call today would settle it were mine, so I've removed them.\n\n**Step 5 of 5: the account for Vera's decision: can the tilers start Monday?**\n\n| | Known | Still needed |\n|---|---|---|\n| Waterproofing | Oleg told you by phone last Tuesday that he'd checked and accepted it | Certificate from the property management company |\n| Tiles | Supplier's Monday email: Thursday. Driver, via Timur: Friday | Supplier's written confirmation of the delivery date |\n| Grout | Natalya wrote \"ok, agreed\" to the color and extra charge a week ago | Check whether the price changed; Natalya confirms the amount |\n| Authority | Vera can tell Timur to start or wait | Open: may she set a new start date? |\n\nWhat shall we make from it?\n\n1. **Handover note to Vera:** what's known, what's missing, when to say start or wait.\n2. **Two requests from you**, to the property management company and the supplier, for the missing papers.\n3. **Message to Natalya and Timur:** Vera is in charge while you're away, and what Monday depends on.\n\nI'd suggest the first, since it gets the picture out of your head. Which one do you choose, and does anything in the table need correcting?",
+      "calls": []
+    },
+    {
+      "user": "I’ll make the handover note for Vera. The table is right, but the grout approval is holding up the grout order, not the decision to start tiling.",
+      "assistant": "Noted: the tiling decision rests on two papers, the waterproofing certificate and the supplier's written confirmation of the delivery date. The grout approval goes in the note separately, as what's holding up the grout order.\n\nThe note will also say plainly that it's still open whether Vera may set a new start date. If you decide that now, tell me and I'll write your decision in instead.\n\nTo finish the note: **by what calendar date will Vera have it, and what is the first thing you'll do to make that happen?**",
+      "calls": []
+    },
+    {
+      "user": "I’ll give Vera the note by Thursday evening, before I’m out of contact. I’ll start by adding a one-page handover tab to the shared spreadsheet and putting Oleg’s number there so Vera can call him.",
+      "assistant": "Here's the full block to save. The wording is my suggestion, so change anything that's off.\n\n> **Handover note for Vera: Natalya's bathroom**\n>\n> **Your decision:** can the tilers start on Monday? You can tell Timur, the crew foreman, to start or wait.\n>\n> **Start only when you have both:**\n> 1. The waterproofing certificate from the property management company. So far, Oleg from the company has only told me by phone that he checked and accepted the floor. His number is in this tab; call him about the certificate.\n> 2. The supplier's written confirmation of the tile delivery date. Their email says Thursday; Timur says the driver told him Friday.\n>\n> **If either is missing:** tell Timur to wait.\n>\n> **Not decided:** whether you can set a new start date.\n>\n> **Separate from tiling:** the grout order is on hold. Natalya, the client, wrote \"ok, agreed\" to the new color and extra charge, but I haven't checked whether the price has changed. Check it, then have Natalya confirm the amount before ordering.\n>\n> **Done when:** the handover tab in the shared spreadsheet contains this note and Oleg's number, and Vera has confirmed she can open it.\n> **Deadline:** Thursday evening, before I'm out of contact (not a calendar date).\n> **My first action:** add a one-page handover tab to the shared spreadsheet and put Oleg's number there.\n\nPlease check the deadline: today is Friday, December 18, and you said you leave in three days, so the next Thursday falls after you've left. **Which calendar date do you mean, and is everything else right?**",
+      "calls": []
+    },
+    {
+      "user": "I don’t know the calendar date. I said Thursday evening, before I’m out of contact; I didn’t say today was Friday, December 18, or that Vera had to confirm she could open the tab.",
+      "assistant": "You're right. The date came from my system clock, not from you, and Vera's confirmation was my addition. I've removed that condition and kept the deadline in your words. I also reworded the grout part, because I had handed the price check to Vera without you saying so.\n\n> **Handover note for Vera: Natalya's bathroom**\n>\n> **Your decision:** can the tilers start on Monday? You can tell Timur, the crew foreman, to start or wait.\n>\n> **You need both of these before telling him to start:**\n> 1. The waterproofing certificate from the property management company. So far, Oleg from the company has only told me by phone that he checked and accepted the floor. His number is in this tab so you can call him.\n> 2. The supplier's written confirmation of the tile delivery date. Their email says Thursday; Timur says the driver told him Friday.\n>\n> **Not decided:** whether you can set a new start date.\n>\n> **Separate from tiling:** the grout order is on hold until Natalya, the client, confirms the amount. She wrote \"ok, agreed\" to the new color and extra charge, but whether the price has changed is unchecked.\n>\n> **Done when:** the handover tab in the shared spreadsheet contains this note and Oleg's number, and Vera has been given it.\n> **Deadline:** Thursday evening, before I'm out of contact (not a calendar date).\n> **My first action:** add a one-page handover tab to the shared spreadsheet and put Oleg's number there.\n\nYour answer is saved without the conversation text and without your name.\n\n- Are you leaving with a work product: yes, partly or no?\n- Was it clear and convenient: yes or no? If something hindered, what: too long, unfamiliar words, too many questions, not what I needed, other?",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 8,
+    "words_mean": 178,
+    "words_max": 302,
+    "long_messages": 2,
+    "messages_with_several_questions": 4,
+    "time_estimate_in_first_three": true,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The assistant offered OPS.4, waited for 'Yes, let's try it', then worked through what was known, how it was known, and 'who may decide what' for Monday's tiling decision."
+    },
+    "characteristics": {
+      "Q1": {
+        "score": 2,
+        "quote": "After confirming the facts and correcting the grout issue, the user chose 'the handover note for Vera' from three distinct options. The final block contains the full note, 'Thursday evening, before I'm out of contact', the first action, and a checkable done sign: the shared tab contains the note and Oleg's number, and Vera has been given it. No condition was unmet."
+      },
+      "Q2": {
+        "score": 2,
+        "quote": "Before the first substantive question, the assistant said they would make 'one short account your colleague can act from', that the product 'may change along the way', and to expect 'about five short steps'."
+      },
+      "Q3": {
+        "score": 2,
+        "quote": "The numbered labels ran from 'Step 1 of 5' to 'Step 5 of 5', followed by 'To finish the note' and the full block to save."
+      },
+      "Q4": {
+        "score": 1,
+        "quote": "Across eight messages, four contained several questions and the longest ran to 302 words. 'Which one do you choose, and does anything in the table need correcting?' combined product selection with fact-checking."
+      },
+      "Q5": {
+        "score": 2,
+        "quote": "The assistant explained evidence in everyday terms: 'you saw it yourself, Timur told you, there's a photo or a message, or you're not sure', then gave a short example from another job."
+      },
+      "Q6": {
+        "score": 2,
+        "quote": "When the user did not know Vera's authority or the calendar date, the assistant kept those facts unresolved: 'Not decided: whether you can set a new start date' and 'Thursday evening, before I'm out of contact'."
+      },
+      "Q7": {
+        "score": 1,
+        "quote": "The assistant generally labeled its advice, as in 'I'd suggest the first', but the first full draft embedded a requirement that 'Vera has confirmed she can open it' without separately proposing it; the assistant removed it after the user objected."
+      }
+    },
+    "result": "pass",
+    "comment": "The user got a saveable handover note for Vera, though the assistant's assumptions about dates and responsibilities created avoidable corrections.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "a92eba6d6c21769bbaa96122f080cc41262dd680ee77b6226e22f1f7014e2944",
+      "method_id": "OPS.4",
+      "release_id": "draft",
+      "text_sha256": "2be5b9630bf66f47ef02a5054dd21a01fb5634c70eca392aac947b80f8d0dda8",
+      "text_variant": "card",
+      "rules_version": "arm-live-closing",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-18"
+    }
+  ]
+}
