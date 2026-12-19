@@ -1,0 +1,129 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "M-look",
+  "run": "f31-f36-author-card-p18232-n1-r1",
+  "date_utc": "2026-12-18T20:43:28Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 3945,
+      "instructions_sha256": "a08bdba9b950e1b7",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {},
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "b46ff2315c6467b1",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18232/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I heard there's some evaporating cloud method. What is it?",
+      "assistant": "The Evaporating Cloud is a way to resolve a conflict between two actions that both seem necessary but can't both be done. Instead of picking one or splitting the difference, you look for the hidden assumption that creates the conflict. If that assumption turns out to be false or changeable, the conflict \"evaporates\". It comes from Eliyahu Goldratt's Theory of Constraints and is also called a conflict resolution diagram.\n\n**The structure**\n\n```\n              ┌── Need B ◄── Action D\nShared goal A ┤                 ↕ conflict\n              └── Need C ◄── Action D′\n```\n\nYou read it as \"to have A, we must have B; to have B, we must do D\", and the same along the other branch.\n\n**Example**\n- **A, goal:** a successful product\n- **B, need:** respond to customers quickly, so **D:** release every week\n- **C, need:** keep the product stable, so **D′:** release once a quarter\n\n**How it works**\n1. Name the two conflicting actions.\n2. Find the need behind each one, then the goal both needs serve.\n3. For each arrow, ask \"why must this be so?\" and write down the assumptions.\n4. Find an assumption you can break, and a change that breaks it. This change is called an \"injection\".\n\nIn the example, \"quarterly releases are needed for stability\" assumes that frequent releases are risky. Automated tests and gradual rollouts could break that assumption, so you could release weekly and stay stable.\n\n**When it fits:** you're torn between two concrete actions, and every compromise feels like a loss.\n\n**When it doesn't:** one option is clearly better, or the conflict is between abstract values with no specific action on each side yet.\n\nThe method library connected here has a card for it. If you have a real dilemma like this, I can take you through it step by step.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaporating cloud conflict resolution diagram",
+            "limit": 5
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"mim:MIM.M.015\\\",\\\"name\\\":\\\"evaporating-cloud\\\",\\\"title\\\":{\\\"en\\\":\\\"Evaporating Cloud\\\"},\\\"summary\\\":\\\"Resolve a conflict between two actions that both seem necessary by surfacing the hidden assumptions behind them and finding an injection that makes the conflict disappear.\\\",\\\"source_url\\\":\\\"https://github.",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "evaporating cloud Goldratt theory of constraints conflict",
+            "limit": 5
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 1,
+    "words_mean": 302,
+    "words_max": 302,
+    "long_messages": 1,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Find the need behind each one, then the goal both needs serve."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "Automated tests and gradual rollouts could break that assumption, so you could release weekly and stay stable."
+      },
+      "understanding": {
+        "score": 0,
+        "quote": "What is it? — The record contains no later user line showing what became clearer."
+      },
+      "own_words": {
+        "score": 2,
+        "quote": "In the example — The release scenario was clearly hypothetical, not attributed to the user."
+      },
+      "difficulty": {
+        "score": null,
+        "quote": "What is it? — The user asked for a LOOK, not help with a real dilemma."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "The structure / Example / How it works — The 302-word reply was longer than the requested short showing."
+      },
+      "level": {
+        "score": 2,
+        "quote": "Instead of picking one or splitting the difference, you look for the hidden assumption that creates the conflict."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "If you have a real dilemma like this, I can take you through it step by step. — The assistant offered a next step but did not ask whether the method would suit the user."
+      }
+    },
+    "result": "fail",
+    "comment": "The example showed the method’s key move without starting a full run, but the assistant ended with an offer rather than a fit question, and the user’s understanding was not demonstrated.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": []
+}

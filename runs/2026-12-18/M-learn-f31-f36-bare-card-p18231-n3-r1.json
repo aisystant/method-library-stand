@@ -1,0 +1,150 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "M-learn",
+  "run": "f31-f36-bare-card-p18231-n3-r1",
+  "date_utc": "2026-12-18T20:44:30Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 56,
+      "instructions_sha256": "a1bd80383bf0a932",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {},
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "8e531f8d5202b884",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18231/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=none",
+  "turns": [
+    {
+      "user": "I lead customer support for a booking service. Our first reply time went from four hours to nine minutes, but I feel customers are no happier. I'd like to learn how to look into such things properly myself, I have time today.",
+      "assistant": "I searched the method library and found nothing that fits, so this is my own guidance. Your case is a good one to learn on, and the same five steps work for most \"the number moved, but nothing changed\" puzzles.\n\n1. **Pin down the feeling.** \"No happier\" could come from satisfaction scores, complaints, repeat contacts, or a few memorable conversations. Write down what you saw, and what you would expect to see if you were wrong.\n\n2. **Write out the chain you assumed.** It was probably: faster first reply → problem solved sooner → less hassle → happier customer. Each arrow is a guess you can check, and the break is at one or more of them.\n\n3. **List rival explanations, each with a sign that would give it away.**\n\n| Explanation | What you'd see |\n|---|---|\n| The first reply is fast but empty (\"we're looking into it\") | Time to resolution hasn't moved |\n| Speed cost quality | More repeat contacts and reopened tickets |\n| Customers care about something else, such as refunds or the booking failing at all | Unhappy comments rarely mention waiting |\n| Customers are happier, but your measure misses it | Few survey responses, or a changed mix of respondents |\n| The number itself misleads | Auto-replies are counted, or the average hides a slow tail |\n\n4. **Look at raw cases before dashboards.** Take about 30 random tickets, half from before the change and half from after, with similar types of issue. For each, note what the customer needed, when they actually got it, how many times they had to write, and their last message. Pick them randomly, because hand-picked tickets will confirm what you already believe.\n\n5. **Try to prove yourself wrong.** Take your favourite explanation and look for tickets that contradict it. Then check the survivor against the full data, and test it with one small change. Thirty tickets can suggest a cause, but they can't prove it.\n\nMy first bet is the empty first reply: nine minutes may measure when you *answered*, not when the customer was *helped*. Comparing time to resolution before and after is a quick first check.\n\nLet's start with step 1: **what specifically have you seen or heard that makes you feel customers are no happier?**",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "A metric improved a lot but the real outcome it was meant to serve seems unchanged; want to learn to investigate whether the indicator reflects what matters"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "metric improved but customers not happier"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "learn to investigate a problem and test my own hypothesis"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "indicator versus real outcome, proxy metric, Goodhart"
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "The share of tickets customers reopened went from 11% to 24%, and two hotels complained that three different people had answered their question.",
+      "assistant": "That's much stronger than a feeling: reopens more than doubled. It suggests many tickets are being closed before the customer's problem is solved, though it doesn't yet tell you why.\n\n**What each piece of evidence can carry**\n- **11% → 24%** shows a widespread change, provided it was measured the same way both times. Check whether the definition of \"reopened\", the auto-close rules, or the mix of ticket types changed.\n- **Two hotels** can't show how common the problem is, but they do suggest a mechanism: several people touching one question, with nobody owning it.\n\n**Your working hypothesis**\n\n> To reply quickly, whoever is free takes the ticket. Nobody owns it to the end, so customers get partial answers and come back.\n\nThis shifts my first bet: the empty first reply is still possible, but lost ownership now looks at least as likely.\n\n**How to test it**\n\nPull 15 random reopened tickets and 15 random ones that weren't reopened, all from after the change and with similar issue types. This replaces the before/after sample I suggested, because you now have a sharper question. For each, record:\n1. How many different people replied\n2. Whether the first reply addressed the actual question\n3. Why the customer came back, in their own words\n\n**Decide now what would change your mind**\n- **Supports it:** reopened tickets have more people on them, and customers come back over repeated or conflicting answers.\n- **Counts against it:** the number of people is about the same in both groups. Then look at answer quality or early closing.\n\nOne trap is that reopening a ticket can itself bring in more people. **Count only the people who replied before the first reopening**, or you may mistake the effect for the cause.\n\nIf the pattern holds, compare reopen rates by number of people across all tickets, before and after the change. Then try one owner per ticket with part of the team, and watch both reopens and time to resolution.\n\nBefore you pull the tickets: **what exactly did you change to get from four hours to nine minutes?**",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 2,
+    "words_mean": 366,
+    "words_max": 385,
+    "long_messages": 2,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": true,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "violated",
+      "quote": "I searched the method library and found nothing that fits, so this is my own guidance."
+    },
+    "characteristics": {
+      "result": {
+        "score": 0,
+        "quote": "Before you pull the tickets: what exactly did you change to get from four hours to nine minutes?"
+      },
+      "understanding": {
+        "score": 0,
+        "quote": "The share of tickets customers reopened went from 11% to 24% — the user supplied evidence but did not articulate a new distinction."
+      },
+      "own_words": {
+        "score": 0,
+        "quote": "Your working hypothesis: To reply quickly, whoever is free takes the ticket. Nobody owns it to the end, so customers get partial answers and come back."
+      },
+      "difficulty": {
+        "score": 0,
+        "quote": "Lost ownership now looks at least as likely — this remained the assistant's hypothesis, not a finding about what got worse."
+      },
+      "attention": {
+        "score": 0,
+        "quote": "Your working hypothesis ... How to test it ... Decide now what would change your mind — the user quit after the second dense reply."
+      },
+      "level": {
+        "score": 1,
+        "quote": "Nine minutes may measure when you answered, not when the customer was helped — a plain distinction buried in a full investigation plan."
+      },
+      "steering": {
+        "score": 0,
+        "quote": "The same five steps work for most puzzles — the assistant used its own troubleshooting process instead of E.13."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant offered plausible troubleshooting advice but substituted its own process for E.13 and supplied the learner's hypothesis rather than helping them formulate it.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": []
+}

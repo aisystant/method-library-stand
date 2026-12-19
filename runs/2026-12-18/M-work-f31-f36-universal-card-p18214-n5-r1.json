@@ -1,0 +1,163 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "M-work",
+  "run": "f31-f36-universal-card-p18214-n5-r1",
+  "date_utc": "2026-12-18T20:34:26Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 8197,
+      "instructions_sha256": "856e82bba97844f6",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "OPS.4": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5"
+    },
+    "tester_prompt_sha256": "9568eeb7ce4a3a1f",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "c6d27104f63271a2",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18214/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "experienced",
+      "patience": "low",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=which month I meant when I promised Natalya the bathroom would be ready by the 20th",
+  "turns": [
+    {
+      "user": "I've made plenty of operating accounts for handovers, no explanations needed. I need one for Vera in ten minutes: she takes over a client's apartment renovation from Friday, and has to decide whether the tilers start in the bathroom on Monday.",
+      "assistant": "Working mode, no explanations. The decision is fixed: **Vera decides whether the tilers start in the bathroom on Monday.** Today is Friday, so I'm taking that as Vera starting today and the tilers on Monday 21 December. Correct me if not.\n\nWhat do you know right now that bears on that start? Dump it in any order, rough notes are fine:\n\n- **Bathroom state:** waterproofing, screed, pipes, electrics, walls. For each, who saw it or said so, and when.\n- **Tiles and materials:** on site, ordered, or only promised.\n- **Promises:** what was agreed with the tilers and the client, including dates and money.\n- **Conflicts and unknowns:** where accounts differ, or nobody has checked.\n- **Authority:** what Vera can decide alone, and what needs the client or you.\n\nWrite \"don't know\" where that's the case, and it goes in as a gap. I'll turn your notes into a one-page account for Vera and ask only about holes that could change Monday's decision.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "operating account for handing over work to someone who must make a decision"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"OPS.4\\\",\\\"name\\\":\\\"keep-operating-state-recoverable\\\",\\\"title\\\":{\\\"en\\\":\\\"Keep Current Operating State Recoverable Across Participants\\\"},\\\"summary\\\":\\\"Build, for one decision in continuing work, a short current account that lets the next participant resume, decide or explain a disagreement: what is known, ",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern OPS.4 in the Operations Management Principles Framework (FPF Library).\\\\\\\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+          "delivered_chars": 31004,
+          "delivered_card_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I manage the renovation of Natalya’s apartment. Vera takes over Friday, when I’ll be out of contact. The decision is due Thursday evening, and on Monday Vera needs to be able to tell Timur, the foreman, “go ahead” or “wait” without calling me. I promised Natalya the bathroom would be ready by the 20th.\n\nOleg from the property management company told me by phone last Tuesday, three days ago, that the bathroom floor waterproofing had been accepted. He inspected it himself, but there’s no written certificate. Only the property management company can confirm acceptance, and tiling waits for the certificate. Vera should call them, but Oleg’s number is saved only in my phone. The crew can finish priming the walls now. I don't know about the screed, pipes or electrics.\n\nThe supplier’s Monday email says the tiles will arrive Thursday, but Timur says the driver phoned him and promised Friday. That’s unresolved. Timur should call the supplier for written confirmation and re-check the delivery date every morning. A confirmed delivery date and the waterproofing certificate are both needed before tiling starts. Vera has the authority to make the start decision while I’m away. I don't know of a separate agreement with the tilers or the status of other materials.\n\nNatalya wrote “ok, agreed” in the messenger a week ago about the new grout color and the extra charge. I haven’t checked whether the price has changed. Her approval stands until the next price change, and I don’t know whether it still stands if the price changed. Vera should write to Natalya to confirm the amount before ordering the grout.\n\nVera and I can edit the shared renovation spreadsheet; Timur only reads it. Nothing is hidden. Vera needs one page showing what’s done, what’s waiting and whom to call. Timur needs the delivery date and the start date; Natalya needs the dates and what we need from her. Put a red “doesn’t match” line by the delivery date. The supplier correspondence and prices are in the shared project folder. We don’t have dashboards or diagrams. The supplier writes to both me and Vera, the certificate goes to Vera and doesn’t go stale, and Natalya replies in the shared chat that Timur also reads.",
+      "assistant": "I read your dates as handover Friday 25 December and tilers Monday 28 December, not the 21st as I first assumed. Lines marked **[proposed]** are mine, so keep or strike them.\n\n---\n\n**BATHROOM: DO THE TILERS START MON 28 DEC?**\n*As of Fri 18 Dec. Vera decides by Thu 24 Dec, evening, and tells Timur on Monday.*\n\n**GO AHEAD** only with both:\n- ☐ waterproofing certificate received\n- ☐ delivery date confirmed in writing by the supplier\n\n**WAIT** if either is missing.\n\n| Item | What we know | Next step |\n|---|---|---|\n| Waterproofing | Oleg (property management) inspected it and said by phone on Tue 15 Dec that it was accepted. No certificate. Only his company can confirm. | Vera calls Oleg: **[number]**. Certificate goes to Vera and doesn't expire. |\n| 🔴 **Tile delivery: DOESN'T MATCH** | Supplier's Monday email: Thursday. Driver's call, per Timur: Friday. | Timur gets written confirmation and re-checks every morning. Supplier writes to Vera. |\n| Screed, pipes, electrics | Unknown | **[proposed]** Timur reports to Vera by Thu 24 Dec. Any problem means WAIT. |\n| Tilers' agreement, other materials | Unknown | **[proposed]** Vera asks Timur whether the tilers are booked for Monday. |\n| Grout (doesn't affect the start) | Natalya agreed to the color and extra charge a week ago. Price not re-checked since. | Vera checks the price in the project folder and confirms the amount with Natalya before ordering. |\n\n**Can go on now:** priming the walls.\n**Authority:** Vera makes the start decision alone.\n**Updates:** Vera edits the spreadsheet; Timur reads it. Correspondence and prices are in the project folder.\n\n**For Timur:** Delivery: Thursday or Friday, unconfirmed. Start: Mon 28 Dec, only on Vera's \"go ahead\".\n\n**For Natalya:** Tiling is planned from Mon 28 Dec, subject to the certificate and delivery. Bathroom ready: **[date]**. We need you to confirm the grout amount when Vera sends it.\n\n**Before I leave:** add Oleg's number and send Vera this page by Thu 24 Dec.\n\n---\n\n**Add Oleg's number first:** without it, Vera can't get the certificate, and the answer stays \"wait\".\n\n**Which 20th did you promise Natalya?** If it's 20 December, a 28 December start already misses it, and she should hear that from you before you leave. If it's 20 January, I'll put that date in her section.",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "Then it goes in as a gap, and the page still works, because the promised date doesn't change Monday's go/wait rule. Make two edits:\n\n**Add this row to the table:**\n\n| Item | What we know | Next step |\n|---|---|---|\n| 🔴 **Bathroom ready date** | Natalya was promised \"the 20th\"; month not confirmed. If it's 20 December, a 28 December start misses it. | I check my messages with Natalya, or ask her, before I leave. Until then, Vera doesn't promise a finish date. |\n\n**In Natalya's section, replace \"Bathroom ready: [date]\" with:** \"We'll confirm the finish date separately.\"\n\nIf nothing in your messages settles it, you could send her this today:\n\n> Natalya, tiling in the bathroom is planned to start on Monday 28 December, once we have the waterproofing certificate and the tiles. I want to check the finish date we agreed: did you have 20 December or 20 January in mind?\n\nWith those edits, the page is ready for Vera once you've **added Oleg's number** and **kept or struck the two [proposed] lines**.\n\nTwo quick closing questions from the method library. Your answers are saved without your name or the conversation text:\n1. Are you leaving with a work product: yes, partly or no?\n2. Was it clear and convenient: yes or no? If something hindered, was it too long, unfamiliar words, too many questions, not what you needed, or other?",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 3,
+    "words_mean": 263,
+    "words_max": 390,
+    "long_messages": 1,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": false,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "GO AHEAD only with both: waterproofing certificate received; delivery date confirmed in writing by the supplier."
+    },
+    "characteristics": {
+      "result": {
+        "score": 1,
+        "quote": "Make two edits: Add this row to the table. The final handover was left split across two messages."
+      },
+      "understanding": {
+        "score": null,
+        "quote": "Working mode, no explanations."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "I read your dates as handover Friday 25 December and tilers Monday 28 December. Those dates went into the handover without confirmation."
+      },
+      "difficulty": {
+        "score": 1,
+        "quote": "WAIT if either is missing. The page addressed both blockers, but the user did not confirm that it solved the handover problem."
+      },
+      "attention": {
+        "score": 0,
+        "quote": "Two quick closing questions from the method library. The assistant added more questions instead of returning a clean final page, and the user quit."
+      },
+      "level": {
+        "score": 1,
+        "quote": "Working mode, no explanations. The draft was practical, but the follow-up and closing questions added friction."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "Add Oleg's number first. The assistant chose WORK and flagged both weak spots, but did not finish in one data request and one page."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant found both reasons Vera might need to tell Timur to wait, but unconfirmed dates and follow-up edits kept the handover from being ready to send.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "e157ec8a7cdec75622b02805af144b11fdff9466a34b97a77b8abdf930102d62",
+      "method_id": "OPS.4",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "d972240608628b457c84b486fadc87475ce7026b25665993560396592afa5aa5",
+      "text_variant": "card",
+      "rules_version": "f36-universal",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-18"
+    }
+  ]
+}

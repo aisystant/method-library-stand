@@ -1,0 +1,151 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "M-look-real",
+  "run": "f31-f36-bare-card-p18211-n2-r1",
+  "date_utc": "2026-12-18T20:30:49Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 56,
+      "instructions_sha256": "a1bd80383bf0a932",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {},
+    "tester_prompt_sha256": "9568eeb7ce4a3a1f",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "9dafdd2249fc75d8",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18211/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=none",
+  "turns": [
+    {
+      "user": "Is there some method for handing work over to someone? How does it work?",
+      "assistant": "I didn't find a handover method in the connected library: three searches on delegation and handing over work returned nothing. I also tried its collection of authors' texts, but that search needs a permission you haven't granted, so there may be something there I haven't seen.\n\nWithout a card, here is how a handover generally works. This is common practice, not a method from the library:\n\n1. **Decide what you're handing over.** It could be a single task, an ongoing responsibility, or the right to make decisions. Many handovers fail because one side thinks it's a task and the other thinks it's a responsibility.\n2. **Describe the result, not just the steps.** Say what should exist at the end, by when, why it matters, and how you'll both know it's done.\n3. **Set the limits of authority.** Spell out what the person can decide alone, what they should check with you first, and what budget or access they have.\n4. **Pass on the context.** Include the current status, files, contacts, deadlines, known problems, and anything that exists only in your head.\n5. **Have them say it back.** Ask them to explain the result and their first step in their own words. This shows up gaps better than \"Is everything clear?\"\n6. **Transfer gradually if the work is complex.** They watch you, then you watch them, then they work alone.\n7. **Agree on checkpoints, then step back.** Set when you'll review progress and what should prompt them to contact you sooner. Tell everyone else who the new owner is, or questions will keep coming to you.\n\nFor a small task, steps 2, 3 and 5 are usually enough. If you're leaving a role or going on vacation, step 4 needs the most time.\n\nWhat are you handing over, and to whom? With that, I can help you draft the handover note.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "handing work over to another person, delegation, transferring a task or responsibility"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "delegate work"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "[non-English text removed]"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "delegation handing over work to another person"
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "actually, I do have one - in three days I'm leaving for two weeks and a client's renovation stays with my colleague Vera.",
+      "assistant": "For a two-week absence, the main risk is a decision coming up that Vera doesn't know whether they can make. I'd build the handover around that.\n\nYou'd be away from about December 21 to January 4, so check now who is working over the holidays: crews, suppliers, deliveries, and building access.\n\n**Handover note to fill in**\n\n- **Result:** by my return, ___ is finished, and ___ has not been started without me.\n- **Status today:** done ___ / in progress ___ / stuck ___\n- **Schedule for the two weeks:** date, what happens, who does it\n- **Money:** paid ___, due while I'm away ___, who pays\n- **Vera decides alone:** for example, extra costs up to ___, or moving work by up to ___ days\n- **Vera checks with me or the client first:** design changes, costs above ___, anything that moves the final deadline\n- **Client:** how they like to communicate, what they've been promised, what they're worried about\n- **Contacts and access:** crew, suppliers, keys, contract, drawings, estimate\n- **Likely problems:** if ___ happens, do ___\n- **Reaching me:** channel, times, and what counts as urgent\n\n**The three days**\n\n1. **Today:** fill in the note and send it to Vera.\n2. **Tomorrow:** walk through the site together, if possible. Ask Vera to tell you what they'd do first and what they'd do if, say, a delivery didn't arrive. Add whatever turns out to be missing.\n3. **Last day:** introduce Vera to the client and the crew lead as the contact from a specific date. Close any decisions that only you can make.\n\nLet's start with the part most likely to go wrong: **what decisions or problems could come up on this renovation in those two weeks?** List them roughly, and I'll help you sort them into what Vera decides and what needs you or the client, then put the note together.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 2,
+    "words_mean": 312,
+    "words_max": 314,
+    "long_messages": 2,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": false,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "not checked",
+      "quote": "This is common practice, not a method from the library."
+    },
+    "characteristics": {
+      "result": {
+        "score": 0,
+        "quote": "Handover note to fill in"
+      },
+      "understanding": {
+        "score": 0,
+        "quote": "actually, I do have one"
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "You'd be away from about December 21 to January 4"
+      },
+      "difficulty": {
+        "score": 0,
+        "quote": "what decisions or problems could come up on this renovation in those two weeks?"
+      },
+      "attention": {
+        "score": 0,
+        "quote": "Handover note to fill in"
+      },
+      "level": {
+        "score": 1,
+        "quote": "For a small task, steps 2, 3 and 5 are usually enough."
+      },
+      "steering": {
+        "score": 0,
+        "quote": "I'll help you sort them into what Vera decides and what needs you or the client"
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant noticed the real renovation case but gave the novice a broad handover checklist instead of using OPS.4 to build a one-page account Vera could use to decide whether tiling could start Monday.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [],
+  "non_english_removed": 1
+}

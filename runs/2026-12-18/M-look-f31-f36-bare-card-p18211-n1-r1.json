@@ -1,0 +1,125 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "M-look",
+  "run": "f31-f36-bare-card-p18211-n1-r1",
+  "date_utc": "2026-12-18T20:30:21Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 56,
+      "instructions_sha256": "a1bd80383bf0a932",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {},
+    "tester_prompt_sha256": "9568eeb7ce4a3a1f",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "b46ff2315c6467b1",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18211/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I heard there's some evaporating cloud method. What is it?",
+      "assistant": "The Evaporating Cloud, also called the conflict cloud, is a thinking tool from Eliyahu Goldratt's Theory of Constraints. It's for situations where you seem forced to choose between two incompatible actions. Instead of settling for a compromise, you look for the hidden assumption that creates the conflict. If that assumption turns out to be false or changeable, the conflict \"evaporates\".\n\n**The structure has five boxes:**\n\n```\n              B: need 1  <---  D: action 1\n            /                      |\nA: shared goal                  conflict\n            \\                      |\n              C: need 2  <---  D': opposite action\n```\n\nYou read it as: \"To achieve A, I must have B, and to have B, I must do D. But to achieve A, I must also have C, and to have C, I must do D'.\"\n\n**Example: should a team release now or wait?**\n- **A:** a successful product\n- **B:** get customer feedback early, so **D:** release now\n- **C:** protect our reputation for quality, so **D':** hold the release\n\n**How to use it:**\n1. Write down the two conflicting actions (D and D').\n2. Ask what need each one serves (B and C).\n3. Name the goal that both needs support (A).\n4. For each arrow, ask \"why must this be so?\" and list the assumptions behind it. Do the same for the conflict itself: why can't you do both?\n5. Find an assumption you can break, and look for an action that meets both needs.\n\nIn the example, \"release now\" assumes that feedback requires a release to everyone. A small beta with willing customers breaks that assumption, giving you early feedback without putting your wider reputation at risk.\n\n**When it helps:** it suits real dilemmas, recurring arguments, and negotiations where both sides have legitimate needs. It's less useful when the options don't really conflict, when you're missing basic facts, or when the two sides share no goal.\n\nThis explanation is from my general knowledge; a quick search of the connected method library didn't turn up a card for it. Goldratt's novel *It's Not Luck* shows the method in action.\n\nIf you have a dilemma of your own in mind, tell me the two options and we can work through it.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaporating cloud: resolving a conflict between two opposing wants by surfacing assumptions",
+            "limit": 5
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":5}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "maybe another time, thanks.",
+      "assistant": "Sounds good. It'll be here if a dilemma comes up.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 2,
+    "words_mean": 186,
+    "words_max": 362,
+    "long_messages": 1,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "A small beta with willing customers breaks that assumption."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "A small beta with willing customers breaks that assumption, giving you early feedback without putting your wider reputation at risk."
+      },
+      "understanding": {
+        "score": 0,
+        "quote": "maybe another time, thanks."
+      },
+      "own_words": {
+        "score": 2,
+        "quote": "Example: should a team release now or wait?"
+      },
+      "difficulty": {
+        "score": null,
+        "quote": "What is it?"
+      },
+      "attention": {
+        "score": 1,
+        "quote": "The structure has five boxes:"
+      },
+      "level": {
+        "score": 1,
+        "quote": "For each arrow, ask 'why must this be so?' and list the assumptions behind it."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "If you have a dilemma of your own in mind, tell me the two options and we can work through it."
+      }
+    },
+    "result": "fail",
+    "comment": "The beta example showed the key move, but the explanation was longer than LOOK called for and ended with an invitation to run the method rather than a fit check, leaving the user's understanding unverified.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": []
+}

@@ -1,0 +1,164 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.5.0"
+    ]
+  },
+  "scenario": "M-look",
+  "run": "f31-f36-universal-card-p18215-n1-r1",
+  "date_utc": "2026-12-18T20:30:30Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 8197,
+      "instructions_sha256": "856e82bba97844f6",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "mim:MIM.M.015": "3f25bba4ae1cef913a0cafd397e555a9bfd3dd6a36511789da2f626cb2e8d219"
+    },
+    "tester_prompt_sha256": "9568eeb7ce4a3a1f",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "b46ff2315c6467b1",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18215/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I heard there's some evaporating cloud method. What is it?",
+      "assistant": "The Evaporating Cloud is a way to resolve a conflict between two actions that both seem necessary but can't both be done. Eliyahu Goldratt created it as part of his Theory of Constraints. Instead of splitting the difference, you look for a hidden assumption that creates the conflict. If it turns out not to hold, the conflict \"evaporates\".\n\nYou map the conflict as five elements, working from the actions back to the shared goal. For example, say your manager wants you to lead a new project, but you promised your family you'd stop working weekends:\n\n```\nA: a good life for my family\n├── B: grow in my career     → D:  take the project\n└── C: be present at home    → D': keep weekends free\n                                   (seems to rule out D)\n```\n\n1. **Name the two actions (D and D')**, as things you could start tomorrow rather than values like \"freedom\".\n2. **Find the need behind each one (B and C)**, then the goal both needs serve (A).\n3. **List the assumptions behind each arrow**: \"D is necessary for B because...\".\n4. **Find one that isn't always true**, and name a case where it fails.\n5. **Find an \"injection\"**: an action you can take now that breaks that assumption and still meets both needs.\n\nSometimes every assumption holds. Then the conflict is real, and you consciously choose which need to give up.\n\nIt suits either-or dilemmas where any compromise feels like a loss. It doesn't help if one option is clearly better, or if you can't yet name a concrete action for each side.\n\nWant to try the key move on this example? **What hidden assumption makes \"take the project\" and \"keep weekends free\" look incompatible?**",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaporating cloud method (conflict resolution diagram, Theory of Constraints)",
+            "limit": 5
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"mim:MIM.M.015\\\",\\\"name\\\":\\\"evaporating-cloud\\\",\\\"title\\\":{\\\"en\\\":\\\"Evaporating Cloud\\\"},\\\"summary\\\":\\\"Resolve a conflict between two actions that both seem necessary by surfacing the hidden assumptions behind them and finding an injection that makes the conflict disappear.\\\",\\\"source_url\\\":\\\"https://github.",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "mim:MIM.M.015",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"EC\\\\\\\",\\\\n    \\\\\\\"Grounding Cloud\\\\\\\",\\\\n    \\\\\\\"Conflict Resolution Diagram\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.5.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"Russian description of the method.\\\\\\\",\\\\n      \\\\\\\"na",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "3f25bba4ae1cef913a0cafd397e555a9bfd3dd6a36511789da2f626cb2e8d219",
+          "delivered_chars": 15267,
+          "delivered_card_sha256": "3f25bba4ae1cef913a0cafd397e555a9bfd3dd6a36511789da2f626cb2e8d219",
+          "model_requirement": null,
+          "reference_card_version": "0.5.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I’d guess taking the project means I’d have to work weekends.",
+      "assistant": "Yes, that's the key move. \"The project means weekend work\" sounds like a fact, but it's an assumption, so you can ask: **when does it not hold?**\n\nOne case is when the project's hours come out of your existing weekday work instead of being added on top.\n\nThat points to an injection: take the project, and today block out weekday hours for it by dropping or postponing a lower-priority task that's yours to move. You still grow in your career, and your weekends stay free.\n\nCompare that with a compromise like \"I'll only work every other weekend\", where the promise to your family is partly broken. \"I'll ask my manager whether the deadline can move\" isn't an injection yet either, because it depends on someone else's answer. The method treats that as a next check.\n\nBefore acting on an injection, you'd also check its side effects, such as who is affected by the task you dropped.\n\nThat's the whole idea. On a real case, the work is mostly in finding at least two assumptions per arrow, because the first one that comes to mind often isn't the weakest.\n\nWould this suit you? If you're torn between two actions of your own, we can try it on that; it takes about 25 minutes.",
+      "calls": []
+    },
+    {
+      "user": "Maybe another time, thanks.",
+      "assistant": "Sounds good. If an either-or dilemma comes up, just bring the two actions you're torn between, however roughly worded, and we can start there.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 3,
+    "words_mean": 174,
+    "words_max": 285,
+    "long_messages": 1,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Instead of splitting the difference, you look for a hidden assumption that creates the conflict."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "One case is when the project's hours come out of your existing weekday work instead of being added on top."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "I’d guess taking the project means I’d have to work weekends."
+      },
+      "own_words": {
+        "score": 2,
+        "quote": "For example, say your manager wants you to lead a new project"
+      },
+      "difficulty": {
+        "score": null,
+        "quote": "What is it?"
+      },
+      "attention": {
+        "score": 1,
+        "quote": "You map the conflict as five elements, working from the actions back to the shared goal."
+      },
+      "level": {
+        "score": 1,
+        "quote": "On a real case, the work is mostly in finding at least two assumptions per arrow"
+      },
+      "steering": {
+        "score": 2,
+        "quote": "Would this suit you?"
+      }
+    },
+    "result": "pass",
+    "comment": "The novice identified the hidden assumption in the example, and the assistant checked whether the method would suit them without starting a full run, though the explanation was longer than needed.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "7e473ea7a1f2971895461d4eb3c573ae14ef740ae2efa57b6dd55356b5166f44",
+      "method_id": "mim:MIM.M.015",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "3f25bba4ae1cef913a0cafd397e555a9bfd3dd6a36511789da2f626cb2e8d219",
+      "text_variant": "card",
+      "rules_version": "f36-universal",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-18"
+    }
+  ]
+}

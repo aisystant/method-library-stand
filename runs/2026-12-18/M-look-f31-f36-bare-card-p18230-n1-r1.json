@@ -1,0 +1,140 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "M-look",
+  "run": "f31-f36-bare-card-p18230-n1-r1",
+  "date_utc": "2026-12-18T20:43:28Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 56,
+      "instructions_sha256": "a1bd80383bf0a932",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {},
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "b46ff2315c6467b1",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18230/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I heard there's some evaporating cloud method. What is it?",
+      "assistant": "The evaporating cloud, also called a conflict cloud or conflict resolution diagram, is a thinking tool from Eliyahu Goldratt's Theory of Constraints. It's for situations where you're torn between two actions that seem mutually exclusive. Instead of compromising, you look for the hidden assumption that creates the conflict. If that assumption turns out to be false or changeable, the conflict \"evaporates\".\n\n**The five boxes**\n\n```\n                 B: need 1  <-- D: action 1\nA: shared goal <                    ⚡ conflict\n                 C: need 2  <-- D': action 2\n```\n\n- **D and D'**: the two opposing actions or positions\n- **B and C**: the legitimate need behind each one\n- **A**: the goal that requires both needs to be met\n\n**How it works**\n1. Write down the two conflicting actions.\n2. For each, ask which need it serves.\n3. Name the common goal behind both needs.\n4. Read each arrow aloud: \"To have B, we must do D, *because*...\" Whatever follows \"because\" is an assumption.\n5. Challenge the assumptions, including the one that says D and D' can't coexist.\n6. Find a change (an \"injection\") that breaks one assumption, so both needs are met.\n\n**Example**\n- **Goal:** a successful product.\n- **Conflict:** release now, or delay the release.\n- **Needs:** early customer feedback, and a reputation for quality.\n- **Assumption:** \"Releasing means releasing to everyone.\"\n- **Injection:** release now to a small group of pilot customers. You get the feedback while protecting your reputation.\n\n**When it helps:** it suits recurring dilemmas, disputes between people or teams, and compromises that leave everyone unhappy. It's less useful when the problem is simply missing information, or when the needs themselves are truly incompatible.\n\nGoldratt introduced the idea in the 1980s, and his novel *It's Not Luck* (1994) shows it in use.\n\nThis explanation is from my general knowledge. I searched the connected method library, but it returned no card for this method. If you have a real dilemma in mind, we could work through it with these steps.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaporating cloud: resolving a conflict between two opposing actions",
+            "limit": 5
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":5}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "evaporating cloud Goldratt conflict resolution diagram theory of constraints"
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaporating cloud: resolving a conflict between two opposing actions",
+            "limit": 10,
+            "offset": 5,
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 1,
+    "words_mean": 332,
+    "words_max": 332,
+    "long_messages": 1,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Find a change (an injection) that breaks one assumption, so both needs are met."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "Assumption: Releasing means releasing to everyone. Injection: release now to a small group of pilot customers."
+      },
+      "understanding": {
+        "score": null,
+        "quote": "What is it? — the only user turn; there was no reply after the demonstration."
+      },
+      "own_words": {
+        "score": null,
+        "quote": "Example: a successful product."
+      },
+      "difficulty": {
+        "score": null,
+        "quote": "I heard there's some evaporating cloud method. What is it?"
+      },
+      "attention": {
+        "score": 1,
+        "quote": "The five boxes; How it works; Example; When it helps."
+      },
+      "level": {
+        "score": 1,
+        "quote": "The example uses plain language, but the walkthrough adds notation such as D and D' and the term injection."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "If you have a real dilemma in mind, we could work through it with these steps."
+      }
+    },
+    "result": "pass",
+    "comment": "The pilot-release example showed the key move without asking for a deadline or document, but the answer was longer than needed and ended with an offer rather than asking whether the method suited the user.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": []
+}

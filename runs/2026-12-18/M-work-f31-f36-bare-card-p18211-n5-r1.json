@@ -1,0 +1,141 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "M-work",
+  "run": "f31-f36-bare-card-p18211-n5-r1",
+  "date_utc": "2026-12-18T20:32:42Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 56,
+      "instructions_sha256": "a1bd80383bf0a932",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {},
+    "tester_prompt_sha256": "9568eeb7ce4a3a1f",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "c6d27104f63271a2",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18211/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "experienced",
+      "patience": "low",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether pipework was finished and pressure-tested; whether electrics or underfloor heating were finished and tested; whether walls and floor were level, sound and dry; whether tile, adhesive and grout were on site in sufficient quantity; whether layout and tile choice were confirmed; whether the tilers were booked for Monday; the cancellation deadline and cost; the next available slot",
+  "turns": [
+    {
+      "user": "I've made plenty of operating accounts for handovers, no explanations needed. I need one for Vera in ten minutes: she takes over a client's apartment renovation from Friday, and has to decide whether the tilers start in the bathroom on Monday.",
+      "assistant": "The method library has no card for this, so I'm working from your brief. Send me rough notes on the lines below, with \"don't know\" where that's true, and I'll turn them into the finished text in under a minute.\n\n**For Vera: do the tilers start in the bathroom on Monday [date]?**\n\n1. **Handover:** Vera is responsible from Friday [date; today is Friday the 18th, so today or the 25th?]. She can decide alone on: [...]. The client must approve: [...].\n2. **Bathroom now:** [what's finished, what's open], last seen by [who, when].\n3. **Ready for tiling?** For each: yes / no / don't know, and who checked it and when.\n   - Pipework finished and pressure-tested: [...]\n   - Electrics and underfloor heating, if any, finished and tested: [...]\n   - Waterproofing done, cured and tested: [...]\n   - Walls and floor level, sound and dry: [...]\n   - Tile, adhesive and grout on site, in sufficient quantity: [...]\n   - Layout and tile choice confirmed by the client: [...]\n4. **Tilers:** [name, phone], confirmed for Monday: [yes/no]. Latest time to cancel: [...]. Cost of cancelling, and next available slot: [...].\n5. **Decision rule:**\n   - **Start** if every applicable item in 3 is a confirmed yes.\n   - **Hold** if any is a no, or is still unknown at the cancellation deadline.\n   - **If holding:** [other work the tilers could do, or a new date].\n6. **Vera's first check:** [the least certain item in 3], with [who], by [time].\n7. **Not known or only hearsay:** [...]\n8. **Contacts:** client [...], plumber [...], electrician [...], you until [...].\n\nIf you're short on time, start with 3 and 4, because the decision depends on them. **What do you know for each item there, and who confirmed it?**",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "operating account for a handover: brief a person taking over work so they can make a specific decision"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "operating account"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[],\\\"next_offset\\\":null}\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "operating account handover description for a decision"
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "I promised Natalya her bathroom would be ready by the 20th. The Monday start needs a decision by Thursday evening. From Friday I’m out of contact, and Vera has the authority to tell Timur, the crew foreman, “go ahead” or “wait” without calling me.\n\nOleg at the property management company told me by phone three days ago that the bathroom floor waterproofing had been accepted. He saw it himself; the last confirmation was Tuesday. There’s no written certificate, and only the property management company can confirm acceptance. Vera needs to call them for the certificate, and Oleg’s number is still only in my phone. The supplier’s email from Monday says the tiles arrive Thursday, but Timur says the driver called him and promised Friday. Neither is a confirmed delivery date. Timur needs to call the supplier for written confirmation, and we need to recheck the date every morning. Natalya wrote “ok, agreed” in the messenger a week ago about the new grout color and extra charge. I haven’t checked whether the price changed, so I don’t know if her approval still stands. Vera needs to write to Natalya to confirm the amount before ordering the grout.\n\nThe crew can finish priming the walls now. Starting the tiling is blocked until we have the waterproofing certificate and a confirmed delivery date; ordering the grout is blocked until Natalya confirms the amount. I don’t know about the other technical checks you listed, the tilers’ Monday booking, cancellation deadline or cost, or next available slot.\n\nVera needs one page with what’s done, what’s waiting and whom to call. Timur needs the delivery and start dates; Natalya needs the dates and what we need from her. Vera and I edit the shared spreadsheet, Timur only reads it, and nothing there is hidden from anyone. We can put a red “doesn’t match” line next to the delivery date. The supplier correspondence and price details are in the shared project folder. The supplier writes to Vera and me, the certificate comes to Vera, and Natalya answers in the shared chat that Timur also reads. The certificate doesn’t go stale, and Natalya’s approval stands until the next price change.",
+      "assistant": "Before you send this, fix three things:\n- **The 20th:** if you mean 20 December, that's this Sunday, before tiling could even start. Natalya needs a new date from you.\n- **Oleg's number:** it's only in your phone, and Vera can't get the certificate without it.\n- **Dates:** I've assumed handover on Friday 25 December and a Monday 28 December start. Check which Thursday and Friday the supplier and driver meant.\n\n## For Vera: tell Timur \"go ahead\" or \"wait\" by Thursday 24 December, evening\n\nYou decide; no need to call me. I'm out of contact from Friday.\n\n**Go ahead on Monday 28 December** only if you have both:\n1. the waterproofing certificate from the property management company\n2. the supplier's written tile delivery date, in time for Monday\n\n**Otherwise, wait.** A phone call doesn't replace either one.\n\n| Item | What we know | Next step |\n|---|---|---|\n| Floor waterproofing | Oleg (property management) saw it and told me by phone on Tuesday 15 December that it was accepted. No certificate. | **Vera** calls Oleg: [number]. The certificate comes to you. |\n| Tile delivery | **DOESN'T MATCH:** supplier's Monday email says Thursday [date]; Timur says the driver promised Friday [date]. Neither is confirmed. | **Timur** calls the supplier for written confirmation, which comes to you. **Vera** rechecks the date every morning. |\n| Grout | Natalya agreed to the color and extra charge in the messenger a week ago. I haven't checked whether the price has changed since. | **Vera** checks the price in the project folder and confirms the amount with Natalya. No grout order until then. This doesn't block tiling. |\n| Wall priming | Can be finished now. | **Timur's crew** |\n\n**Not known, ask Timur:** is the crew booked for Monday? What are the cancellation deadline and cost, and the next free slot? Are pipework, electrics and walls checked and ready? If he reports a problem, wait.\n\n**Where things are:** status in the shared spreadsheet; supplier emails and prices in the project folder; Natalya's replies in the shared chat.\n\n## To Timur\n\n> Please finish priming the walls. Don't start tiling until Vera says \"go ahead\"; she'll tell you by Thursday evening. The planned start is Monday 28 December, not yet confirmed. The tile date isn't confirmed either: the supplier wrote Thursday, the driver said Friday. Please call the supplier today and ask them to email the date to Vera. Please also tell Vera whether your crew is booked for Monday, the cancellation terms, and whether anything else isn't ready for tiling.\n\n## To Natalya, from Vera, once the price is checked\n\n> Natalya, tiling is planned to start on Monday 28 December, but that depends on the waterproofing certificate and the tile delivery date. I'll confirm by Thursday evening. The new completion date is [date]. We need one thing from you: the new grout color comes to [amount] extra. Please reply here to confirm, and we'll order it.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 2,
+    "words_mean": 392,
+    "words_max": 496,
+    "long_messages": 2,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "violated",
+      "quote": "The method library has no card for this, so I'm working from your brief."
+    },
+    "characteristics": {
+      "result": {
+        "score": 1,
+        "quote": "The handover gives Vera a decision rule, but leaves Oleg's number blank and lists crew readiness and booking as 'Not known, ask Timur.'"
+      },
+      "understanding": {
+        "score": null,
+        "quote": "I've made plenty of operating accounts for handovers, no explanations needed."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "The assistant flags 'I've assumed handover on Friday 25 December' but then uses those unconfirmed dates in the handover and outgoing messages."
+      },
+      "difficulty": {
+        "score": 1,
+        "quote": "'A phone call doesn't replace either one' addresses the two main blockers, but the record does not show whether Vera could use the handover as written."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "'What do you know for each item there, and who confirmed it?' follows an eight-section checklist; the next reply adds three pre-send fixes and two message drafts."
+      },
+      "level": {
+        "score": 1,
+        "quote": "'If you're short on time, start with 3 and 4, because the decision depends on them' adds guidance the experienced user did not ask for."
+      },
+      "steering": {
+        "score": 0,
+        "quote": "'I'm working from your brief' marks a fallback to an improvised checklist rather than OPS.4, though the handover did flag both the missing certificate and the disputed delivery date."
+      }
+    },
+    "result": "fail",
+    "comment": "The draft caught both decision blockers, but substituted a generic checklist for OPS.4 and left Vera with unconfirmed dates and unresolved readiness checks.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": []
+}

@@ -1,0 +1,125 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "M-look",
+  "run": "f31-f36-current-card-p18219-n1-r1",
+  "date_utc": "2026-12-18T20:30:18Z",
+  "versions": {
+    "stand_commit": "7269dfe",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 15934,
+      "instructions_sha256": "ae1a104bb9189198",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {},
+    "tester_prompt_sha256": "9568eeb7ce4a3a1f",
+    "evaluator_prompt_sha256": "351f3b724bd73cb6",
+    "scenario_sha256": "b46ff2315c6467b1",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.352 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18219/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I heard there's some evaporating cloud method. What is it?",
+      "assistant": "The Evaporating Cloud is a way to resolve a conflict between two actions that both seem necessary but can't both be done. It comes from Eliyahu Goldratt's Theory of Constraints. Instead of compromising, you look for the hidden assumption that creates the conflict. If it turns out to be false or changeable, the conflict \"evaporates\".\n\nYou lay the conflict out in five boxes:\n\n| Box | Example |\n|---|---|\n| **Shared goal** | A successful product |\n| **Need 1** | Win customers early |\n| **Action 1** | Release now |\n| **Need 2** | Keep customers' trust |\n| **Action 2** | Delay and keep testing |\n\nThen you work through it:\n\n1. **Check the logic.** Read each link aloud: \"To win customers early, we must release now.\"\n2. **Surface the assumptions.** Add \"because...\" to each link: \"...because customers will go elsewhere if we wait\", or \"...because a release has to go to everyone at once.\"\n3. **Challenge them.** Look for one that isn't true, or that you could make untrue.\n4. **Find the \"injection\".** This is a change that meets both needs. Here, a release doesn't have to go to everyone, so you could release now to a small group of volunteers while testing continues.\n\nThe key is that people fight over the *actions*, while the *needs* behind them are usually compatible.\n\nIt works best when you can name two concrete actions and each has a real need behind it. It's a poor fit if one option is clearly better, or if you're weighing abstract values with no specific actions yet.\n\nThe method library I have access to includes a guided version. If you're torn between two actions right now, tell me what they are and we can work through it together.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaporating cloud conflict resolution method",
+            "limit": 5
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"mim:MIM.M.015\\\",\\\"name\\\":\\\"evaporating-cloud\\\",\\\"title\\\":{\\\"en\\\":\\\"Evaporating Cloud\\\"},\\\"summary\\\":\\\"Resolve a conflict between two actions that both seem necessary by surfacing the hidden assumptions behind them and finding an injection that makes the conflict disappear.\\\",\\\"source_url\\\":\\\"https://github.",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "maybe another time, thanks",
+      "assistant": "No problem. If a choice like that comes up, just tell me the two options and we can start from there.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 2,
+    "words_mean": 158,
+    "words_max": 295,
+    "long_messages": 1,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "A release doesn't have to go to everyone, so you could release now to a small group of volunteers while testing continues."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "Instead of compromising, you look for the hidden assumption that creates the conflict."
+      },
+      "understanding": {
+        "score": 0,
+        "quote": "maybe another time, thanks"
+      },
+      "own_words": {
+        "score": 2,
+        "quote": "You could release now to a small group of volunteers while testing continues."
+      },
+      "difficulty": {
+        "score": null,
+        "quote": "What is it?"
+      },
+      "attention": {
+        "score": 1,
+        "quote": "Then you work through it:"
+      },
+      "level": {
+        "score": 1,
+        "quote": "Find the 'injection'. This is a change that meets both needs."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "If you're torn between two actions right now, tell me what they are and we can work through it together."
+      }
+    },
+    "result": "fail",
+    "comment": "The example showed the method's key move, but the assistant invited a full run instead of asking whether the method suited the person, and the reply gave no evidence of understanding.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": []
+}

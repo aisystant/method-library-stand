@@ -27,6 +27,8 @@ start_proxy() {  # <stream> <port> <patch> <card> <variant> <verify>
   # PROXY_HIDE=id1,id2: those cards are treated as removed from the release.
   local hide_args=()
   [ -n "${PROXY_HIDE:-}" ] && hide_args=(--hide "${PROXY_HIDE}")
+  # PROXY_CARDS_DIR: every card found there replaces its released text (use with card "-").
+  [ -n "${PROXY_CARDS_DIR:-}" ] && hide_args+=(--cards-dir "${PROXY_CARDS_DIR}")
   python3 "${STAND}/tools/card_proxy.py" "$2" "${card_args[@]}" ${hide_args[@]+"${hide_args[@]}"} \
     --variant "$5" --seed "$2" --verify-every "$6" \
     --instruction-patch "${STAND}/tools/$3" --records "${OUT}/outcomes-$1.jsonl" \
@@ -51,7 +53,7 @@ run_stream() {
     local tag="f31-${patch%.json}-${variant}-p${port}"
     local proxy
     proxy="$(start_proxy "${stream}" "${port}" "${patch}" "${card}" "${variant}" "${verify:-2}")"
-    STAND_EVALUATOR=quality STAND_MCP_URL="http://127.0.0.1:${port}/" \
+    STAND_EVALUATOR="${STAND_EVALUATOR:-quality}" STAND_MCP_URL="http://127.0.0.1:${port}/" \
       STAND_OUTCOME_LOG="${OUT}/outcomes-${stream}.jsonl" \
       "${STAND}/run_stand.sh" "${scenario}" --repeats 1 --tag "${tag}" < /dev/null > "${OUT}/run-${stream}-${port}.log" 2>&1 || true
     kill "${proxy}"
@@ -73,7 +75,7 @@ run_stream_shared() {
   while read -r _ _ _ _ _ scenario _; do
     n=$((n + 1))
     local tag="f31-${patch%.json}-${variant}-p${port}-n${n}"
-    STAND_EVALUATOR=quality STAND_MCP_URL="http://127.0.0.1:${port}/" \
+    STAND_EVALUATOR="${STAND_EVALUATOR:-quality}" STAND_MCP_URL="http://127.0.0.1:${port}/" \
       STAND_OUTCOME_LOG="${OUT}/outcomes-${stream}.jsonl" \
       "${STAND}/run_stand.sh" "${scenario}" --repeats 1 --tag "${tag}" < /dev/null > "${OUT}/run-${stream}-${port}-n${n}.log" 2>&1 || true
     echo "${stream} ${scenario} ${tag} done"
