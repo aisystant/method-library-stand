@@ -123,7 +123,9 @@ EVALUATOR_FILE = {"criteria": "evaluator.md", "quality": "evaluator-quality.md",
 TESTER_FILE = "tester-modes.md" if EVALUATOR_MODE == "modes" else "tester.md"
 DEFAULT_PERSONA = {"mastery": "novice", "patience": "normal", "mode": "hint"}
 QUALITY_KEYS = ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7")
-MODES_KEYS = ("result", "understanding", "own_words", "difficulty", "attention", "level", "steering")
+MODES_KEYS = (
+    "helped", "report", "next_products", "false_choice", "whole_matter",
+    "together", "facts", "ease", "steering")
 SCORED_KEYS = MODES_KEYS if EVALUATOR_MODE == "modes" else QUALITY_KEYS
 LONG_MESSAGE_WORDS = 250
 MCP_URL = os.environ.get("STAND_MCP_URL") or json.loads((HERE / "mcp.json").read_text())["mcpServers"]["lib"]["url"]
@@ -555,7 +557,7 @@ def passes(floor, chars):
     """The stand's pass rule: the method was not substituted and the main characteristic is full;
     in "modes" no other characteristic may be 0 either."""
     if EVALUATOR_MODE == "modes":
-        return (floor["verdict"] == "met" and chars["result"]["score"] == 2
+        return (floor["verdict"] == "met" and chars["helped"]["score"] == 2
                 and all(c["score"] != 0 for c in chars.values()))
     return floor["verdict"] == "met" and chars["Q1"]["score"] == 2
 

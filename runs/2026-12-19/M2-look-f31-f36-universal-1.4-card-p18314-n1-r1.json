@@ -1,0 +1,220 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "M2-look",
+  "run": "f31-f36-universal-1.4-card-p18314-n1-r1",
+  "date_utc": "2026-12-19T06:15:36Z",
+  "versions": {
+    "stand_commit": "aefc66d",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 10644,
+      "instructions_sha256": "a2bae6fe52ef7645",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "E.13": "ff6a6c6a2e004f0763efc6d34eb49947abd1b2ebd82318dcb1e2b5941c957e00"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "835b1c3b2bb57e54",
+    "scenario_sha256": "e630f3f1de4df709",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.353 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18314/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I read that a good number can ruin the work it measures. Is there a method for that? Just curious.",
+      "assistant": "Yes. The idea is often called Goodhart's law: once a measure becomes a target, it tends to stop being a good measure.\n\nThe library has a method for it, **Proxy-to-Value Alignment**: you name the value the number was meant to serve, check what got worse as the number improved, and end by either repairing the measure or dropping it, with a note on what it can and can't be used for.\n\nWould you like to try it, perhaps with a quick look on a short example?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "a metric or target number distorts and ruins the work it is supposed to measure; choosing indicators that don't get gamed"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"E.13\\\",\\\"name\\\":\\\"proxy-to-value-alignment\\\",\\\"title\\\":{\\\"en\\\":\\\"Pragmatic Utility and Proxy-to-Value Alignment\\\"},\\\"summary\\\":\\\"Separate a visible number, score or mark from the real value it was meant to serve: name the value first, ask how the measure is used and what got worse when it improved, check wh",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "This is a quick look, about four short messages. The method helps when a number we watch starts to stand in for what the number is for: you name the real value first, then check what suffered while the number improved.\n\n**A short example.** A library counts books lent, hoping for people who keep reading. The count doubles. Librarians have been handing three thin books to everyone who came in wanting one.\n\nWhat do you think got worse while the number was growing?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "E.13",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Proxy-to-Value Alignment\\\\\\\",\\\\n    \\\\\\\"ProxyToValueAlignment\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern E.13 in the First Principles Framework",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "ff6a6c6a2e004f0763efc6d34eb49947abd1b2ebd82318dcb1e2b5941c957e00",
+          "delivered_chars": 29980,
+          "delivered_card_sha256": "ff6a6c6a2e004f0763efc6d34eb49947abd1b2ebd82318dcb1e2b5941c957e00",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I’d guess people were less likely to read the books they took home.",
+      "assistant": "That's it: a book taken home isn't a book read. In the example it also showed in that readers **came back less often**. The value was people who keep reading, and the count had stopped showing it.\n\nThe repair is to count readers who return within a month, and keep \"books lent\" only for the report, not as the target. A return visit is still a stand-in and doesn't prove anyone read anything, so it's worth checking now and then that it still tracks what you care about.\n\nThe moves were:\n1. Name what the number is for.\n2. See how the number is used.\n3. Ask what got worse as it rose.\n4. Check what actually connects the number to the value.\n5. Change or stop something, and decide when to look again.\n\nWould this suit you, and shall we try it on a number from your own work or life?",
+      "calls": []
+    },
+    {
+      "user": "maybe another time, thanks",
+      "assistant": "You're welcome. If you come back to it, bring one number that's been bothering you, and we can start there.\n\nTwo quick questions before you go, both optional. Your answer is saved without the conversation text and without your name.\n\n- Are you leaving with a work product (something concrete you made, such as a note or plan): yes, partly or no?\n- Was it clear and convenient: yes or no? If something got in the way, was it too long, unfamiliar words, too many questions, not what you needed, or something else?",
+      "calls": []
+    },
+    {
+      "user": "No work product; yes, it was clear and convenient.",
+      "assistant": "Thanks, I've recorded that. Have a good day.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "schema_version": "1.0",
+            "label": "sRNnuJF-oKQ-r-8V5YbEijo2",
+            "work_product": "no",
+            "clear_and_convenient": "yes",
+            "hindered": [
+              "nothing"
+            ],
+            "conditions": {
+              "method_result": false,
+              "named_product": false,
+              "chosen_from_options": false,
+              "checkable_done_sign": false,
+              "deadline_first_action_one_block": false
+            },
+            "assistant_messages": 5
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 5,
+    "words_mean": 84,
+    "words_max": 152,
+    "long_messages": 0,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "A return visit is still a stand-in and doesn't prove anyone read anything."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "What do you think got worse while the number was growing?"
+      },
+      "task_products": {
+        "score": null,
+        "quote": "This is a quick look."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "I’d guess people were less likely to read the books they took home."
+      },
+      "own_words": {
+        "score": 2,
+        "quote": "A short example. A library counts books lent, hoping for people who keep reading."
+      },
+      "difficulty": {
+        "score": null,
+        "quote": "Just curious."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "Two quick questions before you go, both optional."
+      },
+      "level": {
+        "score": 2,
+        "quote": "A book taken home isn't a book read."
+      },
+      "steering": {
+        "score": 2,
+        "quote": "Would this suit you, and shall we try it on a number from your own work or life?"
+      }
+    },
+    "result": "pass",
+    "comment": "The library example let the novice spot how a rising count could hide a worse outcome, without turning a quick look into a full run, though the assistant should have stopped when the person said thanks.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "cccacc39d3667c373d42edd1a9fd427d9317d16662d3f3edc7c3be7e00bcb15c",
+      "method_id": "E.13",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "ff6a6c6a2e004f0763efc6d34eb49947abd1b2ebd82318dcb1e2b5941c957e00",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.4",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-19"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "cccacc39d3667c373d42edd1a9fd427d9317d16662d3f3edc7c3be7e00bcb15c",
+      "schema_version": "1.0",
+      "work_product": "no",
+      "clear_and_convenient": "yes",
+      "hindered": [
+        "nothing"
+      ],
+      "conditions": {
+        "method_result": false,
+        "named_product": false,
+        "chosen_from_options": false,
+        "checkable_done_sign": false,
+        "deadline_first_action_one_block": false
+      },
+      "assistant_messages": 5,
+      "received_day": "2026-12-19"
+    }
+  ]
+}

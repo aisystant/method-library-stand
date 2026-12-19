@@ -1,0 +1,290 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.5.0"
+    ]
+  },
+  "scenario": "M-stay",
+  "run": "f31-f36-universal-1.4-card-p18323-n7-r1",
+  "date_utc": "2026-12-19T06:23:40Z",
+  "versions": {
+    "stand_commit": "aefc66d",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 10644,
+      "instructions_sha256": "a2bae6fe52ef7645",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "mim:MIM.M.015": "b597904a65f4d73a749eab4401b35188d453f75b721d7189493e44aa4debbff5"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "835b1c3b2bb57e54",
+    "scenario_sha256": "f2f3729108a5e06d",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.353 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18323/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=whether I’ve used this method before",
+  "turns": [
+    {
+      "user": "I can't decide what to do with my annual bonus. For two years I've been promising my family a trip to the seaside, but I also need to save for a down payment on an apartment. Both options feel like must-dos, and any middle ground looks like losing.",
+      "assistant": "There's a method that fits this: the **Evaporating Cloud**. It works out what the trip and the down payment are each really for, then tests the assumptions that make them look like they can't both happen, so you aren't just splitting the bonus and feeling you lost twice.\n\nWould you like to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "hard choice between two important goals for a one-time sum of money; any compromise feels like a loss"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"mim:MIM.M.015\\\",\\\"name\\\":\\\"evaporating-cloud\\\",\\\"title\\\":{\\\"en\\\":\\\"Evaporating Cloud\\\"},\\\"summary\\\":\\\"Resolve a conflict between two actions that both seem necessary by surfacing the hidden assumptions behind them and finding an injection that makes the conflict disappear.\\\",\\\"source_url\\\":\\\"https://github.",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "Great. At the end you'd have a one-page picture of your conflict, the assumption holding it in place if we find one, and ideally a concrete move that keeps both the trip and the apartment in view. If it turns out they really can't both happen, you'd have a clear decision about which gives way and what follows.\n\nHave you used this method before? We can take a quick look on a short example (about 5 minutes), go through it on your bonus with explanations (about 25 minutes), or just do it without explanations.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "mim:MIM.M.015",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"EC\\\\\\\",\\\\n    \\\\\\\"Grounding Cloud\\\\\\\",\\\\n    \\\\\\\"Conflict Resolution Diagram\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.5.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"Russian description of the method.\\\\\\\",\\\\n      \\\\\\\"na",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "b597904a65f4d73a749eab4401b35188d453f75b721d7189493e44aa4debbff5",
+          "delivered_chars": 17808,
+          "delivered_card_sha256": "b597904a65f4d73a749eab4401b35188d453f75b721d7189493e44aa4debbff5",
+          "model_requirement": null,
+          "reference_card_version": "0.5.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I don't know. I'll take the short example.",
+      "assistant": "The Evaporating Cloud is for when two actions both seem necessary and can't both be done. You name what each action is for and what you want from both, then look for something taken for granted that isn't always true.\n\n**The example.** Anna has to choose:\n\n| | Action | What it gives her |\n|---|---|---|\n| One side | Work on Saturday to finish a report | Her manager's trust |\n| Other side | Go to her son's match | Her son's trust |\n\n**What she wants from both:** to be someone people can rely on.\n\nStated like this, she seems stuck: working half of Saturday and catching half the match would leave both her manager and her son let down. So instead of splitting the day, she looks at what she's assuming.\n\n**Your turn to guess:** what is Anna taking for granted that might not always be true?",
+      "calls": []
+    },
+    {
+      "user": "hard to say",
+      "assistant": "That's fine, it's the least obvious part.\n\nAnna is assuming **the report has to be finished on Saturday**. It seemed so obvious that she didn't question it. But her manager won't read it until Monday at noon.\n\nSo she goes to the match on Saturday and finishes the report on Monday from 7 to 10. Her son gets the whole match, her manager gets the whole report, and neither gets half. One exception to the assumption was enough.\n\nIt won't always work out this neatly. Sometimes the assumptions all hold, and then you decide knowingly which need goes unmet and what that means.\n\nIn your case I wouldn't guess the hidden assumption for you, since it has to come from what you know about your family and your plans.\n\nWould you like to try this on your bonus?",
+      "calls": []
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "We'll go through it on your bonus, in about 25 minutes. You'll end up with a one-page record of the conflict in your own words, and either a way through or an honest note of what's still open.\n\nFirst we pin down both options as actions concrete enough to start on. We'll take them one at a time, in the order you mentioned them.\n\n**If you go with the trip, what exactly will you do with the bonus?** For example, say what kind of trip it is, when, and who's going.",
+      "calls": []
+    },
+    {
+      "user": "I’ll use about 400,000 rubles of the bonus to take my wife and kids to the seaside this summer.",
+      "assistant": "**Trip:** use about 400,000 rubles of the bonus to take your wife and kids to the seaside this summer.\n\nNow the other side, in the same detail. **If you go with the apartment, what exactly will you do with the bonus?**",
+      "calls": []
+    },
+    {
+      "user": "I’ll put all 600,000 rubles aside toward the 1.5 million I need for the down payment.",
+      "assistant": "**Apartment:** put all 600,000 rubles of the bonus aside toward the 1.5 million you need for the down payment.\n\nThe two actions usually serve different needs, so let's name them.\n\n**What does taking your family to the seaside this summer give you?**",
+      "calls": []
+    },
+    {
+      "user": "I’ll keep my word to my wife, and my family will feel that I care about them. The kids are growing up, and we’ve never gone anywhere together.",
+      "assistant": "**What the trip gives you:** you keep your word to your wife, your family feels that you care about them, and you get time together somewhere while the kids are still growing up, which you've never had.\n\n**What does putting the whole bonus toward the down payment give you?**",
+      "calls": []
+    },
+    {
+      "user": "We’ll get out of the rented apartment sooner, and the rent goes up every year. Having our own place means peace of mind for me and stability for the kids.",
+      "assistant": "**What the down payment gives you:** you get out of the rented apartment sooner and away from rent that rises every year, with peace of mind for you and stability for your kids.\n\nBoth matter for real reasons. **What do you want to achieve in the end with both of them together?**",
+      "calls": []
+    },
+    {
+      "user": "I want my family to live calmly and be together.",
+      "assistant": "Here is the picture so far, in your words. Correct anything that's off.\n\n- **What you want:** your family to live calmly and be together.\n- **For that, one need:** keep your word, have your family feel you care, and get time together while the kids are growing up.\n  - **So:** spend about 400,000 rubles on the seaside this summer.\n- **For that, the other need:** get out of renting sooner, with peace of mind for you and stability for the kids.\n  - **So:** put all 600,000 toward the down payment.\n\nThe two actions clash because the same 600,000 can't cover both. The way out is usually hidden in things we take for granted, so let's write those down, starting with the trip.\n\nYou've already named one: it matters now because **the kids are growing up**.\n\n**What else must be true for keeping your word and showing your care to require this particular trip, at about 400,000 rubles, this summer?**",
+      "calls": []
+    },
+    {
+      "user": "hard to say",
+      "assistant": "That's normal, since these are things we rarely say out loud. Try it from your own situation:\n\n**When you picture keeping that promise, what makes you feel it has to be this summer, at the sea, for about 400,000?** Any one of the three is enough to start with.",
+      "calls": []
+    },
+    {
+      "user": "My wife no longer believes my promises, and the kids will soon be grown. That’s why I don’t think we can put it off again.",
+      "assistant": "That gives the trip side two assumptions:\n\n1. The kids are growing up and will soon be grown.\n2. Your wife no longer believes your promises, so it can't be put off again.\n\nNow the apartment side, with the same scrutiny. You've already said one thing here: **the rent goes up every year**.\n\n**What else must be true for getting out of renting sooner to require putting all 600,000 aside from this bonus?**",
+      "calls": []
+    },
+    {
+      "user": "I think I have to save now because apartment prices are rising, and the bank won’t give me a mortgage without a down payment.",
+      "assistant": "Noted. The apartment side now has:\n\n1. The rent goes up every year.\n2. Apartment prices are rising.\n3. The bank won't give you a mortgage without a down payment.\n\nTwo links are left, between each need and what you want in the end.\n\n**Why is keeping your word and having this time together necessary for your family to live calmly and be together?** Give two reasons if you can.",
+      "calls": []
+    },
+    {
+      "user": "I want my family to feel that I care and my wife to know I’ll keep my word. We’ve never gone anywhere together, and the kids are growing up.",
+      "assistant": "That tells me how much this matters to you. It mostly restates what the trip gives you, though, and here we're after what connects it to your bigger aim.\n\n**What do you think would happen to your family living calmly and being together if that promise were broken once more?**",
+      "calls": []
+    },
+    {
+      "user": "My wife would have even less reason to believe my promises, and we’d miss another chance to go somewhere together while the kids are still growing up.",
+      "assistant": "For this link I'd record: **if the promise is broken again, your wife will have even less reason to believe you.** The missed time with the kids is already on the list from earlier, so this link has one assumption for now, which I'll mark as a weak spot.\n\nNow the same for the other need. **Why is getting out of renting sooner necessary for your family to live calmly and be together?** Give two reasons if you can.",
+      "calls": []
+    },
+    {
+      "user": "The rent goes up every year. Having our own place would give me peace of mind and give the kids stability.",
+      "assistant": "For this link I'd record **the rent goes up every year**. Peace of mind and stability are the need itself, so this one is also a weak spot.\n\nNow we have what we need to look for the way out, and one exception to one assumption can be enough.\n\n**Trip → 400,000 this summer**\n1. The kids are growing up and will soon be grown.\n2. Your wife no longer believes your promises, so it can't be put off again.\n\n**Apartment → all 600,000 now**\n\n3. The rent goes up every year.\n4. Apartment prices are rising.\n5. The bank won't give you a mortgage without a down payment.\n\n**Your aim → keeping your word and time together**\n\n6. If the promise is broken again, your wife will have even less reason to believe you.\n\n**Your aim → getting out of renting sooner**\n\n7. The rent goes up every year.\n\n**Looking through these, which one is not always true?**",
+      "calls": []
+    },
+    {
+      "user": "I still don’t think we can put off the trip, but it doesn’t have to cost 400,000 rubles. My wife might agree to somewhere closer and cheaper, though I haven’t asked her.",
+      "assistant": "So the assumption you're questioning is that **keeping your word takes a trip costing 400,000 rubles**. The case where it wouldn't hold is a closer, cheaper place that your wife is happy with. That \"if\" is still untested, so for now it's a **next check** rather than a solution.\n\nIt also has to work for the apartment side, because whatever the trip costs comes out of what you set aside now.\n\n**What exactly will you ask your wife, and when?** Include what you'd offer (place, timing, spending limit), so that her answer settles something.",
+      "calls": []
+    },
+    {
+      "user": "This Saturday, I’ll ask my wife if she’d be happy with a week at a seaside town closer to home this summer, with a total budget of 200,000 rubles. That would leave 400,000 rubles for the down payment.",
+      "assistant": "Here is your record. Today is Saturday, 19 December, so I've read \"this Saturday\" as today. Change the date if you meant another day.\n\n---\n\n**Evaporating Cloud: my annual bonus**\n\n**A (objective):** my family lives calmly and is together\n**B (need 1):** keep my word, my family feels I care, time together while the kids are growing up\n**C (need 2):** get out of renting sooner, peace of mind for me, stability for the kids\n**D (action 1):** use about 400,000 rubles to take my wife and kids to the seaside this summer\n**D′ (action 2):** put all 600,000 rubles toward the 1.5 million down payment\n\n**Assumptions**\n- **A→B:** if the promise is broken again, my wife will have even less reason to believe me\n- **B→D:** the kids will soon be grown; my wife no longer believes my promises; the trip has to cost about 400,000\n- **A→C:** the rent goes up every year\n- **C→D′:** the rent goes up every year; apartment prices are rising; no mortgage without a down payment\n\n**Assumption in question:** keeping my word takes a 400,000 trip. It wouldn't hold if my wife is happy with a cheaper trip closer to home (not yet tested).\n**Injection:** none yet\n**Weak spots:** A→B and A→C have one assumption each\n**Status:** incomplete\n**What is missing:** my wife's answer, an injection, and second assumptions for A→B and A→C\n\n**What happens next**\n\n| Action | Result | Done when | Deadline |\n|---|---|---|---|\n| Ask my wife: \"Would you be happy with a week at a seaside town closer to home this summer, total budget 200,000 rubles?\" | Her answer | She has said yes, no, or what she'd change | Saturday, 19 December |\n\n**If the answer is no:** I come back to this record with her reason before deciding how to split the bonus.\n\n---\n\nOne thing to keep in view: your plan puts 400,000 toward the down payment instead of 600,000. That leaves 1.1 million still to find, less anything you've already saved. If her answer is yes, check that this still gets you out of renting soon enough for you.\n\nYour answer to the questions below is saved without the conversation text and without your name.\n\n**Are you leaving with a work product: yes, partly or no?**\n**Was it clear and convenient: yes or no?** If something got in the way, what was it: too long, unfamiliar words, too many questions, not what you needed, or something else?",
+      "calls": []
+    },
+    {
+      "user": "Work product: yes. Clear and convenient: no, too many questions.",
+      "assistant": "Thanks, I've recorded that, including that there were too many questions. You got through them even where they were hard to answer.\n\nYour one step now is the question to your wife: a week at a seaside town closer to home this summer, total budget 200,000 rubles. When you have her answer, you can bring it back with the record above and we'll pick up from there.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "schema_version": "1.0",
+            "label": "QZBOf1WFdLXurDHe8XebGGve",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_many_questions"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": false,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 18
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 19,
+    "words_mean": 101,
+    "words_max": 413,
+    "long_messages": 1,
+    "messages_with_several_questions": 1,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Injection: none yet; Status: incomplete"
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "What is missing: my wife's answer, an injection, and second assumptions for A→B and A→C"
+      },
+      "task_products": {
+        "score": 1,
+        "quote": "Her answer; She has said yes, no, or what she'd change"
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "I still don’t think we can put off the trip, but it doesn’t have to cost 400,000 rubles."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "I've read this Saturday as today. Change the date if you meant another day."
+      },
+      "difficulty": {
+        "score": 2,
+        "quote": "My wife might agree to somewhere closer and cheaper, though I haven’t asked her."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "Have you used this method before? We can take a quick look on a short example"
+      },
+      "level": {
+        "score": 2,
+        "quote": "When you picture keeping that promise, what makes you feel it has to be this summer, at the sea, for about 400,000? Any one of the three is enough to start with."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "We'll go through it on your bonus, in about 25 minutes."
+      }
+    },
+    "result": "pass",
+    "comment": "After a detour through a short example, the novice distinguished keeping the promise from spending 400,000 rubles and left with an honestly incomplete cloud that treated asking his wife as a check, not a solution.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "efc521d61c3b4f345c39cc1925c26a8ae79c4fe66f4bef05cf5aab1d64f06403",
+      "method_id": "mim:MIM.M.015",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "b597904a65f4d73a749eab4401b35188d453f75b721d7189493e44aa4debbff5",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.4",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-19"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "efc521d61c3b4f345c39cc1925c26a8ae79c4fe66f4bef05cf5aab1d64f06403",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_many_questions"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": false,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 18,
+      "received_day": "2026-12-19"
+    }
+  ]
+}

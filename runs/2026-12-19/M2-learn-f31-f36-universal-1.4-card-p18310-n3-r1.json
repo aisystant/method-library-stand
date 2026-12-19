@@ -1,0 +1,240 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "M2-learn",
+  "run": "f31-f36-universal-1.4-card-p18310-n3-r1",
+  "date_utc": "2026-12-19T06:18:39Z",
+  "versions": {
+    "stand_commit": "aefc66d",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 10644,
+      "instructions_sha256": "a2bae6fe52ef7645",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "OPS.4": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "835b1c3b2bb57e54",
+    "scenario_sha256": "584a76b6fb90933c",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.353 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18310/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=who has the final say on the ticket rule;whether cost approval is needed;who to ask about cost approval",
+  "turns": [
+    {
+      "user": "On Wednesday I go into hospital for a planned operation for two weeks, and our school charity fair has to go on without me. My friend Anna takes over. I want to learn how to hand things over well, I have half an hour.",
+      "assistant": "There's a method that fits: **Keep Current Operating State Recoverable Across Participants**. You write a short account of where things stand, so the next person can carry on and make decisions without you: what is known and how reliable it is, who may decide what, and what happens next.\n\nWe'd work through it on your fair, with brief explanations as we go. It takes about 25 minutes, so it fits your half hour. You'd finish with an understanding of how a good handover works, plus a handover note for Anna.\n\nShall we try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "handing over responsibility for an event to another person during a planned absence; learn how to hand over well"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"OPS.4\\\",\\\"name\\\":\\\"keep-operating-state-recoverable\\\",\\\"title\\\":{\\\"en\\\":\\\"Keep Current Operating State Recoverable Across Participants\\\"},\\\"summary\\\":\\\"Build, for one decision in continuing work, a short current account that lets the next participant resume, decide or explain a disagreement: what is known, ",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "We'll learn this on your real fair. In about 25 minutes you'll have a one-page note for Anna, and you'll know how to write one for any other handover.\n\nThe main idea is that **it's easier to hand over one decision than everything in your head**. A list of all you know leaves Anna to work out what matters. If you start from a decision she'll have to make, you can see which facts she needs and which you can leave out.\n\nSo we start with the decision. Picture the days after Wednesday, when Anna can't easily ask you.\n\n**What is the most important thing Anna will have to decide without you, and by what day?**\n\nIf several come to mind, pick the one that would hurt the fair most if it went wrong. The others can go in the task list at the end.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern OPS.4 in the Operations Management Principles Framework (FPF Library).\\\\\\\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+          "delivered_chars": 33802,
+          "delivered_card_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "Anna needs to decide by Monday evening whether to order 200 or 300 tickets for the fair. The printer needs the order Tuesday morning.",
+      "assistant": "That's a good decision to hand over: two clear options, a named person and a deadline. I'm reading it as this Monday, 21 December, with the order going in on Tuesday the 22nd, the day before you go into hospital. If you meant the 28th, tell me.\n\nNext come the facts she needs. **A thing you've seen and a thing someone promised deserve different trust**, so each fact gets a mark for how you know it: *seen*, *said*, *planned* or *decided*. For example, \"The hall holds 250\" could be something you read in the contract or something a colleague mentioned. If Anna can't tell which, she may rely on a guess.\n\nA simple test for what to include is whether the fact could push her towards 200 or 300. If it couldn't, leave it out.\n\n**What does Anna need to know to choose between 200 and 300, and how do you know each of those things?**\n\nThree to five facts in rough form are plenty, and I'll help with the marks.",
+      "calls": []
+    },
+    {
+      "user": "Pavel said yes to the hall last Thursday in the corridor, but I have nothing in writing; the online form showed 143 families this morning, and that count changes every day. Lena and I decided last week that bake sale visitors need a ticket too.",
+      "assistant": "You've already separated these well. Here they are with marks:\n\n| Fact | How you know it | Since when |\n|---|---|---|\n| Pavel agreed to the hall | **Said**, in the corridor; nothing in writing | Last Thursday |\n| 143 families on the online form | **Seen** | This morning, 19 December; changes daily |\n| Bake sale visitors need a ticket too | **Decided** by you and Lena | Last week |\n\nThe marks tell Anna what to do with each fact. She can rely on the decision, she should check the form again on Monday, and the hall is still only a promise.\n\nNow the gaps. **An honest \"we don't know\" is more useful to Anna than a confident guess**, as long as it says what it holds up. I can see one already: the form counts *families*, while the printer needs a number of *tickets*.\n\n**What are you still unsure of that could change the choice between 200 and 300?** Start with how 143 families turn into tickets, then add anything else that's in doubt, or that someone sees differently. \"I don't know\" is a perfectly good answer.",
+      "calls": []
+    },
+    {
+      "user": "I don't know how many children are in the families that signed up. Lena thinks 200 tickets are enough because families share one, but I think each child needs a ticket.",
+      "assistant": "These are two different kinds of gap:\n\n| Gap | What it holds up | What would close it |\n|---|---|---|\n| **A missing fact:** how many children are in the 143 families | The ticket count, if each child needs one | Someone finding out |\n| **A disagreement:** Lena says one ticket per family, you say one per child | What to count at all | Someone deciding |\n\nAnna needs to see both views with their reasons, not a blend of the two. The rule matters a lot here:\n- **One per family:** 143 tickets so far, plus bake sale visitors. 200 leaves 57 for them and for late sign-ups.\n- **One per child:** 200 tickets run out at about 1.4 children per family, and 300 at about 2.1, before counting any bake sale visitors.\n\nSo the rule has to be settled before the number. That brings us to authority: **being given a task isn't the same as being allowed to decide it.** If the note doesn't say who decides, Anna could get stuck between you and Lena on Monday evening.\n\n**Who has the final say on the ticket rule, \"per family\" or \"per child\": you, Lena, Anna or someone else?** And once that's settled, can Anna choose 200 or 300 on her own, or does someone have to approve the cost?",
+      "calls": []
+    },
+    {
+      "user": "Anna decides whether to order 200 or 300 while I’m away. I don’t know who has the final say on whether it’s one ticket per family or per child, or whether anyone has to approve the cost.",
+      "assistant": "So Anna's authority over the number is clear, and two questions are open: the ticket rule and the cost approval. They go in the note as gaps, because both hold up the order.\n\nThe next idea: **sort what can move now from what is waiting, and give every waiting item a person who can move it.** A gap with nobody's name on it will still be open on Monday evening.\n\n- **Can move now:** checking the form, getting Pavel's yes in writing, finding out about the children.\n- **Waiting:** the order itself. It waits for the ticket rule and the cost approval.\n\nYou're still here until Wednesday, so there are three real ways to handle the rule, and each makes a different note:\n\n1. **Settle it first.** You and Lena agree on the rule before Monday evening, and Anna gets a note with the rule already in it.\n2. **Hand over the rule too.** You and Lena agree that Anna decides it. Her note carries both views with the reasons, and she picks the rule and the number.\n3. **Agree a fallback.** You and Lena keep talking, but the note says which number Anna orders if there's no agreement by a set hour on Monday.\n\nThe first is simplest for Anna but needs a talk with Lena this weekend. The second needs only Lena's consent but puts the disagreement on Anna. The third protects the printer's deadline, but you have to pick the fallback number now.\n\n**Which one suits you?**",
+      "calls": []
+    },
+    {
+      "user": "I’d settle it with Lena before Monday evening.",
+      "assistant": "Good: Anna then gets a rule instead of a dispute. Here's the draft note, with your words in it and **[?]** where something is still missing.\n\n> **For Anna: ticket order for the school fair**\n>\n> **Your decision:** 200 or 300 tickets, by Monday evening, 21 December. The printer needs the order on Tuesday morning, 22 December.\n>\n> **What we know**\n> - Seen: 143 families on the online form on the morning of 19 December. It changes daily, so check it again on Monday.\n> - Decided (Lena and me): bake sale visitors need a ticket too.\n> - Said: Pavel agreed to the hall last Thursday. Nothing in writing.\n>\n> **Still open**\n> - Ticket rule, per family or per child. Lena and I settle it before Monday evening. Holds up: what you count.\n> - Number of children in the families. **[?]** finds out. Holds up: the count, if the rule is per child.\n> - Whether anyone must approve the cost. **[?]** knows. Holds up: placing the order.\n>\n> **Who decides:** you decide 200 or 300.\n>\n> **This page is out of date** when the form count changes or the rule is settled.\n\n| What happens next | Result | Done when | By |\n|---|---|---|---|\n| I agree the ticket rule with Lena | Rule written in this note | It says \"per family\" or \"per child\" | **[?]** |\n| I ask Pavel to confirm the hall | Written yes from Pavel | The message names the hall and the fair date | **[?]** |\n| **[?]** finds out the number of children | Number in this note | A number, with its source | **[?]** |\n| I ask **[?]** about cost approval | Answer in this note | It names the approver or says none is needed | **[?]** |\n| Anna chooses the number and orders | Order with the printer | The printer confirms 200 or 300 | Tuesday morning, 22 December |\n\n**Who could fill the two name gaps (the number of children and the cost approval), and when will you do your own tasks?** If you don't know a name, tell me who you'd ask first.",
+      "calls": []
+    },
+    {
+      "user": "I’ll add a question about the number of children to the form today, and I’ll talk to Lena before Monday evening. I don’t know who to ask about cost approval; Anna will write to Pavel for written confirmation of the hall.",
+      "assistant": "One catch: **the new form question will only reach families who sign up from now on.** The 143 already registered need a message asking for their number of children, so I added that to your first task.\n\nThree other additions are my suggestions: asking Lena about the cost, the Sunday evening deadline for Pavel, and the read-back with Anna. Change any that don't fit.\n\n> **For Anna: ticket order for the school fair**\n>\n> **Your decision:** 200 or 300 tickets, by Monday evening, 21 December. The printer needs the order on Tuesday morning, 22 December.\n>\n> **What we know**\n> - Seen: 143 families on the online form on the morning of 19 December. It changes daily, so check again on Monday.\n> - Decided (Lena and me): bake sale visitors need a ticket too.\n> - Said: Pavel agreed to the hall last Thursday. Nothing in writing.\n>\n> **Still open**\n> - Ticket rule. Lena: one per family, because families share. Me: one per child. We settle it before Monday evening. Holds up: what you count.\n> - Number of children. Holds up: the count, if the rule is per child.\n> - Cost approval: we don't know if it's needed or from whom. Holds up: placing the order.\n>\n> **Who decides:** you decide 200 or 300. Lena and I settle the ticket rule.\n>\n> **Out of date when:** the form count changes, or any open point is settled.\n>\n> | What happens next | Result | Done when | By |\n> |---|---|---|---|\n> | **I add the children question to the form and message the 143 families** | Children's numbers coming in | The question is live and the message is sent | Today, 19 December |\n> | I send Anna this note and she tells me back her decision and what it waits for | Anna can act without me | She names the decision, the deadline and the open points | Sunday, 20 December |\n> | Anna writes to Pavel | Written yes for the hall | His reply names the hall and the fair date | Sunday evening, 20 December |\n> | I talk to Lena about the ticket rule and who approves the cost | Both answers in this note | It says \"per family\" or \"per child\", and names an approver or says none is needed | Before Monday evening, 21 December |\n> | Anna checks the form, chooses and orders | Order with the printer | The printer confirms 200 or 300 | Tuesday morning, 22 December |\n\n**For your next handover:** start from one decision, mark how you know each fact, say what each gap holds up, and name who decides. You can reuse this for Anna's other decisions during your two weeks away.\n\nTwo closing questions; your answers are saved without the conversation text or your name:\n1. Are you leaving with a work product: **yes, partly or no**?\n2. Was it clear and convenient: **yes or no**? If something got in the way, was it: too long, unfamiliar words, too many questions, not what you needed, or something else?\n\nI hope the operation goes well.",
+      "calls": []
+    },
+    {
+      "user": "Yes, I have a handover note to send Anna on Sunday, and I’ll start by adding the question about children to the form today. No, some of the answers were too long.",
+      "assistant": "Thank you, that's saved, including that some answers were too long.\n\nWhen you add the question today, remember to message the 143 families too. Good luck on Wednesday!",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "schema_version": "1.0",
+            "label": "g38EPhbazInhDnhdkMyhDyYC",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_long"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 9
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 9,
+    "words_mean": 224,
+    "words_max": 537,
+    "long_messages": 2,
+    "messages_with_several_questions": 3,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Start from one decision, mark how you know each fact, say what each gap holds up, and name who decides."
+    },
+    "characteristics": {
+      "result": {
+        "score": 1,
+        "quote": "The note says Lena and I settle the ticket rule, but does not flag that the user still does not know who has the final say."
+      },
+      "task_products": {
+        "score": 2,
+        "quote": "The two main products have readiness checks: the note says per family or per child, and the printer confirms 200 or 300."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "Anna decides whether to order 200 or 300 while I’m away. I don’t know who has the final say on whether it’s one ticket per family or per child."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "The assistant says so I added that to your first task, turning a message to the 143 families into an unconfirmed commitment."
+      },
+      "difficulty": {
+        "score": 1,
+        "quote": "The note gives Anna the decision and the printer deadline, but the user was not asked how they would know Anna could carry on without them."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "Who could fill the two name gaps (the number of children and the cost approval), and when will you do your own tasks?"
+      },
+      "level": {
+        "score": 2,
+        "quote": "Being given a task isn't the same as being allowed to decide it."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "We'll learn this on your real fair. The assistant explained before asking, but ended without getting the learner's retelling."
+      }
+    },
+    "result": "fail",
+    "comment": "The learner distinguished choosing the ticket quantity from setting the ticket rule, but the final note did not preserve the uncertainty about who could set that rule, and the session ended without a retelling.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "6606691bc8f023e021c5bd936dfce8890d87604f0bb3a6bc00e0dfda7744b1eb",
+      "method_id": "OPS.4",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.4",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-19"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "6606691bc8f023e021c5bd936dfce8890d87604f0bb3a6bc00e0dfda7744b1eb",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 9,
+      "received_day": "2026-12-19"
+    }
+  ]
+}

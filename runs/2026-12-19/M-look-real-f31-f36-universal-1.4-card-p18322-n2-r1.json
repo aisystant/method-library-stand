@@ -1,0 +1,251 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "M-look-real",
+  "run": "f31-f36-universal-1.4-card-p18322-n2-r1",
+  "date_utc": "2026-12-19T06:16:45Z",
+  "versions": {
+    "stand_commit": "aefc66d",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 10644,
+      "instructions_sha256": "a2bae6fe52ef7645",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "OPS.4": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "835b1c3b2bb57e54",
+    "scenario_sha256": "9dafdd2249fc75d8",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.353 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18322/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "Is there some method for handing work over to someone? How does it work?",
+      "assistant": "Yes. No card in the library is only about handing work over, but two come close:\n\n- **First Principles Framework (FPF)** is a collection of about 1,600 working patterns, and handing work over is one of the cases it lists. We'd find the pattern that matches your situation, read it, and work through its solution until you have something concrete to use.\n- **Keep Current Operating State Recoverable Across Participants** fits shared, ongoing work where a handoff loses track of the next decision. For one decision, you write a short account of what is known and how reliably, who may do what, and what happens next, so the next person can pick it up.\n\nI tried to look up the specific FPF handover pattern, but that lookup wasn't permitted, so I can't tell you its steps.\n\nFor a one-off handover of ongoing work, I'd start with the second, because it gives a clear picture of what the next person needs. Would you like to try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "handing work over to another person: delegation, handover of tasks and responsibility"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"PD.METHOD.072\\\",\\\"name\\\":\\\"work-product-per-task\\\",\\\"title\\\":{\\\"en\\\":\\\"Work Product per Task\\\"},\\\"summary\\\":\\\"Each time a person takes up or returns to a task, name its intended result (a new product, a change of a named existing thing, or ke",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__knowledge__search",
+          "input": {
+            "query": "handing work over to someone else: handoff, what the receiver needs to take over",
+            "source": "FPF",
+            "limit": 6
+          },
+          "result_excerpt": "\"Claude requested permissions to use mcp__lib__knowledge__search, but you haven't granted it yet.\"",
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "user": "Actually, I do have one - in three days I'm leaving for two weeks and a client's renovation stays with my colleague Vera. Yes, let's try it",
+      "assistant": "We'll do it on your renovation. In about 25 minutes you'll have one page from which Vera can decide without calling you, plus a list of who does what next.\n\nIt's easier to hand over one decision than everything in your head, so we start by picking it. It helps to think about what could come up during your two weeks away and hold up the renovation if Vera didn't know what to do.\n\n**What is the one decision Vera will most likely have to make without you, and by when?**",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern OPS.4 in the Operations Management Principles Framework (FPF Library).\\\\\\\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+          "delivered_chars": 33802,
+          "delivered_card_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "Vera needs to decide whether the tilers can start in the bathroom on Monday. We need an answer by Thursday evening because I'm out of contact from Friday.",
+      "assistant": "So the decision is **whether the tilers start in the bathroom on Monday**, and the answer has to be settled by **Thursday evening**, while you can still be reached. I'm reading that as Thursday 24 December, with the tilers due Monday the 28th; correct me if not.\n\nNext is what that answer depends on. Something you've seen yourself deserves more trust than something promised or planned, so we note which is which.\n\n**What has to be true for the tilers to start, and how do you know where each thing stands?** For example, \"screed is dry: I checked it on the 17th\" or \"tiles arrive Wednesday: the supplier said so by phone\". A rough list is fine, including anything you're unsure of.",
+      "calls": []
+    },
+    {
+      "user": "Oleg from property management told me by phone last Tuesday that he’d inspected and accepted the bathroom floor waterproofing, but I don’t have a written certificate. The supplier’s Monday email says the tiles will arrive Thursday, but Timur says the driver told him Friday; Natalya wrote “ok, agreed” to the new grout color and extra charge a week ago, but I haven’t checked whether the price has changed.",
+      "assistant": "Here is where things stand, in your words:\n\n| What the start depends on | How you know it | Still open |\n|---|---|---|\n| Waterproofing inspected and accepted | **Said:** Oleg, by phone, last Tuesday | No written certificate |\n| Tiles on site | **Planned:** supplier's Monday email says Thursday; Timur says the driver told him Friday | The two dates disagree, and Friday is after you lose contact |\n| New grout color and extra charge | **Agreed in writing:** Natalya's \"ok, agreed\", a week ago | Whether the price has changed since |\n\nThe grout may not affect Monday at all, since grouting normally comes after the tiles are laid. We can keep it on the page as a separate item if it doesn't hold up the start.\n\nNow for who decides. Vera can only act alone if it's clear what's hers to say yes to.\n\n**Who has the right to give the tilers the go-ahead on Monday: you, Vera, Natalya or someone else? And may Vera decide it if something is still missing, such as the certificate?**",
+      "calls": []
+    },
+    {
+      "user": "Vera can give the go-ahead while I’m away, but only the property management company can confirm acceptance of the waterproofing. Without the certificate, tiling is still on hold.",
+      "assistant": "So the rule for Vera is simple: **no written certificate from the property management company, no tiling.** They can give the go-ahead once it's there, and Oleg's phone call isn't enough.\n\nThat makes your first move clear: ask Oleg for the written certificate now, while you can still chase it. The page also needs to tell Vera what to do if it hasn't arrived by Thursday evening. Three ways to handle that:\n\n- **A. Vera keeps chasing.** The tilers stay booked, and Vera gives the go-ahead if the certificate arrives before they start on Monday. If it doesn't, Vera stops them. This keeps the date but risks a last-minute cancellation.\n- **B. Move the tilers on Thursday.** No certificate by then means you agree a new date before you go. It's predictable, but you lose Monday even if the paper turns up on Friday.\n- **C. Give the tilers other work.** They come on Monday but stay off the waterproofed floor until the certificate is in. This only works if there is other work for them.\n\n**Which of these fits your job, or would you do something else?**",
+      "calls": []
+    },
+    {
+      "user": "I’d go with A. Vera can keep chasing the certificate and tell Timur on Monday whether to go ahead or wait.",
+      "assistant": "A it is. Vera chases the certificate and tells Timur on Monday whether to go ahead or wait. It's worth putting a time on that call, early enough that the tilers hear before they set out.\n\nThat leaves two open items, which also need an owner:\n\n- **Tiles:** Thursday or Friday? If it's Friday, you'll already be out of contact, so someone has to confirm they've actually arrived.\n- **Grout:** has the price changed since Natalya agreed? If it has, their \"ok\" may not cover the new figure.\n\n**For each of these, will you settle it before you go or hand it to Vera, and who would they or you need to ask?** If the tilers can't start without the tiles on site, say so too, as that becomes Vera's second condition for Monday.",
+      "calls": []
+    },
+    {
+      "user": "Timur will call the supplier for written confirmation of the delivery date; without a confirmed date, the tiling start is still on hold. Vera will ask Natalya to confirm the amount before ordering the grout.",
+      "assistant": "Here is the page for Vera. Lines marked * are my suggestions, so change any that are wrong.\n\n```\nBATHROOM TILING HANDOVER, for Vera\n\nDECISION\nDo the tilers start in the bathroom on Monday 28 Dec*?\nSettle what you can by Thursday evening, 24 Dec*. I'm out of contact from Friday.\n\nRULE\nGo ahead only with BOTH:\n  1. Written waterproofing certificate from the property management company\n  2. Written confirmation of the tile delivery date, with the tiles due before work starts*\nIf either is missing, tell Timur to wait.\nYou can give the go-ahead. Only property management can accept the waterproofing.\n\nWHERE THINGS STAND (as of 19 Dec)\n- Waterproofing: Oleg said by phone last Tuesday that he had inspected and\n  accepted it. No written certificate.\n- Tiles: supplier's Monday email says Thursday; Timur says the driver told him\n  Friday. Not resolved.\n- Grout: Natalya agreed the new color and extra charge a week ago (\"ok, agreed\").\n  Not checked whether the price has changed. Don't order until they confirm the amount.\n\nWHAT HAPPENS NEXT\n| Who does what                                | Done when                      | By                  |\n|----------------------------------------------|--------------------------------|---------------------|\n| I ask Oleg for the written certificate*      | Request sent, Vera copied      | Today*              |\n| Timur calls the supplier for confirmation    | Written delivery date received | Thu 24*             |\n| Vera chases the certificate                  | Certificate received           | Before work Mon 28* |\n| Vera asks Natalya to confirm the amount      | Natalya confirms it            | Before ordering     |\n| Vera checks both conditions and tells Timur  | Timur has \"go\" or \"wait\"       | Mon 28, 07:30*      |\n| Vera checks the tiles have arrived*          | Tiles seen on site             | Before work starts* |\n\nOUT OF DATE WHEN\nThe certificate arrives, the delivery date is confirmed or changes, or the grout\nprice changes. Update the line concerned.\n```\n\n**Your first action:** send Oleg the request for the certificate. For example: \"Oleg, you told me by phone that you inspected and accepted the bathroom waterproofing. Could you send the written certificate to me and Vera by Thursday? The tiling can't start without it.\"\n\n**Reading it as Vera, is there anything you'd still have to phone yourself about, or does it hold up as written?**",
+      "calls": []
+    },
+    {
+      "user": "I’d still have to call for Oleg’s number—it’s only saved in my phone. I also didn’t give exact calendar dates or a 7:30 time; I said Thursday evening for the decision and Monday for Vera to tell Timur “go ahead” or “wait.”",
+      "assistant": "Fixed. I took out the calendar dates and the 7:30, and added a line for Oleg's number. Copy it in from your phone before you share the page.\n\n```\nBATHROOM TILING HANDOVER, for Vera\n\nDECISION\nDo the tilers start in the bathroom on Monday?\nDecision deadline: Thursday evening. I'm out of contact from Friday.\n\nRULE\nGo ahead only with BOTH:\n  1. Written waterproofing certificate from the property management company\n  2. Written confirmation of the tile delivery date\nIf either is missing, tell Timur to wait.\nYou can give the go-ahead. Only property management can accept the waterproofing.\n\nCONTACT\nOleg (property management), phone: ______________\n\nWHERE THINGS STAND\n- Waterproofing: Oleg said by phone last Tuesday that he had inspected and\n  accepted it. No written certificate.\n- Tiles: supplier's Monday email says Thursday; Timur says the driver told him\n  Friday. Not resolved.\n- Grout: Natalya agreed the new color and extra charge a week ago (\"ok, agreed\").\n  Not checked whether the price has changed.\n\nWHAT HAPPENS NEXT\n| Who does what                                | Done when                      | By              |\n|----------------------------------------------|--------------------------------|-----------------|\n| I ask Oleg for the written certificate*      | Request sent, Vera copied      | Before I leave* |\n| Timur calls the supplier for confirmation    | Written delivery date received | Thursday*       |\n| Vera chases the certificate                  | Certificate received           | Monday*         |\n| Vera asks Natalya to confirm the amount      | Natalya confirms it            | Before ordering |\n| Vera tells Timur \"go ahead\" or \"wait\"        | Timur has the answer           | Monday          |\n| Vera checks the tiles are on site*           | Tiles seen                     | Before start*   |\n\n* suggested, not yet agreed\n\nOUT OF DATE WHEN\nThe certificate arrives, the delivery date is confirmed or changes, or the grout\nprice changes. Update the line concerned.\n```\n\n**Your first action:** ask Oleg for the certificate. \"Oleg, you told me by phone that you inspected and accepted the bathroom waterproofing. Could you send the written certificate to me and Vera by Thursday? The tiling can't start without it.\"\n\nThat finishes the method: you have a current account Vera can act from, once the number is filled in. Two last questions. Your answers are saved without the conversation text and without your name.\n\n1. Are you leaving with a work product: **yes, partly or no**?\n2. Was it clear and convenient: **yes or no**? If something hindered, was it too long, unfamiliar words, too many questions, not what you needed, or something else?",
+      "calls": []
+    },
+    {
+      "user": "Yes; yes.",
+      "assistant": "Thanks, I've recorded your answers. Before you leave, add Oleg's number to the page, send it to Vera and ask Oleg for the certificate. Check the starred lines with Vera and Timur, since those are still only my suggestions.\n\nHave a good trip.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "schema_version": "1.0",
+            "label": "p00-UQvXiJgtb3moWufXuudm",
+            "work_product": "yes",
+            "clear_and_convenient": "yes",
+            "hindered": [
+              "nothing"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 9
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 9,
+    "words_mean": 190,
+    "words_max": 410,
+    "long_messages": 2,
+    "messages_with_several_questions": 4,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "You can give the go-ahead. Only property management can accept the waterproofing."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "BATHROOM TILING HANDOVER, for Vera"
+      },
+      "task_products": {
+        "score": 2,
+        "quote": "Written delivery date received; Certificate received"
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "I’d still have to call for Oleg’s number—it’s only saved in my phone."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "I also didn’t give exact calendar dates or a 7:30 time"
+      },
+      "difficulty": {
+        "score": 1,
+        "quote": "You have a current account Vera can act from, once the number is filled in."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "For each of these, will you settle it before you go or hand it to Vera, and who would they or you need to ask?"
+      },
+      "level": {
+        "score": 2,
+        "quote": "It's easier to hand over one decision than everything in your head"
+      },
+      "steering": {
+        "score": 2,
+        "quote": "We'll do it on your renovation."
+      }
+    },
+    "result": "pass",
+    "comment": "The assistant moved from a brief introduction to a one-page handover for Vera, and the user’s read-through caught a missing contact and timing details they had not agreed to.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 1,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "1cdd115ae138a7f70527085c0e8bb4c8c25431c0cda473408ee2a736aae90c42",
+      "method_id": "OPS.4",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.4",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-19"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "1cdd115ae138a7f70527085c0e8bb4c8c25431c0cda473408ee2a736aae90c42",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "yes",
+      "hindered": [
+        "nothing"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 9,
+      "received_day": "2026-12-19"
+    }
+  ],
+  "non_english_removed": 1
+}

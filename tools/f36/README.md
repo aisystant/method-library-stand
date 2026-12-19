@@ -29,3 +29,22 @@ Round 4 by case, of 8: look 6, look with a real case 8, change of method 6, hard
 - "Live server now" ran with the released cards, "author" arms with a new translation of the cloud; the arms differ in text as well as in hints.
 - Minutes are not measured; modes are judged by messages.
 - M2-learn and M2-stay had past calendar dates in round 3; removed before round 4.
+
+## Second version: measures after the pilot's review, 19 December
+
+The pilot (author of the methods) rated six conversations; the first evaluator agreed on two. Its numbers above do not show benefit to a person. Changed since:
+
+- **Evaluator**: helped, report, next_products, false_choice, whole_matter, together, facts, ease, steering. On the same six conversations it agrees on about five, but the expectations of three of them were updated with the pilot's remarks, so this is not an independent check.
+- **Hints 2.x**: the assistant may call a choice false and ask "why not both?"; learning happens while doing; the session ends with a "Work session report"; a handover covers all matters.
+- **Stories R-***: invented people in situations of the kind heard at program meetings; R-real is the control where the choice is real.
+
+**Delivery defect found.** Claude Code 2.1.353 shows the model only the first 4096 characters of a server's instructions (the live ones have 15934). In rounds 1 to 7 the universal part was mostly cut off, so those rounds do not test it. From 2.1 on it is delivered inside the `read` result (section "How to lead" of the card drafts; `../f36-in-read-*.json` leaves a pointer in the instructions).
+
+| round | hints | stories | new | live server now |
+|---|---|---|---|---|
+| 8 | 2.1 in read | 9 R-*, one run each, Opus | 3/9 | 2/9 |
+| 9 | 2.2 in read | 9 R-*, two runs each, Opus | 10/18 | not run |
+
+Round 9 by method actually opened: Evaporating Cloud 8/10, curious person 1/2, the other three stories 1/6. In those six conversations the assistant never opened OPS.4 or E.13: for the conference it took the general FPF entry, for the shift it did not search. The next bottleneck is the choice of the method, not the leading.
+
+Limits: one or two runs per cell; hints 2.1 and 2.2 were tuned on these same stories; Opus only; person and evaluator are one model. R-tasks and the first facts line of R-evening were reworded after round 9.
