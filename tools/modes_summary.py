@@ -8,14 +8,16 @@ import re
 import sys
 from pathlib import Path
 
-KEYS = ("result", "task_products", "understanding", "own_words", "difficulty", "attention", "level", "steering")
+KEYS = (
+    "helped", "report", "next_products", "false_choice", "whole_matter",
+    "together", "facts", "ease", "steering")
 
 
 def load(ports_file, run_dirs):
     arms = dict(line.split() for line in Path(ports_file).read_text().splitlines() if line.strip())
     rows = []
     for folder in run_dirs:
-        for path in sorted(Path(folder).glob("M*-p*-n*.json")):
+        for path in sorted(Path(folder).glob("[MR]*-p*-n*.json")):
             port = re.search(r"-p(\d+)-n", path.name).group(1)
             record = json.loads(path.read_text())
             if port in arms and "verdict" in record:

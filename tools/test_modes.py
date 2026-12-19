@@ -17,7 +17,7 @@ def verdict(result="pass", floor="met", **scores):
 
 class ModesPassRule(unittest.TestCase):
     def test_full_result_passes_with_null_and_one(self):
-        self.assertIsNone(rs.quality_verdict_problem(verdict(difficulty=None, attention=1)))
+        self.assertIsNone(rs.quality_verdict_problem(verdict(whole_matter=None, ease=1)))
 
     def test_any_zero_cannot_pass(self):
         self.assertIn("contradicts the pass rule", rs.quality_verdict_problem(verdict(steering=0)))
@@ -25,7 +25,7 @@ class ModesPassRule(unittest.TestCase):
     def test_partial_result_or_substituted_method_cannot_pass(self):
         self.assertIn("contradicts", rs.quality_verdict_problem(verdict(result="pass", floor="violated")))
         partial = verdict()
-        partial["characteristics"]["result"]["score"] = 1
+        partial["characteristics"]["helped"]["score"] = 1
         self.assertIn("contradicts", rs.quality_verdict_problem(partial))
 
     def test_quality_keys_are_rejected(self):
