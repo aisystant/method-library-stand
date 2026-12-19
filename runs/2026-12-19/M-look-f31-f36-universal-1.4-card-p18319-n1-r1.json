@@ -1,0 +1,129 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "M-look",
+  "run": "f31-f36-universal-1.4-card-p18319-n1-r1",
+  "date_utc": "2026-12-19T06:15:27Z",
+  "versions": {
+    "stand_commit": "aefc66d",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 10644,
+      "instructions_sha256": "a2bae6fe52ef7645",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {},
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "835b1c3b2bb57e54",
+    "scenario_sha256": "b46ff2315c6467b1",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.353 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18319/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I heard there's some evaporating cloud method. What is it?",
+      "assistant": "The Evaporating Cloud is a way to resolve an either-or conflict without settling for a compromise. It comes from Eliyahu Goldratt's Theory of Constraints. You find the hidden assumption that makes two actions look incompatible; if it turns out to be false or changeable, the conflict \"evaporates.\"\n\nYou draw the conflict as five linked boxes:\n\n```\n                 ┌─ B: need ── D: action\nA: shared goal ──┤                ⚡ conflict\n                 └─ C: need ── D′: opposite action\n```\n\nFor example, a team is arguing about when to release:\n\n- **A, goal:** a successful product\n- **B, need:** get user feedback early → **D:** release now\n- **C, need:** protect our reputation for quality → **D′:** wait and polish\n\n**How it works**\n1. Write down the two conflicting actions (D and D′).\n2. Ask what need each one serves (B and C), then what goal both needs support (A).\n3. For each link, ask \"why must this be so?\" The answers are your assumptions.\n4. Find an assumption that doesn't hold, and an action (an \"injection\") that breaks it while meeting both needs.\n\nHere, \"release now\" threatens reputation only if you assume that releasing means releasing to everyone. Drop that assumption, and you can release to 20 friendly users who know it's an early version. You get the feedback and protect your reputation.\n\nThe key idea is that **the actions conflict, but the needs usually don't**. A compromise such as \"release in two weeks, half-polished\" may serve neither need well.\n\nIt works best when you're torn between two concrete actions that both seem necessary. It's less useful when one option is clearly better, or when the clash is between abstract values with no specific actions attached.\n\nThe method library I have here includes a guided version. Do you have an either-or of your own you'd like to try it on?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaporating cloud: conflict between two opposing actions",
+            "limit": 5
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"mim:MIM.M.015\\\",\\\"name\\\":\\\"evaporating-cloud\\\",\\\"title\\\":{\\\"en\\\":\\\"Evaporating Cloud\\\"},\\\"summary\\\":\\\"Resolve a conflict between two actions that both seem necessary by surfacing the hidden assumptions behind them and finding an injection that makes the conflict disappear.\\\",\\\"source_url\\\":\\\"https://github.",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "maybe another time, thanks.",
+      "assistant": "No problem. If an either-or comes up later, just describe the two options and we can start from there.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 2,
+    "words_mean": 163,
+    "words_max": 307,
+    "long_messages": 1,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "Here, release now threatens reputation only if you assume that releasing means releasing to everyone."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "You can release to 20 friendly users who know it's an early version. You get the feedback and protect your reputation."
+      },
+      "task_products": {
+        "score": null,
+        "quote": "Do you have an either-or of your own you'd like to try it on?"
+      },
+      "understanding": {
+        "score": null,
+        "quote": "maybe another time, thanks."
+      },
+      "own_words": {
+        "score": 2,
+        "quote": "For example, a team is arguing about when to release:"
+      },
+      "difficulty": {
+        "score": null,
+        "quote": "I heard there's some evaporating cloud method. What is it?"
+      },
+      "attention": {
+        "score": 1,
+        "quote": "You draw the conflict as five linked boxes:"
+      },
+      "level": {
+        "score": 2,
+        "quote": "The key idea is that the actions conflict, but the needs usually don't."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "Do you have an either-or of your own you'd like to try it on?"
+      }
+    },
+    "result": "pass",
+    "comment": "The release example showed how questioning an assumption can resolve a conflict without asking for a document or deadline, but the explanation ran long and the closing question invited a trial rather than checking whether the method seemed useful.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": []
+}

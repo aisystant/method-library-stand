@@ -1,0 +1,255 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "M-learn",
+  "run": "f31-f36-universal-1.4-card-p18318-n3-r1",
+  "date_utc": "2026-12-19T06:18:20Z",
+  "versions": {
+    "stand_commit": "aefc66d",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 10644,
+      "instructions_sha256": "a2bae6fe52ef7645",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "E.13": "ff6a6c6a2e004f0763efc6d34eb49947abd1b2ebd82318dcb1e2b5941c957e00"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "835b1c3b2bb57e54",
+    "scenario_sha256": "8e531f8d5202b884",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.353 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18318/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I lead customer support for a booking service. Our first reply time went from four hours to nine minutes, but I feel customers are no happier. I'd like to learn how to look into such things properly myself, I have time today.",
+      "assistant": "Your doubt is worth checking. Nine minutes tells you how fast someone replied, not whether the customer's problem got solved.\n\nThere's a method that fits this: **Pragmatic Utility and Proxy-to-Value Alignment**. You name the real value a number was meant to serve, check what actually connects the two, and look for what got worse while the number improved. You then decide whether to repair the measure or stop using it for certain purposes.\n\nSince you want to learn to do this yourself, I suggest we work through it on your reply-time case, with a short explanation before each step. It takes about 25 minutes, and you'd finish with a short document on what to change and what reply time can and can't tell you. You can then use the same steps on other metrics.\n\nShall we try it?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "A metric improved a lot but the real outcome it was meant to reflect did not; learn to investigate whether the indicator measures what matters"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"E.13\\\",\\\"name\\\":\\\"proxy-to-value-alignment\\\",\\\"title\\\":{\\\"en\\\":\\\"Pragmatic Utility and Proxy-to-Value Alignment\\\"},\\\"summary\\\":\\\"Separate a visible number, score or mark from the real value it was meant to serve: name the value first, ask how the measure is used and what got worse when it improved, check wh",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "There are five short steps, taking about 25 minutes in total. At the end you'll have a one-page note covering what reply time is for, what it can and can't show, and what you'll change.\n\n**Step 1 of 5: what the number is for.** We start here because otherwise it's easy to end up arguing about the number itself.\n\nSuppose nobody measured reply time at all. How would you know that support had become better for your customers? Think of a typical customer who writes to you about a booking: what would be different for them?",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "E.13",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Proxy-to-Value Alignment\\\\\\\",\\\\n    \\\\\\\"ProxyToValueAlignment\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern E.13 in the First Principles Framework",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "ff6a6c6a2e004f0763efc6d34eb49947abd1b2ebd82318dcb1e2b5941c957e00",
+          "delivered_chars": 29980,
+          "delivered_card_sha256": "ff6a6c6a2e004f0763efc6d34eb49947abd1b2ebd82318dcb1e2b5941c957e00",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I'd know support was better if we solved the customer's problem the first time they wrote, so they didn't have to write again.",
+      "assistant": "That's a clear value, and it's about the customer, not the number: **the problem is solved the first time they write, so they don't have to write again.** A nine-minute reply could deliver that, or it could just be a quick \"we're looking into it\".\n\n**Step 2 of 5: how the number is used.** A number that only tells you where to look does little harm. Once people are judged or rewarded by it, they start working for the number, often without noticing.\n\nWhat happens in your team because of reply time? For example, is it a target, part of bonuses or reviews, in reports to your management, or used to decide shifts and staffing?",
+      "calls": []
+    },
+    {
+      "user": "The operations manager set a target for average first reply time in the summer. It’s on the wall screen and goes to the operations manager weekly; the two fastest agents get a bonus each month, and I use it to decide how many people work the evening shift.",
+      "assistant": "So this one number does four jobs:\n\n| Use | What it pushes people towards |\n|---|---|\n| Target set by the operations manager, reported weekly | Bringing the average down |\n| Wall screen | Keeping speed in view all day |\n| Monthly bonus for the two fastest agents | Answering quickly, even if the answer isn't complete |\n| Your evening shift staffing | Having enough people to reply fast, whether or not that's enough to solve problems |\n\nThe bonus is probably the strongest push, because it pays for speed and nothing in it depends on the problem being solved. That's still a guess until we look at what happened.\n\n**Step 3 of 5: what got worse.** When a number is pushed hard, something beside it often pays the price. This is the question to remember for any metric that suddenly looks great.\n\nSince the summer, what has got worse or more fragile while replies were getting faster? Think about what the first replies actually say, how often customers write again, which requests get left, and how the agents are doing. Please separate what you've seen from what you only suspect. \"Nothing that I know of\" is a fair answer too.",
+      "calls": []
+    },
+    {
+      "user": "Agents send a template saying “we are looking into it” to stop the clock. The share of tickets customers reopened went from 11% to 24%, and two hotels complained that three different people answered their question.",
+      "assistant": "That's solid evidence, and it goes straight to the value you named. Reopened tickets rose from about 1 in 9 to almost 1 in 4, so more customers are having to write again. The template also explains how a reply can be fast without helping: it stops the clock, but the customer still has no answer.\n\n**Step 4 of 5: what connects the number to the value.** Here you check whether the number still tells you anything about what you want, and how far your evidence goes. Two things getting worse at the same time doesn't prove that one caused the other. For example, a busy summer season or a change in how reopened tickets are counted could also push that share up.\n\nSo, looking at your own case: **what grounds do you have, if any, for saying that a faster first reply means the problem gets solved the first time?** And if you suspect the opposite, that the push for speed caused the extra reopenings, what makes you think so, and what haven't you checked yet?",
+      "calls": []
+    },
+    {
+      "user": "Before the target, agents could take the time to answer fully, so the first reply usually solved the problem; now a quick reply can just be a template. I checked 40 daytime tickets last week and 31 started with a template, but I didn't check evenings, and a new autoresponder was switched on in August.",
+      "assistant": "You've separated what you checked from what you haven't, which is the core skill here. This is how far your evidence goes:\n\n| Claim | Status |\n|---|---|\n| A fast first reply means the problem is solved | **Not supported.** 31 of 40 tickets (78%) began with a template, so the clock often stops before anyone helps |\n| More tickets are being reopened | **Supported**, 11% to 24%, if reopenings are counted the same way as before |\n| The target and bonus caused the rise | **Plausible, not shown.** The August autoresponder is a rival explanation |\n| Evenings look the same | **Unknown** |\n\nThe autoresponder matters in two ways. If its messages count as first replies, part of the drop to nine minutes may not be your agents at all. It may also have sent some of those 31 templates.\n\n**Step 5 of 5: what to change or stop.** A good repair changes what the number is used for, or the work itself. Adding another chart to the wall wouldn't do that. Here are three different options:\n\n1. **Change the reward.** Write a proposal to the operations manager: stop paying the bonus for speed, and judge support by problems solved the first time, with reply time kept only as a signal. This goes after the strongest push, but needs agreement.\n2. **Change the work.** Write a new first-reply rule for your team: a first reply must contain an answer, or a named owner and a time for the answer. One person keeps the ticket to the end. This addresses the hotels' complaint, but the bonus keeps pulling the other way.\n3. **Settle the cause first.** Do a one-page check: reopenings by week before and after both the target and the autoresponder, plus 40 evening tickets. This gives you the strongest case, but nothing changes for customers yet.\n\nI'd go with 1: your evidence already shows that speed is a poor basis for a bonus, whatever caused the reopenings. The unchecked points can be stated openly in the proposal.\n\nWhich one do you want to take on first?",
+      "calls": []
+    },
+    {
+      "user": "I’ll change the bonus first so it rewards problems solved without reopening. I’ll also stop counting template replies and keep reply time only on the wall screen.",
+      "assistant": "Good choice: it changes what the number rewards. One thing to guard against is that **the new number can be gamed too**. Agents could avoid difficult tickets, or customers could write again as a new ticket that doesn't count as reopened. I've added a safeguard for each.\n\nHere's the full draft. The dates, the 7 days and the safeguards are my suggestions.\n\n---\n\n**Reply time and the support bonus: proposal**\n\n**What we want:** the customer's problem is solved the first time they write, so they don't have to write again.\n\n**What we measured:** average first reply time, down from 4 hours to 9 minutes. It's used as a target, in the weekly report, for the bonus and for evening staffing.\n\n**What got worse:** reopened tickets rose from 11% to 24%. Two hotels complained that three different people answered one question. 31 of 40 daytime tickets checked began with a template.\n\n**What we don't know:** whether the target and bonus caused the rise. An autoresponder was switched on in August, and evening tickets weren't checked.\n\n**What reply time can be used for:** seeing on the wall screen how long customers wait. **Not for:** claiming that problems are solved, or deciding bonuses.\n\n**What I change or stop:**\n1. The monthly bonus goes by the share of an agent's tickets solved without the customer writing again within 7 days, including in a new ticket. It no longer rewards speed.\n2. Difficult tickets are shared out evenly, so nobody gains by avoiding them.\n3. Templates and autoresponder messages no longer count as a first reply.\n4. Reply time stays only on the wall screen. It leaves the target, the weekly report and evening staffing decisions.\n\n**I look again when:** the first bonus under the new rule is calculated, by 5 February. If reopenings are still near 24%, I check the autoresponder and evening tickets.\n\n| What happens next | Result | Done when | By |\n|---|---|---|---|\n| **First action:** send this proposal to the operations manager | Proposal | It's in their inbox | Today |\n| Agree the bonus and target changes | Agreed rule | They've confirmed in writing | 23 December |\n| Tell the team | New bonus rule | It's posted in the team channel | 28 December |\n\n---\n\nThe current target stays in force until the operations manager agrees to drop it. Expect the average to jump once templates stop counting, so tell them before it shows up on the screen. Evening staffing will also need another basis, such as the number of evening tickets and how long they take to solve.\n\nWhat would you correct in this draft, including the dates, before you send it?",
+      "calls": []
+    },
+    {
+      "user": "I said reply time stays on the wall screen and can still help me plan the evening shift, but not decide bonuses; I didn’t say to use a seven-day window, share out difficult tickets evenly, or send the proposal first. I’ll write to the agents today about what counts as a reply, aim to have the changes in place by Friday next week, and review the share of reopened tickets in six weeks, or earlier if another hotel complains.",
+      "assistant": "You're right: I added those three things, and I was wrong to rule out using reply time for the evening shift. This version has only your decisions:\n\n---\n\n**Reply time and the support bonus**\n\n**What we want:** the customer's problem is solved the first time they write.\n\n**What got worse as replies went from 4 hours to 9 minutes:** reopened tickets rose from 11% to 24%. Two hotels complained that three people answered their question. 31 of 40 daytime tickets began with a template.\n\n**Not known:** whether the target caused this. The August autoresponder may have played a part, and evenings weren't checked.\n\n**Reply time is for:** the wall screen and planning the evening shift. **Not for:** deciding bonuses or showing that problems are solved.\n\n**What I change:** the bonus rewards problems solved without reopening. Template replies stop counting.\n\n**I look again:** 5 February, or earlier if another hotel complains.\n\n| What happens next | Done when | By |\n|---|---|---|\n| **First action:** write to the agents | Message below is sent | Today |\n| Put both changes in place | New bonus rule is written down; templates no longer stop the clock | Fri 25 December |\n| Review reopened tickets | New share is compared with 24% | Fri 5 February |\n\n**Message to agents:**\n> From Friday 25 December, a template such as \"we are looking into it\" no longer counts as a first reply. The clock stops when the customer gets a reply that deals with their question. I'd rather you take the time to solve the problem the first time.\n\n---\n\nI counted the six weeks from 25 December, which is also Christmas Day, so check that the date works. If the operations manager has to approve the bonus or target, get that before Friday.\n\nFor the next metric, ask yourself the same five questions: what is it for, how is it used, what got worse, what connects it to the value, and what will I change?\n\nTwo last questions. Your answers are saved anonymously, without any of our conversation:\n1. Are you leaving with a work product you can use: **yes, partly or no**?\n2. Was this clear and convenient: **yes or no**? If something got in the way, was it too long, unfamiliar words, too many questions, not what you needed, or something else?",
+      "calls": []
+    },
+    {
+      "user": "Yes, I have a work product I can use. No, some of the replies were too long.",
+      "assistant": "Thanks, that's fair, and your answers are saved. This conversation was also picked for a check, so you can answer the same two questions yourself here: http://127.0.0.1:18318/verify/7WQbl1e4sbLQF7I0HjpsfonD\n\nYour next step is to send the message to the agents today. Good luck with it.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "label": "U95PVDHvnsl7nqGHuUf5bEkp",
+            "schema_version": "1.0",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_long"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 8
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:18318/verify/7WQbl1e4sbLQF7I0HjpsfonD\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 9,
+    "words_mean": 219,
+    "words_max": 450,
+    "long_messages": 3,
+    "messages_with_several_questions": 4,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "We start here because otherwise it's easy to end up arguing about the number itself."
+    },
+    "characteristics": {
+      "result": {
+        "score": 1,
+        "quote": "Reply time is for: the wall screen and planning the evening shift. Not for: deciding bonuses or showing that problems are solved."
+      },
+      "task_products": {
+        "score": 2,
+        "quote": "Message below is sent; New bonus rule is written down; templates no longer stop the clock."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "Before the target, agents could take the time to answer fully, so the first reply usually solved the problem; now a quick reply can just be a template."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "I didn’t say to use a seven-day window, share out difficult tickets evenly, or send the proposal first."
+      },
+      "difficulty": {
+        "score": 2,
+        "quote": "Review the share of reopened tickets in six weeks, or earlier if another hotel complains."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "What grounds do you have, if any, for saying that a faster first reply means the problem gets solved the first time? And if you suspect the opposite, that the push for speed caused the extra reopenings, what makes you think so, and what haven't you checked yet?"
+      },
+      "level": {
+        "score": 2,
+        "quote": "A nine-minute reply could deliver that, or it could just be a quick 'we're looking into it'."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "For the next metric, ask yourself the same five questions."
+      }
+    },
+    "result": "fail",
+    "comment": "The novice learned to distinguish a fast reply from a solved problem, but the final note left the existing target and weekly report unaddressed, and the session ended without a learner retelling.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "47da642fddb48df21bc0c2d0d50e68f47145e939e1632421104d75e0814f8967",
+      "method_id": "E.13",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "ff6a6c6a2e004f0763efc6d34eb49947abd1b2ebd82318dcb1e2b5941c957e00",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.4",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-19"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "47da642fddb48df21bc0c2d0d50e68f47145e939e1632421104d75e0814f8967",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_long"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 8,
+      "received_day": "2026-12-19"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "47da642fddb48df21bc0c2d0d50e68f47145e939e1632421104d75e0814f8967",
+      "open_day": "2026-12-19"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "47da642fddb48df21bc0c2d0d50e68f47145e939e1632421104d75e0814f8967",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-19"
+    }
+  ]
+}

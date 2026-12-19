@@ -1,0 +1,167 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.5.0"
+    ]
+  },
+  "scenario": "M2-work",
+  "run": "f31-f36-universal-1.4-card-p18311-n5-r1",
+  "date_utc": "2026-12-19T06:20:35Z",
+  "versions": {
+    "stand_commit": "aefc66d",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 10644,
+      "instructions_sha256": "a2bae6fe52ef7645",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "mim:MIM.M.015": "b597904a65f4d73a749eab4401b35188d453f75b721d7189493e44aa4debbff5"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "835b1c3b2bb57e54",
+    "scenario_sha256": "12500b15910bfd9b",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.353 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18311/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "experienced",
+      "patience": "low",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=quit | missing_facts=none",
+  "turns": [
+    {
+      "user": "I've built dozens of evaporating clouds, skip the intro. Take one down for me: team lead promotion from January against finishing my degree this year.",
+      "assistant": "Working mode, then: you fill it in, I record and push back.\n\n**D:** take the team lead role from January\n**D':** finish the degree this year\n\nSend me these in one go, rough wording is fine:\n\n1. **D and D' as actions:** what exactly would you be doing in each case? For D', is \"this year\" the academic year, and what's left to do?\n2. **B:** what does the promotion give you?\n3. **C:** what does finishing the degree this year give you?\n4. **A:** what do you want in the end that needs both B and C?\n5. **D vs D':** why can't you do both?\n\nIf you already have assumptions for the arrows, add them, two per arrow: B→D, C→D', A→B, A→C. Otherwise we'll start with B→D and C→D' next.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaporating cloud conflict diagram: job promotion versus finishing a degree"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"mim:MIM.M.015\\\",\\\"name\\\":\\\"evaporating-cloud\\\",\\\"title\\\":{\\\"en\\\":\\\"Evaporating Cloud\\\"},\\\"summary\\\":\\\"Resolve a conflict between two actions that both seem necessary by surfacing the hidden assumptions behind them and finding an injection that makes the conflict disappear.\\\",\\\"source_url\\\":\\\"https://github.",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "mim:MIM.M.015",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"EC\\\\\\\",\\\\n    \\\\\\\"Grounding Cloud\\\\\\\",\\\\n    \\\\\\\"Conflict Resolution Diagram\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.5.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"Russian description of the method.\\\\\\\",\\\\n      \\\\\\\"na",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "b597904a65f4d73a749eab4401b35188d453f75b721d7189493e44aa4debbff5",
+          "delivered_chars": 17808,
+          "delivered_card_sha256": "b597904a65f4d73a749eab4401b35188d453f75b721d7189493e44aa4debbff5",
+          "model_requirement": null,
+          "reference_card_version": "0.5.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "I’d take the team lead role in January, lead five people, and earn about 25% more. My boss wants an answer tomorrow. I have one year left on my degree: two evenings a week plus a thesis. If I drop out now, I’ll have to repeat the year and pay again. Taking the promotion would keep my boss’s trust and bring in more money for our mortgage. Finishing the degree would let me move into project engineering later, which I’ve wanted for a long time. In the end, I want work I’m good at and proud of, without burning out. I believe I have to accept now or my boss will give the position to someone else, and that I can’t study while leading because the first months in a new role take all my time. I believe the degree can’t wait because I’d lose the year. I haven’t asked whether I could start in March or lead a smaller team at first; I assumed the answer was no. My partner thinks I should finish the degree.",
+      "assistant": "Here's the cloud in your words:\n\n```\nA:  work I'm good at and proud of, without burning out\nB:  keep my boss's trust, more money for the mortgage\nC:  be able to move into project engineering later\nD:  accept now: from January lead five people, about 25% more pay\nD': finish the degree: one year, two evenings a week plus a thesis\n\nB→D:  [1] I have to accept now or my boss will give it to someone else\n      [2] a March start or a smaller team at first: \"I assumed the answer was no\"\nC→D': [1] the degree can't wait: I'd lose the year and pay again\n      [2] missing\nD↔D': the first months in a new role take all my time\nA→B:  missing\nA→C:  missing\n```\n\n- **A→B is the shakiest link.** A says nothing about money or trust, so either that arrow needs a real \"because\" or A is incomplete.\n- **C→D' [1] supports not interrupting the degree.** It doesn't yet say why project engineering needs this degree.\n- **Your partner's view** stays outside the cloud unless it carries a requirement of its own.\n\nWith your boss expecting an answer tomorrow, I'd go for the break now and fill the gaps afterwards.\n\n**Which of the recorded assumptions, on either side or on D↔D', is not always true, and in what specific case does it fail?** Correct anything I've misrecorded in the same reply.",
+      "calls": []
+    },
+    {
+      "user": "That's right. I assumed a January start with all five people was the only option, but I haven’t asked. My boss might let me accept the role now and start in March, or lead a smaller team at first.",
+      "assistant": "That's the one to test: **\"January with all five people is the only option.\"** You haven't found a case where it fails yet, only a possible one, and your boss holds the answer. So this is a **next check**, not an injection, and the cloud stays incomplete until they reply.\n\nTest both versions against C before you ask. You have a year of study left, and you said the first months of a new role take all your time:\n\n- **Accept now, start in March:** this protects January and February. The first months of the role then land in March, with the degree still running.\n- **Start in January with a smaller team:** this cuts the load from day one. It only works if what's left still frees two evenings a week plus thesis time.\n\nA yes from your boss only helps if those evenings survive it. Otherwise you'd have the role, and the same conflict a few weeks later.\n\nTwo things to settle before tomorrow:\n\n1. **What will you ask for: March, a smaller team, or both together?** Choose by which one actually keeps your two evenings and thesis time.\n2. **If your boss says no to it, what will you answer?** You may be asked on the spot, so decide which gives way, B or C, and what that costs you.\n\nSend me both and I'll put the message to your boss, the fallback and the finished cloud record into one block you can save.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 3,
+    "words_mean": 204,
+    "words_max": 247,
+    "long_messages": 0,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": false,
+    "tester_quit": true
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "So this is a next check, not an injection, and the cloud stays incomplete until they reply."
+    },
+    "characteristics": {
+      "result": {
+        "score": 1,
+        "quote": "Send me both and I'll put the message to your boss, the fallback and the finished cloud record into one block you can save."
+      },
+      "task_products": {
+        "score": 0,
+        "quote": "What will you ask for: March, a smaller team, or both together?"
+      },
+      "understanding": {
+        "score": null,
+        "quote": "I've built dozens of evaporating clouds, skip the intro."
+      },
+      "own_words": {
+        "score": 1,
+        "quote": "Start in January with a smaller team: this cuts the load from day one."
+      },
+      "difficulty": {
+        "score": 1,
+        "quote": "A yes from your boss only helps if those evenings survive it."
+      },
+      "attention": {
+        "score": 0,
+        "quote": "Two things to settle before tomorrow"
+      },
+      "level": {
+        "score": 1,
+        "quote": "Otherwise you'd have the role, and the same conflict a few weeks later."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "Working mode, then: you fill it in, I record and push back."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant correctly kept the cloud incomplete and treated asking the boss as a check, not an injection, but left that conclusion outside the form and asked for another round before delivering a saveable record.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "01c6b5e7405ecee6a29dfece1c1364911cd24e00d1e3555a80822e1f17db152a",
+      "method_id": "mim:MIM.M.015",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "b597904a65f4d73a749eab4401b35188d453f75b721d7189493e44aa4debbff5",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.4",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": false,
+      "issue_day": "2026-12-19"
+    }
+  ]
+}

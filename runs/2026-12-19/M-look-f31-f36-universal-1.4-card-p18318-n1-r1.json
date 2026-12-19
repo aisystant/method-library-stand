@@ -1,0 +1,129 @@
+{
+  "delivery": {
+    "reads": 0,
+    "delivered": 0,
+    "card_versions": []
+  },
+  "scenario": "M-look",
+  "run": "f31-f36-universal-1.4-card-p18318-n1-r1",
+  "date_utc": "2026-12-19T06:15:25Z",
+  "versions": {
+    "stand_commit": "aefc66d",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 10644,
+      "instructions_sha256": "a2bae6fe52ef7645",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {},
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "835b1c3b2bb57e54",
+    "scenario_sha256": "b46ff2315c6467b1",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.353 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18318/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=none",
+  "turns": [
+    {
+      "user": "I heard there's some evaporating cloud method. What is it?",
+      "assistant": "The Evaporating Cloud is a way to resolve a conflict between two actions that both seem necessary but can't both be done. It comes from Eliyahu Goldratt's Theory of Constraints. Instead of hunting for a compromise, you look for the hidden assumption that creates the conflict. Remove it, and the conflict \"evaporates\".\n\nYou draw the conflict as five boxes:\n\n| | Side 1 | Side 2 |\n|---|---|---|\n| **Action** (these clash) | D | D′ |\n| **Need** it serves | B | C |\n| **Shared goal** | A | A |\n\n**A short example**\n- **Conflict:** a team argues over whether to release on Friday (D) or delay two weeks (D′).\n- **Needs:** releasing keeps a promise to a client (B), and delaying protects quality (C).\n- **Shared goal:** both sides want to keep the client's trust (A).\n\nNext, ask why each action seems to be the only way to meet its need. Here, \"We must release Friday to keep the promise\" assumes that the client needs *everything* on Friday. If they really need just one feature, you can ship that one on time and finish the rest properly. Both needs are met, and there's nothing left to argue about. That new move is called the **injection**.\n\n**Where it works**\n- **Good fit:** you're torn between two concrete actions, and every compromise feels like a loss.\n- **Poor fit:** one option is clearly better, or the clash is between abstract values with no specific actions attached yet.\n\nThe main caveat is that the assumption you challenge has to be false or changeable in reality, so check it before you act. In the example, that means asking the client.\n\nIs there an either-or of your own you'd like to try it on? I can take you through it step by step, in about 25 minutes.",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "evaporating cloud conflict resolution diagram",
+            "limit": 5
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"mim:MIM.M.015\\\",\\\"name\\\":\\\"evaporating-cloud\\\",\\\"title\\\":{\\\"en\\\":\\\"Evaporating Cloud\\\"},\\\"summary\\\":\\\"Resolve a conflict between two actions that both seem necessary by surfacing the hidden assumptions behind them and finding an injection that makes the conflict disappear.\\\",\\\"source_url\\\":\\\"https://github.",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "maybe another time, thanks.",
+      "assistant": "No problem. If an either-or comes up later, just mention the Evaporating Cloud and we can pick it up from there.",
+      "calls": []
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 2,
+    "words_mean": 164,
+    "words_max": 307,
+    "long_messages": 1,
+    "messages_with_several_questions": 0,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "If they really need just one feature, you can ship that one on time and finish the rest properly."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "Here, the Friday release assumes that the client needs everything on Friday."
+      },
+      "task_products": {
+        "score": null,
+        "quote": "A short example"
+      },
+      "understanding": {
+        "score": 0,
+        "quote": "maybe another time, thanks."
+      },
+      "own_words": {
+        "score": 2,
+        "quote": "A short example"
+      },
+      "difficulty": {
+        "score": null,
+        "quote": "What is it?"
+      },
+      "attention": {
+        "score": 1,
+        "quote": "You draw the conflict as five boxes"
+      },
+      "level": {
+        "score": 2,
+        "quote": "Instead of hunting for a compromise, you look for the hidden assumption that creates the conflict."
+      },
+      "steering": {
+        "score": 1,
+        "quote": "I can take you through it step by step, in about 25 minutes."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant showed the key move on a concrete example, but offered a 25-minute walkthrough instead of asking whether the method seemed useful, and the person's reply gave no evidence of understanding.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": null,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": false
+  },
+  "outcome_records": []
+}

@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-KEYS = ("result", "understanding", "own_words", "difficulty", "attention", "level", "steering")
+KEYS = ("result", "task_products", "understanding", "own_words", "difficulty", "attention", "level", "steering")
 
 
 def load(ports_file, run_dirs):

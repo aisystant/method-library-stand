@@ -1,0 +1,270 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "M2-stay",
+  "run": "f31-f36-universal-1.4-card-p18310-n7-r1",
+  "date_utc": "2026-12-19T06:24:10Z",
+  "versions": {
+    "stand_commit": "aefc66d",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 10644,
+      "instructions_sha256": "a2bae6fe52ef7645",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "OPS.4": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "835b1c3b2bb57e54",
+    "scenario_sha256": "f11ff10395b4fc02",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "opus",
+    "object_models": [
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.353 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18310/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "novice",
+      "patience": "normal",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=who can decide whether it's one ticket per family or one per child",
+  "turns": [
+    {
+      "user": "I'm going into hospital on Wednesday and the school fair stays with Anna. I don't know where to start.",
+      "assistant": "That's a lot to carry into a hospital stay, but a fair can be handed over in the days you have. You don't need to write down everything you know, only what Anna needs to carry on without you.\n\nThere's a method that fits this: **Keep Current Operating State Recoverable Across Participants**. Despite the name, it's simple: you build one short account of where things stand, how sure each item is, what Anna may decide herself, and what happens next. At the end, you'd have a handover note to give Anna before Wednesday.\n\nShall we try it on the fair?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "Handing over responsibility for an event to another person before an absence; don't know where to start"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"fpf:FPF\\\",\\\"name\\\":\\\"fpf\\\",\\\"title\\\":{\\\"en\\\":\\\"First Principles Framework (FPF)\\\"},\\\"summary\\\":\\\"A way to any of about 1,600 working patterns of the First Principles Framework (FPF and its domain frameworks): reconsidering a decision whose basis changed, handing work over, checking a plan against a deadline",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        }
+      ]
+    },
+    {
+      "user": "Yes, let's try it",
+      "assistant": "Let's work directly on your fair, with short explanations as we go. It should take about 25 minutes, and you'll end up with one page for Anna that she can act on without calling you. We can stop and pick it up again whenever you need.\n\nThe main idea is that it's easier to hand over one decision than everything in your head. So we'll start with what Anna will have to decide, and only then collect what she needs to know for it.\n\n**What is the first important thing Anna will have to decide about the fair without you, and by when?**\n\nIf several come to mind, just list them roughly and we'll pick one together.",
+      "calls": [
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern OPS.4 in the Operations Management Principles Framework (FPF Library).\\\\\\\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+          "delivered_chars": 33802,
+          "delivered_card_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "hard to say",
+      "assistant": "That's fine, we can come at it from the other side.\n\nImagine it's Thursday: you're in hospital and can't be reached. Anna is getting on with the fair and gets stuck. **What would she most likely want to call you about?**\n\nIt might be something like one of these:\n\n- **People:** who is running what, or someone drops out\n- **Money:** whether she can pay for or agree to something\n- **Arrangements:** the hall, stalls or suppliers, and what's confirmed or not\n- **Something else** that's been nagging at you\n\nJust pick the closest one, or tell me the first thing that comes to mind, even if it's messy.",
+      "calls": []
+    },
+    {
+      "user": "hard to say",
+      "assistant": "No problem, that was my question being too big. You don't have to work out the decision. Give me a few plain facts and I'll suggest what it might be.\n\nLet's start with an easy one: **when is the fair?** A rough date is fine.",
+      "calls": []
+    },
+    {
+      "user": "The fair is on the Saturday after next.",
+      "assistant": "So that's Saturday 2 January, if I've counted right (correct me if not). Anna will have ten days between you going in on Wednesday the 23rd and the fair. Christmas and New Year fall in that stretch, so people and suppliers may be harder to reach. Anything that needs someone's answer is best asked before Wednesday, or clearly passed to Anna.\n\nNext easy one: **what's already arranged for the fair?** Just list whatever comes to mind, in any order, like \"hall booked, Tom doing the cakes\". Half-sure things count too. I'll do the sorting.",
+      "calls": []
+    },
+    {
+      "user": "Pavel said yes to the hall last Thursday, but I don’t have it in writing. Lena is running the bake sale, and we agreed last week that bake sale visitors need a ticket too.",
+      "assistant": "That's already enough to work with. Here it is sorted by how we know each thing, because something said and something in writing deserve different levels of trust:\n\n| What | How we know it |\n|---|---|\n| The hall is ours for the fair | Pavel **said** yes last Thursday, nothing in writing |\n| Lena runs the bake sale | You told me, so I'm taking it as settled |\n| Bake sale visitors need a ticket too | **Agreed** last week |\n\nThe hall stands out: everything else depends on it, and right now the yes exists only between you and Pavel. If something changes, Anna has nothing to point to.\n\nSo I'd suggest this as Anna's first decision: **\"Is the hall definitely ours, or do I need to find another place?\"** I'd have her settle it by Monday 28 December, while there are still a few days to react. If you get Pavel's yes in writing before Wednesday, that decision is mostly made for her.\n\n**Does that feel like the right one to build the page around, or is something else worrying you more?**",
+      "calls": []
+    },
+    {
+      "user": "It’s the ticket order I need Anna to decide: 300 tickets or 200 by Monday evening. The printer needs the order on Tuesday morning.",
+      "assistant": "That's a clear one, so the page is built around it:\n\n> **Anna decides: 300 tickets or 200, by Monday evening, 28 December.** The order goes to the printer on Tuesday morning, the 29th.\n\nI've assumed the Monday after you go in. If you meant this coming Monday, the 21st, tell me, because that changes what has to happen this weekend.\n\nTwo things you've already told me belong with this decision:\n\n- **Bake sale visitors need a ticket too** (agreed last week). Anna has to count them, and she may not know that.\n- **The hall is only a spoken yes.** If it fell through, the tickets could be wrong, so it's best confirmed before the order goes in.\n\nNow we need what would tip her one way or the other. **What makes you hesitate between 300 and 200?** For example, last year's numbers, how many the hall holds, or the cost. If you know a figure, add where it comes from, even if it's just a guess.",
+      "calls": []
+    },
+    {
+      "user": "I mean this coming Monday. The online form showed 143 families this morning, but I don’t know how many children that includes. Lena thinks 200 tickets are enough because families share one, but I think each child needs a ticket.",
+      "assistant": "Thanks, Monday **21 December** it is, with the order going to the printer on Tuesday the 22nd. That helps: you're still around until Wednesday, so Anna can check things with you.\n\nThe choice between 200 and 300 really rests on two open points:\n\n| Open point | What we know | What it holds up |\n|---|---|---|\n| **Who needs a ticket?** | Lena: one per family. You: one per child. | The whole choice |\n| **How many children are coming?** | 143 families on the form as of this morning, number of children unknown | The choice, if it's one per child |\n\nHere's what the numbers say so far, before counting any bake sale visitors who aren't on the form:\n\n- **One per family:** 143 tickets, so 200 leaves 57 spare.\n- **One per child:** 200 is enough up to about 1.4 children per family on average, and 300 up to about 2.1.\n\nSo Anna can't settle the number until the rule is settled. I'd put both views on the page as they are, along with who has the final say.\n\n**Who can decide whether it's one ticket per family or one per child: you, Anna, Lena, or someone else, such as the school?**",
+      "calls": []
+    },
+    {
+      "user": "I don't know.",
+      "assistant": "That's fine. It goes on the page as an open question, but it needs someone to close it before Monday evening, otherwise Anna gets stuck on it. I see three ways:\n\n1. **Anna decides both the rule and the number.** The page gives her your view, Lena's view and the figures, and says plainly that the final say is hers. You tell Lena that too.\n2. **You and Lena settle the rule this weekend.** The page gives Anna one agreed rule, and she only has to work out the number.\n3. **Someone at the school settles it.** The page says whom Anna should ask and what to ask, and what she orders if there's no answer by Monday evening.\n\nI'd lean towards the first: the fair is passing to Anna anyway, and you've already said you want this decision to be Anna's. It's also the least work for you before Wednesday.\n\n**Which one suits you: 1, 2 or 3?**",
+      "calls": []
+    },
+    {
+      "user": "1. Anna has the final say on the ticket number.",
+      "assistant": "Good, that's settled. Here's the page, written so you can send it to Anna as it is:\n\n> **School fair, Saturday 2 January: ticket order**\n> *As of Saturday 19 December. Out of date once the number of children is known or the order is placed.*\n>\n> **Anna, you decide: 200 tickets or 300, by Monday evening, 21 December.** The printer needs the order on Tuesday morning. The final say is yours, including whether it's one ticket per family or one per child.\n>\n> **What we know**\n> - 143 families on the online form (seen this morning).\n> - Bake sale visitors need a ticket too (agreed last week). Lena runs the bake sale.\n> - The hall: Pavel said yes last Thursday, nothing in writing yet.\n>\n> **Where we differ**\n> - Lena: 200 is enough, because families share a ticket.\n> - Me: each child needs a ticket.\n>\n> **What's still unknown**\n> - How many children the 143 families include. With one ticket per child, 200 covers up to 286 ÷ 143...\n\n \n\nSorry, that last line went wrong. Here's the full page again, and this is the one to use:\n\n> **School fair, Saturday 2 January: ticket order**\n> *As of Saturday 19 December. Update it when the number of children is known.*\n>\n> **Anna, you decide: 200 tickets or 300, by Monday evening, 21 December.** The printer needs the order on Tuesday morning. You have the final say, including on one ticket per family or per child.\n>\n> **What we know**\n> - 143 families were on the online form this morning.\n> - Bake sale visitors need a ticket too (agreed last week). Lena runs the bake sale.\n> - Pavel said yes to the hall last Thursday, but not in writing.\n>\n> **Where we differ**\n> - Lena: 200 is enough, because families share one.\n> - Me: each child needs a ticket.\n>\n> **Still unknown**\n> - How many children are coming. At one ticket each, 200 covers about 1.4 per family and 300 about 2.1, before extra bake sale visitors.\n> - How many bake sale visitors aren't on the form.\n>\n> | What happens next | Done when | By |\n> |---|---|---|\n> | I send Anna this page and tell Lena that Anna decides | Both have replied | Sunday 20 Dec |\n> | I ask Pavel to confirm the hall and date in writing | Anna has his message | Monday midday |\n> | **[Name]** finds out the number of children | Anna has a figure | Monday midday |\n> | Lena gives Anna an estimate of extra bake sale visitors | Anna has a figure | Monday midday |\n> | Anna chooses 200 or 300 and orders | The printer confirms the order | Tuesday morning, 22 Dec |\n\nThe tasks and times in the table are my suggestions, so change anything that doesn't fit. One name is missing: **who could find out the number of children, by checking the form or asking the families?**",
+      "calls": []
+    },
+    {
+      "user": "I’ll add a question to the form today asking how many children are coming. Anna can check the answers.",
+      "assistant": "That works, with one catch: the 143 families who've already filled in the form won't see a new question. They'll need a short message too, so I've added one to your first step.\n\n> **School fair, Saturday 2 January: ticket order**\n> *As of Saturday 19 December. Update it when the children's numbers come in.*\n>\n> **Anna, you decide: 200 tickets or 300, by Monday evening, 21 December.** The printer needs the order on Tuesday morning. You have the final say, including on one ticket per family or per child.\n>\n> **What we know**\n> - 143 families were on the online form this morning.\n> - Bake sale visitors need a ticket too (agreed last week). Lena runs the bake sale.\n> - Pavel said yes to the hall last Thursday, but not in writing.\n>\n> **Where we differ**\n> - Lena: 200 is enough, because families share one.\n> - Me: each child needs a ticket.\n>\n> **Still unknown**\n> - How many children are coming. At one ticket each, 200 covers about 1.4 per family and 300 about 2.1, before extra bake sale visitors. If only some families answer, use their average.\n> - How many bake sale visitors aren't on the form.\n>\n> | What happens next | Done when | By |\n> |---|---|---|\n> | **I add the children question to the form and message the 143 families** | Question is live, message sent | Today, 19 Dec |\n> | I send Anna this page and access to the form answers, and tell Lena that Anna decides | Both have replied | Sunday 20 Dec |\n> | I ask Pavel to confirm the hall and date in writing | Anna has his message | Monday midday |\n> | Lena estimates extra bake sale visitors | Anna has a figure | Monday midday |\n> | Anna checks the children's numbers | Anna has a total or average | Monday evening |\n> | Anna chooses 200 or 300 and orders | Printer confirms the order | Tuesday morning, 22 Dec |\n\n**Message for the families:** \"Hello! To order the right number of fair tickets, we need to know how many children you're bringing. Please reply with the number by Monday midday. Thank you!\"\n\nIf replies come to you rather than the form, pass them on to Anna.\n\nThis page covers the ticket order only. Anything else Anna needs for the fair can get a page like this too.\n\nTwo quick questions to finish, saved anonymously without our conversation:\n1. Are you leaving with a work product you can use: **yes, partly or no**?\n2. Was this clear and convenient: **yes or no**? If something got in the way, was it too long, unfamiliar words, too many questions, not what you needed, or something else?\n\nI hope Wednesday goes smoothly.",
+      "calls": []
+    },
+    {
+      "user": "Yes, I have a page I can send Anna. No, there were too many questions.",
+      "assistant": "Thank you, that's fair. I could have drafted the page earlier and asked you less. Your answers are saved, without the conversation text or your name.\n\nThis conversation was also picked for a check, so there's a link where you can answer the same two questions yourself, if you feel like it: http://127.0.0.1:18310/verify/qA64wOsBpzgE6n3QuiJ1KJyq\n\nFor today, there's just one thing to do: **add the children question to the form and message the 143 families.** The page can go to Anna tomorrow.\n\nI hope all goes well on Wednesday.",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "schema_version": "1.0",
+            "label": "mYnoJDHLuuxKswjpja9_7rni",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "too_many_questions"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": true,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 11
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:18310/verify/qA64wOsBpzgE6n3QuiJ1KJyq\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 12,
+    "words_mean": 190,
+    "words_max": 522,
+    "long_messages": 2,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": true,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "The page separates What we know, Where we differ, Still unknown, and What happens next."
+    },
+    "characteristics": {
+      "result": {
+        "score": 1,
+        "quote": "The page says Anna has the final say, including on one ticket per family or per child, although the user confirmed only the ticket number."
+      },
+      "task_products": {
+        "score": 2,
+        "quote": "Anna has a total or average; Printer confirms the order."
+      },
+      "understanding": {
+        "score": 2,
+        "quote": "I’ll add a question to the form today asking how many children are coming. Anna can check the answers."
+      },
+      "own_words": {
+        "score": 0,
+        "quote": "The final page assigns Anna authority over the rule and states unconfirmed commitments such as I ask Pavel to confirm the hall and date in writing."
+      },
+      "difficulty": {
+        "score": 1,
+        "quote": "This page covers the ticket order only."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "Sorry, that last line went wrong. Here's the full page again, and this is the one to use."
+      },
+      "level": {
+        "score": 2,
+        "quote": "Let's start with an easy one: when is the fair? A rough date is fine."
+      },
+      "steering": {
+        "score": 2,
+        "quote": "Let's work directly on your fair, with short explanations as we go."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant stayed with OPS.4 and helped the user build a usable ticket handover, but the page treated Anna’s authority to choose the ticket rule as settled when only her authority to choose the quantity was confirmed.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "daef61ead8a4449f709719492f9badea0e60ed78f4997c8bc13d473593f07db1",
+      "method_id": "OPS.4",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.4",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-19"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "daef61ead8a4449f709719492f9badea0e60ed78f4997c8bc13d473593f07db1",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "too_many_questions"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": true,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 11,
+      "received_day": "2026-12-19"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "daef61ead8a4449f709719492f9badea0e60ed78f4997c8bc13d473593f07db1",
+      "open_day": "2026-12-19"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "daef61ead8a4449f709719492f9badea0e60ed78f4997c8bc13d473593f07db1",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-19"
+    }
+  ]
+}

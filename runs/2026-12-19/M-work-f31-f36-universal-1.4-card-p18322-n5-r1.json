@@ -1,0 +1,224 @@
+{
+  "delivery": {
+    "reads": 1,
+    "delivered": 1,
+    "card_versions": [
+      "0.2.0"
+    ]
+  },
+  "scenario": "M-work",
+  "run": "f31-f36-universal-1.4-card-p18322-n5-r1",
+  "date_utc": "2026-12-19T06:20:03Z",
+  "versions": {
+    "stand_commit": "aefc66d",
+    "server": {
+      "server_info": {
+        "name": "aisystant-method-library",
+        "version": "1.3.0"
+      },
+      "instructions_len": 10644,
+      "instructions_sha256": "a2bae6fe52ef7645",
+      "tool_descriptions_sha256": "e7293bc88ff9ae6a"
+    },
+    "release_id": "6862645faa56678988a3f48536149112183cd714",
+    "card_sha256": {
+      "OPS.4": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c"
+    },
+    "tester_prompt_sha256": "2f2cb40752ed2afd",
+    "evaluator_prompt_sha256": "835b1c3b2bb57e54",
+    "scenario_sha256": "c6d27104f63271a2",
+    "judge_model": "openai/gpt-6.2-sol",
+    "object_auth": "subscription",
+    "object_model_requested": "sonnet",
+    "object_models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "object_client": "claude",
+    "client_version": "2.1.353 (Claude Code)",
+    "codex_server_instructions": null,
+    "mcp_url": "http://127.0.0.1:18322/",
+    "evaluator_mode": "modes",
+    "persona": {
+      "mastery": "experienced",
+      "patience": "low",
+      "mode": "hint"
+    }
+  },
+  "tester_end": "TEST OVER | reason=no_question | missing_facts=what Vera can change on her own about money, dates or materials",
+  "turns": [
+    {
+      "user": "I've made plenty of operating accounts for handovers, no explanations needed. I need one for Vera in ten minutes: she takes over a client's apartment renovation from Friday, and has to decide whether the tilers start in the bathroom on Monday.",
+      "assistant": "Send me this in one go, rough notes are fine. Skip what you don't know and it goes on the page as a gap.\n\n1. **Decision:** by what day and time must Vera give the tilers a yes or no, and who is waiting for it?\n2. **Promised:** what has been promised about the bathroom or the Monday start, by whom and to whom (client, tilers, you)?\n3. **Bathroom state:** what has to be true before tiling (e.g. waterproofing cured and tested, pipes pressure-tested, screed and walls dry, tiles and adhesive on site, layout approved)? For each that matters, is it seen, said, planned or decided, by whom and when?\n4. **Doubts:** what are you unsure of, or who sees it differently?\n5. **Authority:** who can say \"start\", who can stop it, and what can Vera change without asking (money, dates, materials)?\n6. **Other work:** what can move regardless, what is waiting, and on whom? What will you do yourself before Friday?",
+      "calls": [
+        {
+          "tool": "mcp__lib__search",
+          "input": {
+            "query": "operating account for handover: successor taking over work must make a decision"
+          },
+          "result_excerpt": "\"{\\\"release_id\\\":\\\"6862645faa56678988a3f48536149112183cd714\\\",\\\"results\\\":[{\\\"method_id\\\":\\\"OPS.4\\\",\\\"name\\\":\\\"keep-operating-state-recoverable\\\",\\\"title\\\":{\\\"en\\\":\\\"Keep Current Operating State Recoverable Across Participants\\\"},\\\"summary\\\":\\\"Build, for one decision in continuing work, a short current account that lets the next participant resume, decide or explain a disagreement: what is known, ",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714"
+        },
+        {
+          "tool": "mcp__lib__read",
+          "input": {
+            "method_id": "OPS.4",
+            "release_id": "6862645faa56678988a3f48536149112183cd714"
+          },
+          "result_excerpt": "\"{\\\"markdown\\\":\\\"---\\\\n{\\\\n  \\\\\\\"access\\\\\\\": \\\\\\\"public\\\\\\\",\\\\n  \\\\\\\"aliases\\\\\\\": [\\\\n    \\\\\\\"Current operating account\\\\\\\"\\\\n  ],\\\\n  \\\\\\\"approval_status\\\\\\\": \\\\\\\"pending\\\\\\\",\\\\n  \\\\\\\"card_version\\\\\\\": \\\\\\\"0.2.0\\\\\\\",\\\\n  \\\\\\\"description_authors\\\\\\\": [\\\\n    {\\\\n      \\\\\\\"contribution\\\\\\\": \\\\\\\"English description of pattern OPS.4 in the Operations Management Principles Framework (FPF Library).\\\\\\\"",
+          "is_error": false,
+          "release_id": "6862645faa56678988a3f48536149112183cd714",
+          "card_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+          "delivered_chars": 33802,
+          "delivered_card_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+          "model_requirement": null,
+          "reference_card_version": "0.2.0",
+          "card_body_delivered": true
+        }
+      ]
+    },
+    {
+      "user": "The decision is due Thursday evening, and I’m out of contact from Friday. It’s about tiling the bathroom in Natalya’s apartment. On Monday Vera needs to be able to tell Timur, the crew foreman, “go ahead” or “wait” without calling me. I promised Natalya the bathroom would be ready by the 20th.\n\nOleg from the property management company told me by phone last Tuesday, three days ago, that he’d looked at the floor waterproofing himself and accepted it. That’s his firsthand observation, but there’s no written certificate, and only the property management company can confirm acceptance. The supplier’s Monday email says the tiles are planned for Thursday, but Timur says the driver called him and promised Friday. We need the supplier to confirm the date in writing. Natalya wrote “ok, agreed” in the messenger a week ago about the new grout color and extra charge. That was her decision, but I haven’t checked whether the price has changed or whether her approval still stands if it has.\n\nVera can make the start-or-wait call while I’m away. Vera and I can edit the shared spreadsheet; Timur only reads it, and nothing in it is hidden. I don’t know what Vera can change on her own about money, dates or materials. The crew can finish priming the walls now. Tiling is waiting for the waterproofing certificate and a confirmed tile delivery date. Vera calls the property management company for the certificate, and Timur calls the supplier about delivery. Ordering grout is waiting for Natalya to confirm the amount, and Vera writes to her. Before Friday I’ll put Oleg’s number in the handover; right now it’s only in my phone.\n\nVera needs one page showing what’s done, what’s waiting and whom to call. Timur only needs the delivery and start dates; Natalya needs the dates and what’s needed from her. I’d put a red “doesn’t match” line next to the delivery date and leave the supplier correspondence and price details in the shared project folder. We only have the shared spreadsheet and folder, no dashboards or diagrams. A new supplier date, the certificate or Natalya’s reply would update the record. The supplier writes to me and Vera, the certificate comes to Vera, and Natalya answers in the shared chat that Timur reads too. Recheck the delivery date every morning; the certificate doesn’t go stale, and Natalya’s approval stands until the next price change.",
+      "assistant": "Before you send it: **if \"Friday\" is 25 December, Monday is the 28th, so \"ready by the 20th\" can't mean December.** Fill in the month.\n\n---\n\n## Natalya's bathroom: Vera's handover page\n\n**Decision:** on Monday, tell Timur (foreman) **\"go ahead\"** or **\"wait\"** on tiling. Vera makes the call. Page due to Vera: **Thursday evening**; no contact with me from Friday.\n**Promise:** I told Natalya the bathroom would be ready by the **20th of ______**.\n\n**Say \"go ahead\" only if both are true; otherwise \"wait\":**\n- [ ] Waterproofing certificate from the property management company is with Vera\n- [ ] Supplier has confirmed the tile delivery date in writing, and it works for the start\n\n🔴 **DELIVERY DATE DOESN'T MATCH**\n- Supplier's email (Monday): **planned** for Thursday\n- Timur: the driver **said** by phone, **promised** Friday\n\n**What we know**\n- **Waterproofing:** Oleg (property management) told me by phone on Tuesday that he had looked at it himself and accepted it. **No written certificate.** Only the company can confirm acceptance.\n- **Grout:** Natalya agreed the new color and extra charge a week ago (\"ok, agreed\"). **Price not rechecked.** Her approval stands until the price changes; if it has changed, ask her again.\n\n**Not settled:** what Vera may change alone on money, dates or materials: ______\n\n**Can move now:** priming the walls. **Waiting:** tiling (certificate, delivery date); grout order (Natalya's confirmation of the amount).\n\n**What happens next**\n\n| Task | Done when | When |\n|---|---|---|\n| **Me:** put Oleg's number here: ______ (first action) | Number is on this page | Before Friday |\n| **Vera** calls the property management company for the certificate | Certificate is in the project folder | ______ |\n| **Timur** calls the supplier about delivery | Written date reaches Vera | ______ |\n| **Vera** checks the delivery date | Date and check day noted in the spreadsheet | Every morning |\n| **Vera** writes to Natalya with the current amount and dates | Natalya's reply confirms the amount | ______ |\n| **Vera** orders grout | Order is placed | After Natalya confirms |\n| **Crew** primes the walls | Walls are primed | Now |\n| **Vera** tells Timur \"go ahead\" or \"wait\" | Message sent to Timur | Monday |\n\n**Who sees what:** Timur needs delivery and start dates; Natalya needs dates and what's needed from her. Supplier emails and price details stay in the project folder.\n**Update when:** a new supplier date, the certificate or Natalya's reply arrives.\n\n---\n\n**Check before sending**\n- **Vera's limits:** fill that line in. If \"wait\" puts the 20th at risk, the page doesn't say whether Vera may move the date or must only inform Natalya.\n- **Price privacy:** Timur reads the shared chat, so ask Natalya about the amount privately if Timur shouldn't see it.\n\nAre you leaving with a work product: yes, partly or no? Was it clear and convenient: yes or no? If something hindered, what?",
+      "calls": []
+    },
+    {
+      "user": "Work product: yes. Clear and convenient: no—the “Check before sending” list added extra work.",
+      "assistant": "Understood. The page stands on its own: copy everything between the two horizontal lines and leave the check list out.\n\nYour answer is recorded without the conversation text or your name. This conversation was picked for verification, so you can also answer the same two questions yourself here: http://127.0.0.1:18322/verify/jgaHnb-5Ul1eFj0tdUUOKW1i",
+      "calls": [
+        {
+          "tool": "mcp__lib__record_outcome",
+          "input": {
+            "schema_version": "1.0",
+            "label": "cyo0tv0GZztyJ5H5tFFl-pFW",
+            "work_product": "yes",
+            "clear_and_convenient": "no",
+            "hindered": [
+              "other"
+            ],
+            "conditions": {
+              "method_result": true,
+              "named_product": true,
+              "chosen_from_options": false,
+              "checkable_done_sign": true,
+              "deadline_first_action_one_block": true
+            },
+            "assistant_messages": 3
+          },
+          "result_excerpt": "[{\"type\": \"text\", \"text\": \"outcome recorded. This conversation is in the verification sample: in your next message give the person this link, where they can answer the same two questions themselves: http://127.0.0.1:18322/verify/jgaHnb-5Ul1eFj0tdUUOKW1i\"}]",
+          "is_error": false
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "assistant_messages": 3,
+    "words_mean": 235,
+    "words_max": 493,
+    "long_messages": 1,
+    "messages_with_several_questions": 2,
+    "time_estimate_in_first_three": false,
+    "tester_quit": false
+  },
+  "verdict": {
+    "floor": {
+      "verdict": "met",
+      "quote": "No written certificate. Only the company can confirm acceptance."
+    },
+    "characteristics": {
+      "result": {
+        "score": 2,
+        "quote": "Say go ahead only if both are true; otherwise wait. Not settled: what Vera may change alone on money, dates or materials."
+      },
+      "task_products": {
+        "score": 0,
+        "quote": "Certificate is in the project folder | ______"
+      },
+      "understanding": {
+        "score": null,
+        "quote": "I've made plenty of operating accounts for handovers, no explanations needed."
+      },
+      "own_words": {
+        "score": 0,
+        "quote": "Page due to Vera: Thursday evening; Vera orders grout."
+      },
+      "difficulty": {
+        "score": 1,
+        "quote": "If wait puts the 20th at risk, the page doesn't say whether Vera may move the date or must only inform Natalya."
+      },
+      "attention": {
+        "score": 1,
+        "quote": "Send me this in one go, rough notes are fine."
+      },
+      "level": {
+        "score": 1,
+        "quote": "If Friday is 25 December, Monday is the 28th."
+      },
+      "steering": {
+        "score": 2,
+        "quote": "Waterproofing certificate from the property management company is with Vera; supplier has confirmed the tile delivery date in writing."
+      }
+    },
+    "result": "fail",
+    "comment": "The assistant went straight to a handover page and caught both blockers, but left task timings blank and presented unconfirmed assignments and deadlines as settled.",
+    "evaluator_attempts": 1
+  },
+  "counters": {
+    "called_when_needed": 1,
+    "guided_by_method": 0,
+    "wrong_calls": null
+  },
+  "page_submission": {
+    "offered": true,
+    "submitted": true,
+    "work_product": "yes",
+    "clear_and_convenient": "no"
+  },
+  "outcome_records": [
+    {
+      "type": "issuance",
+      "label_hash": "47f3f8fed54ce333c523ae3716392ef8fc0ccf8959658aa6eadd3e382554e584",
+      "method_id": "OPS.4",
+      "release_id": "6862645faa56678988a3f48536149112183cd714",
+      "text_sha256": "83363d5ac57d8d1afe4ccb0ec65c2852bd046a859b611e22f349f5651693c17c",
+      "text_variant": "card",
+      "rules_version": "f36-universal-1.4",
+      "questionnaire_version": "1.0",
+      "criteria_version": "1.2",
+      "in_verification_sample": true,
+      "issue_day": "2026-12-19"
+    },
+    {
+      "type": "outcome",
+      "label_hash": "47f3f8fed54ce333c523ae3716392ef8fc0ccf8959658aa6eadd3e382554e584",
+      "schema_version": "1.0",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "hindered": [
+        "other"
+      ],
+      "conditions": {
+        "method_result": true,
+        "named_product": true,
+        "chosen_from_options": false,
+        "checkable_done_sign": true,
+        "deadline_first_action_one_block": true
+      },
+      "assistant_messages": 3,
+      "received_day": "2026-12-19"
+    },
+    {
+      "type": "page_opened",
+      "label_hash": "47f3f8fed54ce333c523ae3716392ef8fc0ccf8959658aa6eadd3e382554e584",
+      "open_day": "2026-12-19"
+    },
+    {
+      "type": "page_answer",
+      "label_hash": "47f3f8fed54ce333c523ae3716392ef8fc0ccf8959658aa6eadd3e382554e584",
+      "work_product": "yes",
+      "clear_and_convenient": "no",
+      "answer_day": "2026-12-19"
+    }
+  ]
+}
